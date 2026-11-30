@@ -563,7 +563,7 @@ function applyPreset(sl,k){const P=synthP[sl],e=slE(sl),d=ENGDEF[e];P.rnd=0;
 let RNDN=0;function randomize(sl){const P=synthP[sl],r=(a,b)=>a+Math.random()*(b-a),ft=Math.floor(Math.random()*4);P.eng=P.eng.map(()=>r(.08,.92));P.env=[r(0,.3),r(.25,.75),r(.45,1),r(.15,.55)];
   P.fxType=ft;P.fx=fxDef(ft,r(.1,.35));P.lfo=[r(.2,.7),Math.random()<.35?r(.05,.25):0,Math.random(),Math.random()];P.rnd=++RNDN;S.pre[sl]=0;if(sl===S.slot&&S.inst==='synth')applyPatch()}
 function setEngine(sl,e){const P=synthP[sl],d=ENGDEF[e];P.e=e;P.rnd=0;P.eng=[...d.eng];P.env=[...d.env];P.fxType=d.fxType;P.fx=JSON.parse(JSON.stringify(d.fx));P.lfo=[...d.lfo];P.lfo2=[...LF2D];P.mac=[...MACD];S.pre[sl]=0;if(sl===S.slot&&S.inst==='synth')applyPatch()}
-const MENU={e:0,p:0,g:0,pg:0,ty:0,si:0,a:0,b:0,s:0};
+const MENU={e:0,p:0,g:0,pg:0,ty:0,si:0,a:0,b:0,s:0,et:-1e9};
 /* save mode (Shift + T1 on a synth): name a preset with the knobs or the keyboard, then turn white to save or orange to delete */
 const SCH=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-',SVL=10,SAVE={name:[],cur:0,cf:0,pf:0,arm:0,del:0,msg:'',at:0,back:null,kind:'preset',done:null};
 const svName=()=>SAVE.name.join('').trim(),svHit=()=>SAVE.kind==='project'?-1:S.up[slE(S.slot)].findIndex(u=>u.n===svName());
@@ -2196,7 +2196,7 @@ function params(){
   if(S.overlay==='menu'){const n=presetsSl(S.slot).length;return[
     {n:'SYNTH',val:()=>slotNm(S.slot),step(k){const i=clamp(S.slot+k,0,15);if(i!==S.slot){S.slot=i;MENU.e=(i+.5)/16;MENU.p=(S.pre[i]+.5)/presetsSl(i).length;applyPatch();leds()}},turn(d){MENU.e=clamp(MENU.e+d);const i=idx(MENU.e,16);if(i!==S.slot){S.slot=i;MENU.p=(S.pre[i]+.5)/presetsSl(i).length;applyPatch();leds()}}},
     {n:'PRESET',val:()=>(S.pre[S.slot]+1)+'/'+n,step(k){const n2=presetsSl(S.slot).length,k2=clamp(S.pre[S.slot]+k,0,n2-1);if(k2!==S.pre[S.slot]){applyPreset(S.slot,k2);MENU.p=(k2+.5)/n2}},turn(d){MENU.p=clamp(MENU.p+d);const k=idx(MENU.p,n);if(k!==S.pre[S.slot])applyPreset(S.slot,k)}},
-    {n:'ENGINE',val:()=>ENG[slE(S.slot)].name,turn(d){MENU.g+=d*15;while(Math.abs(MENU.g)>=1){const k=Math.sign(MENU.g);MENU.g-=k;setEngine(S.slot,(slE(S.slot)+k+NENG)%NENG);MENU.p=.5/presetsSl(S.slot).length}}},
+    {n:'ENGINE',val:()=>ENG[slE(S.slot)].name,step(k){MENU.et=performance.now();setEngine(S.slot,((slE(S.slot)+k)%NENG+NENG)%NENG);MENU.p=.5/presetsSl(S.slot).length},turn(d){MENU.et=performance.now();MENU.g+=d*15;while(Math.abs(MENU.g)>=1){const k=Math.sign(MENU.g);MENU.g-=k;setEngine(S.slot,(slE(S.slot)+k+NENG)%NENG);MENU.p=.5/presetsSl(S.slot).length}}},
     {n:'RANDOM',val:()=>synthP[S.slot].rnd?'#'+synthP[S.slot].rnd:'TURN ▸',turn(d){MENU.r=(MENU.r||0)+d*15;while(Math.abs(MENU.r)>=1){MENU.r-=Math.sign(MENU.r);randomize(S.slot)}}}]}
   if(S.overlay==='pse'){const pg=SMPX.pg;if(pg===1)return sliceParams();if(pg===2)return recParams();if(pg===3)return tapeParams();
     if(SMPX.to==='slot')return slotSmp[S.slot]?smpKnobs(synthP[S.slot]):[null,null,null,null];
@@ -3387,7 +3387,8 @@ function drawMenu(t){if(MENU.pg===1){drawTypes(t);return}const sl=S.slot,pr=pres
   const list=(x0,w,items,sel,c)=>{const n=items.length,st=clamp(sel-2,0,Math.max(0,n-6));for(let r=0;r<6&&st+r<n;r++){const i=st+r,y=22+r*12;
       if(i===sel){g.fillStyle=c;g.fillRect(x0,y-1,w,11);txt(items[i],x0+4,y+7.5,'#07080a',8)}else txt(items[i],x0+4,y+7.5,c,8)}
     if(n>6){const h=72*6/n;ln(x0+w+5,21,x0+w+5,93,'#1c1e22',1.5);ln(x0+w+5,21+72*st/n,x0+w+5,21+72*st/n+h,c,1.5)}};
-  list(76,112,synthP.map((P,i)=>slotNm(i)+'  '+(slotSmp[i]?'SAMPLE':ENG[P.e].name)),sl,COL.b);txt('ENGINE '+(slE(sl)+1)+'/'+NENG,40,98,COL.w,5,'center');list(206,108,pr.map(x=>(x[4]?'• ':'')+x[0]),k,COL.g);lab('T2 ▸ BY TYPE',W-8,99,COL.dim,'right',4.6)}
+  if(performance.now()-MENU.et<2500){list(76,112,ENG.map((E,i)=>String(i+1).padStart(2,'0')+'  '+E.name),slE(sl),COL.w);lab('ENGINE LIBRARY',80,99,COL.dim,'left',4.6)}
+  else{list(76,112,synthP.map((P,i)=>slotNm(i)+'  '+(slotSmp[i]?'SAMPLE':ENG[P.e].name)),sl,COL.b);lab('WHITE ▸ ALL '+NENG+' ENGINES',80,99,COL.dim,'left',4.6)}txt('ENGINE '+(slE(sl)+1)+'/'+NENG,40,98,COL.w,5,'center');list(206,108,pr.map(x=>(x[4]?'• ':'')+x[0]),k,COL.g);lab('T2 ▸ BY TYPE',W-8,99,COL.dim,'right',4.6)}
 function drawSeq(){if(seq.type===3){drawChain();return}txt('T1–T4 ▸ TYPE',W-8,26,COL.dim,6,'right');
   if(seq.type===1){const L=patLen(),cs=patStep(),all=seq.pat.flat();let lo=all.length?Math.min(...all):60,hi=all.length?Math.max(...all):72;if(hi-lo<12)hi=lo+12;const w=(W-40)/16;
     for(let i=0;i<16;i++){const x=20+i*w;g.fillStyle=i===seq.cur&&seq.playing?'#3a2416':i%4===0?'#15171b':'#0e0f12';g.fillRect(x,30,w-2,64);
