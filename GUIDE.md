@@ -225,7 +225,7 @@ Hold **Shift** and press **SYNTH** (Shift + Z) to open a menu of every synth wit
 - **Green knob:** scroll through that synth's presets. Each one loads as you turn, so play the keys while you browse. **INIT** brings back the synth's default sound.
 - Each synth has INIT plus 4 presets, for example E.PIANO, BELL, SLAP BASS and METAL on FM, or FANFARE, MELLOW, SFORZANDO and SECTION on BRASS.
 - A preset sets the synth's four knobs, its envelope and its effect. You can tweak any of them afterwards; your changes are saved as usual.
-- **White knob: ENGINE.** Picks the engine that plays in the slot you are on, from the whole engine library (see below). The slot starts from that engine's own sound, and the list on the green knob shows that engine's presets. The left of the screen shows ENGINE 30/32, for example.
+- **White knob: ENGINE.** Picks the engine that plays in the slot you are on, from the whole engine library (see below). The slot starts from that engine's own sound, and the list on the green knob shows that engine's presets. The left of the screen shows ENGINE 30/32, for example. While you turn it, the list swaps from your 16 slots to the numbered list of all 32 engines, so you can see where you are in the library; it switches back a couple of seconds after you stop.
 - **Orange knob: RANDOM.** Each step you turn it makes a new random sound for the slot, kept within musical limits (a gentle envelope, a light effect, now and then a little LFO). The title shows RANDOM #3, for example. Save one you like with Shift + T1.
 - Your own presets appear at the end of each synth's list, marked with a dot. A preset you save belongs to the engine it was made with, so it is there in any slot that plays that engine.
 - Press **Shift + SYNTH** again, or T3 or T4, to close the menu.
@@ -305,7 +305,7 @@ The title bar shows **BASS B1**, for example, while it is on. The bass plays thr
 
 ### The engine library: 32 engines for 16 slots
 
-Any engine can play in any slot. The 16 slots start with the engines in the tables above, and sixteen more engines are in the library. To put one in a slot, open the synths & presets menu (Shift + SYNTH) and turn the **white knob**.
+Any engine can play in any slot. The 16 slots start with the engines in the tables above, and sixteen more engines are in the library. To put one in a slot, open the synths & presets menu (Shift + SYNTH) and turn the **white knob**: the list shows all 32 engines while you turn it.
 
 | Engine | Sound | Knobs | Presets |
 |---|---|---|---|
