@@ -872,6 +872,8 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 | I want my work on another computer | Open PROJECTS (Shift + 7 in tape mode), choose **BACKUP ALL**, and load the file there with **load project**. |
 | A key plays a different note, or a whole chord | KEY & CHORDS is on (the title bar shows it, for example A MIN · TRIAD). Open it with Shift + TEMPO and set SCALE and CHORD to OFF. |
 | No sound | Click the device or press a key first, since browsers need a click before audio can play. Check the volume knob and the MIXER levels. |
+| TALK makes no sound | TALK only plays while its SOURCE makes sound. With MIC, allow the microphone when the browser asks and speak; with TRACK 1–4, play the tape where that track has audio. The screen says which it is waiting for. |
+| A BOW or REED note jumps up an octave | At extreme settings (a very light bow right by the bridge, or BREATH at OVER) the note can jump to its octave, as a real string or flute does. Move PRESSURE, POSITION or BREATH back a little. |
 | Keys don't play | Click the page so it has keyboard focus, and make sure no text field is selected. |
 | Recording is silent | Check REC LVL (tape mode) and that the right track is selected. With count-in on, recording starts after the clicks. |
 | The screen goes black after a while | SCREEN SLEEP is on in the system menu (Shift + 8 in tape mode, DISPLAY). Any key or knob wakes it. |

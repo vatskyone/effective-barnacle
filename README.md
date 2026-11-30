@@ -2,7 +2,7 @@
 
 **A portable synth, drum machine, sampler and 4-track tape recorder that runs in one web page.**
 
-WEB-1 is a small instrument for making music in the browser. It has 24 synth engines that can go in any of its 16 sound slots, 8 drum kits (with your own samples on any pad), a drum machine with a 16-step pattern, a sampler, sequencers, 8 sound effects, a master FX rack, a 4-track tape of 1 to 6 minutes that you record on, loop, cut and play backwards, and a song mode that plays a whole arrangement. It sends and follows MIDI. It is one HTML file with no install, no build step and no dependencies.
+WEB-1 is a small instrument for making music in the browser. It has 32 synth engines that can go in any of its 16 sound slots, from analog-style leads, basses and pads to physical models (a plucked and a bowed string, flute and clarinet, bowls and gongs), additive and granular sound, chaos and a vocoder, 8 drum kits (with your own samples on any pad), a drum machine with a 16-step pattern, a sampler, sequencers, 8 sound effects, a master FX rack, a 4-track tape of 1 to 6 minutes that you record on, loop, cut and play backwards, and a song mode that plays a whole arrangement. It sends and follows MIDI. It is one HTML file with no install, no build step and no dependencies.
 
 Designed and built by Snow Bayles, 2026.
 
