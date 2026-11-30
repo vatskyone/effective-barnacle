@@ -790,7 +790,7 @@ Every picture is drawn to fill the screen, from edge to edge between the title a
 - **Tape:** two views, picked in SYSTEM → DISPLAY → TAPE VIEW, both using the whole screen with no knob values along the bottom. **TAPE FOCUS** has two big turning reels with the tape running over rollers and the head, the time, bar and section between them, the track number large in its colour with a hollow FX box that turns orange while effects are on, the speed gauge on the right edge, and one thin coloured line per track along the bottom. **TRACK FOCUS** has small reels and the time on top, a strip of the whole tape with its sections, and four tall lanes with each track's audio, level and MUTE, SOLO or REC. In both, hold Shift to see the four edits (COPY · CROP · DOUBLE · ERASE) and an outline around the part they will change; the name of the edit you just used flashes on screen.
 - **Mixer:** channel strips with faders on a scale, meters and L–R pans (T1), three compressor bands (T2), the real EQ curve with dB labels and four dots (T3), and output and gain-reduction meters with a scale (T4). Bank B shows the send bars, the filled sidechain dip, the bounce and the export choice. Any title that ends with a Shift hint shows the hint in grey, so the page name stays bright.
 - **Key & chords:** the key large in blue, the last chord in orange, a keyboard showing the notes that sound, and the chord on each step of the scale.
-- **Menus:** the synths & presets menu shows the slot number large on the left with two scrolling lists; the CHAIN sequencer shows its step count large above the chain of steps.
+- **Menus:** the synths & presets menu shows the slot number large on the left with two scrolling lists (the slot list swaps to the numbered list of all 32 engines while you turn the white knob); the CHAIN sequencer shows its step count large above the chain of steps.
 - The NEON, AURORA, VELVET and BRASS screens use only the four knob colours, as flat lines and fills.
 
 ## 13. Saving and exporting
@@ -869,6 +869,7 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 | My hand-set markers changed | With SONG ON, the song's parts are written as the section markers. Switch SONG OFF to set them by hand. |
 | All my tracks keep dipping | The sidechain is on: Shift + MIXER, T2, set SOURCE to OFF. |
 | I recorded over something by mistake | Press **Shift + DROP** straight away to undo the take. |
+| The synths menu only lists 16 synths | That list is your 16 slots. Turn the **white knob** (ENGINE) and the list shows all 32 engines; the one you stop on plays in the slot you are on. If the screen never says ENGINE …/32, reload the page to get the latest version. |
 | I want my work on another computer | Open PROJECTS (Shift + 7 in tape mode), choose **BACKUP ALL**, and load the file there with **load project**. |
 | A key plays a different note, or a whole chord | KEY & CHORDS is on (the title bar shows it, for example A MIN · TRIAD). Open it with Shift + TEMPO and set SCALE and CHORD to OFF. |
 | No sound | Click the device or press a key first, since browsers need a click before audio can play. Check the volume knob and the MIXER levels. |
