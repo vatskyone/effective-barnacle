@@ -225,14 +225,14 @@ Hold **Shift** and press **SYNTH** (Shift + Z) to open a menu of every synth wit
 - **Green knob:** scroll through that synth's presets. Each one loads as you turn, so play the keys while you browse. **INIT** brings back the synth's default sound.
 - Each synth has INIT plus 4 presets, for example E.PIANO, BELL, SLAP BASS and METAL on FM, or FANFARE, MELLOW, SFORZANDO and SECTION on BRASS.
 - A preset sets the synth's four knobs, its envelope and its effect. You can tweak any of them afterwards; your changes are saved as usual.
-- **White knob: ENGINE.** Picks the engine that plays in the slot you are on, from the whole engine library (see below). The slot starts from that engine's own sound, and the list on the green knob shows that engine's presets. The left of the screen shows ENGINE 26/28, for example.
+- **White knob: ENGINE.** Picks the engine that plays in the slot you are on, from the whole engine library (see below). The slot starts from that engine's own sound, and the list on the green knob shows that engine's presets. The left of the screen shows ENGINE 30/32, for example.
 - **Orange knob: RANDOM.** Each step you turn it makes a new random sound for the slot, kept within musical limits (a gentle envelope, a light effect, now and then a little LFO). The title shows RANDOM #3, for example. Save one you like with Shift + T1.
 - Your own presets appear at the end of each synth's list, marked with a dot. A preset you save belongs to the engine it was made with, so it is there in any slot that plays that engine.
 - Press **Shift + SYNTH** again, or T3 or T4, to close the menu.
 
 #### Sounds by type: T2 in the menu
 
-**T1** is the list by slot above; **T2** lists every sound by what it is, across all 28 engines, so you can look for "a bass" rather than a slot or an engine.
+**T1** is the list by slot above; **T2** lists every sound by what it is, across all 32 engines, so you can look for "a bass" rather than a slot or an engine.
 
 | Knob | Job |
 |---|---|
@@ -303,9 +303,9 @@ Another synth slot plays a bass line under whatever you play: your chords on the
 
 The title bar shows **BASS B1**, for example, while it is on. The bass plays through the current sound's effect, and it records onto the tape together with what you play. Make a progression on T2, pick a bass slot on T3, tap the low C, and you have chords and a bass line from one key.
 
-### The engine library: 28 engines for 16 slots
+### The engine library: 32 engines for 16 slots
 
-Any engine can play in any slot. The 16 slots start with the engines in the tables above, and twelve more engines are in the library. To put one in a slot, open the synths & presets menu (Shift + SYNTH) and turn the **white knob**.
+Any engine can play in any slot. The 16 slots start with the engines in the tables above, and sixteen more engines are in the library. To put one in a slot, open the synths & presets menu (Shift + SYNTH) and turn the **white knob**.
 
 | Engine | Sound | Knobs | Presets |
 |---|---|---|---|
@@ -321,6 +321,10 @@ Any engine can play in any slot. The 16 slots start with the engines in the tabl
 | **REED** | Blown pipes, also physical models: a flute (an air jet across an open pipe) and a clarinet (a reed on a closed pipe, hollow and woody), with breath noise and a chiff at the start of each note. PIPE blends from one to the other. Turning BREATH all the way up (OVER) overblows the note: an octave up while PIPE leans to the flute, a twelfth while it leans to the clarinet | BREATH · PIPE (FLUTE → CLARINET) · NOISE · VIBRATO | FLUTE · CLARINET · PAN PIPE · WOODY |
 | **PRISM** | Additive: 32 sine partials. TILT goes from a pure tone to bright; STRETCH (PURE in the middle) bends the partials off the harmonic series into bells, glass and metal; ODD/EVEN keeps only the odd partials (hollow) or only the even ones (bright, octave-like); SHIMMER makes each partial fade in and out on its own and spreads them left and right. The high partials mellow over a few seconds, like a bell | TILT · STRETCH · ODD/EVEN · SHIMMER | BELLS · GLASS · HOLLOW · SPECTRAL |
 | **BYTE** | Tiny formulas that play glitchy, rhythmic 8-bit loops on each key: tuned to the note, stepping in time with the tempo, starting again with each note. FORMULA picks one of eight (ARP · PULSE · GATE · STEPS · CHORD · FRACTAL · XOR · DUST), BITS crushes it from 8 bits down to 1, SHIFT (0–7) changes the pattern, RATE sets the step from 1/4 to 1/32 | FORMULA · BITS · SHIFT · RATE | ARP · GLITCH BASS · FRACTAL · DUST |
+| **SPIRAL** | An endless glissando: eight octave layers of the note glide together, each fading in at the bottom and out at the top, so the sound keeps rising (or falling) and never gets higher. Great for builds and tension. With DIRECTION in the middle (STILL) it holds a soft, octave-less tone on the note | RATE (time per octave, 16 s → 0.5 s) · DIRECTION (DOWN · STILL · UP) · WIDTH (how many octaves sound) · TONE | RISING · FALLING · STILL · TENSION |
+| **CHAOS** | A chaotic oscillator, timed to loop once per period of the note. Turning CHAOS up, the clean loop splits in two (an octave below joins in), then four, then never repeats: a rattle, then noise. SHAPE mixes in its spiky side, SPREAD sends part of it to the right | CHAOS · SHAPE · TONE · SPREAD | CLEAN · SUBHARMONIC · RATTLE · NOISE STORM |
+| **TALK** | A vocoder: a voice shapes the synth. SOURCE picks the mic (your voice) or a tape track (vocode the drums with a chord, for example); TALK follows that sound in 16 bands and plays them on a buzzing carrier at the note you hold. NOISE adds hiss for S and T sounds, FORMANT makes the voice smaller or bigger, SMOOTH sets how quickly it follows. With the mic, use headphones so it does not hear itself | SOURCE (MIC · TRACK 1–4) · NOISE · FORMANT · SMOOTH | ROBOT · WHISPER · DEEP · DRUM TALK |
+| **BOWL** | Singing bowls and gongs: six modes of a metal ring, each a pair of close tones that beat slowly. STRIKE hits it with a soft or hard mallet at each note; RUB circles the rim with a stick while you hold the key, so the bowl swells and sings; GONG turns it into a gong, denser and with a pitch that rises as the hit dies away | STRIKE · RUB · BEAT · GONG | SINGING BOWL · TEMPLE BELL · GONG · DEEP RUB |
 
 BOW and REED behave like the real instruments: at extreme settings (a very light bow right by the bridge, for example) a note can jump to its octave, as a real string or flute would. Move PRESSURE or BREATH a little to bring it back.
 
@@ -769,6 +773,10 @@ Every picture is drawn to fill the screen, from edge to edge between the title a
 - **REED:** a pipe with six finger holes that close for lower notes, and the standing wave of the note inside it: half a wave for the flute, a quarter wave for the clarinet. Breath puffs from the mouthpiece, which becomes a reed as PIPE turns to the clarinet while the end flares into a bell.
 - **PRISM:** a white beam crosses into a large prism in the middle of the screen and fans out into 32 rays, one per partial, that fill the right half in the four knob colours. Each ray's brightness and thickness is that partial's level as the note plays, and their spacing follows STRETCH.
 - **BYTE:** the formula's output as a grid of pixels, one row per bit, scrolling while a note plays; the rows BITS drops turn grey. The formula's name is large on the left, with SHIFT, BITS, RATE and the 16 steps (the one playing is orange).
+- **SPIRAL:** the eight layers as dots on a spiral, one turn per octave, the lowest in the middle. While a note plays they wind outwards (or inwards), the outermost fading as a new one appears in the middle, so the motion never ends. RISING, FALLING or STILL is written large on the left with the time per octave.
+- **CHAOS:** the attractor itself, traced live: one clean loop, then two, four, and finally a shape that never closes. The regime (ONE LOOP, TWO LOOPS, FOUR LOOPS, CHAOS) is named top left.
+- **TALK:** a skyline of 16 buildings, one per band, as tall as the voice in that band right now, with windows in the four knob colours. The source is written top left; when it is silent the screen says what to do (speak into the mic, or play the track).
+- **BOWL:** a bowl seen from just above: rings cross it at each strike, a stick circles the rim while RUB plays, the rim glows and dims at the BEAT rate, and GONG hammers orange rings into it.
 - **HERO (A7):** an arcade space shooter. A pixel ship follows your pitch and glides with GLIDE, every note fires a laser, and aliens burst into pixels with a running score.
 - **VELVET (B4):** a retro android in thin flat lines. Its LED visor lights up like an equaliser for your chord, its ear discs and the two speaker stacks pump with the level.
 - **BRASS (B5):** a vintage polysynth in isometric line art. Its keys go down in orange as you play, its four panel knobs follow the four encoders, and a raised display traces the filter envelope, with a needle VU meter and A·D·S·R faders beside it.
