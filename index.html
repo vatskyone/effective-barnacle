@@ -299,7 +299,7 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Modes</td><td>The first four keys under the screen: SYNTH · DRUM · TAPE · MIXER. FX is at the end of that row, SEQ (green steps) in the row below.</td></tr>
 <tr><td>T1 – T4</td><td>In synth/drum: ENGINE · ENVELOPE · FX · LFO (tap T3 again to change effect, T1 again for the SAMPLER; SHIFT + knobs on T1: MACRO, on T4: LFO 2). In tape: select track 1–4. In mixer: LEVEL &amp; PAN · MULTIBAND COMP · EQ · MASTER (hold SHIFT on any mixer page for its extra knobs).</td></tr>
 <tr><td>1 – 8</td><td>Sound slot: 8 synth engines, or 8 drum kits in drum mode. In synth mode, hold SHIFT and tap 1–8 for synth bank B (orange light). In drum mode, SHIFT + 4 (SAMPLE) edits the selected pad's sample.</td></tr>
-<tr><td>Shift + SYNTH</td><td>SYNTHS &amp; PRESETS menu : every synth in one list (blue knob) and its presets (green knob); both load as you turn, and the keys still play so you can try them. The white knob picks the ENGINE for the slot you are on, from all 24: the 16 above plus PLUCK (plucked string), TINE (electric piano), BOOM (deep sub bass that glides), MALLET (marimba, vibes, glass), GRAIN (granular clouds from the slot's sample or a built-in texture), VOWEL (choir and talking pads), CHIP (8-bit with a built-in arpeggio) and FELT (soft piano). Each engine has its own presets, and a preset you save belongs to its engine. The orange knob makes a RANDOM sound each step you turn it. Shift + SYNTH again or any T key closes it.</td></tr>
+<tr><td>Shift + SYNTH</td><td>SYNTHS &amp; PRESETS menu : every synth in one list (blue knob) and its presets (green knob); both load as you turn, and the keys still play so you can try them. The white knob picks the ENGINE for the slot you are on, from all 28: the 16 above plus PLUCK (plucked string), TINE (electric piano), BOOM (deep sub bass that glides), MALLET (marimba, vibes, glass), GRAIN (granular clouds from the slot's sample or a built-in texture), VOWEL (choir and talking pads), CHIP (8-bit with a built-in arpeggio), FELT (soft piano), BOW (a bowed string), REED (flute and clarinet), PRISM (32 partials: bells, glass and shimmering pads) and BYTE (glitchy 8-bit formula loops in time with the tempo). Each engine has its own presets, and a preset you save belongs to its engine. The orange knob makes a RANDOM sound each step you turn it. Shift + SYNTH again or any T key closes it.</td></tr>
 <tr><td>Keys</td><td>Two octaves, low to high from left to right. Hold SHIFT and tap ← or → to change octave.</td></tr>
 <tr><td>● ▶ ■</td><td>REC · PLAY · STOP. REC starts the tape and overdubs what you play onto the selected track. STOP twice rewinds. SHIFT + PLAY plays in reverse.</td></tr>
 <tr><td>← →</td><td>In synth mode: hold for pitch bend down / up. In the other modes: hold to wind the tape.</td></tr>
@@ -336,7 +336,7 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Play modes</td><td>In synth mode, hold SHIFT on the T2 page: PLAY (POLY · MONO · LEGATO, one voice that glides between held notes · UNISON, three detuned voices) · GLIDE · DRIFT (a slow random pitch wander, for a vintage feel) · VELOCITY (how much touch changes the level).</td></tr>
 <tr><td>Mute · solo</td><td>In mixer mode, keys 1–4 mute tracks 1–4 (orange light) and keys 5–8 solo them. SHIFT + 5–8 store the mix and FX as scene 1–4, SHIFT + 1–4 bring a scene back (the knobs glide there over one beat). A muted or unsoloed track is dimmed on the mixer and tape screens, and the title bar shows MUTE or SOLO.</td></tr>
 <tr><td>Shift + MIXER</td><td>MIXER B (orange light on MIXER). T1 SENDS: knobs send tracks 1–4 to a reverb, SHIFT + knobs to a delay in time with the tempo. T2 SIDECHAIN: SOURCE (a track, or the live kick) makes the other tracks dip and pump · DEPTH · RELEASE · THRESHOLD. T3 BOUNCE: keys 1–4 pick tracks, ONTO picks the track to mix them onto, LEVEL, turn BOUNCE to YES (Shift + DROP undoes it). T4 EXPORT: TAPE MIX (one stereo WAV) · STEMS (one WAV per track) · LIVE MIXDOWN (records what you hear until you stop it). Shift + MIXER again goes back to bank A.</td></tr>
-<tr><td>Shift + SYNTH</td><td>SYNTHS &amp; PRESETS menu (Shift + Z): every synth in one list (blue knob) and its presets (green knob); both load as you turn, and the keys still play so you can try them. The white knob picks the ENGINE for the slot you are on, from all 24: the 16 above plus PLUCK (plucked string), TINE (electric piano), BOOM (deep sub bass that glides), MALLET (marimba, vibes, glass), GRAIN (granular clouds from the slot's sample or a built-in texture), VOWEL (choir and talking pads), CHIP (8-bit with a built-in arpeggio) and FELT (soft piano). Each engine has its own presets, and a preset you save belongs to its engine. The orange knob makes a RANDOM sound each step you turn it. Shift + SYNTH again or any T key closes it.</td></tr>
+<tr><td>Shift + SYNTH</td><td>SYNTHS &amp; PRESETS menu (Shift + Z): every synth in one list (blue knob) and its presets (green knob); both load as you turn, and the keys still play so you can try them. The white knob picks the ENGINE for the slot you are on, from all 28: the 16 above plus PLUCK (plucked string), TINE (electric piano), BOOM (deep sub bass that glides), MALLET (marimba, vibes, glass), GRAIN (granular clouds from the slot's sample or a built-in texture), VOWEL (choir and talking pads), CHIP (8-bit with a built-in arpeggio), FELT (soft piano), BOW (a bowed string), REED (flute and clarinet), PRISM (32 partials: bells, glass and shimmering pads) and BYTE (glitchy 8-bit formula loops in time with the tempo). Each engine has its own presets, and a preset you save belongs to its engine. The orange knob makes a RANDOM sound each step you turn it. Shift + SYNTH again or any T key closes it.</td></tr>
 <tr><td>Shift + T1</td><td>In synth mode (or from the SYNTHS &amp; PRESETS menu): SAVE PRESET for the current synth (orange light on T1). Blue knob picks a letter, green moves along the name, turn white all the way right to save, orange all the way right to delete the user preset with that name. On a computer you can also type the name; Enter saves, Esc closes. User presets show with a dot at the end of the synth's list in the menu.</td></tr>
 <tr><td>Shift + DRUM</td><td>DRUM MACHINE (Shift + X): 12 pads built from 2 synth voices and a filter, plus a 16-step pattern. T1 VOICE 1 · T2 VOICE 2 (TUNE, WAVE, DECAY, BEND) · T3 FILTER (MODE, CUTOFF, RESO, MIX) · T4 STEPS (PAD, LENGTH, PAD LEN: each pad can loop over its own length, RUN; the drum machine's LEVEL is Shift on the DICE &amp; FILL page). Keys play and pick pads; on STEPS the first 16 keys toggle steps (hold Shift to pick a pad instead). Hold a step key and turn the knobs to set that step's VELOCITY · CHANCE · ROLL (1–4 hits) · NUDGE, SHIFT: COND (1 OF 2 … FILL); while holding it, T1–T3 lock that page's knobs just for the step (push a knob to clear). 1–8 pick the pattern, SHIFT + 1–8 copies it there. T4 again: DICE & FILL: DICE rolls a new pattern (turn back for the previous ones) · WHAT · DENSITY · FILL every 2, 4 or 8 passes; hold → for a fill. SHIFT on STEPS: PATTERN (8 patterns) · CHAIN (play patterns 1 to N in turn) · HITS (spreads that many hits evenly for the pad) · ROTATE. Shift + DRUM again closes it; the pattern keeps running. The closed hat cuts off the open hat.</td></tr>
 <tr><td>Kit models</td><td>In drum mode, hold SHIFT on the T1 page: MODEL changes the kit's sounds (CLASSIC · ANALOG classic analog drum machine · PUNCH tight and bright · DUSTY lo-fi) and CHOKE lets the closed hat cut off the open hat.</td></tr>
@@ -497,7 +497,11 @@ const ENGDEF=[...synthP.map(P=>JSON.parse(JSON.stringify(P))),
   mkP([.4,.5,.5,.4],[.35,.6,.9,.6],1,.3),   // GRAIN
   mkP([.05,.5,.15,.3],[.4,.6,.9,.55],1,.35),// VOWEL
   mkP([.5,0,.5,0],[0,.4,.8,.15],0,.15),     // CHIP
-  mkP([.4,.55,.55,0],[0,.6,1,.45],1,.25)],  // FELT
+  mkP([.4,.55,.55,0],[0,.6,1,.45],1,.25),   // FELT
+  mkP([.45,.45,.6,.35],[.3,.4,.9,.35],1,.3), // BOW
+  mkP([.5,.15,.3,.35],[.08,.4,.9,.25],1,.25),// REED
+  mkP([.5,.5,.5,.3],[.02,.6,.8,.5],1,.3),    // PRISM
+  mkP([0,0,.3,.6],[0,.4,.85,.15],0,.2)],     // BYTE
   NENG=ENGDEF.length;
 synthP.forEach((P,i)=>P.e=i);while(S.up.length<NENG)S.up.push([]);
 const slE=sl=>synthP[sl].e;
@@ -525,10 +529,14 @@ const PRESETS=[
  [['CLOUD',[.4,.55,.5,.5],[.4,.6,.9,.6],[1,.35]],['FREEZE',[.5,.85,.75,.1],[.2,.6,1,.7],[1,.4]],['SHIMMER',[.7,.25,.85,.75],[.3,.5,.9,.6],[1,.4]],['STUTTER',[.2,.1,.35,.2],[0,.5,.8,.3],[0,.25]]],
  [['CHOIR AAH',[.05,.5,.15,.35],[.45,.6,.9,.6],[1,.4]],['OOH PAD',[1,.5,.1,.3],[.5,.6,.95,.65],[1,.4]],['ROBOT',[.5,.3,0,0],[0,.4,.8,.2],[0,.15]],['WHISPER',[.25,.65,.9,.1],[.3,.6,.9,.5],[1,.35]]],
  [['SQUARE LEAD',[.5,0,.5,0],[0,.4,.8,.15],[0,.2]],['ARP MAJOR',[.3,.6,.6,0],[0,.5,.9,.2],[0,.2]],['TRI BASS',[.65,0,.5,.1],[0,.4,.9,.1],[0,0]],['ZAP',[.1,0,.5,.8],[0,.3,.4,.1],[0,.15]]],
- [['SOFT',[.35,.55,.6,0],[0,.6,1,.45],[1,.3]],['UPRIGHT',[.6,.6,.25,0],[0,.6,1,.4],[1,.2]],['LO-FI KEYS',[.4,.45,.5,.6],[0,.6,1,.4],[2,.25]],['MUSIC BOX',[.95,.35,.1,0],[0,.5,1,.5],[1,.3]]]];
+ [['SOFT',[.35,.55,.6,0],[0,.6,1,.45],[1,.3]],['UPRIGHT',[.6,.6,.25,0],[0,.6,1,.4],[1,.2]],['LO-FI KEYS',[.4,.45,.5,.6],[0,.6,1,.4],[2,.25]],['MUSIC BOX',[.95,.35,.1,0],[0,.5,1,.5],[1,.3]]],
+ [['CELLO',[.55,.2,.9,.3],[.35,.4,.9,.4],[1,.3]],['FIDDLE',[.5,.6,.55,.6],[.15,.4,.9,.3],[1,.25]],['GLASS BOW',[.45,.8,.25,.15],[.45,.5,.9,.5],[1,.45]],['AIRY',[.08,.15,.5,.25],[.55,.5,.9,.6],[1,.45]]],
+ [['FLUTE',[.5,0,.3,.45],[.08,.4,.9,.25],[1,.25]],['CLARINET',[.55,1,.12,.15],[.05,.4,.9,.2],[1,.2]],['PAN PIPE',[.45,0,.8,.2],[.1,.5,.9,.35],[1,.4]],['WOODY',[.6,.5,.25,.3],[.06,.4,.9,.25],[1,.25]]],
+ [['BELLS',[.55,.78,.5,.15],[0,.65,0,.6],[1,.35]],['GLASS',[.7,.9,.35,.35],[0,.6,.3,.55],[1,.4]],['HOLLOW',[.45,.5,0,.1],[.02,.4,.85,.25],[0,.2]],['SPECTRAL',[.6,.5,.55,.85],[.6,.6,.95,.7],[1,.45]]],
+ [['ARP',[0,0,.2,.6],[0,.4,.8,.15],[0,.25]],['GLITCH BASS',[.3,.3,.1,.3],[0,.4,.9,.12],[0,0]],['FRACTAL',[.65,0,.5,.6],[0,.5,.8,.3],[0,.3]],['DUST',[.9,.5,.6,.85],[0,.4,.7,.2],[2,.3]]]];
 /* sounds by type: every engine's INIT and presets get a type, so the menu can list all the basses, all the pads… (your own presets take their engine's type) */
 const TYPES=['BASS','KEYS','PAD','LEAD','PLUCK','PERC','FX','FAVOURITES'],TYL={B:0,K:1,P:2,L:3,U:4,C:5,X:6};
-const PTY=['PBKLP','KKKBC','PPPPP','LLPKL','KKKPK','LLBUL','LLLLL','XXXXX','LLPLP','BULBB','KPKPK','PPPPK','LLPKP','PPPPP','BBLBB','LXPLB','UUUUU','KKKKK','BBBBB','CCKCU','XPXPX','PPPXX','LLUBX','KKKKK'];
+const PTY=['PBKLP','KKKBC','PPPPP','LLPKL','KKKPK','LLBUL','LLLLL','XXXXX','LLPLP','BULBB','KPKPK','PPPPK','LLPKP','PPPPP','BBLBB','LXPLB','UUUUU','KKKKK','BBBBB','CCKCU','XPXPX','PPPXX','LLUBX','KKKKK','LLLPP','LLLLL','KKKLP','LLBXX'];
 const favKey=(e,k)=>e+':'+presetsOf(e)[k][0],isFav=(e,k)=>(S.sys.fav||[]).includes(favKey(e,k));
 function soundsOf(ty){const L=[];for(let e=0;e<NENG;e++)presetsOf(e).forEach((p,k)=>{const t=TYL[(PTY[e]||'L')[Math.min(k,4)]];if(ty===7?isFav(e,k):t===ty)L.push({e,k,n:k?p[0]:ENG[e].name,u:!!p[4]})});return L}
 const soundTy=(e,k)=>TYL[(PTY[e]||'L')[Math.min(k,4)]];
@@ -656,6 +664,18 @@ const gn=v=>{const g=AC.createGain();g.gain.value=v;return g};
 const flt=(type,f,q=1)=>{const b=AC.createBiquadFilter();b.type=type;b.frequency.value=Math.min(f,20000);b.Q.value=q;return b};
 const osc=(type,f,t,det=0)=>{const o=AC.createOscillator();if(typeof type==='string')o.type=type;else o.setPeriodicWave(type);o.frequency.value=f;o.detune.value=det;o.start(t);return o};
 const nz=(t)=>{const s=AC.createBufferSource();s.buffer=noiseBuf;s.loop=true;s.start(t,Math.random()*1.5);return s};
+// BYTE's formulas, shared by the sound (copied into the worklet source below) and the screen. p counts 256 per period of the note,
+// s counts the pattern's steps (at the tempo), k is SHIFT (0–7) and r the position inside the step (0–255). Each returns 0–255.
+const BYTEN=['ARP','PULSE','GATE','STEPS','CHORD','FRACTAL','XOR','DUST'];
+const BYTEF=[
+ (p,s,k,r)=>((p*((0x58645684>>>(((s+k)&7)*4))&15)>>2)&255)*(256-(r>>1))>>8,  // ARP: root, octave, fifth, third…, each step fading like a pluck
+ (p,s,k,r)=>(p&255)<((((s+1)*(k+3)*37)&223)+32)?255:0,  // PULSE: a pulse whose width jumps every step
+ (p,s,k,r)=>((0x9AD5>>((s+k)&15))&1)?p&255:(p>>1)&127,  // GATE: a 16-step rhythm between the note and a quieter octave below
+ (p,s,k,r)=>(p*(1+((s+k)&3))>>((s>>2)&1))&255,  // STEPS: harmonics 1–4 stepping, an octave lower every other group of 4 steps
+ (p,s,k,r)=>{const c=(s+k)&3,m=c===0?0x654:c===1?0x865:c===2?0xA86:0x864;return((((p*(m&15))>>2)&255)+(((p*((m>>4)&15))>>2)&255)+(((p*(m>>8))>>2)&255))/3|0},  // CHORD: a major triad through its inversions
+ (p,s,k,r)=>(p&(p>>(4+((s+k)&3))))&255,  // FRACTAL: the wave folds into itself, a new shape each step
+ (p,s,k,r)=>(p^(p>>(1+((s+k)&3))))&255,  // XOR: the wave XORed with a shifted copy of itself
+ (p,s,k,r)=>((p*(((s*13+k*7)&15)|1))^(p>>(2+(k&3))))&255];  // DUST: harmonics and a sub layer scrambled every step
 
 const TAPE_SRC=`
 class Tape extends AudioWorkletProcessor{
@@ -788,7 +808,101 @@ class Lofi extends AudioWorkletProcessor{
       for(let ch=0;ch<y.length;ch++)y[ch][s]=this.h[ch]*this.g+st}
     return true}
 }
-registerProcessor('lofi',Lofi);`;
+registerProcessor('lofi',Lofi);
+// one note of the worklet engines (BOW, REED, PRISM, BYTE): silent until its start frame; 'off' lifts the bow or stops the breath;
+// 'end' frees it, and it frees itself 10 s after 'off' if 'end' never comes. A sample that is not a finite number resets the note.
+class NoteP extends AudioWorkletProcessor{
+  static get parameterDescriptors(){return[{name:'detune',defaultValue:0,automationRate:'k-rate'}]}
+  constructor(o){super();const q=o.processorOptions;this.q=q;this.f=q.f;this.k=q.p;this.t0=q.t0;this.offAt=1e15;this.dead=false;this.age=0;
+    this.port.onmessage=e=>{const m=e.data;if(m.off!=null)this.offAt=Math.min(this.offAt,m.off);if(m.end)this.dead=true}}
+  process(ins,outs,p){if(this.dead||currentFrame>this.offAt+sampleRate*10)return false;const o=outs[0],n=o[0].length;for(const c of o)c.fill(0);
+    if(currentFrame+n<=this.t0)return true;const s0=Math.max(0,this.t0-currentFrame);
+    if(!this.run(o,s0,n,this.f*Math.pow(2,p.detune[0]/1200))){this.reset();for(const c of o)c.fill(0)}
+    this.age+=(n-s0)/sampleRate;return true}}
+const p2=x=>{let n=1;while(n<x)n<<=1;return n};
+// BOW: a bowed string. Two delay lines meet at the bow (nut side and bridge side); the bow grips and slips by a friction curve
+// that PRESSURE widens, the bridge end loses 5 % each trip, and the bow speed rises at note-on and stops at 'off'. Bowing near
+// the bridge needs more pressure and a slower bow, so POSITION adds both; the bow also presses harder for the first moment
+// of each note, as players do, so the string starts cleanly instead of slipping twice per period (an octave up)
+class Bow extends NoteP{
+  constructor(o){super(o);const N=p2(sampleRate/18),k=this.k;this.M=N-1;this.nk=new Float32Array(N);this.br=new Float32Array(N);this.w=0;this.lp=0;this.v=0;
+    this.beta=.27-k[1]*.23;this.sl=5-4*Math.min(.98,.3+k[0]*.6+k[1]*.3);this.vmax=.12*(1-.55*k[1]);this.nz=.0015+k[0]*.005;
+    this.a=0;this.b0=.95;this.atk=1/(.05*sampleRate);this.rel=1/(.03*sampleRate)}
+  reset(){this.nk.fill(0);this.br.fill(0);this.lp=0;this.v=0}
+  run(o,s0,n,fr){const y=o[0],M=this.M,nk=this.nk,br=this.br,a=this.a,b0=this.b0,sr=sampleRate,w0=2*Math.PI*Math.min(fr,sr*.45)/sr,
+      pd=Math.atan2(a*Math.sin(w0),1-a*Math.cos(w0))/w0,D=Math.max(2.5,sr/fr-pd),Lb=Math.max(2.5,D*this.beta),Ln=Math.max(1,D-Lb),
+      ib=Lb|0,fb=Lb-ib,iN=Ln|0,fn=Ln-iN,off=this.offAt-currentFrame,sl=this.sl*(1-.5*Math.exp(-this.age/.08)),vm=this.vmax,nz=this.nz*(1+5*Math.max(0,1-this.age/.12));
+    let w=this.w,lp=this.lp,v=this.v,ok=true;
+    // the first block starts the string already moving once per period, which steers it into the note rather than its octave
+    if(!this.seeded){this.seeded=1;const A=.5*vm,Dl=Ln+Lb;for(let m=0;m<Ln+2;m++)nk[(w-1-m)&M]=A*Math.sin(2*Math.PI*m/Dl);for(let m=0;m<Lb+2;m++)br[(w-1-m)&M]=-A*Math.sin(2*Math.PI*(m+Ln)/Dl)}
+    for(let j=s0;j<n;j++){
+      v+=j<off?(vm-v)*this.atk:-Math.min(v,vm*this.rel);
+      const bo=br[(w-ib)&M]*(1-fb)+br[(w-ib-1)&M]*fb,no=nk[(w-iN)&M]*(1-fn)+nk[(w-iN-1)&M]*fn;
+      lp=b0*bo+a*lp;const bref=-lp,nref=-no;let nv=0;
+      if(v>1e-6){const dv=v*(1+(Math.random()-.5)*nz)-(bref+nref),x=Math.abs(dv*sl)+.75;let f=1/(x*x*x*x);f=f>1?1:f<.01?.01:f;nv=dv*f}
+      nk[w]=bref+nv;br[w]=nref+nv;w=(w+1)&M;y[j]=bo;if(!(bo<8&&bo>-8))ok=false}
+    if(Math.abs(lp)<1e-20)lp=0;this.w=w;this.lp=lp;this.v=v;return ok}}
+registerProcessor('bow',Bow);
+// REED: two small blown pipes, crossfaded by PIPE. The flute: an air jet across an open pipe (all harmonics). The clarinet: a reed on
+// a closed pipe (hollow, odd harmonics). BREATH is the pressure, NOISE the breath noise and the chiff at the start, VIBRATO a breath vibrato.
+// The very top of BREATH overblows: up an octave while PIPE leans to the flute, a twelfth while it leans to the clarinet, as the real ones do
+class Reed extends NoteP{
+  constructor(o){super(o);const N=p2(sampleRate/12),k=this.k,sr=sampleRate;this.M=N-1;this.bore=new Float32Array(N);this.jet=new Float32Array(N);this.cl=new Float32Array(N);this.w=0;
+    this.flp=0;this.dcx=0;this.dcy=0;this.cz=0;this.env=0;this.vph=0;const ob=k[0]>.9,om=k[1]<.5?2:3;this.mf=this.mc=ob?om:1;
+    this.pf=Math.min(1.22,1.04+.18*k[0]+.08*Math.min(1,Math.max(0,(110-this.f)/50)));this.pc=.74+.16*k[0];this.clp=0;this.gF=Math.cos(k[1]*Math.PI/2);this.gC=Math.sin(k[1]*Math.PI/2);this.ng=.03+.3*k[2];this.chf=4*k[2];this.vg=k[3]*.12;
+    this.atk=1/(.03*sr);this.rel=1/(.04*sr)}
+  reset(){this.bore.fill(0);this.jet.fill(0);this.cl.fill(0);this.flp=this.dcx=this.dcy=this.cz=this.clp=0}
+  run(o,s0,n,fr){const y=o[0],M=this.M,sr=sampleRate,bore=this.bore,jet=this.jet,cl=this.cl,fa=Math.exp(-2*Math.PI*Math.min(sr*.45,4*fr*this.mf)/sr),doF=this.gF>.02,doC=this.gC>.02,off=this.offAt-currentFrame;
+    // flute: the bore is tuned to 2/3 of the note and the jet adds 0.35 of it, so the loop sounds the note as its second mode;
+    // the loss filters follow the pitch (cutoff 4 × the note for the flute, 10 × for the clarinet), which keeps notes from squealing
+    // or jumping to another mode anywhere on the keyboard
+    const ff=Math.min(fr*this.mf*.66666,sr*.2),wf=2*Math.PI*ff/sr,pdf=Math.atan2(fa*Math.sin(wf),1-fa*Math.cos(wf))/wf,Lb=Math.max(2,sr/ff-pdf),Lj=Math.max(1,Lb*.35),
+      ib=Lb|0,fb=Lb-ib,ij=Lj|0,fj=Lj-ij,fcl=Math.min(fr*this.mc,sr*.2),ca=Math.exp(-2*Math.PI*Math.min(sr*.45,10*fcl)/sr),wc=2*Math.PI*fcl/sr,Lc=Math.max(1,.5*sr/fcl-.5-Math.atan2(ca*Math.sin(wc),1-ca*Math.cos(wc))/wc),ic=Lc|0,fc=Lc-ic,
+      vd=this.vg*Math.min(1,Math.max(0,(this.age-.25)/.5)),vi=2*Math.PI*5.2/sr,ch=1+this.chf*Math.exp(-this.age/.035);
+    let w=this.w,flp=this.flp,dcx=this.dcx,dcy=this.dcy,cz=this.cz,clp=this.clp,env=this.env,vph=this.vph,ok=true;
+    for(let j=s0;j<n;j++){
+      env+=j<off?(1-env)*this.atk:-Math.min(env,this.rel);vph+=vi;
+      const mod=1+this.ng*ch*(Math.random()*2-1)+vd*Math.sin(vph);let out=0;
+      if(doF){const bo=bore[(w-ib)&M]*(1-fb)+bore[(w-ib-1)&M]*fb;flp=(1-fa)*bo+fa*flp;const t=-flp-dcx+.9995*dcy;dcx=-flp;dcy=t;  // the open end reflects inverted
+        jet[w]=this.pf*env*mod-.5*t;const x=jet[(w-ij)&M]*(1-fj)+jet[(w-ij-1)&M]*fj;let jt=x*(x*x-1);jt=jt>1?1:jt<-1?-1:jt;bore[w]=jt+.5*t;out+=this.gF*.3*bo}
+      if(doC){const co=cl[(w-ic)&M]*(1-fc)+cl[(w-ic-1)&M]*fc,fz=(1-ca)*.5*(co+cz)+ca*clp;cz=co;clp=fz;const bc=this.pc*env*mod,pd=-.95*fz-bc;let rt=.7-.3*pd;rt=rt>1?1:rt<-1?-1:rt;cl[w]=bc+pd*rt;out+=this.gC*co}
+      w=(w+1)&M;y[j]=out;if(!(out<8&&out>-8))ok=false}
+    if(Math.abs(flp)<1e-20)flp=0;if(Math.abs(dcy)<1e-20)dcy=0;this.w=w;this.flp=flp;this.dcx=dcx;this.dcy=dcy;this.cz=cz;this.clp=Math.abs(clp)<1e-20?0:clp;this.env=env;this.vph=vph%6.2832;return ok}}
+registerProcessor('reed',Reed);
+// PRISM: 32 sine partials. TILT sets how fast they fall off, STRETCH moves them off the harmonic series (bells, metal), ODD/EVEN
+// keeps the odd or the even ones, SHIMMER fades each in and out on its own slow cycle and spreads them left and right.
+// Loudness stays the same across TILT; partials near the top of the audio band fade out; high partials mellow over a few seconds
+class Prism extends NoteP{
+  constructor(o){super(o);const k=this.k,st=Math.abs(k[1]-.5)<.04?0:(k[1]-.5)*.44,tilt=2.6-2.3*k[0],oe=k[2],sh=k[3];let ss=0;
+    this.r=new Float64Array(32);this.a=new Float64Array(32);this.gl=new Float64Array(32);this.gr=new Float64Array(32);this.ph=new Float64Array(32);
+    this.lr=new Float64Array(32);this.lph=new Float64Array(32);this.cur=new Float64Array(32);this.dk=new Float64Array(32);this.sh=sh;
+    for(let i=0;i<32;i++){const n=i+1;let w=Math.pow(n,-tilt);if(n>1)w*=n%2?Math.min(1,2*(1-oe)):Math.min(1,2*oe);this.r[i]=Math.pow(n,1+st);this.a[i]=w;ss+=w*w;
+      const pan=n===1?0:Math.sin(n*2.39996)*sh*Math.min(1,.3+n/12);this.gl[i]=Math.cos((pan+1)*Math.PI/4);this.gr[i]=Math.sin((pan+1)*Math.PI/4);
+      this.ph[i]=Math.random()*4096;this.lr[i]=(.08+Math.random()*.5)*(.4+sh*2.2)*2*Math.PI;this.lph[i]=Math.random()*6.2832;this.dk[i]=i*.02*(1+Math.abs(st)*27)}
+    const g=.35/Math.sqrt(ss||1);for(let i=0;i<32;i++)this.a[i]*=g;
+    if(!Prism.T){const T=new Float32Array(4097);for(let i=0;i<=4096;i++)T[i]=Math.sin(i/4096*2*Math.PI);Prism.T=T}}
+  reset(){this.cur.fill(0)}
+  run(o,s0,n,fr){const L=o[0],R=o[1]||o[0],sr=sampleRate,T=Prism.T,bt=(n-s0)/sr,top=.45*sr,m=n-s0;let ok=true;
+    for(let i=0;i<32;i++){const fi=fr*this.r[i];this.lph[i]+=this.lr[i]*bt;
+      const fade=fi>=top?0:fi>.4*sr?(top-fi)/(.05*sr):1,mod=1-this.sh*.85*(.5+.5*Math.sin(this.lph[i])),tgt=this.a[i]*fade*mod*Math.exp(-this.age*this.dk[i]);
+      let amp=this.cur[i];const da=(tgt-amp)/m;this.cur[i]=tgt;if(tgt<1e-6&&amp<1e-6)continue;
+      const inc=fi/sr*4096,gl=this.gl[i],gr=this.gr[i];let ph=this.ph[i];
+      for(let j=s0;j<n;j++){ph+=inc;if(ph>=4096)ph-=4096;const i0=ph|0,s=T[i0]+(T[i0+1]-T[i0])*(ph-i0);amp+=da;L[j]+=s*amp*gl;if(R!==L)R[j]+=s*amp*gr}
+      this.ph[i]=ph}
+    for(let j=s0;j<n;j++)if(!(L[j]<8&&L[j]>-8))ok=false;return ok}}
+registerProcessor('prism',Prism);
+// BYTE: tiny integer formulas, tuned to the note (p: 256 per period) and stepped at the tempo (s), then BITS drops the low bits
+const BYTEF=[${BYTEF.map(String).join(',')}];
+class Byte extends NoteP{
+  constructor(o){super(o);const k=this.k,fi=Math.min(7,Math.floor(k[0]*8));this.F=BYTEF[fi];this.g=.5*[1.08,.57,1.02,.87,1.33,1.16,.87,.87][fi];  // the formulas, levelled to each other
+   this.mask=(255<<Math.min(7,Math.floor(k[1]*8)))&255;this.sh=Math.min(7,Math.floor(k[2]*8));
+    this.ri=this.q.bpm/60*[1,2,4,8][Math.min(3,Math.floor(k[3]*4))]*256/sampleRate;this.pp=0;this.rr=0;this.hx=0;this.hy=0}
+  reset(){this.hx=this.hy=0}
+  run(o,s0,n,fr){const y=o[0],pi=fr*256/sampleRate,F=this.F,m=this.mask,k=this.sh;let pp=this.pp,rr=this.rr,hx=this.hx,hy=this.hy;
+    for(let j=s0;j<n;j++){const ri=rr|0,v=((F(pp|0,ri>>8,k,ri&255)&255)&m)/127.5-1,h=v-hx+.999*hy;hx=v;hy=h;y[j]=h*this.g;
+      pp+=pi;if(pp>=16777216)pp-=16777216;rr+=this.ri;if(rr>=1073741824)rr-=1073741824}
+    this.pp=pp;this.rr=rr;this.hx=hx;this.hy=Math.abs(hy)<1e-20?0:hy;return hy<8&&hy>-8}}
+registerProcessor('byte',Byte);`;
 
 async function initAudio(){
   if(AC){if(AC.state==='suspended')AC.resume();return}
@@ -1102,6 +1216,31 @@ ENG.push(
    const lpf=flt('lowpass',Math.min(16000,1400+hard*7000*(1-soft*.55)),.5),out=gn(.45);mix.connect(lpf);lpf.connect(out);
    if(p[3]>.02){const w2=osc('sine',.55+Math.random()*.3,t),wg=gn(p[3]*14);w2.connect(wg);det.forEach(d=>wg.connect(d));srcs.push(w2)}
    return{out,srcs,det}}});
+// engine library, second group (engines 25–28): BOW, REED, PRISM and BYTE each run one small worklet processor per note (NoteP in TAPE_SRC).
+// A silent ConstantSource is srcs[0], so the voice code stops and cleans them up like any other voice; its end frees the processor
+function wkNote(name,f,p,t,ch=1,x={}){const node=new AudioWorkletNode(AC,name,{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[ch],processorOptions:{f,p:[...p],t0:Math.round(t*AC.sampleRate),...x}}),
+  cs=AC.createConstantSource();cs.offset.value=0;cs.start(t);return{node,cs,dt:node.parameters.get('detune'),
+  off:tt=>node.port.postMessage({off:Math.round(tt*AC.sampleRate)}),kill:()=>{node.port.postMessage({end:1});try{node.disconnect()}catch(_){}}}}
+const wkFall=(f,t)=>ENG[0].build(f,[.3,.2,.6,.2],t);  // if the worklet could not load, a plain CLUSTER voice plays instead
+ENG.push(
+ {name:'BOW',pn:['PRESSURE','POSITION','BODY','VIBRATO'],build(f,p,t){if(!WK)return wkFall(f,t);
+   // bowed string (worklet 'bow'), then a wooden body: four resonances that BODY brings in, and a delayed vibrato on the pitch
+   const w=wkNote('bow',f,p,t),hp=flt('highpass',Math.max(40,f*.5),.6),lp=flt('lowpass',9000-p[2]*3500,.5),out=gn(2);let n=hp;w.node.connect(hp);w.cs.connect(out);
+   [[275,1.4,7],[460,1.3,4],[1150,1.1,-3],[2700,.9,5]].forEach(([fr,q,gd])=>{const b=AC.createBiquadFilter();b.type='peaking';b.frequency.value=fr;b.Q.value=q;b.gain.value=gd*p[2];n.connect(b);n=b});
+   n.connect(lp);lp.connect(out);
+   const vb=osc('sine',5.1+Math.random()*.5,t),vd=gn(0),dep=p[3]*p[3]*28;vd.gain.setValueAtTime(0,t);vd.gain.setValueAtTime(0,t+.3);vd.gain.linearRampToValueAtTime(dep,t+.9);vb.connect(vd);vd.connect(w.dt);
+   return{out,srcs:[w.cs,vb],det:[w.dt],off:w.off,kill:w.kill}}},
+ {name:'REED',pn:['BREATH','PIPE','NOISE','VIBRATO'],fmt:[v=>v>.9?'OVER':pct(v),v=>v<.08?'FLUTE':v>.92?'CLARINET':pct(v)],build(f,p,t){if(!WK)return wkFall(f,t);
+   // flute and clarinet (worklet 'reed'), then a high cut that follows the pitch
+   const w=wkNote('reed',f,p,t),hp=flt('highpass',Math.max(50,f*.4),.6),lp=flt('lowpass',Math.min(16000,2500+f*10),.5),out=gn(1.05);w.node.connect(hp);hp.connect(lp);lp.connect(out);w.cs.connect(out);
+   return{out,srcs:[w.cs],det:[w.dt],off:w.off,kill:w.kill}}},
+ {name:'PRISM',pn:['TILT','STRETCH','ODD/EVEN','SHIMMER'],fmt:[null,v=>Math.abs(v-.5)<.04?'PURE':(v>.5?'+':'−')+Math.round(Math.abs(v-.5)*200),v=>v<.04?'ODD':v>.96?'EVEN':pct(v)],build(f,p,t){if(!WK)return wkFall(f,t);
+   // additive (worklet 'prism'): 32 partials in stereo
+   const w=wkNote('prism',f,p,t,2),out=gn(2.3);w.node.connect(out);w.cs.connect(out);return{out,srcs:[w.cs],det:[w.dt],off:w.off,kill:w.kill}}},
+ {name:'BYTE',pn:['FORMULA','BITS','SHIFT','RATE'],fmt:[v=>BYTEN[idx(v,8)],v=>(8-idx(v,8))+' BIT',v=>''+idx(v,8),v=>['1/4','1/8','1/16','1/32'][idx(v,4)]],build(f,p,t){if(!WK)return wkFall(f,t);
+   // formula patterns (worklet 'byte'), tuned to the note and stepped at the tempo
+   const w=wkNote('byte',f,p,t,1,{bpm:S.bpm}),lp=flt('lowpass',11000,.5),out=gn(1.35);w.node.connect(lp);lp.connect(out);w.cs.connect(out);
+   return{out,srcs:[w.cs],det:[w.dt],off:w.off,kill:w.kill}}});
 // a built-in texture for GRAIN when the slot has no sample: a soft chord that swells, with a little breath
 function grainTex(){if(grainTexB)return grainTexB;const sr=AC.sampleRate,n=sr*3,b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);let lp=0;
   for(let i=0;i<n;i++){const t=i/sr;let v=0;[1,1.5,2,2.5,3,4].forEach((m,k)=>v+=Math.sin(2*Math.PI*261.63*m*t+k)*(.5+.5*Math.sin(t*(1.3+k*.7)+k))/(k+1.5));lp+=((Math.random()*2-1)-lp)*.05;d[i]=(v*.5+lp*.6)*Math.min(1,t*8,(3-t)*8)}
@@ -1188,7 +1327,8 @@ const envVals=e=>[.002+e[0]*e[0]*2,.02+e[1]*e[1]*3,e[2],.02+e[3]*e[3]*4];
    · UNISON (three voices per note, detuned and spread). DRIFT adds a slow random pitch wander per voice; VELOCITY sets how much touch changes the level */
 /* ── per-note knobs: step locks, the macro and an LFO aimed at a knob are added as each note starts ── */
 const MACW=[[.5,.2,.8,.3],[0,.9,.4,.2],[.8,.5,.2,.3],[-.4,.7,.3,.2],[.2,0,.6,.8],[.9,.3,0,.5],[.6,.8,0,.3],[.5,.4,.7,.6],[.6,.4,.3,.8],[.8,.4,.5,0],[-.3,.8,.4,.2],[-.5,.5,.2,.6],
-  [.8,-.3,.3,.6],[.6,.4,.7,.3],[.7,.4,.6,.3],[.5,.6,.4,.6],[.8,.3,.2,.5],[.8,.4,.3,.5],[.4,.8,0,.6],[.3,.8,.3,.2],[.5,-.3,.6,.7],[.8,.3,.4,.3],[.4,0,.5,.6],[.7,.3,-.5,.4]];  // how far MACRO moves each engine's four knobs
+  [.8,-.3,.3,.6],[.6,.4,.7,.3],[.7,.4,.6,.3],[.5,.6,.4,.6],[.8,.3,.2,.5],[.8,.4,.3,.5],[.4,.8,0,.6],[.3,.8,.3,.2],[.5,-.3,.6,.7],[.8,.3,.4,.3],[.4,0,.5,.6],[.7,.3,-.5,.4],
+  [.6,.4,.3,.5],[.7,.3,.4,.4],[.7,.3,0,.6],[0,-.5,.7,0]];  // how far MACRO moves each engine's four knobs
 const LFOS=[0,1].map(()=>({P:0,t0:0,f:2,v:Float32Array.from({length:32},()=>Math.random()*2-1)})),lfoDi=L=>idx(L[2],9),lfoDN=d=>{if(d<5||S.inst!=='synth')return LFD[d];const n=engOf().pn[d-5]||LFD[d];return LFD.includes(n)?n+' KNOB':n};
 const lfoPh=(k,t)=>{const L=LFOS[k];return L.P+(t-L.t0)*L.f};
 function lfoShape(sh,p,R){const ph=p-Math.floor(p);if(sh===0)return Math.sin(ph*6.2832);if(sh===1)return ph<.25?ph*4:ph<.75?2-ph*4:ph*4-4;if(sh===2)return ph<.5?1:-1;if(sh===3)return ph<.5?ph*2:ph*2-2;
@@ -2457,7 +2597,7 @@ const lab=(s,x,y,c,al='left',sz=5.2)=>{g.letterSpacing='.55px';txt(s,x,y,c,sz,al
 const meter=(x0,x1,y,v,c,lb)=>{if(lb){lab(lb,x0,y+1.9,c);x0+=g.measureText(lb).width+6}ln(x0,y,x1,y,'#1f2227',1.6);if(v>.005)ln(x0,y,x0+(x1-x0)*clamp(v),y,c,1.6)};
 const ALIEN=[['...gg...','.gggggg.','gg.ww.gg','gggggggg','.g.gg.g.','g.g..g.g'],['...gg...','.gggggg.','gg.ww.gg','gggggggg','.g.gg.g.','.g.g.g.g']];
 const HERO={st:[],sh:[],fo:[],pa:[],sc:0,lt:-1,last:0,y:CY};
-const NOSCOPE=new Set([1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]);
+const NOSCOPE=new Set([1,2,3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27]);
 const ENGDRAW=[
  (t,p,l)=>{const lx=CX/2+4;lab('VOICES',16,24,COL.dim);ln(26,CY,CX-14,CY,'#1a1c20',.6);for(let k=-2;k<=2;k++){const x=lx+k*(8+p[0]*20),h=Math.min(34,14+l*24+((k+2)%2)*5);ln(x,CY-h,x,CY+h,COL.b,k?1.8:2.4)}
    const sr=8+p[1]*24;circ(lx,CY,sr,COL.g);g.globalAlpha=.3;circ(lx,CY,sr+3,COL.g);g.globalAlpha=1;
@@ -2691,7 +2831,64 @@ const ENGDRAW=[
      const hy=o&&o.age<.15?40:52;ln(x,hy+8,x,82,'#5d6169',1.2);g.fillStyle=COL.o;g.beginPath();g.ellipse(x,hy+4,w*.32,5+p[2]*2,0,0,6.283);g.fill();
      g.fillStyle=lift?COL.w:'#3a3d44';g.fillRect(x0+i*w+1,86,w-2,8)}
    if(p[3]>.02)[[W-44,20],[W-26,20]].forEach(([x,y])=>{circ(x,y,6,COL.g);const a=t*p[3]*8;ln(x,y,x+Math.cos(a)*5,y+Math.sin(a)*5,COL.g,1)});
-   ln(x0,98,x1,98,'#1f2227',1.2);ln(x0,98,x0+(x1-x0)*p[0],98,COL.b,1.2)}
+   ln(x0,98,x1,98,'#1f2227',1.2);ln(x0,98,x0+(x1-x0)*p[0],98,COL.b,1.2)},
+ // BOW: four strings from the nut to the bridge. The string nearest each note shows a bowed string's travelling corner (slowed down)
+ // inside its envelope; the bow (green stick) crosses at POSITION and slides while notes are held, PRESSURE thickens its blue hair,
+ // BODY draws the edge of the wooden body round the bridge, VIBRATO wobbles the orange finger dot
+ (t,p,l)=>{const x0=24,x1=W-40,now=AC.currentTime,amp=[0,0,0,0],held=[0,0,0,0],fa=[0,0,0,0];let any=false;
+   voices.forEach(v=>{if(v.t0>now+.02)return;const age=now-v.t0,rel=v.off?now-(v.offAt??now):0;if(v.off&&rel>.5)return;const k=clamp(Math.floor((v.note-base())/6),0,3),
+     a=(3+l*10)*Math.min(1,age/.12)*(v.off?Math.max(0,1-rel*2.2):1);if(!v.off)any=true;if(a>amp[k]){amp[k]=a;held[k]=v.off?0:1;fa[k]=age}});
+   g.globalAlpha=.2+p[2]*.8;[-1,1].forEach(s=>{g.strokeStyle=COL.w;g.lineWidth=1;g.beginPath();g.moveTo(x1-84,CY+s*37);g.quadraticCurveTo(x1-22,CY+s*22,x1+18,CY+s*37);g.stroke()});g.globalAlpha=1;
+   g.fillStyle=COL.w;g.fillRect(x0-5,CY-21,4,42);ln(x1,CY-21,x1,CY+21,COL.w,2.2);ln(x1-5,CY+21,x1+5,CY+21,COL.w,1.2);
+   for(let k=0;k<4;k++){const y=CY+16.5-k*11,A=amp[k],wd=1.7-k*.3;
+     if(A>.2){const ph=(t*(1.1+k*.3))%1,u=ph<.5?ph*2:2-ph*2,sg=ph<.5?1:-1,xc=x0+(x1-x0)*u,yc=y+sg*A*4*u*(1-u);
+       g.globalAlpha=.25;plot(q=>y-A*4*q*(1-q),x0,x1,COL.o,.6,60);plot(q=>y+A*4*q*(1-q),x0,x1,COL.o,.6,60);g.globalAlpha=1;
+       g.strokeStyle=COL.o;g.lineWidth=wd;g.beginPath();g.moveTo(x0,y);g.lineTo(xc,yc);g.lineTo(x1,y);g.stroke();
+       circ(x0+(x1-x0)*.16+(held[k]&&fa[k]>.3?Math.sin(t*34)*p[3]*4:0),y,2.4,COL.o,true)}
+     else ln(x0,y,x1,y,k<2?COL.w:'#c9cac4',wd)}
+   const bx=x1-(x1-x0)*(.27-p[1]*.23)*1.5+(any?0:7),dy=any?Math.sin(t*1.6)*8:0,y0=CY-30+dy,y1=CY+30+dy;g.globalAlpha=any?1:.45;
+   ln(bx+4,y0,bx+4,y1,COL.g,1.4);ln(bx,y0+3,bx,y1-5,COL.b,.8+p[0]*2.6);ln(bx,y0+3,bx+4,y0,COL.g,1);g.fillStyle=COL.g;g.fillRect(bx-1,y1-5,7,6);g.globalAlpha=1;
+   lab('NUT',x0-5,24,COL.dim);lab('BRIDGE',x1+6,24,COL.dim,'right')},
+ // REED: a pipe with six finger holes (more close for lower notes) and the standing wave of the note inside: half a wave for the flute,
+ // a quarter wave for the clarinet, more when overblown. Puffs of breath leave the mouthpiece (BREATH sets their speed, NOISE how many),
+ // the end flares into a bell and the mouthpiece turns into a reed as PIPE goes to the clarinet, VIBRATO wobbles the wave
+ (t,p,l)=>{const x0=38,x1=W-46,yt=CY-9,yb=CY+9,now=AC.currentTime,ob=p[0]>.9,c=p[1];let A=0,note=-1;
+   voices.forEach(v=>{if(v.t0>now+.02)return;const rel=v.off?now-(v.offAt??now):0;if(v.off&&rel>.3)return;const a=(1.5+l*7)*Math.min(1,(now-v.t0)/.08)*(v.off?Math.max(0,1-rel*3.3):1);if(a>A){A=a;note=v.note}});
+   ln(x0,yt,x1,yt,COL.w,1.2);ln(x0,yb,x1,yb,COL.w,1.2);ln(x0,yt,x0,yb,COL.w,1.2);
+   g.globalAlpha=1-c;g.fillStyle=COL.w;g.fillRect(x0+6,yt-3,12,3);g.globalAlpha=c;ln(x0,yt,x0-18,CY-2.5,COL.w,1.2);ln(x0,yb,x0-18,CY+2.5,COL.w,1.2);ln(x0-18,CY-2.5,x0-18,CY+2.5,COL.w,1.2);g.globalAlpha=1;
+   const fl=c*11;ln(x1,yt,x1+14,yt-fl,COL.g,1.2);ln(x1,yb,x1+14,yb+fl,COL.g,1.2);if(fl<1)ln(x1,yt,x1,yb,COL.g,1.2);
+   const pc=note<0?0:((note-base())%12+12)%12,closed=note<0?0:6-Math.round(pc/2);
+   for(let i=0;i<6;i++){const hx=x0+64+i*((x1-x0-96)/5);circ(hx,yt-5,2.6,COL.w,i<closed)}
+   const sh=u=>(ob?Math.sin(2*Math.PI*u):Math.sin(Math.PI*u))*(1-c)+(ob?Math.cos(1.5*Math.PI*u):Math.cos(Math.PI*u/2))*c,w=Math.cos(t*22)*(1+p[3]*.35*Math.sin(t*31));
+   if(A>.05){g.globalAlpha=.25;plot(u=>CY-sh(u)*A,x0+2,x1-2,COL.o,.7,90);plot(u=>CY+sh(u)*A,x0+2,x1-2,COL.o,.7,90);g.globalAlpha=1;plot(u=>CY-sh(u)*A*w,x0+2,x1-2,COL.o,1.4,90)}
+   else ln(x0+2,CY,x1-2,CY,'#2a2d34',.8);
+   const np=3+Math.round(p[2]*9),sp=.4+p[0]*1.3;for(let i=0;i<np;i++){const q=(t*sp+i*.137)%1;g.globalAlpha=(1-q)*(A>.05?1:.3);circ(x0+12+q*34*(.5+p[0]),yt-7-q*16+Math.sin(i*7+t*3)*2,.8+q*1.6,i%2?COL.w:COL.b,true)}g.globalAlpha=1;
+   lab(c<.5?'FLUTE':'CLARINET',16,24,COL.dim);if(ob)lab('OVERBLOWN',W-14,24,COL.o,'right')},
+ // PRISM: a white beam crosses the screen into a large prism in the middle and fans out into 32 rays, one per partial, that fill the
+ // right half. Each ray's brightness and thickness is that partial's level now (TILT, ODD/EVEN, SHIMMER and the slow fade of the high
+ // ones), the spacing follows STRETCH, and the rays take the four knob colours in turn
+ (t,p,l)=>{const px=CX,py=CY+5,s=40,now=AC.currentTime,st=Math.abs(p[1]-.5)<.04?0:(p[1]-.5)*.44,tilt=2.6-2.3*p[0],oe=p[2],sh=p[3],ex=px+.433*s,ey=py-.25*s,nx=px-.433*s;
+   let age=99,on=false;voices.forEach(v=>{if(v.t0>now+.02)return;const rel=v.off?now-(v.offAt??now):0;if(v.off&&rel>.5)return;on=true;age=Math.min(age,now-v.t0)});
+   const a=[],rmax=Math.pow(32,1+st);let am=0;for(let n=1;n<=32;n++){let w=Math.pow(n,-tilt);if(n>1)w*=n%2?Math.min(1,2*(1-oe)):Math.min(1,2*oe);a.push(w);if(w>am)am=w}
+   g.globalAlpha=on?1:.6;ln(14,py+16,nx,ey,COL.w,2);g.globalAlpha=.35;ln(nx,ey,ex,ey,COL.w,1.2);g.globalAlpha=1;  // the beam, and its path through the glass
+   // every ray runs to its own point on the right edge (the fundamental at the top), so the fan fills the right half;
+   // a partial's level (in dB over 48 dB, so quiet ones still show) sets how bright and how thick its ray is
+   const x1=W-16;ln(x1+2,19,x1+2,95,'#1f2227',1);
+   for(let i=31;i>=0;i--){const n=i+1,u=(Math.pow(n,1+st)-1)/(rmax-1),ty=20+u*74,
+     md=1-sh*.85*(.5+.5*Math.sin(t*(.08+(n*.618034)%1*.5)*(.4+sh*2.2)*6.283+n*2.4)),
+     lv=a[i]/am*md*(on?Math.exp(-age*i*.02*(1+Math.abs(st)*27))*Math.min(1,.35+l*1.4):.3),k=Math.max(0,(20*Math.log10(Math.max(1e-4,lv))+48)/48);
+     g.globalAlpha=(on?1:.5)*(.1+.9*k);ln(ex,ey,x1,ty,TC[i%4],(i?.7:1.3)+k*1.5)}g.globalAlpha=1;
+   g.strokeStyle=COL.w;g.lineWidth=1.4;g.beginPath();g.moveTo(px,py-s);g.lineTo(px+.866*s,py+.5*s);g.lineTo(px-.866*s,py+.5*s);g.closePath();g.stroke();
+   lab('32 PARTIALS',16,24,COL.dim)},
+ // BYTE: the formula's 8 output bits as a grid of pixels (one row per bit, the highest on top), scrolling while a note plays; the rows
+ // BITS drops turn grey. The formula's name is large on the left, with SHIFT, BITS, RATE and the 16 steps (the one playing is orange)
+ (t,p,l)=>{const fi=idx(p[0],8),F=BYTEF[fi],nb=8-idx(p[1],8),k=idx(p[2],8),spb=[1,2,4,8][idx(p[3],4)],now=AC.currentTime;let v0=null;
+   voices.forEach(v=>{if(v.t0>now+.02)return;const rel=v.off?now-(v.offAt??now):0;if(v.off&&rel>.15)return;if(!v0||v.t0>v0.t0)v0=v});
+   const el=v0?now-v0.t0:0,sf=el*S.bpm/60*spb,s=Math.floor(sf),r=Math.floor((sf-s)*256),x0=96,cw=4,nc=Math.floor((W-14-x0)/cw),y0=21,rh=9,sc=Math.floor(el*700);
+   txt(BYTEN[fi],14,44,COL.b,14);lab('SHIFT '+k,14,58,COL.w);lab(nb+' BIT',54,58,COL.g);lab('STEP '+['1/4','1/8','1/16','1/32'][idx(p[3],4)],14,70,COL.o);
+   for(let i=0;i<16;i++){const x=14+i*4.6,cur=v0&&(s&15)===i;g.fillStyle=cur?COL.o:'#1f2227';g.fillRect(x,80,3.4,5)}
+   g.globalAlpha=v0?1:.45;for(let c=0;c<nc;c++){const v=F(sc+c*9,s,k,r)&255;for(let b=0;b<8;b++){const on=(v>>(7-b))&1,x=x0+c*cw,y=y0+b*rh;
+     g.fillStyle=!on?'#15171b':b<nb?TC[b>>1]:'#3a3d44';g.fillRect(x,y,cw-1,rh-1.5)}}g.globalAlpha=1}
 ];
 function drawEnv(p){const [a,d,s,r]=p,x0=30,w=W-60,y0=92,y1=24,xa=x0+a*w*.25,xd=xa+d*w*.25,xs=xd+w*.25,xr=xs+r*w*.25,ys=y0-(y0-y1)*s;
   g.lineWidth=1.6;const seg=(c,f)=>{g.strokeStyle=c;g.beginPath();f();g.stroke()};
