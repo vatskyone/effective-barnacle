@@ -3195,6 +3195,11 @@ function tapeTags(){const t=[];if(S.shift&&UH.u.length){const e=UH.u[UH.u.length
 const tagCol=s=>s.startsWith('DROP')||s.startsWith('WAIT')||s.startsWith('REC AT')||s==='REVERSE'?COL.o:COL.dim;
 function fxBox(x,y,w,h,sz){const c=S.rkOn.some(Boolean)||S.rkOn2.some(Boolean)?COL.o:'#4a4d54';g.strokeStyle=c;g.lineWidth=1;g.strokeRect(x+.5,y+.5,w,h);g.font=`500 ${sz}px ${FONT}`;g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText('FX',x+w/2+.5,y+h/2+.8);g.textBaseline='alphabetic'}
 // with Shift: the four edits; a tape trick or an edit flashes its name
+// the loop: a box lit green while the tape loops, with its length in bars (the loop's own length when on, the LOOP knob's when off)
+const loopLen=()=>{if(!S.loop||!AC)return loopBars();const b=(S.lo-S.li)/barS();return Math.abs(b-Math.round(b))<.05?Math.round(b):+b.toFixed(1)};
+function loopBox(x,y,w,h,sz,txt2){const c=S.loop?COL.g:'#4a4d54';g.strokeStyle=c;g.lineWidth=1;g.strokeRect(x+.5,y+.5,w,h);if(S.loop){g.fillStyle=c;g.fillRect(x+1.5,y+1.5,w-2,h-2)}g.font=`500 ${sz}px ${FONT}`;g.fillStyle=S.loop?'#07080a':c;g.textAlign='center';g.textBaseline='middle';g.fillText(txt2,x+w/2+.5,y+h/2+.8);g.textBaseline='alphabetic'}
+// the record level (white knob) and, beside it, the live level going onto the tape (red when it clips)
+const recPk={v:0};function recLvl(){recPk.v=Math.max(RM.lvl||0,recPk.v*.9);return clamp(recPk.v)}
 function tapeHint(cx,y){const te=S.tedit&&performance.now()-S.tedit.at<700?S.tedit.op:'';
   if(te==='UNDO'||te==='REDO'){txt(te+' · TRACK '+(UNDO.t+1),cx,y+4,COL.o,6.5,'center');return}
   if(S.shift||te){TEDN.forEach((n,i)=>txt('T'+(i+1)+' '+n,cx+(i%2?21:-21),y+Math.floor(i/2)*7,te===n?COL.w:COL.o,4.8,'center'));return}
@@ -3218,9 +3223,9 @@ function tapeReel(x,y,R,f,rot){g.fillStyle='#121418';g.beginPath();g.arc(x,y,R,0
 function drawTape(){S.reel+=S.tspd*.13;if(S.sys.tv)drawTapeTracks();else drawTapeReels()}
 function drawTapeReels(){const I=tapeInfo(),pos=I.pos,u=pos/TAPE_SECS,R=40,ry=58,dx=86;
   // left: the track you record on, the FX light, the record light and any recording settings that are on
-  bigN(''+(S.track+1),4,42,TC[S.track],26);fxBox(4,48,20,12,8);
-  if(S.rec&&S.playing)circ(20,68,3,COL.red,true);else if(RM.wait&&Math.sin(performance.now()/90)>0)circ(20,68,3,COL.red,false);
-  tapeTags().slice(0,4).forEach((s,i)=>txt(s,4,80+i*6,tagCol(s),4.4));
+  bigN(''+(S.track+1),4,42,TC[S.track],26);fxBox(4,48,20,12,8);loopBox(4,64,20,12,6,'LOOP');txt(loopLen()+' BAR',14,84,S.loop?COL.g:COL.dim,4.6,'center');
+  if(S.rec&&S.playing)circ(27,24,3,COL.red,true);else if(RM.wait&&Math.sin(performance.now()/90)>0)circ(27,24,3,COL.red,false);
+  tapeTags().slice(0,3).forEach((s,i)=>txt(s,4,92+i*6,tagCol(s),4.4));
   // the two big reels and the tape between them, running over two rollers and the head
   tapeReel(CX-dx,ry,R,1-u,S.reel);tapeReel(CX+dx,ry,R,u,S.reel);
   const P=[[CX-dx,ry+R],[CX-50,104],[CX-9,102],[CX+9,102],[CX+50,104],[CX+dx,ry+R]];
@@ -3232,6 +3237,7 @@ function drawTapeReels(){const I=tapeInfo(),pos=I.pos,u=pos/TAPE_SECS,R=40,ry=58
   txt(I.time,CX,36,COL.w,16,'center');txt('BAR '+I.bar+' · '+I.beat,CX,45,COL.dim,6,'center');secChip(I,CX,57,'center');tapeHint(CX,68);
   // right: the tape speed (orange knob)
   const sx=W-9,sp=S.tp[3];ln(sx,22,sx,82,'#2a2d34',1.5);ln(sx,82,sx,82-60*sp,COL.o,1.5);circ(sx,82-60*sp,2.4,COL.o,true);txt('×'+tapeSpeed().toFixed(2),W-4,92,COL.o,5,'right');
+  {const rx=W-21,rl=S.tp[2],m=recLvl();ln(rx,22,rx,82,'#2a2d34',1.5);ln(rx,82,rx,82-60*rl,COL.w,1.5);circ(rx,82-60*rl,2.4,COL.w,true);if(m>.003)ln(rx-4.5,82,rx-4.5,82-60*m,m>.98?COL.red:'#8a8e96',1);txt('REC '+pct(rl)+'%',W-4,99,COL.w,5,'right')}
   // the four tracks, one thin line each, under the tape: bars, the loop, markers and the head
   const pps=W/10,ty=112,gp=4,bb=barS()/I.sr/beats(),nb=beats(),k0=Math.max(0,Math.ceil((pos-CX/pps)/bb)),k1=Math.floor((pos+CX/pps)/bb);
   for(let k=k0;k<=k1;k++){if(k%nb)continue;g.fillStyle=k/nb%4===0?'#5d6169':'#2e3137';g.fillRect(CX+(k*bb-pos)*pps-.3,ty-2,.6,4*gp+2)}
@@ -3252,9 +3258,10 @@ function drawTapeTracks(){const I=tapeInfo(),pos=I.pos,u=pos/TAPE_SECS;
    else if(S.shift||te)txt(TEDN.map((n,i)=>'T'+(i+1)+' '+n).join(' · '),108,27,COL.o,5.2);
    else if(S.trick>=0)txt(['BRAKE','STUTTER','REVERSE'][S.trick],108,27,COL.o,6);
    else{const cw=secChip(I,108,27);if(I.nxt)txt('NEXT '+mkName(I.nxt[1])+' IN '+I.nb+' BAR'+(I.nb>1?'S':''),108+(cw?cw+5:0),27,COL.dim,5)}}
-  {let x=W-6;const sp='×'+tapeSpeed().toFixed(2);txt(sp,x,30,COL.o,7,'right');g.font=`7px ${FONT}`;x-=g.measureText(sp).width+6;fxBox(x-18,23,17,9,6.5);x-=26;
+  {let x=W-6;const sp='×'+tapeSpeed().toFixed(2);txt(sp,x,30,COL.o,7,'right');g.font=`7px ${FONT}`;x-=g.measureText(sp).width+6;fxBox(x-18,23,17,9,6.5);x-=22;loopBox(x-30,23,29,9,5.5,'LOOP '+loopLen());x-=38;
    const st=S.rec&&S.playing?['● REC',COL.red]:RM.wait?['● WAIT',COL.o]:S.playing?['▶ PLAY','#35d083']:['■ STOP',COL.dim];txt(st[0],x,30,st[1],6,'right');
-   tapeTags().slice(0,2).forEach((s,i)=>txt(s,W-6,38+i*6,tagCol(s),4.6,'right'))}
+   tapeTags().slice(0,2).forEach((s,i)=>txt(s,W-6,38+i*6,tagCol(s),4.6,'right'));
+   const rl=S.tp[2],m=recLvl();txt('REC',108,39,COL.dim,4.6);g.fillStyle='#2a2d34';g.fillRect(122,35.5,40,1.5);g.fillStyle=COL.w;g.fillRect(122,35.5,40*rl,1.5);if(m>.003){g.fillStyle=m>.98?COL.red:'#8a8e96';g.fillRect(122,38.5,40*m,1)}txt(pct(rl)+'%',166,39,COL.w,5)}
   // the whole song
   tapeStrip(6,46,W-12,5,I);
   // four lanes: number, state and level on the left; the audio around the head, bars, loop and markers on the right
