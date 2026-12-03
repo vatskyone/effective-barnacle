@@ -2687,6 +2687,8 @@ function blit(){const e=(VH-H)*3,X=oc.width;if(!e){vg.drawImage(oc,0,0);return}v
 addEventListener('resize',scrSize);scrSize();
 const FONT='"Helvetica Neue",Helvetica,Arial,sans-serif';
 function txt(s,x,y,c,size=8,al='left'){g.fillStyle=c;g.font=`${size}px ${FONT}`;g.textAlign=al;g.fillText(s,x,y)}
+// text centred in a box by its drawn letters (not the font's line box), so a label sits in the exact middle of its outline
+function boxTxt(s,cx,cy,c,font){g.font=font;g.textAlign='left';g.textBaseline='alphabetic';const m=g.measureText(s);g.fillStyle=c;g.fillText(s,cx-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2+m.actualBoundingBoxLeft,cy+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)}
 function ln(x1,y1,x2,y2,c,w=1){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
 function circ(x,y,r,c,fill){g.beginPath();g.arc(x,y,Math.max(.1,r),0,6.2832);if(fill){g.fillStyle=c;g.fill()}else{g.strokeStyle=c;g.lineWidth=1;g.stroke()}}
 function plot(fn,x0,x1,c,w=1,n=160){g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let i=0;i<=n;i++){const u=i/n,x=x0+(x1-x0)*u,y=fn(u);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()}
@@ -3193,7 +3195,7 @@ function tapeInfo(){const sr=AC.sampleRate,pos=S.tpos/sr,L=mkSorted(),bs=barS()/
 function tapeTags(){const t=[];if(S.shift&&UH.u.length){const e=UH.u[UH.u.length-1];t.push('DROP ▸ UNDO '+(e.k==='tape'?'T'+(UNDO.t+1):e.lab||''))}if(RM.wait)t.push(RM.wait===1?'WAITING FOR SOUND':'REC AT NEXT BAR');if(rSrc())t.push(RSRC[rSrc()]);
   if(S.rm[1]<.99)t.push(S.rm[1]<.01?'REPLACE':'KEEP '+pct(S.rm[1])+'%');if(rStop())t.push('STOP '+rStop()+' BAR');if(idx(S.rm2[2],2))t.push('PUNCH');if(S.rev)t.push('REVERSE');return t}
 const tagCol=s=>s.startsWith('DROP')||s.startsWith('WAIT')||s.startsWith('REC AT')||s==='REVERSE'?COL.o:COL.dim;
-function fxBox(x,y,w,h,sz){const c=S.rkOn.some(Boolean)||S.rkOn2.some(Boolean)?COL.o:'#4a4d54';g.strokeStyle=c;g.lineWidth=1;g.strokeRect(x+.5,y+.5,w,h);g.font=`500 ${sz}px ${FONT}`;g.fillStyle=c;g.textAlign='center';g.textBaseline='middle';g.fillText('FX',x+w/2+.5,y+h/2+.8);g.textBaseline='alphabetic'}
+function fxBox(x,y,w,h,sz){const c=S.rkOn.some(Boolean)||S.rkOn2.some(Boolean)?COL.o:'#4a4d54';g.strokeStyle=c;g.lineWidth=1;g.strokeRect(x+.5,y+.5,w,h);boxTxt('FX',x+.5+w/2,y+.5+h/2,c,`500 ${sz}px ${FONT}`)}
 // with Shift: the four edits; a tape trick or an edit flashes its name
 // the loop: a box lit green while the tape loops, with its length in bars (the loop's own length when on, the LOOP knob's when off)
 const loopLen=()=>{if(!S.loop||!AC)return loopBars();const b=(S.lo-S.li)/barS();return Math.abs(b-Math.round(b))<.05?Math.round(b):+b.toFixed(1)};
@@ -3206,7 +3208,7 @@ function tapeHint(cx,y){const te=S.tedit&&performance.now()-S.tedit.at<700?S.ted
   if(S.trick>=0)txt(['BRAKE','STUTTER','REVERSE'][S.trick],cx,y+4,COL.o,6.5,'center')}
 // the section you are in, as an outlined chip
 function secChip(I,x,y,al){if(I.cur===null)return 0;const s=mkName(I.cur),c=TC[I.cur%4];g.font=`5.5px ${FONT}`;const w=g.measureText(s).width+7,x0=al==='center'?x-w/2:x;
-  g.strokeStyle=c;g.lineWidth=.8;g.strokeRect(x0+.5,y-6+.5,w,8.5);txt(s,x0+3.5,y,c,5.5);return w}
+  g.strokeStyle=c;g.lineWidth=.8;g.strokeRect(x0+.5,y-6+.5,w,8.5);boxTxt(s,x0+.5+w/2,y-6+.5+4.25,c,`5.5px ${FONT}`);return w}
 // the whole tape in one strip: the sections in their colours, where there is audio, the loop and the head
 function tapeStrip(x0,y,w,h,I){const X=s=>x0+s/TAPE_SECS*w;g.fillStyle='#121418';g.fillRect(x0,y,w,h);const L=mkSorted();
   L.forEach(([t,i],j)=>{const e=j+1<L.length?L[j+1][0]:TAPE_SECS;g.fillStyle=TC[i%4];g.globalAlpha=.28;g.fillRect(X(t),y,X(e)-X(t),h);g.globalAlpha=1;g.fillRect(X(t),y,.7,h)});
