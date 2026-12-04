@@ -10,6 +10,8 @@ SHAFT_TOP = KNOB_BASE + 0.6 + 8.95 - 1.45; POT_SHAFT_TOP = TILE_TOP + VOL_LIFT +
 for tag in ('L (P01)', 'R (P02)'):
     fl = ob('Bottom shell %s floor' % tag); boolean(fl, ob('Bottom shell %s wall' % tag), 'UNION'); fl.name = 'Bottom shell %s' % tag
 shL, shR = ob('Bottom shell L (P01)'), ob('Bottom shell R (P02)')
+for sh_, s_ in ((shL, -1), (shR, 1)):        # flat seam faces: cut off what the floor's edge round grew past the seam
+    boolean(sh_, tmp([rr(SEAM - s_ * 50.0, 0, 100.0, D + 20, 0.1)], -1.0, SPLIT + 2.0))
 half = lambda x: shL if x < SEAM else shR
 adds = {shL: [], shR: []}
 for o in [o for o in cPI.objects if o.name.startswith('PCB support post') and not o.name.endswith('pin')]:
@@ -43,12 +45,12 @@ for i, (bx_, by_, sd) in enumerate(L['bats']):
     if i == 0: fence(x0 - 1.2, x0, y0 + 4, y1 - 4)
     if i == len(L['bats']) - 1: fence(x1, x1 + 1.2, y0 + 4, y1 - 4)
 sp_x, sp_y, sp_w, sp_d = SEAM_PLATE
-prism('Seam joiner (P05)', [rr(sp_x, sp_y, sp_w - 0.8, sp_d - 0.8, 1.0)] + [circ(sp_x + s_ * 8.0, sp_y, 1.25, 20) for s_ in (-1, 1)], FLOOR, 3.0, 0.4, [MM['pb']], cPI, 30)
+prism('Seam joiner (P05)', [rr(sp_x, sp_y, sp_w - 0.8, sp_d - 0.8, 1.0)] + [circ(sp_x + s_ * 8.0, sp_y, 1.65, 20) for s_ in (-1, 1)], FLOOR, 3.0, 0.4, [MM['pb']], cPI, 30)
 for sh_, objs in adds.items(): boolean(sh_, merge('_adds', objs), 'UNION')
 cutL, cutR = [], []
 for (x, y) in FRAME_SCREWS:
     (cutL if x < SEAM else cutR).append(lathe('_cs', [(0.001, -0.1), (3.0, -0.1), (3.0, 0.0), (1.7, 1.75), (1.7, SPLIT + 0.1), (0.001, SPLIT + 0.1)], x, y, 0, [], SC, 32, 0))   # one solid: countersink + clearance
-for s_ in (-1, 1):                                                          # seam joiner: one M3 × 6 from below on each side
+for s_ in (-1, 1):                                                          # seam joiner: one M3 × 5 thread-forming from below on each side (Ø2.5 pilot)
     (cutL if s_ < 0 else cutR).append(lathe('_cs', [(0.001, -0.1), (3.0, -0.1), (3.0, 0.0), (1.7, 1.75), (1.7, FLOOR + 0.1), (0.001, FLOOR + 0.1)], sp_x + s_ * 8.0, sp_y, 0, [], SC, 32, 0))
 for st in STEEL:                                                             # steel ballast screws: countersink + clearance through the floor
     for (x, y) in st['screws']: (cutL if x < SEAM else cutR).append(lathe('_cs', [(0.001, -0.1), (3.0, -0.1), (3.0, 0.0), (1.7, 1.75), (1.7, FLOOR + 0.1), (0.001, FLOOR + 0.1)], x, y, 0, [], SC, 32, 0))
@@ -77,6 +79,8 @@ lp = bpy.data.objects['Charge LED light pipe (P20)']; lp.location = (L['chg_led'
 for tag in ('L (P03)', 'R (P04)'):
     b_ = ob('Top frame %s band' % tag); boolean(b_, ob('Top frame %s wall' % tag), 'UNION'); b_.name = 'Top frame %s' % tag
 tfL, tfR = ob('Top frame L (P03)'), ob('Top frame R (P04)'); th = lambda x: tfL if x < SEAM else tfR
+for t_, s_ in ((tfL, -1), (tfR, 1)):         # the same for the top band
+    boolean(t_, tmp([rr(SEAM - s_ * 50.0, 0, 100.0, D + 20, 0.1)], SPLIT - 1.0, FRAME_TOP - SPLIT + 2.0))
 adds = {tfL: [], tfR: []}
 for (x, y) in FRAME_SCREWS: adds[th(x)].append(tcyl(x, y, SPLIT, 2.6, (PLATE_TOP - PLATE_T if x < OPEN['x1'] + 2 + 2.6 + 0.5 else PLATE_TOP + 0.1) - SPLIT))   # outside the plate the boss runs up to the band
 for t_, objs in adds.items():
