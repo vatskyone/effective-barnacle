@@ -8,11 +8,15 @@ M = dict(
 cCase, cTop, cPlate, cTiles, cScreen = coll('Case'), coll('Top frame'), coll('Plate'), coll('Tiles'), coll('Screen')
 
 # Bottom shell halves: floor + walls up to the split line
+# A curve's 0.6 mm edge round grows its outline outward (and shrinks its openings) by 0.6: start the rounded floor and
+# top band 0.6 inside the case outline and 0.6 outside the key opening, so they finish flush with the walls and the opening.
+OUTB = dict(x0=OUT['x0'] + 0.6, x1=OUT['x1'] - 0.6, y0=OUT['y0'] + 0.6, y1=OUT['y1'] - 0.6, r=OUT['r'] - 0.6)
+OPENB = dict(x0=OPEN['x0'] - 0.6, x1=OPEN['x1'] + 0.6, y0=OPEN['y0'] - 0.6, y1=OPEN['y1'] + 0.6, r=OPEN['r'] + 0.6)
 for side, nm in ((-1, 'Bottom shell L (P01)'), (1, 'Bottom shell R (P02)')):
-    prism(nm + ' floor', [half(OUT, None, side)], 0, FLOOR, 0.6, [M['case']], cCase)
+    prism(nm + ' floor', [half(OUTB, None, side)], 0, FLOOR, 0.6, [M['case']], cCase)
     prism(nm + ' wall', [half(OUT, INNER, side)], FLOOR - 0.1, SPLIT - FLOOR + 0.1, 0, [M['case']], cCase)
     # top frame band: sits on the plate and rises to the keytops
-    prism(('Top frame L (P03)' if side < 0 else 'Top frame R (P04)') + ' band', [half(OUT, OPEN, side)], PLATE_TOP, FRAME_TOP - PLATE_TOP, 0.6, [M['case']], cTop)
+    prism(('Top frame L (P03)' if side < 0 else 'Top frame R (P04)') + ' band', [half(OUTB, OPENB, side)], PLATE_TOP, FRAME_TOP - PLATE_TOP, 0.6, [M['case']], cTop)
     prism(('Top frame L (P03)' if side < 0 else 'Top frame R (P04)') + ' wall', [half(OUT, INNER, side)], SPLIT, PLATE_TOP - SPLIT + 0.1, 0, [M['case']], cTop)
 
 # Switch plate: 1.2 mm, black, with the switch / knob / screen / speaker cut-outs
