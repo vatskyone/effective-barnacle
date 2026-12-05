@@ -643,7 +643,8 @@ Press **=** to open the sequencer screen, then choose a type with T1, T2, T3 or 
   - Knobs: RATE · GATE · DIR (FWD, REV, PING, RND) · LATCH.
 - **PATTERN (T2):**
   - A step grid. The blue knob picks a step; tap keys to switch notes on or off on that step.
-  - The orange knob starts and stops the pattern.
+  - The orange knob, **RUN**, starts and stops the pattern: **OFF**, **TAPE** (it plays only while the tape rolls forwards, so PLAY or REC start it and STOP stops it; after a count-in its first step lands exactly on the first beat of the take) or **ON** (it plays all the time).
+  - The pattern is locked to the bars: step 1 always falls on a bar's first beat (with a 16-step pattern at 1/16), wherever you start it, and it stays there when the tape loops or you jump around.
   - Knobs: STEP · RATE · LENGTH · RUN.
   - **Step settings:** hold **Shift** and the knobs set the selected step's **VELOCITY** · **CHANCE** · **ROLL** (1–4 quick repeats) · **COND** (the same conditions as the drum machine: 1 OF 2 … 4 OF 4, FILL, NO FILL, FIRST). Quiet steps are drawn dimmer, a line under a step shows its chance, and a corner mark shows a condition.
   - **Accent and slide:** turn **VELOCITY** past 100% for **ACCENT**: the step plays louder and the sound's brightness knob (CUTOFF, TONE, BRIGHT…) opens up for that step. Turn **ROLL** below 1× for **SLIDE**: the note of the step before is held and glides into this step's note instead of playing again; slide several steps in a row for a long glide. Accented steps have an orange triangle under them, and a white line joins a slid step to the one before. Together they make the classic squelchy bassline on ACID or LADDER.
@@ -662,6 +663,8 @@ Press **=** to open the sequencer screen, then choose a type with T1, T2, T3 or 
   - Knobs: RATE · GATE · OCTAVE (±2) · HOLD.
 
 Sequencers follow the tempo, and they record onto the tape like anything else you play.
+
+**Everything plays on one beat.** The drum machine, all four sequencers, the metronome and MIDI clock out share one beat clock. While the tape rolls forwards, that clock is the tape's own bars, including when it speeds up after PLAY, loops or changes speed; when the tape is stopped, the clock carries on by itself at the tempo. So a pattern started at any moment comes in on the beat with the drums, and what you record lines up with the bars on the tape. ENDLESS, ARP and CHAIN start on the next step of that clock when you press a key. If the computer stalls for a moment, a step that would come late is skipped rather than shifting everything after it.
 
 ## 9. FX rack
 
@@ -736,7 +739,7 @@ WEB-1 can also drive and follow other gear. In tape mode, open the system menu (
 |---|---|
 | **CONNECT** | Asks the browser for MIDI, like the connect midi button, and shows how many inputs and outputs it found |
 | **CLOCK OUT** | Sends MIDI clock (24 ticks per beat) at WEB-1's tempo, with START when the tape plays from the beginning and STOP when it stops, so drum machines and sequencers play in time. Playing from the middle of the tape sends the SONG POSITION and CONTINUE instead, so the other gear starts from the same bar |
-| **CLOCK IN** | FOLLOW: WEB-1 takes its tempo from another device's clock, and starts and stops the tape with it |
+| **CLOCK IN** | FOLLOW: WEB-1 takes its tempo from another device's clock (measured over 4 beats, and changed only when it really changes, so the bars don't wobble), and starts and stops the tape with it |
 | **NOTES OUT** | SEQUENCERS sends the notes the sequencers play; EVERYTHING also sends what you play on the keys. Notes coming in over MIDI are never sent back out |
 | **CHANNEL** | The MIDI channel for the notes WEB-1 sends (1–16) |
 | **DRUMS OUT** | GM DRUMS: the drum machine's steps, and the drum keys in drum mode, go out as General MIDI drum notes (KICK 36, RIM 37, SNARE 38, CLAP 39, HAT 42, OPEN 46, TOMS 41 · 43 · 45, BELL 56, CYMBAL 49, SHAKER 70; a kit's HIGH pads use the other GM drums: 35, 40, 44, 48, 50…), so a drum machine or a DAW drum rack plays your beat. They follow NOTES OUT: the drum machine counts as a sequencer, the drum keys as EVERYTHING. OFF sends no drums |
@@ -869,6 +872,7 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 | My hand-set markers changed | With SONG ON, the song's parts are written as the section markers. Switch SONG OFF to set them by hand. |
 | All my tracks keep dipping | The sidechain is on: Shift + MIXER, T2, set SOURCE to OFF. |
 | I recorded over something by mistake | Press **Shift + DROP** straight away to undo the take. |
+| The PATTERN sequencer is off the beat when I record | Set its **RUN** knob to **TAPE** and record with a count-in (press TEMPO, green knob: COUNT-IN): the pattern starts with the tape, on the first beat of the take. With RUN ON it keeps playing in time with the bars too. |
 | The synths menu only lists 16 synths | That list is your 16 slots. Turn the **white knob** (ENGINE) and the list shows all 32 engines; the one you stop on plays in the slot you are on. If the screen never says ENGINE …/32, reload the page to get the latest version. |
 | I want my work on another computer | Open PROJECTS (Shift + 7 in tape mode), choose **BACKUP ALL**, and load the file there with **load project**. |
 | A key plays a different note, or a whole chord | KEY & CHORDS is on (the title bar shows it, for example A MIN · TRIAD). Open it with Shift + TEMPO and set SCALE and CHORD to OFF. |
