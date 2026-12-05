@@ -1711,7 +1711,7 @@ async function recSource(){if(!AC||!N.instRec)return;const s2=rSrc(),T=(p,v)=>p.
       RM.mic=AC.createMediaStreamSource(st);RM.mic.connect(N.micRec);RM.mic.connect(N.micMon);status((kind==='line'?'line in':'microphone')+' on for recording')}catch(_){status('no '+(kind==='line'?'line input':'microphone')+': allow it, and use localhost or HTTPS');S.rm[0]=0;T(N.instRec.gain,1);return}}
   T(N.micRec.gain,s2>0?1:0);T(N.micMon.gain,s2>0?S.rm2[1]*S.rm2[1]:0)}
 function recWaitStart(){// ON SOUND / NEXT BAR: the tape rolls, recording starts later
-  const m=rStart();if(!S.playing){S.playing=true;S.rev=false;if(AC){S.nextClick=AC.currentTime+.03;S.beatN=0}}
+  const m=rStart();if(!S.playing){gridToTape();S.playing=true;S.rev=false;if(AC){S.nextClick=AC.currentTime+.03;S.beatN=0}}
   if(m===1)RM.wait=1;
   else{const sr=AC.sampleRate,bs=barS(),p=S.tpos,nb=Math.ceil(p/bs-1e-6)*bs,dl=(nb-p)/sr/Math.max(.25,tapeSpeed());RM.wait=2;clearTimeout(RM.tm);RM.tm=setTimeout(()=>{if(RM.wait===2){RM.wait=0;S.rec=true;tapeSet();leds()}},dl*1000)}
   tapeSet()}
@@ -1813,8 +1813,8 @@ const MIDI={out:[],ins:0,next:0,was:false,fromIn:false,ticks:[]};
 const midiTs=t=>{try{const o=AC.getOutputTimestamp();return o.performanceTime+(t-o.contextTime)*1000}catch(_){return performance.now()+(t-AC.currentTime)*1000}};
 function midiSend(d,t){if(!MIDI.out.length)return;const ts=t!=null&&AC?midiTs(t):undefined;MIDI.out.forEach(o=>{try{o.send(d,ts)}catch(_){}})}
 // while clock out is off it still follows the transport, so START / STOP are right when it is turned on
-function midiClock(now){if(!S.midi[0]||!MIDI.out.length){MIDI.next=0;MIDI.was=S.playing;return}const tick=60/S.bpm/24;if(!MIDI.next||MIDI.next<now-.2)MIDI.next=now+.02;
-  if(S.playing!==MIDI.was){MIDI.was=S.playing;if(S.playing&&AC&&S.tpos>AC.sampleRate*.05){const sx=Math.round(S.tpos/AC.sampleRate/(60/S.bpm)*4);midiSend([0xF2,sx&127,(sx>>7)&127],now);midiSend([0xFB],now)}else midiSend([S.playing?0xFA:0xFC],now)}/* from the middle of the tape: SONG POSITION, then CONTINUE */while(MIDI.next<now+.1){midiSend([0xF8],MIDI.next);MIDI.next+=tick}}
+function midiClock(now,bn){if(!S.midi[0]||!MIDI.out.length){MIDI.k=null;MIDI.was=S.playing;return}const beat=60/S.bpm;gridSync(MIDI,1/24,bn,beat);
+  if(S.playing!==MIDI.was){MIDI.was=S.playing;if(S.playing&&AC&&S.tpos>AC.sampleRate*.05){const sx=Math.round(S.tpos/AC.sampleRate/(60/S.bpm)*4);midiSend([0xF2,sx&127,(sx>>7)&127],now);midiSend([0xFB],now)}else midiSend([S.playing?0xFA:0xFC],now)}/* from the middle of the tape: SONG POSITION, then CONTINUE */for(;;){const t0=beatT(MIDI.k/24,bn,now,beat);if(t0>=now+.1)break;midiSend([0xF8],Math.max(now,t0));MIDI.k++}}  // 24 ticks a beat, on the shared grid
 // drums go out as General MIDI drum notes on their own channel (10 by default): the 12 pads, and the kits' HIGH pads as their alternates
 const GMD=[36,37,38,39,41,43,42,45,46,56,49,70],GMH=[35,37,40,39,48,50,44,47,46,53,57,69];
 function midiDrum(k,vel,t){if(!MIDI.out.length||!S.midi[4]||MIDI.fromIn)return;const ch=S.midi[5],n=(k>=12?GMH:GMD)[k%12];midiSend([0x90|ch,n,clamp(Math.round(vel*127),1,127)],t);midiSend([0x80|ch,n,0],(t??(AC?AC.currentTime:0))+.08)}
@@ -2111,14 +2111,14 @@ const songBars=()=>songP().p.reduce((a,x)=>a+x.bars,0),barSec=()=>AC?barS()/AC.s
 function songMarkers(){const G=songP();if(!G.on)return;let acc=0;for(let i=0;i<6;i++){const x=G.p[i],t=acc*barSec();S.mk[i]=x&&t<TAPE_SECS?t:null;if(x){S.mkn[i]=x.nm;acc+=x.bars}}}
 function songOn(on){const G=songP();G.on=on?1:0;SONG.cur=-1;SONG.end=false;if(on){songMarkers();toast('SONG ON · PLAY RUNS '+G.p.length+' PARTS')}else{songStop(false);toast('SONG OFF')}leds()}
 function songStop(end){DM.sq[3]=0;if(seq.type===3)seq.playing=false;SONG.cur=-1;if(end){S.playing=false;S.rec=false;tapeSet();toast('SONG END')}}
-function songApply(x,tb,p){if(x.pat>=0){DM.pe=x.pat;DM.pp=x.pat;DM.sq2[0]=(x.pat+.5)/8;DM.sq2[1]=0;DM.sq[3]=1;DM.next=tb;DM.i=0;DM.tot=0;DM.loopN=-1}else DM.sq[3]=0;
-  if(x.ch&&seq.ch&&seq.ch.length){seq.on=true;seq.type=3;seq.playing=true;seq.i=0;seq.sub=0;seq.cnt=0;seq.next=tb;seq.tr=0}else if(seq.type===3)seq.playing=false;
+function songApply(x,tb,p){if(x.pat>=0){DM.pe=x.pat;DM.pp=x.pat;DM.sq2[0]=(x.pat+.5)/8;DM.sq2[1]=0;DM.sq[3]=1;gridAt(DM,tb,.25);DM.i=0;DM.tot=0;DM.loopN=-1}else DM.sq[3]=0;
+  if(x.ch&&seq.ch&&seq.ch.length){seq.on=true;seq.type=3;seq.playing=true;seq.i=0;seq.sub=0;seq.cnt=0;gridAt(seq,tb,4/[4,8,16,32][idx(S.sqp[3][0],4)]);seq.tr=0}else if(seq.type===3)seq.playing=false;
   const at=Math.max(0,(tb-AC.currentTime)*1000);setTimeout(()=>{if(x.scn>=0)sceneRecall(x.scn);SONG.shown=p;toast(MKN[x.nm]+' · '+x.bars+' BAR'+(x.bars>1?'S':''))},at)}
 // called at the start of every clock tick, so a part is set up just before the clock schedules its first bar
-function songTick(now){const G=S.song;if(!G||!G.on||!S.playing||S.rev||!G.p||!G.p.length)return;if(!(S.tspd>.3&&S.tposAt&&now-S.tposAt<.3))return;/* follow the tape only once it is moving */const bpb=beats(),bd=60/S.bpm,bn=beatNow(now),r=bn.r||1,ahead=beatNow(now+.12).b/bpb;
+function songTick(now){const G=S.song;if(!G||!G.on||!S.playing||S.rev||!G.p||!G.p.length)return;if(!((S.tspd>.3&&S.tposAt&&now-S.tposAt<.3)||(S.trick<0&&S.playAt&&now-S.playAt<.5)))return;/* follow the tape once it is moving (or from PLAY, as the beat clock does) */const bpb=beats(),bd=60/S.bpm,bn=beatNow(now),r=bn.r||1,ahead=beatNow(now+.12).b/bpb;
   let acc=0,p=-1,start=0;for(let i=0;i<G.p.length;i++){if(ahead<acc+G.p[i].bars){p=i;start=acc;break}acc+=G.p[i].bars}
-  if(p<0){if(!SONG.end){SONG.end=true;const tb=now+Math.max(0,(acc*bpb-bn.b)*bd/r);setTimeout(()=>songStop(true),Math.max(0,(tb-now)*1000))}return}
-  if(p!==SONG.cur){SONG.cur=p;SONG.end=false;songApply(G.p[p],now+Math.max(0,(start*bpb-bn.b)*bd/r),p)}}
+  if(p<0){if(!SONG.end){SONG.end=true;const tb=Math.max(now,beatT(acc*bpb,bn,now,bd));setTimeout(()=>songStop(true),Math.max(0,(tb-now)*1000))}return}
+  if(p!==SONG.cur){SONG.cur=p;SONG.end=false;songApply(G.p[p],Math.max(now,beatT(start*bpb,bn,now,bd)),p)}}
 function songParams(){const G=songP(),L=G.p,n=L.length,sel=()=>Math.min(SONG.sel,n),x=()=>L[sel()],ch=()=>{songMarkers()};
   const none=v=>()=>x()?v():'—';
   if(S.shift)return[{n:'NAME',val:none(()=>MKN[x().nm]),step(k){if(x()){x().nm=clamp(x().nm+k,0,MKN.length-1);ch()}},turn(d){ST(SONG,'a',d,k=>this.step(k))}},
@@ -2232,7 +2232,7 @@ function params(){
   if(S.overlay==='seq'){const q=S.sqp[seq.type],rf=v=>RATES[idx(v,4)],of=v=>v>.5?'ON':'OFF';
     return seq.type===0?[mk(q,0,'RATE',rf),mk(q,1,'GATE'),mk(q,2,'DIR',v=>DIRS[idx(v,4)]),mk(q,3,'LATCH',of)]
       :seq.type===1?(seq.lkPg?patLockParams():S.shift?[patVelK(),mk(seq.ps.p,patStep(),'CHANCE',x=>pct(x)+'%'),patRollK(),stepK(seq.ps.c,patStep(),'COND',CONDN)]
-        :[mk(q,0,'STEP',()=>patStep()+1+''),mk(q,1,'RATE',rf),mk(q,2,'LENGTH',()=>patLen()+''),mk(q,3,'RUN',of)])
+        :[mk(q,0,'STEP',()=>patStep()+1+''),mk(q,1,'RATE',rf),mk(q,2,'LENGTH',()=>patLen()+''),mk(q,3,'RUN',v=>PRUN[idx(v,3)])])
       :seq.type===2?[mk(q,0,'RATE',rf),mk(q,1,'GATE'),mk(q,2,'MODE',v=>ARPM[idx(v,4)]),mk(q,3,'RANGE',v=>1+idx(v,3)+' OCT')]
       :[mk(q,0,'RATE',rf),mk(q,1,'GATE'),mk(q,2,'OCTAVE',v=>{const o=idx(v,5)-2;return(o>0?'+':'')+o}),mk(q,3,'HOLD',of)]}
   if(S.mode==='tape')return[{n:'JOG',val:()=>fmtT(S.tpos/(AC?AC.sampleRate:48000)),step(k){if(tape)tape.port.postMessage({t:'seek',pos:Math.max(0,S.tpos+k*AC.sampleRate*60/S.bpm)})},turn(d){if(tape)tape.port.postMessage({t:'seek',pos:S.tpos+d*AC.sampleRate*10})}},
@@ -2471,13 +2471,13 @@ function noteOn1(n,vel=1){const now=AC.currentTime,ty=seq.type;wake();if(S.overl
   if(seq.on){
     if(ty===0){
       if(S.shift&&S.overlay==='seq'){seq.steps.push(n);if(seq.steps.length>32)seq.steps.shift();trig(n,now,.15);return}
-      if(seq.steps.length){seq.held.add(n);seq.tr=n-seq.steps[0];if(!seq.playing){seq.playing=true;seq.i=S.sqp[0][2]>=.25&&S.sqp[0][2]<.5?seq.steps.length-1:0;seq.cnt=0;seq.dirS=1;seq.next=qStart(now)}return}}
+      if(seq.steps.length){seq.held.add(n);seq.tr=n-seq.steps[0];if(!seq.playing){seq.playing=true;seq.i=S.sqp[0][2]>=.25&&S.sqp[0][2]<.5?seq.steps.length-1:0;seq.cnt=0;seq.dirS=1;seq.k=null}return}}
     else if(ty===3){
       // SHIFT + keys add a step (keys pressed together make a chord); keys alone play the chain transposed from the low C
       if(S.shift&&S.overlay==='seq'){const C=seq.ch;if(seq.ins.size&&C.length)C[C.length-1].n.push(n);else{C.push({n:[n],len:1});if(C.length>64)C.shift()}seq.ins.add(n);trig(n,now,.15);return}
-      if(seq.ch.length){seq.held.add(n);seq.tr=n-base();if(!seq.playing){seq.playing=true;seq.i=0;seq.sub=0;seq.cnt=0;seq.next=qStart(now)}return}}
+      if(seq.ch.length){seq.held.add(n);seq.tr=n-base();if(!seq.playing){seq.playing=true;seq.i=0;seq.sub=0;seq.cnt=0;seq.k=null}return}}
     else if(ty===1){if(S.overlay==='seq'&&!S.shift){const st=seq.pat[patStep()],j=st.indexOf(n);if(j>=0)st.splice(j,1);else{st.push(n);trig(n,now,.15)}return}}
-    else{seq.held.add(n);if(!seq.playing){seq.playing=true;seq.i=0;seq.cnt=0;seq.next=qStart(now)}return}}
+    else{seq.held.add(n);if(!seq.playing){seq.playing=true;seq.i=0;seq.cnt=0;seq.k=null}return}}
   const tq=qt(now);
   if(S.midi[2]===2&&!MIDI.fromIn){if(S.inst==='drum')midiDrum(mod24(n-base()),vel,tq);else midiNote(n,vel,tq)}
   if(S.inst==='drum'){S.pad=mod24(n-base());drumHit(S.pad,tq,vel);return}
@@ -2494,7 +2494,7 @@ function initMidi(){const b=$('#midi');if(midiOK)return;if(!navigator.requestMID
     b.textContent='midi: '+(k?k+' in':'no input')+(MIDI.out.length?' · '+MIDI.out.length+' out':'')};hook();ma.onstatechange=hook},()=>b.textContent='midi: blocked')}
 function onMidi(e){if(!AC)return;const st=e.data[0],d1=e.data[1],d2=e.data[2],c=st&0xf0;
   if(st>=0xF8){if(!S.midi[1])return;// clock in: follow the tempo (averaged over a beat) and the transport
-    if(st===0xF8){const T=MIDI.ticks;T.push(e.timeStamp);if(T.length>25)T.shift();if(T.length===25){const bpm=Math.round(60000/((T[24]-T[0])/24*24));if(bpm>=40&&bpm<=200&&bpm!==S.bpm){S.bpm=bpm;S.tm[0]=(bpm-40)/160;applyRack()}}}
+    if(st===0xF8){const T=MIDI.ticks;T.push(e.timeStamp);if(T.length>97)T.shift();if(T.length===97){const f=60000/((T[96]-T[0])/96*24),bpm=Math.round(f);if(bpm>=40&&bpm<=200&&Math.abs(f-S.bpm)>.75){S.bpm=bpm;S.tm[0]=(bpm-40)/160;applyRack()}}}  /* tempo from 4 beats of ticks, moved only by a real change: a tempo flickering by 1 BPM would shift the tape's bars and the grid */
     else if(st===0xFA||st===0xFB){if(!S.playing)press('play')}else if(st===0xFC){if(S.playing)press('stop')}return}
   MIDI.fromIn=true;try{
   if(c===0x90&&d2>0){const ki=d1-base();if(keyEl[ki]){keyEl[ki].classList.add('on');midiKi[d1]=ki}susNotes.delete(d1);noteOn(d1,d2/127)}
@@ -2551,7 +2551,7 @@ function press(a){initAudio();wake();
   else if(a==='tempo'){S.overlay=S.overlay==='tempo'?null:'tempo'}
   else if(a==='seq'){if(S.shift){if(seq.type===1)seq.pat.forEach(p=>p.length=0);else if(seq.type===3)seq.ch=[];else seq.steps=[];seq.playing=false}else if(S.overlay==='seq'){S.overlay=null;seq.on=false;seq.playing=false;seq.held.clear()}else{S.overlay='seq';seq.on=true}}
   else if(a==='metro')metroSet(!S.metro);
-  else if(a==='play'){S.rev=S.shift;S.playing=true;if(AC){S.nextClick=AC.currentTime+.03;S.beatN=0}tapeSet()}
+  else if(a==='play'){S.rev=S.shift;if(!S.playing&&!S.rev)gridToTape();S.playing=true;if(AC){S.nextClick=AC.currentTime+.03;S.beatN=0}tapeSet()}
   else if(a==='stop'&&S.shift){redoAny()}
   else if(a==='stop'&&S.count){cancelCount();tapeSet()}
   else if(a==='stop'){recCancelWait();if(!S.playing&&tape)tape.port.postMessage({t:'seek',pos:S.loop?S.li:0});S.playing=false;S.rec=false;seq.playing=false;seq.held.clear();tapeSet()}
@@ -2560,7 +2560,7 @@ function press(a){initAudio();wake();
   else if(a==='rec'&&!S.rec&&!S.count&&rStart()>0&&tape){recWaitStart()}
   else if(a==='rec'&&S.count){cancelCount();tapeSet()}
   else if(a==='rec'&&!S.playing&&tape&&ciBars()){countIn()}
-  else if(a==='rec'){S.rec=!S.rec;if(S.rec&&!S.playing){S.playing=true;S.rev=false;if(AC){S.nextClick=AC.currentTime+.03;S.beatN=0}}tapeSet()}
+  else if(a==='rec'){S.rec=!S.rec;if(S.rec&&!S.playing){gridToTape();S.playing=true;S.rev=false;if(AC){S.nextClick=AC.currentTime+.03;S.beatN=0}}tapeSet()}
   else if((a==='left'||a==='right')&&S.overlay==='seq'&&seq.type===3&&(S.shift||seq.ins.size)){const C=seq.ch;
     // → with keys held = longer last step · SHIFT + → = rest · SHIFT + ← = remove last step
     if(a==='right'){if(seq.ins.size&&C.length)C[C.length-1].len=Math.min(16,C[C.length-1].len+1);else{C.push({n:[],len:1});if(C.length>64)C.shift()}}else C.pop()}
@@ -2615,17 +2615,40 @@ addEventListener('blur',()=>{Object.keys(downNote).forEach(k=>keyUp(+k));S.shift
 
 /* ── beat clock: one grid shared by metronome, count-in, quantize and snapping.
    Follows the tape's bars while it rolls forward, otherwise a free-running clock. ── */
+const gridToTape=()=>{if(AC){S.playAt=AC.currentTime+.003}};  // PLAY: the beat clock follows the tape from the moment it starts to roll
 function metroSet(on){on=!!on;if(on===S.metro)return;S.metro=on;if(AC){S.nextClick=AC.currentTime+.05;S.beatN=0}leds()}
 const CIN=['OFF','1 BAR','2 BARS'],QZN=['OFF','1/4','1/8','1/16','1/32'],QST=[0,1,.5,.25,.125];
 const ciBars=()=>idx(S.tq[0],3),qStep=()=>QST[idx(S.tq[1],5)],snapOn=()=>S.tq[2]>.5;
 function beatNow(t=AC.currentTime){const bd=60/S.bpm;
   if(S.count)return{b:S.count.b0+(t-S.count.end)/bd,r:1};
-  if(S.playing&&S.tspd>.3&&S.tposAt)return{b:(S.tpos/AC.sampleRate+(t-S.tposAt)*S.tspd)/bd,r:S.tspd};
+  if(S.playing&&!S.rev&&S.tposAt&&S.trick<0){const sr=AC.sampleRate,st=S.tposAt<(S.playAt||0),t0=st?S.playAt:S.tposAt,c0=st?0:S.tspd,dt=Math.max(0,t-t0);
+    // the tape eases to its speed (as in the tape processor), so the grid follows it exactly, from the spin-up after PLAY on
+    const tg=tapeSpeed(),tau=1/(.0003*sr),e=Math.exp(-dt/tau),d=tg-c0;return{b:(S.tpos/sr+tg*dt-d*tau*(1-e))/bd,r:Math.max(.05,tg-d*e)}}
+  if(S.playing&&!S.rev&&S.tspd>.3&&S.tposAt)return{b:(S.tpos/AC.sampleRate+(t-S.tposAt)*S.tspd)/bd,r:S.tspd};  // brake and stutter
   return{b:S.fb+(t-S.fbT)/bd,r:1}}
 // time to play a note pressed now: next grid line, or now if it is only a hair late
 function qt(now){const st=qStep();if(!st||!AC)return now;const{b,r}=beatNow(now),sec=60/S.bpm/r,late=(b-Math.floor(b/st)*st)*sec;
   if(late<.03)return now;return now+(Math.ceil(b/st)*st-b)*sec}
 const qStart=now=>{const t=qt(now);return t>now?t:now+.02};
+/* the shared grid: the drum machine, the sequencers and MIDI clock out put every step on the beat clock above (the tape's
+   bars while it rolls, otherwise the free-running clock), so they stay on the beat together and with the metronome.
+   X.k is the number of X's next step counted from beat 0 and sb the beats per step, so step X.k falls on beat X.k*sb.
+   gridSync returns 'start' (first step), 'jump' (the clock jumped: a seek, a tape loop, PLAY from the middle, or a stall
+   long enough to miss a step; X lands back on the right step, never late) or '' when X is on time. */
+const md=(a,n)=>((a%n)+n)%n,beatT=(b,bn,now,beat)=>{let t=now+(b-bn.b)*beat/Math.max(bn.r,.25);for(let i=0;i<3;i++){const q=beatNow(t);t-=(q.b-b)*beat/Math.max(q.r,.25)}return t};  // when the clock reaches beat b (exact while the tape spins up)
+function gridSync(X,sb,bn,beat){const sec=beat/bn.r,late=.03/sec,first=Math.ceil((bn.b-late)/sb-1e-6);
+  if(X.k==null){X.k=first;X.sb=sb;return'start'}
+  if(X.sb!==sb){X.k=Math.ceil(X.k*X.sb/sb-1e-6);X.sb=sb}  // the rate changed: the next step of the new rate
+  const nb=X.k*sb;if(nb>bn.b+sb+.3/sec){X.k=Math.ceil(bn.b/sb-1e-6);return'jump'}  // the clock went back (a tape loop): the step on the loop's first beat was already played as the one after the loop's end
+  if(nb<bn.b-late){X.k=first;return'jump'}return''}
+const gridAt=(X,t,sb)=>{X.sb=sb;X.k=Math.round(beatNow(t).b/sb)};  // X's next step is the one at time t (song parts)
+// the drum machine's place for step k: the step in its pattern (or in the chain of patterns) that falls on that beat
+function dmAlign(k){const C=dmChain();
+  if(C>1){let T=0;for(let p=0;p<C;p++)T+=DM.pats[p].len;let r=md(k,T),p=0;while(r>=DM.pats[p].len){r-=DM.pats[p].len;p++}
+    DM.pp=p;DM.i=r;DM.tot=r;DM.loopN=md(Math.floor(k/T)*C+p-(r===0?1:0),840)}
+  else{const L=DM.pats[DM.pp].len;DM.i=md(k,L);DM.tot=md(k,720720);DM.loopN=md(Math.floor(k/L)-(DM.i===0?1:0),840)}}
+// PATTERN's RUN: OFF, TAPE (plays while the tape rolls forwards, from the first beat of the take after a count-in) or ON
+const PRUN=['OFF','TAPE','ON'],patRun=()=>idx(S.sqp[1][3],3);
 const snapTo=(pos,unit)=>snapOn()?Math.max(0,Math.round(pos/unit)*unit):pos;
 function countIn(){const sr=AC.sampleRate,bd=60/S.bpm,nb=ciBars()*beats(),p=Math.min(snapTo(S.tpos,barS()),TAPE_SECS*sr-1),b0=p/sr/bd,
     k0=Math.ceil(b0-1e-6)-nb,end=AC.currentTime+.12+(b0-k0)*bd;
@@ -2638,36 +2661,37 @@ function cancelCount(){if(!S.count)return;clearTimeout(countIn.t);tape.port.post
 const countClicks=[];
 
 /* ───────────── clock: sequencer + metronome ───────────── */
-setInterval(()=>{if(!AC)return;const now=AC.currentTime,beat=60/S.bpm;midiClock(now);songTick(now);
-  if(DM.sq[3]>.5){const d=beat/4;if(!DM.next){DM.next=qStart(now);DM.i=0;DM.tot=0;DM.loopN=-1;DM.pp=dmChain()>1?0:DM.pe}if(DM.next<now-.2)DM.next=now+.02;
-    while(DM.next<now+.1){const pt=DM.pats[DM.pp],L=pt.len,i=DM.i%L,tt=DM.next+((DM.i&1)?S.tm[1]*d*.6:0);
-      if(i===0)DM.loopN++;
+setInterval(()=>{if(!AC)return;const now=AC.currentTime,beat=60/S.bpm;let bn=beatNow(now);midiClock(now,bn);songTick(now);
+  if(DM.sq[3]>.5){const sb=.25,d=sb*beat/Math.max(.5,bn.r),ev=gridSync(DM,sb,bn,beat);if(ev==='start')DM.pp=dmChain()>1?0:DM.pe;if(ev)dmAlign(DM.k);
+    for(;;){const t0=beatT(DM.k*sb,bn,now,beat);if(t0>=now+.1)break;const pt=DM.pats[DM.pp],L=pt.len,i=DM.i%L,tt=Math.max(now,t0)+((DM.k&1)?S.tm[1]*d*.6:0);
+      if(i===0)DM.loopN=(DM.loopN+1)%840;
       const pos=[];for(let r=0;r<12;r++){const j=pt.pl&&pt.pl[r]?(DM.tot||0)%pt.pl[r]:i;pos.push(j);
         if(pt.s[r][j]&&condOK(pt.c[r][j],DM.loopN)&&(pt.p[r][j]>=1||Math.random()<pt.p[r][j])){const rt=1+idx(pt.r[r][j],4),t0=Math.max(now,tt+(pt.n[r][j]-.5)*d*.9);for(let q=0;q<rt;q++)dmHit(r,t0+q*d/rt,pt.v[r][j]*(q?.8:1),pt.lk[r][j])}}
-      const pp=DM.pp;setTimeout(()=>{DM.cur=i;DM.cp=pp;DM.curR=pos},Math.max(0,(tt-now)*1000));DM.i=i+1;DM.tot=(DM.tot||0)+1;if(DM.i>=L){DM.i=0;const C=dmChain(),np=C>1?(DM.pp+1)%C:DM.pe;if(np!==DM.pp)DM.tot=0;DM.pp=np}DM.next+=d}}
-  else{DM.next=0;DM.cur=-1}
+      const pp=DM.pp;setTimeout(()=>{DM.cur=i;DM.cp=pp;DM.curR=pos},Math.max(0,(tt-now)*1000));DM.i=i+1;DM.tot=(DM.tot||0)+1;if(DM.i>=L){DM.i=0;const C=dmChain(),np=C>1?(DM.pp+1)%C:DM.pe;if(np!==DM.pp)DM.tot=0;DM.pp=np}DM.k++}}
+  else{DM.k=null;DM.cur=-1}
   const ty=seq.type;
   if(!seq.on)seq.playing=false;
-  else if(ty===1){const run=S.sqp[1][3]>.5;if(run&&!seq.playing){seq.playing=true;seq.i=0;seq.cnt=0;seq.loopN=-1;seq.next=qStart(now)}else if(!run)seq.playing=false}
-  if(seq.playing){const q=S.sqp[ty],d=beat*4/[4,8,16,32][idx(ty===1?q[1]:q[0],4)];
-    if(seq.next<now-.2)seq.next=now;
-    while(seq.playing&&seq.next<now+.1){const tt=seq.next+((seq.cnt&1)?S.tm[1]*d*.6:0);let shown=-1;
+  else if(ty===1){const rm=patRun(),run=rm===2||(rm===1&&((S.playing&&!S.rev)||!!S.count));if(run&&!seq.playing){seq.playing=true;seq.cnt=0;seq.k=null}else if(!run)seq.playing=false}
+  if(seq.playing){const q=S.sqp[ty],sb=4/[4,8,16,32][idx(ty===1?q[1]:q[0],4)],d=sb*beat/Math.max(.5,bn.r);gridSync(seq,sb,bn,beat);
+    while(seq.playing){const nb=seq.k*sb,t0=beatT(nb,bn,now,beat);if(t0>=now+.1)break;
+      if(ty===1&&S.count&&nb<S.count.b0-1e-6){seq.k++;continue}  // RUN TAPE with a count-in: the pattern starts with the take
+      const tt=Math.max(now,t0)+((seq.k&1)?S.tm[1]*d*.6:0);let shown=-1;
       if(ty===0){const L=seq.steps.length,dir=idx(q[2],4);if(!L){seq.playing=false;break}const i=clamp(seq.i,0,L-1);shown=i;
         trig(seq.steps[i]+seq.tr,tt,d*(.1+q[1]*.9));
         if(dir===0)seq.i=(i+1)%L;else if(dir===1)seq.i=(i-1+L)%L;else if(dir===3)seq.i=Math.floor(Math.random()*L);
         else{if(L<2)seq.i=0;else{if(i+seq.dirS>=L||i+seq.dirS<0)seq.dirS=-seq.dirS;seq.i=i+seq.dirS}}}
       else if(ty===3){const L=seq.ch.length;if(!L){seq.playing=false;break}const i=seq.i%L,st=seq.ch[i],oc=(idx(q[2],5)-2)*12;
         if(!seq.sub)st.n.forEach(n=>trig(n+seq.tr+oc,tt,d*st.len*(.1+q[1]*.9)));shown=i;if(++seq.sub>=st.len){seq.sub=0;seq.i=(i+1)%L}}
-      else if(ty===1){const L=patLen(),i=seq.i%L,ps=seq.ps;if(i===0)seq.loopN++;
+      else if(ty===1){const L=patLen(),i=md(seq.k,L),ps=seq.ps;seq.loopN=md(Math.floor(seq.k/L),840);  // the step that falls on this beat
         if(seq.pat[i].length&&condOK(ps.c[i],seq.loopN)&&(ps.p[i]>=1||Math.random()<ps.p[i]))patPlay(i,tt,d,L);else patSlideEnd(tt);shown=i;seq.i=(i+1)%L}
       else{const hs=[...seq.held].sort((x,y)=>x-y);if(!hs.length){seq.playing=false;break}
         const oc=1+idx(q[3],3),list=[];for(let o=0;o<oc;o++)hs.forEach(n=>list.push(n+12*o));const L=list.length,md=idx(q[2],4);let i;
         if(md===0)i=seq.cnt%L;else if(md===1)i=L-1-seq.cnt%L;else if(md===2){const P=Math.max(1,2*L-2),k=seq.cnt%P;i=k<L?k:P-k}else i=Math.floor(Math.random()*L);
         trig(list[i],tt,d*(.1+q[1]*.9));shown=i}
-      setTimeout(()=>seq.cur=shown,Math.max(0,(tt-now)*1000));seq.cnt++;seq.next+=d}}
-  else{seq.cur=-1;patSlideEnd(now)}
+      setTimeout(()=>seq.cur=shown,Math.max(0,(tt-now)*1000));seq.cnt++;seq.k++}}
+  else{seq.k=null;seq.cur=-1;patSlideEnd(now)}
   bassTick(now,beat);
-  const bn=beatNow(now);S.fb=bn.b;S.fbT=now;
+  bn=beatNow(now);S.fb=bn.b;S.fbT=now;
   if(!S.count&&(bn.b-S.lastBeat>4||bn.b<S.lastBeat-1))S.lastBeat=Math.ceil(bn.b)-1;
   if(S.metro||S.count){const bpb=beats();
     for(let k=S.lastBeat+1;;k++){const tt=now+(k-bn.b)*beat/bn.r;if(tt>now+.1)break;
