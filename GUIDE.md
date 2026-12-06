@@ -405,7 +405,7 @@ Press **Shift + DRUM** (Shift + X) to open the drum machine. The DRUM light turn
 | **T1 VOICE 1** | TUNE · WAVE (sine, triangle, square, noise) · DECAY · BEND (pitch drop) | Both voices side by side, with a tune dial, wave shape and decay and pitch curves |
 | **T2 VOICE 2** | Same, for the second voice | Same, with voice 2 highlighted |
 | **T3 FILTER** | MODE (off, low, high, band, notch, peak, ring, crush) · CUTOFF · RESO · MIX (voice 1 ↔ voice 2) | Mode dial and the filter's response curve |
-| **T4 STEPS** | PAD · LENGTH (1–16 steps, for this pattern) · PAD LEN (the selected pad's own length) · RUN | A 16-step grid for all 12 pads, with the playhead, and the 8 patterns on the left |
+| **T4 STEPS** | PAD · LENGTH (1–16 steps, for this pattern) · PAD LEN (the selected pad's own length) · RUN: **OFF**, **TAPE** (the drums play only while the tape rolls forwards: PLAY or REC start them, on the right step for where the tape is, and STOP stops them; after a count-in the first hit lands on the first beat of the take; the screen says ON PLAY while they wait) or **ON** (they play all the time) | A 16-step grid for all 12 pads, with the playhead, and the 8 patterns on the left |
 
 - On **STEPS**, the first 16 keys switch steps on and off for the selected pad. Hold Shift and press a key to pick a different pad.
 - **Edit a step:** hold its key and turn the knobs. The title shows the step, and the knobs become **VELOCITY** (how loud), **CHANCE** (how often it plays, from never to always), **ROLL** (1 to 4 quick hits in the step, for hat rolls) and **NUDGE** (a little early or late). Letting go of a step you turned on and didn't change keeps it; tapping a step that was on turns it off.
@@ -872,7 +872,7 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 | My hand-set markers changed | With SONG ON, the song's parts are written as the section markers. Switch SONG OFF to set them by hand. |
 | All my tracks keep dipping | The sidechain is on: Shift + MIXER, T2, set SOURCE to OFF. |
 | I recorded over something by mistake | Press **Shift + DROP** straight away to undo the take. |
-| The PATTERN sequencer is off the beat when I record | Set its **RUN** knob to **TAPE** and record with a count-in (press TEMPO, green knob: COUNT-IN): the pattern starts with the tape, on the first beat of the take. With RUN ON it keeps playing in time with the bars too. |
+| The PATTERN sequencer or the drum machine is off the beat when I record | Set its **RUN** knob to **TAPE** (PATTERN: orange knob; drum machine: orange knob on T4 STEPS) and record with a count-in (press TEMPO, green knob: COUNT-IN): it starts with the tape, on the first beat of the take. With RUN ON it keeps playing in time with the bars too. |
 | The synths menu only lists 16 synths | That list is your 16 slots. Turn the **white knob** (ENGINE) and the list shows all 32 engines; the one you stop on plays in the slot you are on. If the screen never says ENGINE …/32, reload the page to get the latest version. |
 | I want my work on another computer | Open PROJECTS (Shift + 7 in tape mode), choose **BACKUP ALL**, and load the file there with **load project**. |
 | A key plays a different note, or a whole chord | KEY & CHORDS is on (the title bar shows it, for example A MIN · TRIAD). Open it with Shift + TEMPO and set SCALE and CHORD to OFF. |

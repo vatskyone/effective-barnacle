@@ -2214,7 +2214,7 @@ function params(){
       {n:'HITS',val:()=>''+pt.s[DM.pad].slice(0,dmPL(pt,DM.pad)).filter(Boolean).length,turn(d){stp('aH',d,dmEuclid)}},
       {n:'ROTATE',val:()=>{const L=dmPL(pt,DM.pad);return''+(((pt.rot[DM.pad]%L)+L)%L)},turn(d){stp('aR',d,dmRotate)}}];
     return[mk(DM.sq,0,'PAD',x=>DN[idx(x,12)],()=>DM.pad=idx(DM.sq[0],12)),{n:'LENGTH',val:()=>''+pt.len,turn(d){stp('aL',d,k=>pt.len=clamp(pt.len+k,1,16))}},
-      {n:'PAD LEN',val:()=>pt.pl[DM.pad]?''+pt.pl[DM.pad]:'ALL',turn(d){stp('aPL',d,k=>pt.pl[DM.pad]=clamp(dmPL(pt,DM.pad)+k,1,16))},step(k){pt.pl[DM.pad]=clamp(dmPL(pt,DM.pad)+k,1,16)},push(){pt.pl[DM.pad]=0}},mk(DM.sq,3,'RUN',x=>x>.5?'ON':'OFF')]}
+      {n:'PAD LEN',val:()=>pt.pl[DM.pad]?''+pt.pl[DM.pad]:'ALL',turn(d){stp('aPL',d,k=>pt.pl[DM.pad]=clamp(dmPL(pt,DM.pad)+k,1,16))},step(k){pt.pl[DM.pad]=clamp(dmPL(pt,DM.pad)+k,1,16)},push(){pt.pl[DM.pad]=0}},mk(DM.sq,3,'RUN',x=>PRUN[idx(x,3)])]}
   if(S.overlay==='fx'&&S.rkB){const p=S.rk2[S.rkSel],A=applyRack,m=mk(p,3,'MIX',pct,A);return[
     [mk(p,0,'FREQ',v=>Math.abs(v-.5)<.02?'OPEN':v<.5?'LP '+Math.round(fltLp(v)):'HP '+Math.round(fltHp(v)),A),mk(p,1,'RESO',pct,A),mk(p,2,'WOBBLE',pct,A),m],
     [mk(p,0,'RATE',v=>GTR[idx(v,4)],A),mk(p,1,'DEPTH',pct,A),mk(p,2,'SMOOTH',pct,A),m],
@@ -2648,7 +2648,9 @@ function dmAlign(k){const C=dmChain();
     DM.pp=p;DM.i=r;DM.tot=r;DM.loopN=md(Math.floor(k/T)*C+p-(r===0?1:0),840)}
   else{const L=DM.pats[DM.pp].len;DM.i=md(k,L);DM.tot=md(k,720720);DM.loopN=md(Math.floor(k/L)-(DM.i===0?1:0),840)}}
 // PATTERN's RUN: OFF, TAPE (plays while the tape rolls forwards, from the first beat of the take after a count-in) or ON
-const PRUN=['OFF','TAPE','ON'],patRun=()=>idx(S.sqp[1][3],3);
+const PRUN=['OFF','TAPE','ON'],patRun=()=>idx(S.sqp[1][3],3),tapeRolls=()=>(S.playing&&!S.rev)||!!S.count;
+// the drum machine's RUN works the same way: OFF, TAPE (plays only while the tape rolls forwards) or ON
+const dmRunM=()=>idx(DM.sq[3],3),dmRun=()=>dmRunM()===2||(dmRunM()===1&&tapeRolls());
 const snapTo=(pos,unit)=>snapOn()?Math.max(0,Math.round(pos/unit)*unit):pos;
 function countIn(){const sr=AC.sampleRate,bd=60/S.bpm,nb=ciBars()*beats(),p=Math.min(snapTo(S.tpos,barS()),TAPE_SECS*sr-1),b0=p/sr/bd,
     k0=Math.ceil(b0-1e-6)-nb,end=AC.currentTime+.12+(b0-k0)*bd;
@@ -2662,8 +2664,9 @@ const countClicks=[];
 
 /* ───────────── clock: sequencer + metronome ───────────── */
 setInterval(()=>{if(!AC)return;const now=AC.currentTime,beat=60/S.bpm;let bn=beatNow(now);midiClock(now,bn);songTick(now);
-  if(DM.sq[3]>.5){const sb=.25,d=sb*beat/Math.max(.5,bn.r),ev=gridSync(DM,sb,bn,beat);if(ev==='start')DM.pp=dmChain()>1?0:DM.pe;if(ev)dmAlign(DM.k);
-    for(;;){const t0=beatT(DM.k*sb,bn,now,beat);if(t0>=now+.1)break;const pt=DM.pats[DM.pp],L=pt.len,i=DM.i%L,tt=Math.max(now,t0)+((DM.k&1)?S.tm[1]*d*.6:0);
+  if(dmRun()){const sb=.25,d=sb*beat/Math.max(.5,bn.r),ev=gridSync(DM,sb,bn,beat);if(ev==='start')DM.pp=dmChain()>1?0:DM.pe;if(ev)dmAlign(DM.k);
+    for(;;){const t0=beatT(DM.k*sb,bn,now,beat);if(t0>=now+.1)break;if(dmRunM()===1&&S.count&&DM.k*sb<S.count.b0-1e-6){DM.k++;dmAlign(DM.k);continue}  // RUN TAPE with a count-in: the drums start with the take
+      const pt=DM.pats[DM.pp],L=pt.len,i=DM.i%L,tt=Math.max(now,t0)+((DM.k&1)?S.tm[1]*d*.6:0);
       if(i===0)DM.loopN=(DM.loopN+1)%840;
       const pos=[];for(let r=0;r<12;r++){const j=pt.pl&&pt.pl[r]?(DM.tot||0)%pt.pl[r]:i;pos.push(j);
         if(pt.s[r][j]&&condOK(pt.c[r][j],DM.loopN)&&(pt.p[r][j]>=1||Math.random()<pt.p[r][j])){const rt=1+idx(pt.r[r][j],4),t0=Math.max(now,tt+(pt.n[r][j]-.5)*d*.9);for(let q=0;q<rt;q++)dmHit(r,t0+q*d/rt,pt.v[r][j]*(q?.8:1),pt.lk[r][j])}}
@@ -2671,7 +2674,7 @@ setInterval(()=>{if(!AC)return;const now=AC.currentTime,beat=60/S.bpm;let bn=bea
   else{DM.k=null;DM.cur=-1}
   const ty=seq.type;
   if(!seq.on)seq.playing=false;
-  else if(ty===1){const rm=patRun(),run=rm===2||(rm===1&&((S.playing&&!S.rev)||!!S.count));if(run&&!seq.playing){seq.playing=true;seq.cnt=0;seq.k=null}else if(!run)seq.playing=false}
+  else if(ty===1){const rm=patRun(),run=rm===2||(rm===1&&tapeRolls());if(run&&!seq.playing){seq.playing=true;seq.cnt=0;seq.k=null}else if(!run)seq.playing=false}
   if(seq.playing){const q=S.sqp[ty],sb=4/[4,8,16,32][idx(ty===1?q[1]:q[0],4)],d=sb*beat/Math.max(.5,bn.r);gridSync(seq,sb,bn,beat);
     while(seq.playing){const nb=seq.k*sb,t0=beatT(nb,bn,now,beat);if(t0>=now+.1)break;
       if(ty===1&&S.count&&nb<S.count.b0-1e-6){seq.k++;continue}  // RUN TAPE with a count-in: the pattern starts with the take
@@ -3171,9 +3174,9 @@ function drawDM(t){const H=DM.hold,lkd=H&&H.pg<3,P=lkd?dmLocked(DM.pads[DM.pad],
   for(let i=0;i<12;i++){const x=10+(i%6)*10.6,y=20+Math.floor(i/6)*10.6,on=i===DM.pad,has=DM.pat[i].some(v=>v),hit=DM.hit&&DM.hit[0]===i&&performance.now()-DM.hit[1]<120;
     g.fillStyle=on?COL.o:hit?TC[DG[i]]:'#14161a';g.beginPath();g.rect(x,y,9,9,1.6);g.fill();if(!on){g.strokeStyle=has?TC[DG[i]]:'#33363d';g.lineWidth=.7;g.beginPath();g.rect(x+.5,y+.5,8,8,1.3);g.stroke()}}
   bigN(DN[DM.pad],10,58,fl>0?COL.o:COL.w,14);
-  if(fillOn(DM.loopN)&&DM.sq[3]>.5)lab('FILL',78,68,COL.o,'right');if(lkd)lab('STEP '+(H.st+1)+' LOCKS',10,68,COL.o);else if(pg>=3)lab('PAT '+(DM.pe+1)+(DM.cur<0||DM.sq[3]<=.5?' · STOPPED':DM.cp===DM.pe?' · STEP '+(DM.cur+1):' · PLAYS '+(DM.cp+1)),10,68,DM.cur>=0&&DM.sq[3]>.5?COL.o:COL.dim);
+  if(fillOn(DM.loopN)&&dmRun())lab('FILL',78,68,COL.o,'right');if(lkd)lab('STEP '+(H.st+1)+' LOCKS',10,68,COL.o);else if(pg>=3)lab('PAT '+(DM.pe+1)+(DM.cur<0||!dmRun()?(dmRunM()===1?' · ON PLAY':' · STOPPED'):DM.cp===DM.pe?' · STEP '+(DM.cur+1):' · PLAYS '+(DM.cp+1)),10,68,DM.cur>=0&&dmRun()?COL.o:COL.dim);
   else lab(DMW[idx(P.v[pg===1?1:0][1],4)]+' · '+DMF[idx(P.f[0],8)],10,68,COL.dim);
-  if(pg===3){const C=dmChain();for(let k=0;k<8;k++){const x=10+k*8.4,has=DM.pats[k].s.some(r=>r.some(Boolean)),play=DM.sq[3]>.5&&DM.cur>=0&&DM.cp===k;
+  if(pg===3){const C=dmChain();for(let k=0;k<8;k++){const x=10+k*8.4,has=DM.pats[k].s.some(r=>r.some(Boolean)),play=dmRun()&&DM.cur>=0&&DM.cp===k;
       g.fillStyle=play?COL.o:has?'#3a3d44':'#16181c';g.beginPath();g.rect(x,76,7,9,1.3);g.fill();if(k===DM.pe){g.strokeStyle=COL.w;g.lineWidth=.8;g.beginPath();g.rect(x-.5,75.5,8,10,1.6);g.stroke()}txt(''+(k+1),x+3.5,83.5,play?'#07080a':k===DM.pe?COL.w:'#5d6169',5,'center');
       if(C>1&&k<C){g.fillStyle=COL.g;g.fillRect(x,88,7,1.2)}}lab(C>1?'CHAIN 1–'+C:'NO CHAIN',10,96,C>1?COL.g:'#4a4d54','left',4.8)}
   else if(pg===4)dmDiceInfo();else scope(10,74,84,22,COL.g,1.2);ln(80,18,80,96,'#26282e',.8);
@@ -3208,7 +3211,7 @@ function drawDM(t){const H=DM.hold,lkd=H&&H.pg<3,P=lkd?dmLocked(DM.pads[DM.pad],
       if(Lr<16){g.fillStyle='rgba(0,0,0,.55)';g.fillRect(x0+Lr*cw,y0+r2*rh,(16-Lr)*cw,rh-1.2)}if(pt.pl&&pt.pl[r2]){g.fillStyle=TC[DG[r2]];g.fillRect(x0+Lr*cw-1.4,y0+r2*rh,1,rh-1.2)}}
     if(DM.hold){g.strokeStyle=COL.w;g.lineWidth=1.2;g.strokeRect(x0+DM.hold.st*cw-1,y0+DM.pad*rh-1.2,cw+.5,rh+1.2)}
     g.strokeStyle=COL.w;g.lineWidth=.8;g.beginPath();g.rect(x0-1,y0+DM.pad*rh-1,16*cw+.5,rh+.8,1.6);g.stroke();
-    if(DM.cur>=0&&DM.sq[3]>.5&&DM.cp===DM.pe){g.strokeStyle=COL.o;g.lineWidth=1;if(pt.pl&&pt.pl.some(Boolean)&&DM.curR)DM.curR.forEach((j,r2)=>g.strokeRect(x0+j*cw-.8,y0+r2*rh-.6,cw,rh));else{g.beginPath();g.rect(x0+DM.cur*cw-.8,y0-1.5,cw,12*rh+2,2);g.stroke()}}}}
+    if(DM.cur>=0&&dmRun()&&DM.cp===DM.pe){g.strokeStyle=COL.o;g.lineWidth=1;if(pt.pl&&pt.pl.some(Boolean)&&DM.curR)DM.curR.forEach((j,r2)=>g.strokeRect(x0+j*cw-.8,y0+r2*rh-.6,cw,rh));else{g.beginPath();g.rect(x0+DM.cur*cw-.8,y0-1.5,cw,12*rh+2,2);g.stroke()}}}}
 function drawPadInfo(){const k=S.pad|0,ps=padSmp[S.kit][k];lab(padNm(k)+(ps?' · '+ps.name.slice(0,22):' · BUILT-IN'),8,24,ps?COL.w:COL.dim)}
 /* ───────────── tape screen: two views (SYSTEM → DISPLAY → TAPE VIEW) ─────────────
    TAPE FOCUS: big turning reels, the tape running over the head, and each track as one thin coloured line
@@ -3506,7 +3509,7 @@ function recParams(){return[stepK(SMPX.rc,0,'SOURCE',['MASTER','INPUT']),stepK(S
 const recSecs=()=>Math.min(RLB[SMPX.rc[1]|0]*60/S.bpm,SMPX.to==='pad'?6:10);
 // one-press resample (drum mode, Shift + 5): records what you hear onto the selected pad, for the RECORD page's LENGTH;
 // on the next bar while something plays, straight away otherwise. Press it again to stop early
-function quickResample(){if(RS.on){smpRec();return}const k=[SMPX.to,SMPX.rc[0],SMPX.rc[3]];SMPX.to='pad';SMPX.rc[0]=0;SMPX.rc[3]=S.playing||DM.sq[3]>.5||seq.playing?1:0;
+function quickResample(){if(RS.on){smpRec();return}const k=[SMPX.to,SMPX.rc[0],SMPX.rc[3]];SMPX.to='pad';SMPX.rc[0]=0;SMPX.rc[3]=S.playing||dmRun()||seq.playing?1:0;
   smpRec();[SMPX.to,SMPX.rc[0],SMPX.rc[3]]=k;if(RS.on)toast('RESAMPLE → '+padNm(S.pad|0)+' · '+RLN[SMPX.rc[1]|0])}
 async function smpRec(){if(!AC||!N.grab){status('recording needs a browser with audio worklets');return}
   if(RS.on){N.grab.port.postMessage({stop:1});return}
