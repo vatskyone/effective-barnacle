@@ -862,6 +862,8 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 
 **A shortcut for chords and bass:** in step 6, open KEY & CHORDS (Shift + `), press T2 and push MAKE for a progression, then press T3 and pick a slot for the bass. Tap the low C while recording, and the chords and a bass line go onto the track in one take.
 
+**A shortcut for the beat:** in step 3, instead of playing the beat by hand, open the drum machine (**Shift + X**), press **T4** (**,**) for STEPS, tap in a pattern with the keys and turn the orange knob (RUN) to **TAPE**. Press **R**: after the count-in the pattern starts exactly on the first beat of the take, and it stops when you press **Enter**. Then turn RUN back to **OFF**, or the drums play again on top of the recorded ones every time the tape rolls. The PATTERN sequencer's RUN (press **=**, then **T2** (**N**)) has the same TAPE setting for a bassline or a riff.
+
 ## 15. Troubleshooting
 
 | Problem | Fix |
