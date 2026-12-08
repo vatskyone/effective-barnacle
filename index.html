@@ -335,13 +335,13 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Mixer</td><td>T1 LEVEL &amp; PAN: knobs set track levels, SHIFT + knobs pan them. T2 MULTIBAND COMP: LOW · MID · HIGH amount · MAKEUP; SHIFT: LOW X · HIGH X crossovers · ATTACK · RELEASE. T3 EQ: 4 bands, knobs set the gain, SHIFT + knobs slide the frequency. T4 MASTER: OUT · COMP · INSTR · LIMIT; SHIFT: CEILING · LIM REL · COMP SPD · WIDTH.</td></tr>
 <tr><td>Play modes</td><td>In synth mode, hold SHIFT on the T2 page: PLAY (POLY · MONO · LEGATO, one voice that glides between held notes · UNISON, three detuned voices) · GLIDE · DRIFT (a slow random pitch wander, for a vintage feel; on the vintage engines it also turns up their analog drift and part tolerance) · VELOCITY (how much touch changes the level).</td></tr>
 <tr><td>Vintage character</td><td>Every engine sounds like gear of its era. The analog engines have drifting, free-running oscillators and period filters. The digital ones play through a low-bit output converter, and the keys and acoustic engines through period gear: a rotary speaker on ORGAN, an old amp on TINE, a dark cabinet on FUZZ, a vocoder amp on TALK, and tape on the rest. The title bar names it: 12-BIT DAC, ROTARY, TAPE, AMP or VOCODER. Every engine has INIT plus 8 presets.</td></tr>
-<tr><td>FX character</td><td>The effects are modelled on old gear: tape echo, early digital room, early sampler crush, analog phaser, spring tank, rack reverb, bucket-brigade chorus and flanger, and a driven ladder filter. The title bar on the effect page names the model. SYSTEM → SOUND → FX CHARACTER switches between VINTAGE and CLEAN.</td></tr>
+<tr><td>FX character</td><td>The effects are modelled on old gear: tape echo, early digital room, early sampler crush, analog phaser, spring tank, rack reverb, bucket-brigade chorus and flanger, and a driven ladder filter. The title bar on the effect page names the model. SYSTEM → SOUND → FX CHARACTER switches between VINTAGE and CLEAN.</td></tr><tr><td>Drum character</td><td>The drums are modelled on old drum machines: the kick, toms, snare and rim ring from a struck circuit, every hit varies a little, loud hits drive harder and all the drums saturate softly together. The drum machine varies and drives the same way. The title bar on the drum page shows VINTAGE or CLEAN. SYSTEM → SOUND → DRUM CHARACTER switches between them.</td></tr>
 <tr><td>Mute · solo</td><td>In mixer mode, keys 1–4 mute tracks 1–4 (orange light) and keys 5–8 solo them. SHIFT + 5–8 store the mix and FX as scene 1–4, SHIFT + 1–4 bring a scene back (the knobs glide there over one beat). A muted or unsoloed track is dimmed on the mixer and tape screens, and the title bar shows MUTE or SOLO.</td></tr>
 <tr><td>Shift + MIXER</td><td>MIXER B (orange light on MIXER). T1 SENDS: knobs send tracks 1–4 to a reverb, SHIFT + knobs to a delay in time with the tempo. T2 SIDECHAIN: SOURCE (a track, or the live kick) makes the other tracks dip and pump · DEPTH · RELEASE · THRESHOLD. T3 BOUNCE: keys 1–4 pick tracks, ONTO picks the track to mix them onto, LEVEL, turn BOUNCE to YES (Shift + DROP undoes it). T4 EXPORT: TAPE MIX (one stereo WAV) · STEMS (one WAV per track) · LIVE MIXDOWN (records what you hear until you stop it). Shift + MIXER again goes back to bank A.</td></tr>
 <tr><td>Shift + SYNTH</td><td>SYNTHS &amp; PRESETS menu (Shift + Z): every synth in one list (blue knob) and its presets (green knob); both load as you turn, and the keys still play so you can try them. The white knob picks the ENGINE for the slot you are on, from all 38: the 16 above plus PLUCK (plucked string), TINE (electric piano), BOOM (deep sub bass that glides), MALLET (marimba, vibes, glass), GRAIN (granular clouds from the slot's sample or a built-in texture), VOWEL (choir and talking pads), CHIP (8-bit with a built-in arpeggio), FELT (soft piano), BOW (a bowed string), REED (flute and clarinet), PRISM (32 partials: bells, glass and shimmering pads), BYTE (glitchy 8-bit formula loops in time with the tempo), SPIRAL (an endless rising or falling glissando), CHAOS (a chaotic oscillator, from a clean tone to noise), TALK (a vocoder: the mic or a tape track shapes the synth), BOWL (rubbed singing bowls and gongs), TABLE (wavetables that morph), SYNC (hard-sync leads that tear), KINK (phase distortion: digital keys and resonant basses), RING (a ring modulator: bells, clangs and robots), FUZZ (an electric guitar with fuzz and feedback) and BELLOWS (accordion and harmonica). Each engine has its own presets, and a preset you save belongs to its engine. The orange knob makes a RANDOM sound each step you turn it. Shift + SYNTH again or any T key closes it.</td></tr>
 <tr><td>Shift + T1</td><td>In synth mode (or from the SYNTHS &amp; PRESETS menu): SAVE PRESET for the current synth (orange light on T1). Blue knob picks a letter, green moves along the name, turn white all the way right to save, orange all the way right to delete the user preset with that name. On a computer you can also type the name; Enter saves, Esc closes. User presets show with a dot at the end of the synth's list in the menu.</td></tr>
 <tr><td>Shift + DRUM</td><td>DRUM MACHINE (Shift + X): 12 pads built from 2 synth voices and a filter, plus a 16-step pattern. T1 VOICE 1 · T2 VOICE 2 (TUNE, WAVE, DECAY, BEND) · T3 FILTER (MODE, CUTOFF, RESO, MIX) · T4 STEPS (PAD, LENGTH, PAD LEN: each pad can loop over its own length, RUN; the drum machine's LEVEL is Shift on the DICE &amp; FILL page). Keys play and pick pads; on STEPS the first 16 keys toggle steps (hold Shift to pick a pad instead). Hold a step key and turn the knobs to set that step's VELOCITY · CHANCE · ROLL (1–4 hits) · NUDGE, SHIFT: COND (1 OF 2 … FILL); while holding it, T1–T3 lock that page's knobs just for the step (push a knob to clear). 1–8 pick the pattern, SHIFT + 1–8 copies it there. T4 again: DICE & FILL: DICE rolls a new pattern (turn back for the previous ones) · WHAT · DENSITY · FILL every 2, 4 or 8 passes; hold → for a fill. SHIFT on STEPS: PATTERN (8 patterns) · CHAIN (play patterns 1 to N in turn) · HITS (spreads that many hits evenly for the pad) · ROTATE. Shift + DRUM again closes it; the pattern keeps running. The closed hat cuts off the open hat.</td></tr>
-<tr><td>Kit models</td><td>In drum mode, hold SHIFT on the T1 page: MODEL changes the kit's sounds (CLASSIC · ANALOG classic analog drum machine · PUNCH tight and bright · DUSTY lo-fi) and CHOKE lets the closed hat cut off the open hat.</td></tr>
+<tr><td>Kit models</td><td>In drum mode, hold SHIFT on the T1 page: MODEL changes the kit's sounds (CLASSIC · ANALOG classic analog drum machine · PUNCH tight and bright · DUSTY lo-fi early sampler · RHYTHM BOX 70s preset rhythm unit · EARLY DIGITAL grainy 8-bit samples) and CHOKE lets the closed hat cut off the open hat.</td></tr>
 <tr><td>Pad samples</td><td>In drum mode, hit a pad, then “load sample” / “record sample” (or drop a file) to put a sound on that pad only, for the current kit. The kit’s TUNE and TONE still shape it; Shift + 4 trims it and sets how it plays. “clear sample” brings the built-in sound back.</td></tr>
 <tr><td>Shift + 4</td><td>In drum mode: the SAMPLER for the selected pad (orange light on 4; T1 again does the same). T1 EDIT: START · END · TUNE (±12) · REVERSE; hold SHIFT for PLAY (ONE SHOT, GATE, LOOP) · FADE IN · FADE OUT · LEVEL. T2 SLICE: cut the sample across the pads, EVEN or AT HITS. T3 RECORD: resample what you hear (MASTER) or the INPUT, 1 beat to 4 bars, now or from the next bar. T4 FROM TAPE: the lifted piece, the loop or a bar, one track or all. Hit pads to switch pad; Shift + 4 again closes it.</td></tr>
 <tr><td>Shift + 1 – 8</td><td>In synth mode: synth bank B (orange light): NEON supersaw · LADDER three-oscillator mono bass/lead with glide · ORBIT sci-fi brass that swells open · VELVET warm analog poly pad · BRASS big classic poly · AURORA drifting space pad · ACID squelch bass (overlap notes to slide) · HOOVER rave lead.</td></tr>
@@ -396,7 +396,7 @@ const S={tlen:1,mode:'synth',inst:'synth',page:0,slot:0,kit:0,oct:0,shift:false,
   rk:[[.35,0,.6,1],[.3,.5,.8,.5],[.55,.4,.3,.3],[.45,.5,.5,.3]],rkOn:[false,false,false,false],rkSel:0,
   rk2:[[.35,.3,0,1],[.33,.8,.2,1],[.3,.6,.5,.6],[.4,.5,.3,.8]],rkOn2:[false,false,false,false],rkB:false, // FX rack bank B: FILTER GATE FLANGER LO-FI
   tq:[.5,0,1],count:null,fb:0,fbT:0,lastBeat:-1e9,tposAt:0,
-  metro:false,help:false,helpAt:0,bendK:null,pre:Array(16).fill(0),up:Array.from({length:16},()=>[]),scn:[null,null,null,null],midi:[0,0,0,0,1,9,0],mute:[0,0,0,0],solo:[0,0,0,0],srv:[0,0,0,0],sdl:[0,0,0,0],sc:[0,.5,.35,.4],mxB:false,kc:[0,0,0,0],kc2:[0,0,0,1],mk:Array(6).fill(null),mkn:[0,1,2,3,4,5],kp:[0,0,1],bs:[0,0,1,.8],rm:[0,1,0,0],rm2:[.3,0,0,0],sys:{tz:-1,toff:0,h24:1,bri:1,sleep:0,clk:0,vl:0,tips:1,tv:0,sv:0,fxc:0},nextClick:0,beatN:0,lvl:0,flash:new Float32Array(24),clipLen:0};
+  metro:false,help:false,helpAt:0,bendK:null,pre:Array(16).fill(0),up:Array.from({length:16},()=>[]),scn:[null,null,null,null],midi:[0,0,0,0,1,9,0],mute:[0,0,0,0],solo:[0,0,0,0],srv:[0,0,0,0],sdl:[0,0,0,0],sc:[0,.5,.35,.4],mxB:false,kc:[0,0,0,0],kc2:[0,0,0,1],mk:Array(6).fill(null),mkn:[0,1,2,3,4,5],kp:[0,0,1],bs:[0,0,1,.8],rm:[0,1,0,0],rm2:[.3,0,0,0],sys:{tz:-1,toff:0,h24:1,bri:1,sleep:0,clk:0,vl:0,tips:1,tv:0,sv:0,fxc:0,drc:0},nextClick:0,beatN:0,lvl:0,flash:new Float32Array(24),clipLen:0};
 const seq={on:false,type:0,pat:Array.from({length:16},()=>[]),ps:{v:Array(16).fill(.9),p:Array(16).fill(1),c:Array(16).fill(0),r:Array(16).fill(0),lk:Array(16).fill(null),a:Array(16).fill(0),sl:Array(16).fill(0)},lkPg:false,loopN:0,steps:[],ch:[],ins:new Set(),sub:0,held:new Set(),playing:false,i:0,cnt:0,next:0,tr:0,dirS:1,cur:-1};
 /* ── drum machine (Shift + DRUM): 12 pads, each built from 2 synth voices + a filter, and a 16-step pattern ──
    voice v=[TUNE, WAVE, DECAY, BEND] · filter f=[MODE, CUTOFF, RESO, MIX] · sq=[PAD, LENGTH, LEVEL, RUN] */
@@ -622,13 +622,13 @@ const mod24=x=>((x%24)+24)%24;
 /* ───────────── saving ───────────── */
 const padP={}; // drum pad sample settings: padP['kit_pad'] = [START, END, TUNE, REVERSE, PLAY, FADE IN, FADE OUT, LEVEL]
 const LSK='web1.v1',SKEYS=['inst','slot','kit','oct','bpm','tm','sqp','tp','lv','pn','eq','ms','rk','rkOn','rkSel','tq','rk2','rkOn2','rkB','pre','eqf','mb','mb2','ms2','up','sys','rm','rm2','kc','kc2','mute','solo','srv','sdl','sc','mxB','scn','midi','mk','mkn','kp','bs','kmem','tlen','song'];
-const snapshot=()=>JSON.stringify({S:Object.fromEntries(SKEYS.map(k=>[k,S[k]])),synthP,drumP,seq:{type:seq.type,steps:seq.steps,pat:seq.pat,ch:seq.ch,ps:seq.ps},dm:{pads:DM.pads,pats:DM.pats,sq:DM.sq,sq2:DM.sq2,gz:DM.gz},pp:padP,ver:6});
+const snapshot=()=>JSON.stringify({S:Object.fromEntries(SKEYS.map(k=>[k,S[k]])),synthP,drumP,seq:{type:seq.type,steps:seq.steps,pat:seq.pat,ch:seq.ch,ps:seq.ps},dm:{pads:DM.pads,pats:DM.pats,sq:DM.sq,sq2:DM.sq2,gz:DM.gz},pp:padP,ver:7});
 const V5E=[2,3,6,9,10,12,13];  // version 5: STRINGS, PULSE, HERO, LADDER, ORBIT, BRASS and AURORA went from 4 to 8 factory presets
 const V6E=[...Array(38).keys()].filter(e=>!V5E.includes(e));  // version 6: every other engine went from 4 to 8 too
 // first launch (nothing saved yet): WEB-1 makes the demo song and starts the guided tour once the sound is on
 const FIRST=!localStorage.getItem(LSK)&&!localStorage.getItem('web1.projects')&&!localStorage.getItem('web1.intro'),DEMOREQ=localStorage.getItem('web1.demo')==='1';localStorage.removeItem('web1.demo');
 const DEF=JSON.parse(JSON.stringify({S,D:drumP,DM:{pads:DM.pads}}));  // factory values, kept for knob resets
-try{const d=JSON.parse(localStorage.getItem(LSK)||'null');if(d){const old=!(d.ver>=2),eq4=!d.S.eqf;Object.assign(S,d.S);if(eq4)S.eq[3]=.5;const o3=!(d.ver>=3);d.synthP.forEach((p,i)=>{if(!(old&&[6,11,12].includes(i))&&!(o3&&i===2))Object.assign(synthP[i],p)});if(o3)S.pre[2]=0;synthP.forEach(P=>{const o=P.smp;if(o.length<8)P.smp=[o[0],o[1],o[3],.5,o[2]>.5?.9:.5,0,0,.1]});['mute','solo','srv','sdl','midi'].forEach(k=>{if(!S[k])S[k]=[0,0,0,0]});if(!S.scn)S.scn=[null,null,null,null];if(!S.mk)S.mk=Array(6).fill(null);if(!S.kp)S.kp=[0,0,1];if(!S.bs)S.bs=[0,0,1,.8];if(!S.mkn)S.mkn=[0,1,2,3,4,5];synthP.forEach(P=>{if(!P.pm)P.pm=[0,.25,0,.8]});if(!S.sc)S.sc=[0,.5,.35,.4];if(!S.kc)S.kc=[0,0,0,0];if(!S.kc2)S.kc2=[0,0,0,1];if(!S.rm)S.rm=[0,1,0,0];if(!S.rm2)S.rm2=[.3,0,0,0];if(S.rm2.length<4)S.rm2.push(0);S.sys=Object.assign({tz:-1,toff:0,h24:1,bri:1,sleep:0,clk:0,vl:0,tips:1,tv:0,sv:0,fav:[]},S.sys||{});synthP.forEach((P,i)=>{if(!(P.e>=0&&P.e<NENG))P.e=i});if(!S.up||S.up.length<NENG)S.up=Array.from({length:NENG},(_,i)=>(S.up&&S.up[i])||[]);if(!(d.ver>=5))S.pre=S.pre.map((k,i)=>k>4&&V5E.includes(synthP[i].e)?k+4:k);if(!(d.ver>=6))S.pre=S.pre.map((k,i)=>k>4&&V6E.includes(synthP[i].e)?k+4:k);S.pre=S.pre.map((k,i)=>k<presetsSl(i).length?k:0);d.drumP.forEach((p,i)=>Object.assign(drumP[i],p));drumP.forEach(P=>{if(!P.km)P.km=[0,1]});Object.assign(seq,d.seq);if(d.dm){d.dm.pads.forEach((p,i)=>DM.pads[i]&&Object.assign(DM.pads[i],p));if(d.dm.pats)d.dm.pats.forEach((P,k)=>{const Q=DM.pats[k];if(!Q||!P)return;['s','v','p','r','n','c','lk'].forEach(f=>P[f]&&P[f].forEach((row,i)=>Q[f][i]&&row.forEach((v,j)=>Q[f][i][j]=v)));if(P.rot)Q.rot=P.rot.slice(0,12);if(P.len)Q.len=P.len;if(P.pl)Q.pl=P.pl.slice(0,12)});else if(d.dm.pat){d.dm.pat.forEach((r,i)=>DM.pats[0].s[i]&&r.forEach((v,j)=>DM.pats[0].s[i][j]=v));DM.pats[0].len=1+idx(d.dm.sq[1],16)}DM.sq=d.dm.sq;DM.sq[3]=0;DM.pad=idx(DM.sq[0],12);if(d.dm.sq2)DM.sq2=d.dm.sq2;if(d.dm.gz)DM.gz=d.dm.gz;DM.pe=idx(DM.sq2[0],8)}if(d.pp)Object.assign(padP,d.pp);if(!S.rk2){S.rk2=[[.35,.3,0,1],[.33,.8,.2,1],[.3,.6,.5,.6],[.4,.5,.3,.8]];S.rkOn2=[false,false,false,false]}if(S.sqp.length<4)S.sqp.push([.3,.55,.5,0]);
+try{const d=JSON.parse(localStorage.getItem(LSK)||'null');if(d){const old=!(d.ver>=2),eq4=!d.S.eqf;Object.assign(S,d.S);if(eq4)S.eq[3]=.5;const o3=!(d.ver>=3);d.synthP.forEach((p,i)=>{if(!(old&&[6,11,12].includes(i))&&!(o3&&i===2))Object.assign(synthP[i],p)});if(o3)S.pre[2]=0;synthP.forEach(P=>{const o=P.smp;if(o.length<8)P.smp=[o[0],o[1],o[3],.5,o[2]>.5?.9:.5,0,0,.1]});['mute','solo','srv','sdl','midi'].forEach(k=>{if(!S[k])S[k]=[0,0,0,0]});if(!S.scn)S.scn=[null,null,null,null];if(!S.mk)S.mk=Array(6).fill(null);if(!S.kp)S.kp=[0,0,1];if(!S.bs)S.bs=[0,0,1,.8];if(!S.mkn)S.mkn=[0,1,2,3,4,5];synthP.forEach(P=>{if(!P.pm)P.pm=[0,.25,0,.8]});if(!S.sc)S.sc=[0,.5,.35,.4];if(!S.kc)S.kc=[0,0,0,0];if(!S.kc2)S.kc2=[0,0,0,1];if(!S.rm)S.rm=[0,1,0,0];if(!S.rm2)S.rm2=[.3,0,0,0];if(S.rm2.length<4)S.rm2.push(0);S.sys=Object.assign({tz:-1,toff:0,h24:1,bri:1,sleep:0,clk:0,vl:0,tips:1,tv:0,sv:0,fav:[]},S.sys||{});synthP.forEach((P,i)=>{if(!(P.e>=0&&P.e<NENG))P.e=i});if(!S.up||S.up.length<NENG)S.up=Array.from({length:NENG},(_,i)=>(S.up&&S.up[i])||[]);if(!(d.ver>=5))S.pre=S.pre.map((k,i)=>k>4&&V5E.includes(synthP[i].e)?k+4:k);if(!(d.ver>=6))S.pre=S.pre.map((k,i)=>k>4&&V6E.includes(synthP[i].e)?k+4:k);S.pre=S.pre.map((k,i)=>k<presetsSl(i).length?k:0);d.drumP.forEach((p,i)=>Object.assign(drumP[i],p));drumP.forEach(P=>{if(!P.km)P.km=[0,1];else if(!(d.ver>=7))P.km[0]=(idx(P.km[0],4)+.5)/6});  // version 7: 6 kit models (KMODEL) instead of 4; written as a number, KMODEL comes later in the file instead of 4Object.assign(seq,d.seq);if(d.dm){d.dm.pads.forEach((p,i)=>DM.pads[i]&&Object.assign(DM.pads[i],p));if(d.dm.pats)d.dm.pats.forEach((P,k)=>{const Q=DM.pats[k];if(!Q||!P)return;['s','v','p','r','n','c','lk'].forEach(f=>P[f]&&P[f].forEach((row,i)=>Q[f][i]&&row.forEach((v,j)=>Q[f][i][j]=v)));if(P.rot)Q.rot=P.rot.slice(0,12);if(P.len)Q.len=P.len;if(P.pl)Q.pl=P.pl.slice(0,12)});else if(d.dm.pat){d.dm.pat.forEach((r,i)=>DM.pats[0].s[i]&&r.forEach((v,j)=>DM.pats[0].s[i][j]=v));DM.pats[0].len=1+idx(d.dm.sq[1],16)}DM.sq=d.dm.sq;DM.sq[3]=0;DM.pad=idx(DM.sq[0],12);if(d.dm.sq2)DM.sq2=d.dm.sq2;if(d.dm.gz)DM.gz=d.dm.gz;DM.pe=idx(DM.sq2[0],8)}if(d.pp)Object.assign(padP,d.pp);if(!S.rk2){S.rk2=[[.35,.3,0,1],[.33,.8,.2,1],[.3,.6,.5,.6],[.4,.5,.3,.8]];S.rkOn2=[false,false,false,false]}if(S.sqp.length<4)S.sqp.push([.3,.55,.5,0]);
   // version 4: the LFO has 9 destinations and 6 shapes (was 4 and 4)
   if(!(d.ver>=4)){const m4=L=>{if(L&&L.length>=4){L[2]=(idx(L[2],4)+.5)/9;L[3]=(idx(L[3],4)+.5)/6}};synthP.forEach(P=>m4(P.lfo));drumP.forEach(P=>m4(P.lfo));(S.up||[]).forEach(U=>(U||[]).forEach(u=>m4(u.lfo)))}
   S.mode=S.inst}}catch(_){}
@@ -735,7 +735,7 @@ const ENSM=new WeakMap();function ensOf(dest,kd){let m=ENSM.get(dest);if(!m)ENSM
    · rot: a rotary speaker: a horn and a drum spinning at their own slow speeds, each moving its pitch, level and place */
 // the title bar names the period stage a synth plays through: the bit depth of its output converter, ROTARY (blinking at the horn's speed), TAPE, AMP or VOCODER
 const gearTag=(k,G)=>G.k==='grit'?G.b+'-BIT DAC':G.k==='rot'?'ROTARY':k==='voc'?'VOCODER':G.k==='amp'?'AMP':'TAPE';
-const INS={fm:{k:'grit',b:12,h:1,lp:15000},kink:{k:'grit',b:10,h:2,lp:9000},table:{k:'grit',b:10,h:2,lp:10000},prism:{k:'grit',b:12,h:1,lp:13000},
+const INS={dusty:{k:'grit',b:12,h:3,lp:7500},rbox:{k:'tape',d:1.3,hp:45,lp:7000,w:0,fl:0},fm:{k:'grit',b:12,h:1,lp:15000},kink:{k:'grit',b:10,h:2,lp:9000},table:{k:'grit',b:10,h:2,lp:10000},prism:{k:'grit',b:12,h:1,lp:13000},
   chip:{k:'grit',b:8,h:2,lp:12000},byte:{k:'grit',b:8,h:2,lp:11000},grain:{k:'grit',b:12,h:2,lp:11000},
   soft:{k:'tape',d:1.2,hp:30,lp:11000,w:.00015,fl:.00002},felt:{k:'tape',d:1.3,hp:30,lp:9500,w:0,fl:.00002},replay:{k:'tape',d:1.5,hp:140,lp:7500,w:.0006,fl:.00006},
   mic:{k:'tape',d:1.3,hp:110,lp:8500,w:.0001,fl:.00002},tine:{k:'amp',d:1.6,hp:70,lp:6500},voc:{k:'amp',d:1.3,hp:90,lp:8000},cab:{k:'amp',d:1.15,hp:80,lp:4800},rot:{k:'rot'}};
@@ -1187,7 +1187,7 @@ async function initAudio(){
   const sr=AC.sampleRate;
   noiseBuf=AC.createBuffer(1,sr*2,sr);{const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   const n=N;
-  n.synthIn=gn(1);n.drumBus=gn(1);n.drumSh=AC.createWaveShaper();n.drumBus.connect(n.drumSh);n.drumSh.connect(n.synthIn);
+  n.synthIn=gn(1);n.drumBus=gn(1);n.drumSh=AC.createWaveShaper();n.drV=AC.createWaveShaper();n.drVa=gn(1);n.drVb=gn(1);n.drVl=flt('lowpass',22000,.5);n.drumBus.connect(n.drVa);n.drVa.connect(n.drV);n.drV.connect(n.drVb);n.drVb.connect(n.drVl);n.drVl.connect(n.drumSh);n.drumSh.connect(n.synthIn);drChar();
   n.toneF=flt('lowpass',20000,.7);n.trem=gn(1);n.pan=AC.createStereoPanner();
   n.fxIn=gn(1);n.fxOut=gn(1);n.dry=gn(1);
   n.macF=flt('lowpass',20000,.5);n.synthIn.connect(n.toneF);n.toneF.connect(n.macF);n.macF.connect(n.trem);n.trem.connect(n.pan);n.pan.connect(n.fxIn);n.fxIn.connect(n.dry);n.dry.connect(n.fxOut);
@@ -1774,17 +1774,37 @@ function voiceOff1(v,t,rr){
 
 /* ── drums ── */
 let ohOut=null,dmOH=null,dustCurve;const choke=(o,t)=>{try{o.gain.cancelScheduledValues(t);o.gain.setTargetAtTime(0,t,.006)}catch(_){}};
-const KMODEL=['CLASSIC','ANALOG','PUNCH','DUSTY'];
+const KMODEL=['CLASSIC','ANALOG','PUNCH','DUSTY','RHYTHM BOX','EARLY DIGITAL'],KMN=KMODEL.length,kmOf=P=>P&&P.km?idx(P.km[0],KMN):0;
+/* vintage drums (SYSTEM › SOUND › DRUM CHARACTER, VINTAGE by default; CLEAN plays the plain sounds as before):
+   - every hit is a little different (pitch, decay, level), and loud hits drive a soft curve harder, like the accent of the old machines
+   - kicks, toms, snare and rim tones ring from a struck resonant filter (as in the analog circuits) instead of a plain sine sweep
+   - the drum bus saturates softly and its top is a little rounder
+   - DUSTY plays through an early sampler (12 bits at 16 kHz); EARLY DIGITAL is an 8-bit companded sample machine; RHYTHM BOX a 70s preset box */
+const drV=()=>!S.sys.drc,rv=a=>1+(Math.random()*2-1)*a;let DRC,DRA;
+// a struck resonator: a short pulse into a band-pass that rings at f (sweeping from f0 to f1 over sw s) and dies away over dec s
+const PINGB=new WeakMap();
+function ping(t,f0,f1,sw,dec,peak,dst){let b=PINGB.get(AC);if(!b){b=AC.createBuffer(1,64,AC.sampleRate);const d=b.getChannelData(0);for(let i=0;i<8;i++)d[i]=1;PINGB.set(AC,b)}
+  const sr=AC.sampleRate,tau=dec/6.9,Q=Math.max(.6,Math.PI*f1*tau),s=AC.createBufferSource(),bp=AC.createBiquadFilter(),g=gn(peak*sr*Q/(16*Math.PI*f0));
+  s.buffer=b;bp.type='bandpass';bp.Q.value=Q;bp.frequency.value=f0;bp.frequency.setValueAtTime(f0,t);if(f0!==f1)bp.frequency.exponentialRampToValueAtTime(f1,t+sw);s.connect(bp);bp.connect(g);g.connect(dst);s.start(t)}
+// where a hit goes: the drum bus, or through its model's period stage (shared per bus)
+const MUX=new WeakMap(),muC=(e)=>Float32Array.from({length:4096},(_,i)=>{const x=i/2047.5-1,a=Math.abs(x);return Math.sign(x)*(e?(Math.pow(256,a)-1)/255:Math.log(1+255*a)/Math.log(256))});
+function drBus(md){const B=N.drumBus;if(md===4)return insOf(B,'rbox');if(md===3&&drV())return insOf(B,'dusty');if(md!==5)return B;
+  let c=MUX.get(B);if(!c){const lp=flt('lowpass',11000,.7),x=AC.createWaveShaper();x.curve=muC(1);x.connect(lp);lp.connect(B);let q;
+    try{q=new AudioWorkletNode(AC,'lofi',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});q.parameters.get('hold').value=2;q.parameters.get('bits').value=8}catch(_){q=AC.createWaveShaper();q.curve=bitCurve(8)}
+    c=AC.createWaveShaper();c.curve=muC(0);c.connect(q);q.connect(x);MUX.set(B,c)}return c}
 const DN=['KICK','RIM','SNARE','CLAP','TOM1','TOM2','HAT','TOM3','OPEN','BELL','CYM','SHAKE'],DG=[0,1,1,1,3,3,2,3,2,3,2,2];
 function drumHit(k,t,vel=1,dur){const ps=padSmp[S.kit][k];if(ps){playPad(ps,k,t,vel,dur);return}
-  const kit=drumP[S.kit],[tu,de,to]=kit.eng,ty=k%12,hi=k>=12,pm=2**((tu-.5)*2)*(hi?1.5:1),dm=(.3+de*1.7)*(hi?.6:1),br=.4+to*1.6;
-  const out=gn(kit.env[DG[ty]]*1.1*(.25+.75*vel));out.connect(N.drumBus);setTimeout(()=>out.disconnect(),4000+(t-AC.currentTime)*1000);
+  const kit=drumP[S.kit],[tu,de,to]=kit.eng,ty=k%12,hi=k>=12,md=kmOf(kit),V=drV(),vr=V&&md!==5;let pm=2**((tu-.5)*2)*(hi?1.5:1),dm=(.3+de*1.7)*(hi?.6:1);const br=.4+to*1.6;
+  if(vr){pm*=2**((Math.random()*2-1)*.012);dm*=rv(.07)}
+  const out=gn(kit.env[DG[ty]]*1.1*(.25+.75*vel)*(vr?rv(.06):1)),bus=drBus(md);
+  if(vr){const pre=.45+.45*vel,a=gn(pre),sh=AC.createWaveShaper(),b=gn(1/pre);sh.curve=DRA||(DRA=fxT(1.2));out.connect(a);a.connect(sh);sh.connect(b);b.connect(bus)}else out.connect(bus);
+  setTimeout(()=>out.disconnect(),4000+(t-AC.currentTime)*1000);
   const part=(src,peak,dec,att=.001,f,tt=t)=>{const g=gn(0);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(peak,tt+att);g.gain.exponentialRampToValueAtTime(.0001,tt+att+dec);
     if(f){src.connect(f);f.connect(g)}else src.connect(g);g.connect(out);src.stop(tt+att+dec+.05)};
   const sw=(type,f0,f1,s)=>{const o=osc(type,f0,t);o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+s);return o};
   if(kit.km&&kit.km[1]>.5){if(ty===6){if(ohOut)choke(ohOut,t);ohOut=null}else if(ty===8)ohOut=out}
   if(ty===0&&N.kickKey)out.connect(N.kickKey);
-  const md=kit.km?idx(kit.km[0],4):0;if(md)drumModel(md,ty,t,out,pm,dm,br);else switch(ty){
+  if(md)drumModel(md,ty,t,out,pm,dm,br);else if(V)drumVin(ty,t,out,pm,dm,br);else switch(ty){
     case 0:part(sw('sine',170*pm,46*pm,.09),1,.45*dm);part(nz(t),.25,.012,.001,flt('highpass',1800*br));break;
     case 1:part(sw('square',820*pm,780*pm,.02),.45,.035,.001,flt('bandpass',1800*br,3));break;
     case 2:part(sw('triangle',250*pm,170*pm,.05),.6,.12*dm);part(nz(t),.7,.2*dm,.001,flt('highpass',1400*br));break;
@@ -1799,8 +1819,42 @@ function drumHit(k,t,vel=1,dur){const ps=padSmp[S.kit][k];if(ps){playPad(ps,k,t,
 
 /* kit models: ANALOG (classic analog drum machine: boomy kick, six-oscillator metallic hats, cowbell), PUNCH (tight kick with a click,
    bright snare, ride) and DUSTY (the analog sounds through a crusher, a dull filter and a little hiss). The kit's TUNE, DECAY, TONE still apply. */
-function drumModel(md,ty,t,out,pm,dm,br){let dst=out;const an=md!==2;
-  if(md===3){const cr=AC.createWaveShaper();cr.curve=dustCurve||(dustCurve=(()=>{const c=new Float32Array(1024),st=10;for(let i=0;i<1024;i++)c[i]=Math.round((i/511.5-1)*st)/st;return c})());
+// the CLASSIC sounds, vintage: ringing resonators for the kick, toms, snare and rim, a cowbell that drops fast then rings, the hats and shaker as before
+function drumVin(ty,t,out,pm,dm,br){
+  const P=(src,peak,dec,att=.001,f,tt=t)=>{const g=gn(0);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(peak,tt+att);g.gain.exponentialRampToValueAtTime(.0001,tt+att+dec);
+    if(f){src.connect(f);f.connect(g)}else src.connect(g);g.connect(out);src.stop(tt+att+dec+.05)};
+  switch(ty){
+    case 0:ping(t,170*pm,48*pm,.06,.5*dm,1.05,out);P(nz(t),.22,.01,.001,flt('highpass',1800*br));break;
+    case 1:ping(t,1750*pm,1750*pm,0,.035,.16,out);ping(t,490*pm,490*pm,0,.03,.1,out);break;
+    case 2:ping(t,200*pm,182*pm,.03,.16*dm,.56,out);ping(t,335*pm,330*pm,.03,.1*dm,.31,out);P(nz(t),.7,.2*dm,.001,flt('highpass',1500*br));break;
+    case 3:[0,.011,.023].forEach((o,j)=>{const tt=t+o+(Math.random()-.5)*.002;P(nz(tt),.7,j<2?.02:.24*dm,.001,flt('bandpass',1250*br,1.3),tt)});break;
+    case 4:case 5:case 7:{const f=[90,135,0,200][ty-4]*pm;ping(t,f*1.6,f,.07,.42*dm,.73,out);break}
+    case 6:P(nz(t),.5,.045*dm,.001,flt('highpass',7500*br));break;
+    case 8:P(nz(t),.45,.35*dm,.001,flt('highpass',7000*br));break;
+    case 9:{const d=rv(.004);[545,815].forEach(f=>{const o=osc('square',f*pm*d,t),bp=flt('bandpass',900*br*pm,2),g1=gn(0),g2=gn(0);o.connect(bp);bp.connect(g1);bp.connect(g2);
+        g1.gain.setValueAtTime(0,t);g1.gain.linearRampToValueAtTime(.35,t+.001);g1.gain.exponentialRampToValueAtTime(.0001,t+.04);g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(.2,t+.001);g2.gain.exponentialRampToValueAtTime(.0001,t+.34*dm);
+        g1.connect(out);g2.connect(out);o.stop(t+.4*dm+.05)});break}
+    case 10:P(nz(t),.4,1.2*dm,.002,flt('highpass',5200*br));break;
+    case 11:P(nz(t),.45,.09*dm,.03,flt('bandpass',6500*br,2));break}}
+// RHYTHM BOX: a 70s preset rhythm unit: soft ringing tones (kick, congas, claves, cowbell), short noise for the snare, hats, maracas
+function drumBox(ty,t,out,pm,dm,br){
+  const P=(src,peak,dec,att=.001,f)=>{const g=gn(0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+att+dec);
+    if(f){src.connect(f);f.connect(g)}else src.connect(g);g.connect(out);src.stop(t+att+dec+.05)};
+  switch(ty){
+    case 0:ping(t,72*pm,62*pm,.02,.32*dm,.95,out);break;
+    case 1:ping(t,2500*pm,2500*pm,0,.05,.55,out);break;
+    case 2:ping(t,240*pm,240*pm,0,.06*dm,.7,out);P(nz(t),1,.12*dm,.001,flt('bandpass',2600*br,.8));break;
+    case 3:[0,.016].forEach(o=>{const g=gn(1);g.connect(out);const s=nz(t+o),bp=flt('bandpass',1500*br,1.2),e=gn(0);s.connect(bp);bp.connect(e);e.connect(g);e.gain.setValueAtTime(0,t+o);e.gain.linearRampToValueAtTime(.72,t+o+.001);e.gain.exponentialRampToValueAtTime(.0001,t+o+.07*dm);s.stop(t+o+.1*dm)});break;
+    case 4:case 5:case 7:{const f=[185,250,0,330][ty-4]*pm;ping(t,f*1.05,f,.02,.3*dm,.9,out);break}
+    case 6:P(nz(t),1.1,.04*dm,.001,flt('bandpass',8500*br,1.2));break;
+    case 8:P(nz(t),.8,.22*dm,.001,flt('bandpass',8000*br,1.1));break;
+    case 9:ping(t,800*pm,800*pm,0,.18*dm,.4,out);ping(t,1210*pm,1210*pm,0,.14*dm,.3,out);break;
+    case 10:P(nz(t),.5,.8*dm,.003,flt('highpass',4000*br));break;
+    case 11:P(nz(t),.5,.06*dm,.008,flt('bandpass',7000*br,2));break}}
+function drumModel(md,ty,t,out,pm,dm,br){if(md===4)return drumBox(ty,t,out,pm,dm,br);let dst=out;const an=md!==2&&md!==5,V=drV()&&md!==5;
+  if(md===3&&V){const lp=flt('lowpass',Math.min(9000,1900*br),.6),hp=flt('highpass',50,.7),pre=gn(.85);pre.connect(lp);lp.connect(hp);hp.connect(out);dst=pre;
+    const hs=nz(t),hf=flt('bandpass',4000,.6),hg=gn(0);hg.gain.setValueAtTime(.05,t);hg.gain.exponentialRampToValueAtTime(.0001,t+.3);hs.connect(hf);hf.connect(hg);hg.connect(out);hs.stop(t+.35)}
+  else if(md===3){const cr=AC.createWaveShaper();cr.curve=dustCurve||(dustCurve=(()=>{const c=new Float32Array(1024),st=10;for(let i=0;i<1024;i++)c[i]=Math.round((i/511.5-1)*st)/st;return c})());
     const lp=flt('lowpass',Math.min(9000,1900*br),.6),hp=flt('highpass',50,.7),pre=gn(.85);pre.connect(cr);cr.connect(lp);lp.connect(hp);hp.connect(out);dst=pre;
     const hs=nz(t),hf=flt('bandpass',4000,.6),hg=gn(0);hg.gain.setValueAtTime(.05,t);hg.gain.exponentialRampToValueAtTime(.0001,t+.3);hs.connect(hf);hf.connect(hg);hg.connect(out);hs.stop(t+.35)}
   const P=(src,peak,dec,att=.001,f,tt=t)=>{const g=gn(0);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(peak,tt+att);g.gain.exponentialRampToValueAtTime(.0001,tt+att+dec);
@@ -1810,12 +1864,13 @@ function drumModel(md,ty,t,out,pm,dm,br){let dst=out;const an=md!==2;
       [205.3,304.4,369.6,522.7,540,800].forEach(f=>{const o=osc('square',f*pm*(an?1:1.25),t);o.connect(m);o.stop(t+dec+.1)});
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(lvl,t+.001);g.gain.exponentialRampToValueAtTime(.0001,t+dec);m.connect(bp);bp.connect(hp);hp.connect(g);g.connect(dst)};
   switch(ty){
-    case 0:if(an){P(SW('sine',130*pm,47*pm,.045),1.15,.55*dm);P(nz(t),.1,.005,.0005,flt('lowpass',2500))}else{P(SW('sine',380*pm,52*pm,.05),1.1,.28*dm+.05);P(nz(t),.4,.009,.0005,flt('lowpass',4500*br))}break;
-    case 1:if(an){P(osc('square',1700*pm,t),.35,.012,.0005,flt('bandpass',1700*pm,4));P(osc('sine',480*pm,t),.3,.02)}else{P(osc('square',2100*pm,t),.4,.01,.0005,flt('bandpass',2100*pm,5));P(nz(t),.25,.008,.0005,flt('highpass',4000))}break;
-    case 2:if(an){P(SW('sine',190*pm,180*pm,.05),.55,.11*dm);P(osc('sine',330*pm,t),.3,.07*dm);P(nz(t),.55,.15*dm,.001,flt('highpass',1700*br))}
+    case 0:if(an&&V){ping(t,130*pm,47*pm,.045,.6*dm,.98,dst);P(nz(t),.1,.005,.0005,flt('lowpass',2500))}else if(an){P(SW('sine',130*pm,47*pm,.045),1.15,.55*dm);P(nz(t),.1,.005,.0005,flt('lowpass',2500))}else{P(SW('sine',380*pm,52*pm,.05),1.1,.28*dm+.05);P(nz(t),.4,.009,.0005,flt('lowpass',4500*br))}break;
+    case 1:if(an&&V){ping(t,1700*pm,1700*pm,0,.025,.29,dst);ping(t,480*pm,480*pm,0,.03,.2,dst)}else if(an){P(osc('square',1700*pm,t),.35,.012,.0005,flt('bandpass',1700*pm,4));P(osc('sine',480*pm,t),.3,.02)}else{P(osc('square',2100*pm,t),.4,.01,.0005,flt('bandpass',2100*pm,5));P(nz(t),.25,.008,.0005,flt('highpass',4000))}break;
+    case 2:if(an&&V){ping(t,190*pm,180*pm,.05,.13*dm,.52,dst);ping(t,330*pm,330*pm,0,.08*dm,.28,dst);P(nz(t),.56,.16*dm,.001,flt('highpass',1700*br))}
+      else if(an){P(SW('sine',190*pm,180*pm,.05),.55,.11*dm);P(osc('sine',330*pm,t),.3,.07*dm);P(nz(t),.55,.15*dm,.001,flt('highpass',1700*br))}
       else{P(SW('triangle',240*pm,185*pm,.04),.65,.12*dm);P(nz(t),.8,.22*dm,.001,flt('bandpass',5000*br,.8))}break;
     case 3:[0,.009,.019,.03].forEach((o,j)=>P(nz(t+o),.75,j<3?.012:(an?.25:.32)*dm,.0005,flt('bandpass',(an?1100:1250)*br,1.4),t+o));break;
-    case 4:case 5:case 7:{const f=[95,130,0,175][ty-4]*pm;P(SW('sine',f*(an?1.4:1.9),f,an?.09:.05),.85,(an?.4:.3)*dm);if(!an)P(nz(t),.15,.01,.001,flt('lowpass',3000));break}
+    case 4:case 5:case 7:{const f=[95,130,0,175][ty-4]*pm;if(an&&V){ping(t,f*1.4,f,.09,.45*dm,.77,dst);break}P(SW('sine',f*(an?1.4:1.9),f,an?.09:.05),.85,(an?.4:.3)*dm);if(!an)P(nz(t),.15,.01,.001,flt('lowpass',3000));break}
     case 6:MET(.045*dm+.01,an?10000:11000,an?7000:8000,an?.55:.4);if(!an)P(nz(t),.35,.05*dm,.001,flt('highpass',9000*br));break;
     case 8:MET((an?.32:.4)*dm,an?10000:11000,an?7000:8000,an?.5:.35);if(!an)P(nz(t),.3,.4*dm,.001,flt('highpass',9000*br));break;
     case 9:if(an)[540,800].forEach(f=>P(osc('square',f*pm,t),.22,.35*dm,.001,flt('bandpass',870*pm,2.2)));else MET(.9*dm,5500,3500,.32);break;
@@ -1891,6 +1946,8 @@ function applyMacro(){if(!AC||!N.macF)return;const P=cur(),M=S.inst==='synth'&&P
   N.macF.frequency.setTargetAtTime(Math.max(80,20000*2**(-oc)),AC.currentTime,.03)}
 const bipF=v=>{const x=Math.round((v-.5)*200);return(x>0?'+':'')+x};
 function macParams(P){const M=P.mac||(P.mac=[...MACD]),A=()=>{applyMacro();applyFx()};return[mk(M,0,'MACRO',pct,A),mk(M,1,'ENGINE',bipF),mk(M,2,'TONE',bipF,A),mk(M,3,'FX',bipF,A)]}
+// the drum bus, vintage: a soft curve and a slightly rounder top
+function drChar(){if(!N.drV)return;const V=drV();N.drV.curve=V?(DRC||(DRC=fxT(1.6))):null;N.drVa.gain.value=V?.5:1;N.drVb.gain.value=V?2:1;N.drVl.frequency.value=V?15000:22000}
 function applyDrum(){if(!AC)return;const k=Math.round(drumP[S.kit].eng[3]*40);if(k!==drKey){drKey=k;N.drumSh.curve=satCurve(k/40*8)}}
 function applyPatch(){applyFx();applyLfo();applyDrum()}
 /* ── mixer: 4-band EQ, 3-band compressor, master width + limiter ── */
@@ -2358,7 +2415,7 @@ function sysItems(){const y=S.sys,b=SYS.bat;switch(SYS.s){
   case 6:return[{n:'AUDIO LOAD',v:()=>PERF.load!=null?Math.round(PERF.load*100)+'% · PEAK '+Math.round((PERF.peak||0)*100)+'%':'NOT REPORTED'},{n:'SCREEN',v:()=>Math.round(PERF.fps)+' FPS'},
     {n:'VOICES',v:()=>voices.filter(v=>!v.off).length+' OF '+vmax()},{n:'VOICE LIMIT',v:()=>S.sys.vl?S.sys.vl+' VOICES':'AUTO ('+PERF.vmax+')',adj:k=>S.sys.vl=VLIM[clamp(VLIM.indexOf(S.sys.vl)+k,0,VLIM.length-1)]},
     {n:'DROPOUTS',v:()=>PERF.under!=null?(PERF.under*100).toFixed(1)+'%':'NOT REPORTED'}];
-  case 7:return[{n:'FX CHARACTER',v:()=>y.fxc?'CLEAN':'VINTAGE',adj:()=>{y.fxc=y.fxc?0:1;applyFx();applyRack()}}];
+  case 7:return[{n:'FX CHARACTER',v:()=>y.fxc?'CLEAN':'VINTAGE',adj:()=>{y.fxc=y.fxc?0:1;applyFx();applyRack()}},{n:'DRUM CHARACTER',v:()=>y.drc?'CLEAN':'VINTAGE',adj:()=>{y.drc=y.drc?0:1;drChar()}}];
   default:return[{n:'DEVICE',v:()=>NAME},{n:'VERSION',v:()=>'0.40 · 2026'+(HW.upd&&HW.upd.current?' · '+HW.upd.current:'')},{n:'DESIGN',v:()=>'SNOW BAYLES'},{n:'ENGINES',v:()=>NENG+' ENGINES · 16 SLOTS · 8 KITS'},{n:'GUIDED TOUR',v:()=>TOUR.on?'RUNNING':'START ▸',go:()=>{S.overlay=null;tourStart()}},{n:'DEMO SONG',v:()=>'NEW PROJECT',act:demoProject},
     ...(HW.ok?[{n:'CHECK FOR UPDATE',v:()=>!HW.upd?TW():HW.upd.ok?(HW.upd.behind?HW.upd.behind+' NEW':'UP TO DATE'):'NO CONNECTION',go:()=>{sysMsg('CHECKING…');hwApi('/api/update').then(u=>{HW.upd=u;sysMsg(u.ok?(u.behind?u.behind+' UPDATES':'UP TO DATE'):'NO CONNECTION')}).catch(()=>sysMsg('NO CONNECTION'))}},
       {n:'INSTALL UPDATE',v:()=>HW.upd&&HW.upd.behind?TW():'—',act:()=>{if(!(HW.upd&&HW.upd.behind))return;sysMsg('UPDATING…');hwPost('/api/update',{}).then(r=>{if(r&&r.ok){sysMsg('UPDATED · RESTARTING');setTimeout(()=>location.reload(),2500)}else sysMsg('UPDATE FAILED')})}}]:[]),{n:'TAPE',v:()=>'4 TRACKS × '+TAPE_SECS+' S'},{n:'MIDI',v:()=>midiOK?'CONNECTED':'NOT CONNECTED'}]}}
@@ -2386,8 +2443,8 @@ function drawSys(t){const it=sysItems(),sel=clamp(SYS.i,0,it.length-1),cur=it[se
     g.strokeStyle=ld>.8?COL.red:ld>.6?COL.o:COL.g;g.beginPath();g.arc(L,54,18,a0,a0+(a1-a0)*clamp(ld));g.stroke();txt(PERF.load!=null?Math.round(ld*100)+'%':Math.round(PERF.fps)+' FPS',L,58,COL.w,7,'center');txt(PERF.load!=null?'AUDIO':'SCREEN',L,84,COL.dim,5.5,'center')}
   else if(SYS.s===5){circ(L,48,17,COL.w);for(let k=0;k<5;k++){const a=Math.PI*(1.15+k*.175);circ(L+Math.cos(a)*10,48-Math.sin(a)*-10,1.8,midiOK?COL.g:COL.dim,true)}g.fillStyle=COL.w;g.fillRect(L-3,62,6,3);
     txt(midiOK?(MIDI.ins+' IN · '+MIDI.out.length+' OUT'):'NOT CONNECTED',L,80,midiOK?COL.g:COL.dim,6,'center');txt(S.midi[0]?'CLOCK OUT':S.midi[1]?'FOLLOWS CLOCK':'',L,90,COL.o,5.5,'center')}
-  else if(SYS.s===7){const V=!S.sys.fxc;[-11,11].forEach((dx,k)=>{circ(L+dx,46,9,V?COL.w:COL.dim);for(let j=0;j<3;j++){const a=j*2.094+(V?t*1.4:0);ln(L+dx,46,L+dx+Math.cos(a)*7,46+Math.sin(a)*7,V?COL.o:COL.dim,1)}});
-    ln(L-11,55,L+11,55,COL.dim,.8);txt(V?'VINTAGE':'CLEAN',L,74,V?COL.o:COL.w,8,'center');txt('FX CHARACTER',L,84,COL.dim,5.5,'center')}
+  else if(SYS.s===7){const it7=sysItems()[clamp(SYS.i,0,1)],V=it7.v()==='VINTAGE';[-11,11].forEach((dx,k)=>{circ(L+dx,46,9,V?COL.w:COL.dim);for(let j=0;j<3;j++){const a=j*2.094+(V?t*1.4:0);ln(L+dx,46,L+dx+Math.cos(a)*7,46+Math.sin(a)*7,V?COL.o:COL.dim,1)}});
+    ln(L-11,55,L+11,55,COL.dim,.8);txt(V?'VINTAGE':'CLEAN',L,74,V?COL.o:COL.w,8,'center');txt(it7.n,L,84,COL.dim,5.5,'center')}
   else{bigN(NAME,L,58,COL.w,18,'center');txt('SYSTEM',L,72,COL.dim,6,'center')}
   // middle: sections · right: items with their values
   const list=(x0,w,rows,sel,c,val)=>{const n=rows.length,st=clamp(sel-2,0,Math.max(0,n-6));for(let r=0;r<6&&st+r<n;r++){const i=st+r,y=y0+2+r*12;
@@ -2556,7 +2613,7 @@ function params(){
     return sh?[mk(S.ms2,0,'CEILING',v=>limCeil(v).toFixed(1),A),mk(S.ms2,1,'LIM REL',v=>msf(limRel(v)),A),mk(S.ms2,2,'COMP SPD',v=>msf(mbA(v)),A),mk(S.ms2,3,'WIDTH',v=>Math.round(v*200)+'%',A)]
       :[mk(S.ms,0,'OUT',pct,A),mk(S.ms,1,'COMP',pct,A),mk(S.ms,2,'INSTR',pct,A),mk(S.ms,3,'LIMIT',v=>v<.01?'OFF':'+'+(v*18).toFixed(1),A)]}
   const P=cur();
-  if(S.page===0){if(S.inst==='drum')return S.shift?[mk(P.km,0,'MODEL',x=>KMODEL[idx(x,4)]),mk(P.km,1,'CHOKE',x=>x>.5?'ON':'OFF'),null,null]:['TUNE','DECAY','TONE','DRIVE'].map((n,i)=>mk(P.eng,i,n,pct,applyDrum));const E=engOf();if(E===SMP)return smpKnobs(P);if(S.shift&&S.inst==='synth')return macParams(P);return E.pn.map((n,i)=>mk(E===SMP?P.smp:P.eng,i,n,E.fmt&&E.fmt[i]))}
+  if(S.page===0){if(S.inst==='drum')return S.shift?[mk(P.km,0,'MODEL',x=>KMODEL[idx(x,KMN)]),mk(P.km,1,'CHOKE',x=>x>.5?'ON':'OFF'),null,null]:['TUNE','DECAY','TONE','DRIVE'].map((n,i)=>mk(P.eng,i,n,pct,applyDrum));const E=engOf();if(E===SMP)return smpKnobs(P);if(S.shift&&S.inst==='synth')return macParams(P);return E.pn.map((n,i)=>mk(E===SMP?P.smp:P.eng,i,n,E.fmt&&E.fmt[i]))}
   if(S.page===1&&S.inst==='synth'&&S.shift)return[mk(P.pm,0,'PLAY',v=>PMN[idx(v,4)]),mk(P.pm,1,'GLIDE',v=>{const g2=v*v*.8;return g2<.003?'OFF':Math.round(g2*1000)+'ms'}),mk(P.pm,2,'DRIFT',pct),mk(P.pm,3,'VELOCITY',pct)];
   if(S.page===1)return(S.inst==='drum'?['KICK','SNARE','HATS','PERC']:['ATTACK','DECAY','SUSTAIN','RELEASE']).map((n,i)=>mk(P.env,i,n));
   if(S.page===2)return FXP[P.fxType].map((n,i)=>mk(P.fx[P.fxType],i,n,pct,applyFx));
@@ -3955,7 +4012,7 @@ function drawMacro(t,P){const M=P.mac||MACD,E=ENG[P.e],W4=MACW[P.e]||[0,0,0,0],d
     g.fillStyle='#16181c';g.fillRect(x0,y,ww,5);g.fillStyle=TC[i];g.globalAlpha=.85;g.fillRect(x0+Math.min(b,v)*ww,y,Math.abs(v-b)*ww,5);g.globalAlpha=1;
     ln(x0+b*ww,y-1.5,x0+b*ww,y+6.5,COL.dim,1);ln(x0+v*ww,y-2,x0+v*ww,y+7,COL.w,1.4)}
   txt('TONE '+bipF(M[2])+' · FX '+bipF(M[3])+' · ENGINE '+bipF(M[1]),102,88,COL.dim,5.5);txt('KNOB MOVES APPLY TO NEW NOTES',102,95,'#4a4d54',4.8)}
-function drawDrum(){const now=performance.now(),sel=S.pad|0,km=drumP[S.kit].km;{const ps=padSmp[S.kit][sel];if(ps)lab('SAMPLE',W-8-(g.font=`5.2px ${FONT}`,g.letterSpacing='.55px',g.measureText(KMODEL[idx(km[0],4)]+(km[1]>.5?' · CHOKE':'')).width)-8,24,COL.o,'right');g.letterSpacing='0px';lab(KMODEL[idx(km[0],4)]+(km[1]>.5?' · CHOKE':''),W-8,24,COL.dim,'right')}
+function drawDrum(){const now=performance.now(),sel=S.pad|0,km=drumP[S.kit].km;{const ps=padSmp[S.kit][sel];if(ps)lab('SAMPLE',W-8-(g.font=`5.2px ${FONT}`,g.letterSpacing='.55px',g.measureText(KMODEL[idx(km[0],KMN)]+(km[1]>.5?' · CHOKE':'')).width)-8,24,COL.o,'right');g.letterSpacing='0px';lab(KMODEL[idx(km[0],KMN)]+(km[1]>.5?' · CHOKE':''),W-8,24,COL.dim,'right')}
   for(let k=0;k<24;k++){const c=k%12,r=k<12?1:0,x=22+c*26.4,y=38+r*36,f=clamp(1-(now-S.flash[k])/220),col=TC[DG[c]],on=k===sel;
   const ps=padSmp[S.kit][k];if(on){g.globalAlpha=.14;circ(x,y,12.5,COL.w,true);g.globalAlpha=1}g.globalAlpha=ps||f>0?1:.45;circ(x,y,9+f*3,col,f>0);g.globalAlpha=1;
   if(f<=0){if(ps){g.fillStyle=col;g.beginPath();g.rect(x-3,y-3,6,6,1.2);g.fill()}else circ(x,y,2,col,true)}if(on)circ(x,y,13.5,COL.w);if(r)lab(DN[c],x,96,c===sel%12?COL.w:COL.dim,'center',5)}}
@@ -3965,9 +4022,11 @@ function dmHit(k,t,vel=1,lk){if(S.midi[2]>=1&&!dmHit.quiet)midiDrum(k,Math.min(1
   const out=gn(.9*DM.sq[2]*1.25*(.25+.75*vel)*[1,1,1.2,3,1,1,2.6,1][mode]);out.connect(N.drumBus);let dest=out,end=0;
   if(ty===6){if(dmOH)choke(dmOH,t);dmOH=null}else if(ty===8)dmOH=out;  // the closed hat cuts the open one
   if(ty===0&&N.kickKey)out.connect(N.kickKey);
-  if(mode>=1&&mode<=5){const f=AC.createBiquadFilter();f.type=['lowpass','highpass','bandpass','notch','lowpass'][mode-1];f.frequency.value=fc;f.Q.value=mode===5?2+r*22:.5+r*8;f.connect(out);dest=f}
+  const V=drV();  // vintage: each hit a little different, and the filter driven harder by loud hits
+  if(mode>=1&&mode<=5){const f=AC.createBiquadFilter();f.type=['lowpass','highpass','bandpass','notch','lowpass'][mode-1];f.frequency.value=fc*(V?rv(.03):1);f.Q.value=mode===5?2+r*22:.5+r*8;f.connect(out);dest=f;
+    if(V){const pre=.3+.3*vel,a=gn(pre),sh=AC.createWaveShaper(),b=gn(1/pre);sh.curve=DRA||(DRA=fxT(1.2));a.connect(sh);sh.connect(b);b.connect(f);dest=a}}
   else if(mode===7){const sh=AC.createWaveShaper(),st=2+Math.round((1-r)*30),cv=new Float32Array(1024);for(let i=0;i<1024;i++)cv[i]=Math.round((i/511.5-1)*st)/st;sh.curve=cv;const lp=flt('lowpass',fc,.7);sh.connect(lp);lp.connect(out);dest=sh}
-  const vox=[0,1].map(j=>{const[tu,wv,de,be]=P.v[j],w=idx(wv,4),fr=dmFr(tu)*(hi?2:1),dec=dmDec(de),lv=Math.min(1,2*(j?mx:1-mx));end=Math.max(end,dec);
+  const vox=[0,1].map(j=>{const[tu,wv,de,be]=P.v[j],w=idx(wv,4),fr=dmFr(tu)*(hi?2:1)*(V?2**((Math.random()*2-1)*.01):1),dec=dmDec(de)*(V?rv(.06):1),lv=Math.min(1,2*(j?mx:1-mx));end=Math.max(end,dec);
     let src;if(w===3)src=nz(t);else{src=osc(['sine','triangle','square'][w],fr,t);src.frequency.setValueAtTime(Math.min(20000,fr*(1+be*6)),t);src.frequency.exponentialRampToValueAtTime(fr,t+.008+dec*.25)}
     const e=gn(0);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(lv*(w===2?.45:w===3?.7:1),t+.002);e.gain.exponentialRampToValueAtTime(.0001,t+.002+dec);src.connect(e);src.stop(t+dec+.05);return e});
   if(mode===6){const rg=gn(0),lp=flt('lowpass',fc,.7);vox[0].connect(rg);vox[1].connect(rg.gain);rg.connect(lp);lp.connect(out)}else vox.forEach(v=>v.connect(dest));
@@ -4416,10 +4475,11 @@ async function demoRender(sr){const bd=60/DEMO.bpm,total=Math.ceil((Math.min(60,
     const off=Math.round(b0*bd*sr);jobs.push(ctx.startRendering().then(buf=>{for(let c=0;c<4;c++){const d=buf.getChannelData(c),o=outs[c],n=Math.min(d.length,total-off);for(let k=0;k<n;k++)o[off+k]+=d[k]}}))}
   await Promise.all(jobs);
   // each track's peak: the bass's three free-running oscillators peak higher for their level, so it gets .87 to sit in the mix where it always has
-  return[.85,.87,.55,.65].map((pk,i)=>{const a=outs[i];let m=0;for(let j=0;j<a.length;j++){const v=Math.abs(a[j]);if(v>m)m=v}if(m>1e-4){const g2=pk/m;for(let j=0;j<a.length;j++)a[j]*=g2}return a})}
+  // each track is brought to a set peak; the vintage drums ring with lower peaks for the same loudness, so theirs is set lower to keep the balance
+  return[drV()?.6:.85,.87,.55,.65].map((pk,i)=>{const a=outs[i];let m=0;for(let j=0;j<a.length;j++){const v=Math.abs(a[j]);if(v>m)m=v}if(m>1e-4){const g2=pk/m;for(let j=0;j<a.length;j++)a[j]*=g2}return a})}
 // the demo project's sounds, mix, key and sections
 function demoSetup(){S.bpm=DEMO.bpm;S.tm[0]=(DEMO.bpm-40)/160;
-  setEngine(8,8);applyPreset(8,3);setEngine(9,9);applyPreset(9,1);setEngine(11,11);applyPreset(11,4);drumP[0].km=[(1+.5)/4,1];
+  setEngine(8,8);applyPreset(8,3);setEngine(9,9);applyPreset(9,1);setEngine(11,11);applyPreset(11,4);drumP[0].km=[(1+.5)/KMN,1];
   S.lv=[.8,.78,.62,.7];S.pn=[.5,.5,.42,.58];S.srv=[.08,0,.4,.3];S.sdl=[0,0,.1,.35];S.mute=[0,0,0,0];S.solo=[0,0,0,0];
   S.kc=[(9+.5)/12,(2+.5)/12,0,0];const bs=4*60/DEMO.bpm;S.mk=[0,4*bs,12*bs,20*bs,null,null];S.mkn=[0,1,2,5,4,5];
   S.inst='synth';S.slot=8;S.mode='tape';S.overlay=null;S.track=0;S.loop=false;applyRack();applyMix();applyPatch()}
@@ -4501,7 +4561,7 @@ function draw(ts){requestAnimationFrame(draw);const t=ts/1000;PERF.n++;if(ts-PER
   else if(S.mode==='tape'){title='TAPE · '+(pjCur()||{name:''}).name+' · TRACK '+(S.track+1);drawTape()}
   else if(S.mode==='mixer'&&S.mxB){title='MIXER B · '+['SENDS','SIDECHAIN','BOUNCE','EXPORT'][S.page]+(S.page===0?(S.shift?' ▸ DELAY':'  ·  SHIFT ▸ DELAY'):'');drawMixerB(t)}
   else if(S.mode==='mixer'){title='MIXER · '+['LEVEL & PAN','MULTIBAND COMP','EQ','MASTER'][S.page]+(S.shift?' ▸ '+['PAN','X-OVER & SPEED','FREQUENCY','LIMITER & WIDTH'][S.page]:'  ·  SHIFT ▸ '+['PAN','X-OVER','FREQ','MORE'][S.page]);drawMixer()}
-  else{const nm=S.inst==='synth'?`SYNTH ${slotNm(S.slot)} · ${engOf().name}`:`DRUM ${S.kit+1} · ${KITS[S.kit]}`+(idx(drumP[S.kit].km[0],4)?' · '+KMODEL[idx(drumP[S.kit].km[0],4)]:'');
+  else{const nm=S.inst==='synth'?`SYNTH ${slotNm(S.slot)} · ${engOf().name}`:`DRUM ${S.kit+1} · ${KITS[S.kit]}`+(kmOf(drumP[S.kit])?' · '+KMODEL[kmOf(drumP[S.kit])]:'');
     if(S.page===0){title=nm;if(S.inst==='drum'){drawDrum();drawPadInfo()}else if(slotSmp[S.slot]&&engOf()===SMP){drawSmp(P.smp)}else if(S.shift){title=nm+' · MACRO';drawMacro(t,P)}else{const en=slE(S.slot);if(S.sys.sv)ENGPANEL[en](t,P.eng,S.lvl);else{ENGDRAW[en](t,P.eng,S.lvl);if(!NOSCOPE.has(en))scope(20,W-20,92,6,'rgba(255,255,255,.28)')}}}
     else if(S.page===1){title=nm+(S.inst==='drum'?' · MIX':' · ENVELOPE');if(S.inst==='drum'){P.env.forEach((v,i)=>{const x=W/8+i*W/4;g.strokeStyle='#3a3d44';g.lineWidth=.8;g.beginPath();g.rect(x-11,21,22,72,3);g.stroke();for(let k=1;k<8;k++){const y=21+k*9;ln(x+14,y,x+16,y,'#2a2d34',.6)}
       g.fillStyle=TC[i];g.beginPath();g.rect(x-8,90-v*66,16,v*66,2);g.fill();g.fillStyle='#08090b';g.beginPath();g.rect(x-5,90-v*66+3,10,2.4,1.2);g.fill()})}else{drawEnv(P.env);const pm=P.pm||[0,.25,0,.8];
@@ -4517,7 +4577,7 @@ function draw(ts){requestAnimationFrame(draw);const t=ts/1000;PERF.n++;if(ts-PER
   g.restore();
   {const pt=String(title).split(' · ').map(x=>x.trim()).filter(Boolean),hint=pt.length>1&&/^SHIFT ▸/.test(pt[pt.length-1])?pt.pop():null,last=pt.pop();let x=6;g.letterSpacing='.25px';if(pt.length){const a=pt.join(' · ')+' · ';txt(a,x,10,'#8d9199',7);x+=g.measureText(a).width}txt(last,x,10,COL.w,7);if(hint){x+=g.measureText(last).width;txt('  ·  '+hint,x,10,'#5d6066',7)}g.letterSpacing='0px'}
   let hx=W-6;const hd=(s,c)=>{txt(s,hx,10,c,7,'right');hx-=g.measureText(s).width+8};
-  hd('♩'+S.bpm,COL.dim);if(!S.help&&(S.overlay==='fx'||!S.overlay&&S.mode!=='tape'&&S.mode!=='mixer'&&S.page===2))hd(S.sys.fxc?'CLEAN':S.overlay==='fx'?'VINTAGE':FXV[cur().fxType],'#6f737b');if(S.inst==='synth'&&S.page===0&&!S.overlay&&!S.help&&!S.shift){const gk=ENG[slE(S.slot)].ins,G=gk&&INS[gk];if(G)hd(gearTag(gk,G),G.k==='rot'&&Math.sin(t*.85*6.2832)>0?COL.w:'#6f737b')}if(HW.power&&HW.power.ok)hd((HW.power.charging?'⚡':'')+Math.round(HW.power.soc)+'%',HW.power.soc<15?COL.red:COL.dim);if(!S.sys.vl&&PERF.vmax<10)hd('CPU',COL.o);if(S.inst==='synth'&&synthP[S.slot].pm&&pmOf(synthP[S.slot]))hd(PMN[pmOf(synthP[S.slot])],COL.b);if(kOn())hd(kTag(),COL.g);if(S.sys.clk)hd(clockStr(),COL.w);if(S.oct)hd('OCT'+(S.oct>0?'+':'')+S.oct,COL.g);if(seq.on)hd('SEQ',COL.g);if((S.bs[0]|0)&&S.inst==='synth')hd('BASS '+slotNm((S.bs[0]|0)-1),COL.b);if(S.rkOn.some(x=>x)||S.rkOn2.some(x=>x))hd('FX',COL.o);if(qStep())hd('Q'+QZN[idx(S.tq[1],5)],COL.w);if(S.loop)hd('LOOP',COL.b);if(S.playing)hd(S.rec?'●REC':'▶',S.rec?COL.red:COL.w);if(MIX.rec)hd('●MIX',COL.red);if(SCENE.msg&&performance.now()-SCENE.at<1600)hd(SCENE.msg,COL.o);if(S.solo.some(Boolean)||S.mute.some(Boolean))hd(S.solo.some(Boolean)?'SOLO':'MUTE',S.solo.some(Boolean)?COL.g:COL.o);if(S.shift)hd('SHIFT',COL.o);
+  hd('♩'+S.bpm,COL.dim);if(!S.help&&(S.overlay==='dm'||!S.overlay&&S.mode!=='tape'&&S.mode!=='mixer'&&S.inst==='drum'&&S.page===0))hd(S.sys.drc?'CLEAN':'VINTAGE','#6f737b');if(!S.help&&(S.overlay==='fx'||!S.overlay&&S.mode!=='tape'&&S.mode!=='mixer'&&S.page===2))hd(S.sys.fxc?'CLEAN':S.overlay==='fx'?'VINTAGE':FXV[cur().fxType],'#6f737b');if(S.inst==='synth'&&S.page===0&&!S.overlay&&!S.help&&!S.shift){const gk=ENG[slE(S.slot)].ins,G=gk&&INS[gk];if(G)hd(gearTag(gk,G),G.k==='rot'&&Math.sin(t*.85*6.2832)>0?COL.w:'#6f737b')}if(HW.power&&HW.power.ok)hd((HW.power.charging?'⚡':'')+Math.round(HW.power.soc)+'%',HW.power.soc<15?COL.red:COL.dim);if(!S.sys.vl&&PERF.vmax<10)hd('CPU',COL.o);if(S.inst==='synth'&&synthP[S.slot].pm&&pmOf(synthP[S.slot]))hd(PMN[pmOf(synthP[S.slot])],COL.b);if(kOn())hd(kTag(),COL.g);if(S.sys.clk)hd(clockStr(),COL.w);if(S.oct)hd('OCT'+(S.oct>0?'+':'')+S.oct,COL.g);if(seq.on)hd('SEQ',COL.g);if((S.bs[0]|0)&&S.inst==='synth')hd('BASS '+slotNm((S.bs[0]|0)-1),COL.b);if(S.rkOn.some(x=>x)||S.rkOn2.some(x=>x))hd('FX',COL.o);if(qStep())hd('Q'+QZN[idx(S.tq[1],5)],COL.w);if(S.loop)hd('LOOP',COL.b);if(S.playing)hd(S.rec?'●REC':'▶',S.rec?COL.red:COL.w);if(MIX.rec)hd('●MIX',COL.red);if(SCENE.msg&&performance.now()-SCENE.at<1600)hd(SCENE.msg,COL.o);if(S.solo.some(Boolean)||S.mute.some(Boolean))hd(S.solo.some(Boolean)?'SOLO':'MUTE',S.solo.some(Boolean)?COL.g:COL.o);if(S.shift)hd('SHIFT',COL.o);
   ln(0,14,W,14,'#1c1e22',.6);if(!FULL)ln(0,100,W,100,'#1c1e22',.6);
   if(!FULL)params().forEach((p,i)=>{if(!p)return;const x=i*W/4+W/8;g.letterSpacing='.7px';txt(p.n,x+.35,109.2,'#6f737b',5.2,'center');g.letterSpacing='0px';fitT(p.val(),x,124.25,TC[i],14,W/4-10,'center')});  // equal gaps: line → label → value → bottom edge, all values on one baseline
   if(S.sys.bri<1){g.fillStyle=`rgba(0,0,0,${(1-S.sys.bri)*.8})`;g.fillRect(0,0,W,H)}}
