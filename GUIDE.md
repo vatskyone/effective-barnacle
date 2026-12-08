@@ -238,11 +238,67 @@ What makes them sound like old hardware, the **analog layer**:
 - **Part tolerance:** for every note, each oscillator is tuned a little off and each filter's cutoff sits a few percent off, like the parts of a real circuit.
 - **One ensemble per sound:** the chorus or ensemble is shared by all the voices of a sound, so a chord sways as one, as on the old polys. PULSE's PWM and the STRINGS phaser work the same way: one LFO for every voice, in step with the clock.
 
-BRASS, ORBIT, LADDER, AURORA and HERO get the full analog layer, STRINGS and PULSE (whose originals had steadier oscillators) a little less, and CLUSTER, NEON, VELVET, ACID and HOOVER a light touch. **DRIFT** on the play-mode page (Shift + T2) turns it up, to 4× at the top.
+BRASS, ORBIT, LADDER, AURORA, HERO, CLUSTER, VELVET, FOLD, SYNC and RING get the full analog layer; STORM, STRINGS, HOOVER, NEON, ACID, PULSE, SPIRAL and CHAOS a little less (their originals had steadier oscillators); and BOOM, VOWEL and TALK a light touch. **DRIFT** on the play-mode page (Shift + T2) turns it up, to 4× at the top.
 
 HERO and LADDER are modelled on monosynths: set PLAY to **MONO** or **LEGATO** (Shift + T2) to play them one note at a time, as the originals did. Their GLIDE knob slides from the last note in any play mode.
 
 Presets you saved on these engines before they had 8 presets are kept: they still sit at the end of the list, after the new ones.
+
+### Vintage character on every engine
+
+The other 31 engines got the same treatment, each in the way of its own era. Every engine now has INIT and 8 presets.
+
+- **The analog engines** (CLUSTER, NEON, VELVET, ACID, HOOVER, SYNC, RING, STORM, FOLD and BOOM) get the analog layer above, with free-running oscillators and part tolerance on their filters, and filters of their day:
+  - NEON and SYNC have a 24 dB low-pass.
+  - VELVET swells through a 24 dB filter into a shared ensemble, and NEON has a shared chorus.
+  - CLUSTER's saws are driven softly into their filter, and ACID has a high-pass that keeps the low end tight.
+  - RING is a diode ring: the product is softly clipped, with a little of the triangle leaking through.
+  - FOLD ends in a **low-pass gate** that closes as each note dies away.
+- **The digital engines** (FM, KINK, TABLE, PRISM, CHIP and BYTE) have **early digital grit**. They play through an output converter of the time: 8, 10 or 12 bits at a reduced sample rate, a little aliasing, and a soft output filter. TABLE and PRISM also have a shared chorus. GRAIN plays like an early sampler, at 12 bits.
+- **The keys, acoustic and texture engines** play through **period gear**:
+  - ORGAN: a rotary speaker (a horn and a drum spinning at their own speeds), and a key click at the start of each note.
+  - TINE: an old amp.
+  - FUZZ: a dark speaker cabinet.
+  - TALK: an old vocoder's amp.
+  - VOWEL: a tape-replay keyboard, with its wow.
+  - BELLOWS: a microphone recorded to tape.
+  - FELT, PLUCK, MALLET, BOW, REED, BOWL, SPIRAL and CHAOS: tape, with its warmth and a touch of wow.
+
+On the synth screen, the title bar names the stage a synth plays through, for example **12-BIT DAC**, **ROTARY** (blinking at the horn's speed), **TAPE**, **AMP** or **VOCODER**.
+
+| Engine | New presets |
+|---|---|
+| **CLUSTER** | WARM POLY · BRASS STAB · DRIFT PAD · ROOT BASS |
+| **FM** | TINE PIANO · WOOD BASS · CRYSTAL · DIGI BRASS |
+| **ORGAN** | ROTARY ROCK · GOSPEL · FLUTE STOP · DRAWBAR PAD |
+| **FOLD** | WOOD TONE · LOW GATE · HARMONIC · BONGO |
+| **STORM** | RAIN · BREATH · SNARE TONE · DRONE AIR |
+| **NEON** | SUPERSAW · HOUSE STAB · WIDE PAD · SAW BASS |
+| **VELVET** | STRING MACHINE · BRASS PAD · DUSK · POLY KEYS |
+| **ACID** | ACID LINE · BUBBLE · SQUEAL LEAD · DRIVEN |
+| **HOOVER** | RAVE STAB · HOLLOW LEAD · WARM MASS · RISER |
+| **PLUCK** | STEEL · BANJO · ROOM GUITAR · PIZZ |
+| **TINE** | SUITCASE · STAGE · BALLAD · REED KEYS |
+| **BOOM** | ROUND · GRIT · SHORT · DOWNER |
+| **MALLET** | WOODBLOCK · CELESTE · STEEL DRUM · TUBULAR |
+| **GRAIN** | TAPE CHOIR · DUST CLOUD · OLD SAMPLER · SCATTER |
+| **VOWEL** | TAPE CHOIR · LOW CHOIR · VOX LEAD · AIRY VOX |
+| **CHIP** | 8-BIT LEAD · ARP MINOR · PULSE SOLO · NOISE BASS |
+| **FELT** | NIGHT PIANO · TACK · WORN TAPE · LULLABY |
+| **BOW** | SOLO VIOLA · DARK SECTION · SUL PONT · OLD RECORD |
+| **REED** | OBOE · BREATHY · BAMBOO · BRIGHT REED |
+| **PRISM** | ADDITIVE PAD · DIGI ORGAN · HARP TONE · HALO |
+| **BYTE** | PULSE SOLO · STEP BASS · XOR NOISE · CHORD BLIPS |
+| **SPIRAL** | SLOW RISE · DARK DESCENT · FAST CLIMB · WIDE SPIN |
+| **CHAOS** | EDGE · UNSTABLE PAD · ROUGH BASS · STATIC |
+| **TALK** | OLD VOCODER · CHOIR VOX · HIGH VOICE · RADIO VOICE |
+| **BOWL** | FINGER CYMBAL · WARM RING · TAM TAM · SOFT STRIKE |
+| **TABLE** | GLASS PAD · ORGAN SCAN · FOLD LEAD · DIGITAL MOTION |
+| **SYNC** | CLASSIC SYNC · SYNC KEYS · SYNC PAD · GROWL BASS |
+| **KINK** | DIGI PIANO · SQUARE LEAD · PULSE PAD · TWIN PLUCK |
+| **RING** | METAL KEYS · SPACE BEEP · GAMELAN · FIFTH BASS |
+| **FUZZ** | OLD AMP · SUSTAIN SOLO · TWANG · DOOM BASS |
+| **BELLOWS** | MELODEON · BLUES HARP · HARMONIUM · STREET |
 
 ### Synths & presets menu: Shift + SYNTH
 
@@ -250,7 +306,7 @@ Hold **Shift** and press **SYNTH** (Shift + Z) to open a menu of every synth wit
 
 - **Blue knob:** scroll through the 16 synth slots, bank A and bank B. The synth loads as soon as it is highlighted.
 - **Green knob:** scroll through that synth's presets. Each one loads as you turn, so play the keys while you browse. **INIT** brings back the synth's default sound.
-- Each synth has INIT plus 4 presets, for example E.PIANO, BELL, SLAP BASS and METAL on FM. The seven vintage engines have 8, for example FANFARE, MELLOW, SFORZANDO, SECTION, POLY PAD, PUNCH, SLOW SWEEP and WARM KEYS on BRASS.
+- Each synth has INIT plus 8 presets, for example E.PIANO, BELL, SLAP BASS, METAL, TINE PIANO, WOOD BASS, CRYSTAL and DIGI BRASS on FM.
 - A preset sets the synth's four knobs, its envelope and its effect. You can tweak any of them afterwards; your changes are saved as usual.
 - **White knob: ENGINE.** Picks the engine that plays in the slot you are on, from the whole engine library (see below). The slot starts from that engine's own sound, and the list on the green knob shows that engine's presets. The left of the screen shows ENGINE 30/38, for example. While you turn it, the list swaps from your 16 slots to the numbered list of all 38 engines, so you can see where you are in the library; it switches back a couple of seconds after you stop.
 - **Orange knob: RANDOM.** Each step you turn it makes a new random sound for the slot, kept within musical limits (a gentle envelope, a light effect, now and then a little LFO). The title shows RANDOM #3, for example. Save one you like with Shift + T1.
