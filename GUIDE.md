@@ -466,14 +466,28 @@ Every musical key plays a different drum sound, and the screen flashes the pad y
 
 On the T1 page, hold **Shift** and turn the knobs:
 
-- **Blue: MODEL** changes how the kit's twelve sounds are made, so each of the 8 kits can sound four ways. The kit's TUNE, DECAY, TONE, DRIVE and MIX still apply.
+- **Blue: MODEL** changes how the kit's twelve sounds are made, so each of the 8 kits can sound six ways. The kit's TUNE, DECAY, TONE, DRIVE and MIX still apply.
   - **CLASSIC:** the kit's own sounds.
   - **ANALOG:** a classic analog drum machine: a long boomy kick, a two-tone snare, a clap made of quick bursts, hats and cymbals from six metallic oscillators, and a cowbell.
   - **PUNCH:** tight and bright: a short kick with a click, a noisy snare, brighter hats and a ride on the BELL pad.
-  - **DUSTY:** the analog sounds through a bit crusher and a dull filter, with a little hiss, for lo-fi beats.
+  - **DUSTY:** the analog sounds through an early sampler (12 bits at a low sample rate) and a dull filter, with a little hiss, for lo-fi beats.
+  - **RHYTHM BOX:** a 70s preset rhythm unit: soft ringing tones for the kick, congas (the toms), claves (RIM) and cowbell, short noise for the snare, hats and maracas, all a little rounded, as if through an old amp.
+  - **EARLY DIGITAL:** an early sampling drum machine: tight, bright sounds stored as companded 8-bit samples, so they have that grainy edge. Its hits stay identical, like the original samples.
 - **Green: CHOKE** (on by default): the closed hat cuts off a ringing open hat, like on a real kit.
 
 The title shows the model when it isn't CLASSIC, for example **DRUM 1 · BOX · ANALOG**.
+
+#### Vintage drums
+
+The drums are modelled on the old drum machines; the title bar shows **VINTAGE**:
+- **Struck circuits:** the kick, toms, snare and rim ring from a struck resonant filter, as in the analog machines, not a plain sine sweep. The cowbell drops fast, then rings.
+- **No two hits alike:** every hit is a little different in pitch, decay and level.
+- **Accent:** louder hits drive a soft curve harder, so they thicken as well as get louder.
+- **Drum bus:** all the drums saturate softly together, with a slightly rounder top.
+
+These apply to every model except EARLY DIGITAL, whose samples never change. CLASSIC gets the full treatment. PUNCH stays tight and modern with the variation, accent and bus.
+
+SYSTEM → SOUND → **DRUM CHARACTER** switches between **VINTAGE** (the default) and **CLEAN**: the plain drum sounds as they were before, with the title bar showing CLEAN. The new RHYTHM BOX and EARLY DIGITAL models are in both. Kits saved before there were six models keep their model.
 
 ### Pad samples
 
@@ -518,6 +532,7 @@ Press **Shift + DRUM** (Shift + X) to open the drum machine. The DRUM light turn
 - **CHAIN:** OFF, or 2 to 8 to play patterns 1 to that number in turn (a green line under them), for an intro, a verse and a fill.
 - **HITS** spreads that many hits as evenly as possible over the pattern for the selected pad, a quick way to build rhythms (3 hits over 8 steps gives a classic syncopated rhythm). **ROTATE** moves the pad's steps one step later or earlier.
 - The closed hat (HAT) cuts off a ringing open hat (OPEN).
+- With DRUM CHARACTER on VINTAGE (SYSTEM → SOUND), each hit is a little different in pitch, decay and filter, and loud hits drive the filter harder, like an analog drum synth.
 - The pattern follows the tempo and swing. It keeps playing after you close the drum machine, and it records onto the tape like anything else.
 - **Patterns on the keys:** with the drum machine open, **1–8** pick the pattern to edit, and **Shift + 1–8** copies the pattern you are on to that number (handy for a variation or a fill).
 - **Step locks:** hold a step, then press **T1**, **T2** or **T3**. The knobs become that page's knobs (VOICE 1, VOICE 2 or FILTER) for this step only. Turn one to lock its value on the step, for example a higher TUNE on one snare hit or another filter on one hat. Locked values show a dot, and the voice and filter pictures show the step's sound. Push a knob (double-click) to clear its lock. A step with locks has an orange dot on the grid. Press **T4** while holding to go back to VELOCITY · CHANCE · ROLL · NUDGE.
@@ -635,7 +650,7 @@ In tape mode, hold **Shift** and press **8** (labelled **MENU**) to open the sys
 | **DISPLAY** | Brightness (20–100%), screen sleep after 1, 5, 10 or 30 minutes (any key or knob wakes it), a clock in the title bar, SYNTH SCREEN (PICTURE: each synth's animated picture, or PANEL: a vintage front panel; see [The screens](#the-screens)), TAPE VIEW (TAPE FOCUS or TRACK FOCUS), and TIPS (on or off; turning them on again shows them all again) |
 | **MIDI** | CONNECT (the same as the connect midi button), CLOCK OUT, CLOCK IN, NOTES OUT and CHANNEL (see MIDI below) |
 | **CPU** | AUDIO LOAD (how busy the sound engine is, with its peak), SCREEN (frames per second), VOICES (notes sounding, out of the limit), VOICE LIMIT and DROPOUTS (audio that came too late). Audio load and dropouts show where the browser reports them. With VOICE LIMIT on AUTO, WEB-1 plays fewer notes at once when the device struggles, and gives them back when it recovers; the title bar shows CPU while it holds back. Or pick a fixed limit from 4 to 16 voices |
-| **SOUND** | FX CHARACTER: **VINTAGE** (the default) or **CLEAN**. VINTAGE models every effect, the sound's own and the FX rack's, on old gear of its kind; CLEAN gives the plain effects. See [Effects](#effects) and [FX rack](#9-fx-rack) |
+| **SOUND** | FX CHARACTER: **VINTAGE** (the default) or **CLEAN**. VINTAGE models every effect, the sound's own and the FX rack's, on old gear of its kind; CLEAN gives the plain effects. See [Effects](#effects) and [FX rack](#9-fx-rack). DRUM CHARACTER: **VINTAGE** (the default) or **CLEAN**, the same for the drum kits and the drum machine; see [Vintage drums](#vintage-drums) |
 | **ABOUT** | Device, version, design, engines, GUIDED TOUR (starts the tour), DEMO SONG (makes the demo in a new project), tape size and MIDI status. On the hardware: CHECK FOR UPDATE, and INSTALL UPDATE, which fetches the new version and restarts WEB-1 |
 
 The settings are saved. In the browser, battery and storage show what the browser can see. The items marked "on the hardware" appear when WEB-1 runs on the device (see [On the WEB-1 hardware](#16-on-the-web-1-hardware)).
