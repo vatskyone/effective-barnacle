@@ -335,6 +335,7 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Mixer</td><td>T1 LEVEL &amp; PAN: knobs set track levels, SHIFT + knobs pan them. T2 MULTIBAND COMP: LOW · MID · HIGH amount · MAKEUP; SHIFT: LOW X · HIGH X crossovers · ATTACK · RELEASE. T3 EQ: 4 bands, knobs set the gain, SHIFT + knobs slide the frequency. T4 MASTER: OUT · COMP · INSTR · LIMIT; SHIFT: CEILING · LIM REL · COMP SPD · WIDTH.</td></tr>
 <tr><td>Play modes</td><td>In synth mode, hold SHIFT on the T2 page: PLAY (POLY · MONO · LEGATO, one voice that glides between held notes · UNISON, three detuned voices) · GLIDE · DRIFT (a slow random pitch wander, for a vintage feel; on the vintage engines it also turns up their analog drift and part tolerance) · VELOCITY (how much touch changes the level).</td></tr>
 <tr><td>Vintage character</td><td>Every engine sounds like gear of its era. The analog engines have drifting, free-running oscillators and period filters. The digital ones play through a low-bit output converter, and the keys and acoustic engines through period gear: a rotary speaker on ORGAN, an old amp on TINE, a dark cabinet on FUZZ, a vocoder amp on TALK, and tape on the rest. The title bar names it: 12-BIT DAC, ROTARY, TAPE, AMP or VOCODER. Every engine has INIT plus 8 presets.</td></tr>
+<tr><td>FX character</td><td>The effects are modelled on old gear: tape echo, early digital room, early sampler crush, analog phaser, spring tank, rack reverb, bucket-brigade chorus and flanger, and a driven ladder filter. The title bar on the effect page names the model. SYSTEM → SOUND → FX CHARACTER switches between VINTAGE and CLEAN.</td></tr>
 <tr><td>Mute · solo</td><td>In mixer mode, keys 1–4 mute tracks 1–4 (orange light) and keys 5–8 solo them. SHIFT + 5–8 store the mix and FX as scene 1–4, SHIFT + 1–4 bring a scene back (the knobs glide there over one beat). A muted or unsoloed track is dimmed on the mixer and tape screens, and the title bar shows MUTE or SOLO.</td></tr>
 <tr><td>Shift + MIXER</td><td>MIXER B (orange light on MIXER). T1 SENDS: knobs send tracks 1–4 to a reverb, SHIFT + knobs to a delay in time with the tempo. T2 SIDECHAIN: SOURCE (a track, or the live kick) makes the other tracks dip and pump · DEPTH · RELEASE · THRESHOLD. T3 BOUNCE: keys 1–4 pick tracks, ONTO picks the track to mix them onto, LEVEL, turn BOUNCE to YES (Shift + DROP undoes it). T4 EXPORT: TAPE MIX (one stereo WAV) · STEMS (one WAV per track) · LIVE MIXDOWN (records what you hear until you stop it). Shift + MIXER again goes back to bank A.</td></tr>
 <tr><td>Shift + SYNTH</td><td>SYNTHS &amp; PRESETS menu (Shift + Z): every synth in one list (blue knob) and its presets (green knob); both load as you turn, and the keys still play so you can try them. The white knob picks the ENGINE for the slot you are on, from all 38: the 16 above plus PLUCK (plucked string), TINE (electric piano), BOOM (deep sub bass that glides), MALLET (marimba, vibes, glass), GRAIN (granular clouds from the slot's sample or a built-in texture), VOWEL (choir and talking pads), CHIP (8-bit with a built-in arpeggio), FELT (soft piano), BOW (a bowed string), REED (flute and clarinet), PRISM (32 partials: bells, glass and shimmering pads), BYTE (glitchy 8-bit formula loops in time with the tempo), SPIRAL (an endless rising or falling glissando), CHAOS (a chaotic oscillator, from a clean tone to noise), TALK (a vocoder: the mic or a tape track shapes the synth), BOWL (rubbed singing bowls and gongs), TABLE (wavetables that morph), SYNC (hard-sync leads that tear), KINK (phase distortion: digital keys and resonant basses), RING (a ring modulator: bells, clangs and robots), FUZZ (an electric guitar with fuzz and feedback) and BELLOWS (accordion and harmonica). Each engine has its own presets, and a preset you save belongs to its engine. The orange knob makes a RANDOM sound each step you turn it. Shift + SYNTH again or any T key closes it.</td></tr>
@@ -395,7 +396,7 @@ const S={tlen:1,mode:'synth',inst:'synth',page:0,slot:0,kit:0,oct:0,shift:false,
   rk:[[.35,0,.6,1],[.3,.5,.8,.5],[.55,.4,.3,.3],[.45,.5,.5,.3]],rkOn:[false,false,false,false],rkSel:0,
   rk2:[[.35,.3,0,1],[.33,.8,.2,1],[.3,.6,.5,.6],[.4,.5,.3,.8]],rkOn2:[false,false,false,false],rkB:false, // FX rack bank B: FILTER GATE FLANGER LO-FI
   tq:[.5,0,1],count:null,fb:0,fbT:0,lastBeat:-1e9,tposAt:0,
-  metro:false,help:false,helpAt:0,bendK:null,pre:Array(16).fill(0),up:Array.from({length:16},()=>[]),scn:[null,null,null,null],midi:[0,0,0,0,1,9,0],mute:[0,0,0,0],solo:[0,0,0,0],srv:[0,0,0,0],sdl:[0,0,0,0],sc:[0,.5,.35,.4],mxB:false,kc:[0,0,0,0],kc2:[0,0,0,1],mk:Array(6).fill(null),mkn:[0,1,2,3,4,5],kp:[0,0,1],bs:[0,0,1,.8],rm:[0,1,0,0],rm2:[.3,0,0,0],sys:{tz:-1,toff:0,h24:1,bri:1,sleep:0,clk:0,vl:0,tips:1,tv:0,sv:0},nextClick:0,beatN:0,lvl:0,flash:new Float32Array(24),clipLen:0};
+  metro:false,help:false,helpAt:0,bendK:null,pre:Array(16).fill(0),up:Array.from({length:16},()=>[]),scn:[null,null,null,null],midi:[0,0,0,0,1,9,0],mute:[0,0,0,0],solo:[0,0,0,0],srv:[0,0,0,0],sdl:[0,0,0,0],sc:[0,.5,.35,.4],mxB:false,kc:[0,0,0,0],kc2:[0,0,0,1],mk:Array(6).fill(null),mkn:[0,1,2,3,4,5],kp:[0,0,1],bs:[0,0,1,.8],rm:[0,1,0,0],rm2:[.3,0,0,0],sys:{tz:-1,toff:0,h24:1,bri:1,sleep:0,clk:0,vl:0,tips:1,tv:0,sv:0,fxc:0},nextClick:0,beatN:0,lvl:0,flash:new Float32Array(24),clipLen:0};
 const seq={on:false,type:0,pat:Array.from({length:16},()=>[]),ps:{v:Array(16).fill(.9),p:Array(16).fill(1),c:Array(16).fill(0),r:Array(16).fill(0),lk:Array(16).fill(null),a:Array(16).fill(0),sl:Array(16).fill(0)},lkPg:false,loopN:0,steps:[],ch:[],ins:new Set(),sub:0,held:new Set(),playing:false,i:0,cnt:0,next:0,tr:0,dirS:1,cur:-1};
 /* ── drum machine (Shift + DRUM): 12 pads, each built from 2 synth voices + a filter, and a 16-step pattern ──
    voice v=[TUNE, WAVE, DECAY, BEND] · filter f=[MODE, CUTOFF, RESO, MIX] · sq=[PAD, LENGTH, LEVEL, RUN] */
@@ -1193,31 +1194,42 @@ async function initAudio(){
   n.wet=[0,1,2,3,4,5,6,7].map(()=>{const w=gn(0);w.connect(n.fxOut);return w});
   // echo
   n.dl=AC.createDelay(1.2);n.dlFb=gn(.4);n.dlLp=flt('lowpass',4000,.5);
-  n.fxIn.connect(n.dl);n.dl.connect(n.dlLp);n.dlLp.connect(n.dlFb);n.dlFb.connect(n.dl);n.dlLp.connect(n.wet[0]);
+  // vintage (SYSTEM › SOUND › FX CHARACTER): a tape echo, a high-pass and a soft saturation in the loop, wow and flutter on the head
+  n.dlHp=flt('highpass',20,.5);n.dlSat=AC.createWaveShaper();n.dlWow=osc('sine',.55,0);n.dlFlut=osc('sine',6.6,0);n.dlWg=gn(0);n.dlFg=gn(0);
+  n.dlWow.connect(n.dlWg);n.dlFlut.connect(n.dlFg);n.dlWg.connect(n.dl.delayTime);n.dlFg.connect(n.dl.delayTime);
+  n.fxIn.connect(n.dl);n.dl.connect(n.dlLp);n.dlLp.connect(n.dlHp);n.dlHp.connect(n.dlSat);n.dlSat.connect(n.dlFb);n.dlFb.connect(n.dl);n.dlSat.connect(n.wet[0]);
   // room
   n.pre=AC.createDelay(.2);n.cv=AC.createConvolver();n.fxIn.connect(n.pre);n.pre.connect(n.cv);n.cv.connect(n.wet[1]);
   // crush
   n.crDr=gn(1);n.crSh=AC.createWaveShaper();n.crLp=flt('lowpass',8000,.7);
-  n.fxIn.connect(n.crDr);n.crDr.connect(n.crSh);n.crSh.connect(n.crLp);n.crLp.connect(n.wet[2]);
+  n.fxIn.connect(n.crDr);n.crDr.connect(n.crSh);  // vintage: the lofi worklet goes between them once it loads, holding samples like an early samplern.crSh.connect(n.crLp);n.crLp.connect(n.wet[2]);
   // swirl (phaser)
   n.ph=[0,1,2,3].map(i=>flt('allpass',600+i*500,.6));n.phFb=gn(.3);n.phD=AC.createDelay(.05);n.phD.delayTime.value=.003;
   n.phLfo=osc('sine',.4,0);n.phDepth=gn(400);n.phLfo.connect(n.phDepth);
-  n.fxIn.connect(n.ph[0]);for(let i=0;i<3;i++)n.ph[i].connect(n.ph[i+1]);n.ph.forEach(a=>n.phDepth.connect(a.frequency));
-  n.ph[3].connect(n.wet[3]);n.ph[3].connect(n.phD);n.phD.connect(n.phFb);n.phFb.connect(n.ph[0]);
+  // vintage: an analog phaser sweeps in octaves (the LFO on detune) and its feedback saturates
+  n.phDepC=gn(0);n.phLfo.connect(n.phDepC);n.phSat=AC.createWaveShaper();
+  n.fxIn.connect(n.ph[0]);for(let i=0;i<3;i++)n.ph[i].connect(n.ph[i+1]);n.ph.forEach(a=>{n.phDepth.connect(a.frequency);n.phDepC.connect(a.detune)});
+  n.ph[3].connect(n.wet[3]);n.ph[3].connect(n.phD);n.phD.connect(n.phSat);n.phSat.connect(n.phFb);n.phFb.connect(n.ph[0]);
   // bounce (ping-pong delay with wobble)
   n.bnL=AC.createDelay(1.5);n.bnR=AC.createDelay(1.5);n.bnFb=gn(.4);n.bnLp=flt('lowpass',4000,-3);n.bnSat=AC.createWaveShaper();n.bnSat.curve=Float32Array.from({length:2048},(_,i)=>Math.tanh((i/1023.5-1)*1.4)/1.4);n.bnM=AC.createChannelMerger(2);
   n.bnLfo=osc('sine',.8,0);n.bnWob=gn(0);n.bnLfo.connect(n.bnWob);n.bnWob.connect(n.bnL.delayTime);n.bnWob.connect(n.bnR.delayTime);
-  n.fxIn.connect(n.bnL);n.bnL.connect(n.bnLp);n.bnLp.connect(n.bnSat);n.bnSat.connect(n.bnR);n.bnSat.connect(n.bnM,0,0);n.bnR.connect(n.bnM,0,1);n.bnR.connect(n.bnFb);n.bnFb.connect(n.bnL);n.bnM.connect(n.wet[4]);
+  // vintage: a little flutter and a high-pass in the loop, so the repeats thin out like tape
+  n.bnHp=flt('highpass',10,.5);n.bnFlut=osc('sine',6.3,0);n.bnFg=gn(0);n.bnFlut.connect(n.bnFg);n.bnFg.connect(n.bnL.delayTime);n.bnFg.connect(n.bnR.delayTime);
+  n.fxIn.connect(n.bnL);n.bnL.connect(n.bnLp);n.bnLp.connect(n.bnHp);n.bnHp.connect(n.bnSat);n.bnSat.connect(n.bnR);n.bnSat.connect(n.bnM,0,0);n.bnR.connect(n.bnM,0,1);n.bnR.connect(n.bnFb);n.bnFb.connect(n.bnL);n.bnM.connect(n.wet[4]);
   // coil (spring reverb)
   n.coHp=flt('highpass',200,.7);n.coil=AC.createConvolver();n.coLp=flt('lowpass',4000,.7);
-  n.fxIn.connect(n.coHp);n.coHp.connect(n.coil);n.coil.connect(n.coLp);n.coLp.connect(n.wet[5]);
+  n.coDr=AC.createWaveShaper();  // vintage: the tank's driver clips softly on loud hits
+  n.fxIn.connect(n.coHp);n.coHp.connect(n.coDr);n.coDr.connect(n.coil);n.coil.connect(n.coLp);n.coLp.connect(n.wet[5]);
   // cube (8 damped comb loops, 4 per side, then allpass diffusion)
   n.cbD=[0,1,2,3,4,5,6,7].map(()=>AC.createDelay(1));n.cbLp=n.cbD.map(()=>flt('lowpass',7000,-3));n.cbFb=n.cbD.map(()=>gn(0));n.cbM=AC.createChannelMerger(2);
   n.cbD.forEach((d,i)=>{n.fxIn.connect(d);d.connect(n.cbLp[i]);n.cbLp[i].connect(n.cbFb[i]);n.cbFb[i].connect(d);n.cbLp[i].connect(n.cbM,0,i<4?0:1)});
-  n.cbAp=[0,1].map(i=>flt('allpass',[900,2300][i],-3));n.cbM.connect(n.cbAp[0]);n.cbAp[0].connect(n.cbAp[1]);n.cbAp[1].connect(n.wet[6]);
+  // vintage: like the old rack reverbs, slow LFOs move every delay line a little (no metallic ring) and the output is band-limited
+  n.cbL=[osc('sine',.53,0),osc('sine',.37,0)];n.cbMg=n.cbD.map((d,i)=>{const m=gn(0);n.cbL[i%2].connect(m);m.connect(d.delayTime);return m});
+  n.cbOut=flt('lowpass',20000,.5);n.cbAp=[0,1].map(i=>flt('allpass',[900,2300][i],-3));n.cbM.connect(n.cbAp[0]);n.cbAp[0].connect(n.cbAp[1]);n.cbAp[1].connect(n.cbOut);n.cbOut.connect(n.wet[6]);
   // radio (band-pass, drive, then the lofi worklet once it loads)
   n.rdHp=flt('highpass',400,.9);n.rdLp=flt('lowpass',3000,.9);n.rdSh=AC.createWaveShaper();n.rdSh.curve=satCurve(3);
-  n.fxIn.connect(n.rdHp);n.rdHp.connect(n.rdLp);n.rdLp.connect(n.rdSh);n.rdSh.connect(n.wet[7]);
+  n.rdFade=gn(1);n.rdFl=osc('sine',.11,0);n.rdFg=gn(0);n.rdFl.connect(n.rdFg);n.rdFg.connect(n.rdFade.gain);  // vintage: the signal fades a little, slowly
+  n.fxIn.connect(n.rdHp);n.rdHp.connect(n.rdLp);n.rdLp.connect(n.rdSh);n.rdSh.connect(n.rdFade);n.rdFade.connect(n.wet[7]);
   // two LFOs: an oscillator for the smooth shapes, plus two looping 32-step buffers for RANDOM (steps) and DRIFT (smooth random)
   n.pitchMod=gn(1);n.bend=AC.createConstantSource();n.bend.offset.value=0;n.bend.start();n.bend.connect(n.pitchMod);
   n.lfx=[0,1].map(k=>{const R=LFOS[k].v,sps=256,b1=AC.createBuffer(1,32*sps,sr),b2=AC.createBuffer(1,32*sps,sr),d1=b1.getChannelData(0),d2=b2.getChannelData(0);
@@ -1284,7 +1296,8 @@ async function initAudio(){
     if(FIRST||DEMOREQ)setTimeout(()=>demoMake(FIRST),60);
     n.cap=new AudioWorkletNode(AC,'cap',{numberOfInputs:1,numberOfOutputs:1,channelCount:2,channelCountMode:'explicit'});n.capI=gn(1);n.capO=gn(0);
     n.inst.connect(n.capI);n.clip.connect(n.capO);n.capI.connect(n.cap);n.capO.connect(n.cap);const z=gn(0);n.cap.connect(z);z.connect(AC.destination);
-    n.rdLofi=new AudioWorkletNode(AC,'lofi',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});n.rdSh.disconnect();n.rdSh.connect(n.rdLofi);n.rdLofi.connect(n.wet[7]);applyFx();
+    n.rdLofi=new AudioWorkletNode(AC,'lofi',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});n.rdSh.disconnect();n.rdSh.connect(n.rdLofi);n.rdLofi.connect(n.rdFade);
+    n.crLofi=new AudioWorkletNode(AC,'lofi',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});n.crDr.disconnect();n.crDr.connect(n.crLofi);n.crLofi.connect(n.crSh);applyFx();
   }catch(err){console.warn('tape unavailable',err)}
 }
 function tapeSet(){if(!tape)return;tape.port.postMessage({t:'set',v:{playing:S.playing||!!S.count,rec:S.rec,track:S.track,speed:tapeSpeed()*(S.rev!==S.revHold?-1:1),loop:S.loop,li:S.li,lo:S.lo,keep:S.rm[1],punch:idx(S.rm2[2],2)===1&&S.lo>S.li}})}
@@ -1829,6 +1842,12 @@ let irKey='',irTimer=0,crKey=-1,drKey=-1;
 const satCurve=k=>{const c=new Float32Array(2048);for(let i=0;i<2048;i++){const x=i/1023.5-1;c[i]=k<.01?x:Math.tanh(k*x)/Math.tanh(k)}return c};
 function mkIR(size,damp){const sr=AC.sampleRate,len=Math.floor(sr*(.3+size*4.5)),b=AC.createBuffer(2,len,sr);
   for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let lp=0;for(let i=0;i<len;i++){const u=i/len,c=1-damp*.93*Math.min(1,u*3);lp+=((Math.random()*2-1)*Math.pow(1-u,2.5)-lp)*c;d[i]=lp}}return b}
+// the vintage ROOM: an early digital room, with a few early reflections, a tail that builds in, a band-limited top and the same energy as the plain one
+function mkIRv(size,damp){const sr=AC.sampleRate,b=mkIR(size,damp),len=b.length,lpc=1-Math.exp(-2*Math.PI*9000/sr),ref=[[.007,.55],[.011,-.45],[.017,.4],[.023,-.35],[.031,.3],[.041,-.26],[.053,.22],[.067,-.18]];
+  for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);let e0=0,e1=0,lp=0;for(let i=0;i<len;i++)e0+=d[i]*d[i];
+    for(let i=0;i<len;i++)d[i]*=Math.min(1,i/(sr*.012));ref.forEach(([tt,a],k)=>{const j=Math.floor(sr*tt*(.6+size*.9)*(ch?1.09:1));if(j<len)d[j]+=a*(ch&&k%2?-1:1)*.35});
+    for(let i=0;i<len;i++){lp+=(d[i]-lp)*lpc;d[i]=lp;e1+=lp*lp}const g=Math.sqrt(e0/Math.max(1e-9,e1));for(let i=0;i<len;i++)d[i]*=g}
+  return b}
 function mkSpring(ten,damp){const sr=AC.sampleRate,T=.022+ten*.05,len=Math.floor(sr*(1.1+(1-damp)*2.4)),b=AC.createBuffer(2,len,sr),dec=6.9/(len/sr);
   for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch),Tc=T*(ch?1.11:1);
     for(let k=0;;k++){const t0=k*Tc+(ch?.003:0),j0=Math.floor(t0*sr);if(j0>=len)break;
@@ -1837,20 +1856,28 @@ function mkSpring(ten,damp){const sr=AC.sampleRate,T=.022+ten*.05,len=Math.floor
     let lp=0;for(let i=0;i<len;i++){const e=Math.exp(-i/sr*dec);d[i]+=(Math.random()*2-1)*.04*e;const c=.85-damp*.6*Math.min(1,i/len*4);lp+=(d[i]-lp)*c;d[i]=lp}}
   return b}
 let coKey='',coTimer=0;
-function applyFx(){if(!AC)return;const P=cur(),ty=P.fxType,p=P.fx[ty],n=N,now=AC.currentTime,mx=clamp(p[3]+(S.inst==='synth'&&P.mac?P.mac[0]*(2*P.mac[3]-1):0));
+// FX CHARACTER: the fixed parts of the vintage effects, switched as a whole (CLEAN gives the plain effects back exactly)
+const fxT=k=>Float32Array.from({length:2048},(_,i)=>Math.tanh((i/1023.5-1)*k)/k);let fxcK=-1,FXT;
+function fxChar(){const n=N,V=!S.sys.fxc;if(fxcK===+V)return;fxcK=+V;FXT=FXT||{a:fxT(1.3),b:fxT(1.8),c:fxT(2.2)};
+  n.dlSat.curve=V?FXT.a:null;n.dlHp.frequency.value=V?110:20;n.dlWg.gain.value=V?.0011:0;n.dlFg.gain.value=V?.00006:0;
+  n.phSat.curve=V?FXT.b:null;n.bnHp.frequency.value=V?90:10;n.bnFg.gain.value=V?.00005:0;n.coDr.curve=V?FXT.c:null;
+  n.cbMg.forEach((m,i)=>m.gain.value=V?(i%2?-1:1)*(.0003+.00011*(i%4)):0);n.cbOut.frequency.value=V?8500:20000;n.rdFg.gain.value=V?.12:0;irKey='';coKey=''}
+function applyFx(){if(!AC)return;fxChar();const P=cur(),ty=P.fxType,p=P.fx[ty],n=N,V=!S.sys.fxc,now=AC.currentTime,mx=clamp(p[3]+(S.inst==='synth'&&P.mac?P.mac[0]*(2*P.mac[3]-1):0));
   n.wet.forEach((w,i)=>w.gain.setTargetAtTime(i===ty?mx*WETK[ty]:0,now,.02));
   n.dry.gain.setTargetAtTime(ty===2||ty===7?1-mx:ty===3?1-mx*.5:1,now,.02);lfoFx(ty);
   if(ty===0){n.dl.delayTime.setTargetAtTime(.03+p[0]*.97,now,.08);n.dlFb.gain.value=p[1]*.93;n.dlLp.frequency.value=500*2**(p[2]*5)}
   else n.dlFb.gain.value=Math.min(n.dlFb.gain.value,.5);
-  if(ty===1){const k=Math.round(p[0]*20)+'_'+Math.round(p[1]*10);if(k!==irKey||!n.cv.buffer){irKey=k;clearTimeout(irTimer);irTimer=setTimeout(()=>n.cv.buffer=mkIR(p[0],p[1]),n.cv.buffer?120:0)}n.pre.delayTime.value=p[2]*.15}
-  if(ty===2){const bits=12-Math.round(p[0]*10);if(bits!==crKey){crKey=bits;const st=2**bits/2,c=new Float32Array(4096);for(let i=0;i<4096;i++)c[i]=Math.round((i/2047.5-1)*st)/st;n.crSh.curve=c}n.crDr.gain.value=1+p[1]*6;n.crLp.frequency.value=400*2**(p[2]*5.5)}
-  if(ty===3){n.phLfo.frequency.value=.05*2**(p[0]*7);n.phDepth.gain.value=p[1]*500;n.phFb.gain.value=p[2]*.85}else n.phFb.gain.value=0
+  if(ty===1){const k=Math.round(p[0]*20)+'_'+Math.round(p[1]*10)+'_'+V;if(k!==irKey||!n.cv.buffer){irKey=k;clearTimeout(irTimer);irTimer=setTimeout(()=>n.cv.buffer=(V?mkIRv:mkIR)(p[0],p[1]),n.cv.buffer?120:0)}n.pre.delayTime.value=p[2]*.15}
+  if(ty===2){const bits=12-Math.round(p[0]*10);if(bits!==crKey){crKey=bits;const st=2**bits/2,c=new Float32Array(4096);for(let i=0;i<4096;i++)c[i]=Math.round((i/2047.5-1)*st)/st;n.crSh.curve=c}n.crDr.gain.value=1+p[1]*6;n.crLp.frequency.value=400*2**(p[2]*5.5);if(n.crLofi)n.crLofi.parameters.get('hold').value=V?1+Math.round(p[0]*p[0]*6):1}
+  if(ty===3){n.phLfo.frequency.value=.05*2**(p[0]*7);n.phDepth.gain.value=V?0:p[1]*500;n.phDepC.gain.value=V?p[1]*1900:0;n.phFb.gain.value=p[2]*.85}else n.phFb.gain.value=0
   if(ty===4){const d=.025+Math.pow(p[0],1.6)*.75;n.bnL.delayTime.setTargetAtTime(d,now,.08);n.bnR.delayTime.setTargetAtTime(d,now,.08);n.bnWob.gain.setTargetAtTime(p[1]*Math.min(.006,d*.2),now,.05);n.bnLfo.frequency.value=.25+p[1]*4;n.bnFb.gain.value=p[2]*.88;n.bnLp.frequency.value=6500-p[2]*3500}
   if(ty===5){const k=Math.round(p[1]*12)+'_'+Math.round(p[2]*10);if(k!==coKey||!n.coil.buffer){coKey=k;clearTimeout(coTimer);coTimer=setTimeout(()=>n.coil.buffer=mkSpring(p[1],p[2]),n.coil.buffer?120:0)}n.coLp.frequency.value=900*2**(p[0]*4);n.coHp.frequency.value=90+(1-p[0])*250}
   if(ty===6){const b=.012+p[0]*.06,r=[1,1.19+p[1]*.31,1.37+p[1]*.83,1.61+p[1]*1.47],rt=.4+p[2]*p[2]*6;
     n.cbD.forEach((d,i)=>{const dt=b*r[i%4]*(i<4?1:1.071);d.delayTime.setTargetAtTime(dt,now,.1);n.cbLp[i].frequency.value=9000-p[2]*4500;n.cbFb[i].gain.setTargetAtTime(Math.pow(.001,dt/rt),now,.05)})}
   if(ty===7){const fc=350*2**(p[0]*3.6);n.rdHp.frequency.value=fc/2;n.rdLp.frequency.value=fc*2;if(n.rdLofi){const q=n.rdLofi.parameters;q.get('hold').value=1+Math.round(p[1]*p[1]*24);q.get('bits').value=16-p[1]*12;q.get('noise').value=p[2]}}}
 const WETK=[1,1.6,1,1,1,1,.5,1];
+// the title bar on the FX page names what each effect is modelled on (or CLEAN, see SYSTEM › SOUND)
+const FXV=['TAPE ECHO','EARLY DIGITAL','SAMPLER','ANALOG','TAPE','SPRING TANK','RACK REVERB','VALVE RADIO'];
 // LFO 1 (T4) and LFO 2 (Shift + knobs on T4): PITCH AMP PAN TONE FX MIX run all the time; KNOB 1–4 move the engine's knobs as each note starts
 function applyLfo(){if(!AC||!N.lfx)return;const P=cur(),now=AC.currentTime;let amp=0,tone=0;
   [P.lfo,P.lfo2||LF2D].forEach((L,k)=>{const X=N.lfx[k],T=LFOS[k],f=.05*2**(L[0]*8.6),d=lfoDi(L),sh=idx(L[3],6),a=L[1];
@@ -1922,10 +1949,12 @@ function buildRack(ctx){
   if(!loopCv){loopCv=new Float32Array(1024);for(let i=0;i<1024;i++)loopCv[i]=Math.tanh((i/511.5-1)*1.5)/1.5}
   const R={in:G(1),out:G(1),ir:'',irT:0};
   // drive
-  const s=R.s={dry:G(1),pre:G(.25),sh:new WaveShaperNode(ctx,{oversample:'4x'}),hp:F('highpass',18),lp:F('lowpass',12000),post:G(1),wet:G(0),out:G(1),ty:-1};
-  cn(R.in,s.dry,s.out);cn(R.in,s.pre,s.sh,s.hp,s.lp,s.post,s.wet,s.out);
+  // vintage (SYSTEM › SOUND › FX CHARACTER): TAPE gets the head bump of a tape machine, TUBE a little of it, before the curve
+  const s=R.s={dry:G(1),pre:G(.25),bump:F('peaking',95,.8),sh:new WaveShaperNode(ctx,{oversample:'4x'}),hp:F('highpass',18),lp:F('lowpass',12000),post:G(1),wet:G(0),out:G(1),ty:-1};
+  cn(R.in,s.dry,s.out);cn(R.in,s.pre,s.bump,s.sh,s.hp,s.lp,s.post,s.wet,s.out);
   // chorus: three modulated voices 120° apart, spread left / centre / right
-  const c=R.c={dry:G(1),wet:G(0),out:G(1),lfo:[],dep:[],pan:[]};cn(s.out,c.dry,c.out);c.wet.connect(c.out);
+  // vintage: a bucket-brigade chorus, its delayed voices darker and softly saturated
+  const c=R.c={dry:G(1),wet:G(0),out:G(1),lfo:[],dep:[],pan:[],sh:new WaveShaperNode(ctx),lp:F('lowpass',20000,.5)};cn(s.out,c.dry,c.out);cn(c.wet,c.sh,c.lp,c.out);
   for(let k=0;k<3;k++){const ph=k*2.0944,pw=new PeriodicWave(ctx,{real:[0,Math.sin(ph)],imag:[0,Math.cos(ph)],disableNormalization:true}),o=O(.5,pw),dg=G(.002),dl=D(.05),pn=PN(k-1);
     dl.delayTime.value=.012;cn(o,dg,dl.delayTime);cn(s.out,dl,pn,c.wet);c.lfo.push(o);c.dep.push(dg);c.pan.push(pn)}
   // delay: tempo-synced ping-pong with tape wobble and saturation in the loop
@@ -1936,17 +1965,21 @@ function buildRack(ctx){
   const r=R.r={send:G(0),pre:D(.1),cv:new ConvolverNode(ctx),wet:G(.3),out:G(1)};r.pre.delayTime.value=.018;
   d.out.connect(r.out);cn(d.out,r.send,r.pre,r.cv,r.wet,r.out);
   // bank B: DJ filter → tempo gate → flanger → lo-fi tape
-  const fl=R.f={dry:G(1),wet:G(0),out:G(1),hp:F('highpass',20),lp:F('lowpass',20000),lfo:O(2),lg:G(0)};
-  cn(r.out,fl.dry,fl.out);cn(r.out,fl.hp,fl.lp,fl.wet,fl.out);cn(fl.lfo,fl.lg);fl.lg.connect(fl.lp.detune);fl.lg.connect(fl.hp.detune);
+  // vintage: the filter is driven softly and its low-pass is 24 dB, like an analog ladder
+  const fl=R.f={dry:G(1),wet:G(0),out:G(1),sh:new WaveShaperNode(ctx),hp:F('highpass',20),lp:F('lowpass',20000),lp2:F('lowpass',22000,.5),lfo:O(2),lg:G(0)};
+  cn(r.out,fl.dry,fl.out);cn(r.out,fl.sh,fl.hp,fl.lp,fl.lp2,fl.wet,fl.out);cn(fl.lfo,fl.lg);fl.lg.connect(fl.lp.detune);fl.lg.connect(fl.hp.detune);fl.lg.connect(fl.lp2.detune);
   const ga=R.g={dry:G(1),wet:G(0),out:G(1),vca:G(1),sh:new WaveShaperNode(ctx),dep:G(0),lfo:null,key:'',sk:-1};
   cn(fl.out,ga.dry,ga.out);cn(fl.out,ga.vca,ga.wet,ga.out);cn(ga.sh,ga.dep,ga.vca.gain);
-  const fg=R.fl={dry:G(1),wet:G(0),out:G(1),d:D(.03),fb:G(0),lfo:O(.3),lg:G(.002)};fg.d.delayTime.value=.004;
-  cn(ga.out,fg.dry,fg.out);cn(ga.out,fg.d,fg.wet,fg.out);cn(fg.d,fg.fb,fg.d);cn(fg.lfo,fg.lg,fg.d.delayTime);
+  // vintage: a bucket-brigade flanger, the delay darker and its feedback saturated
+  const fg=R.fl={dry:G(1),wet:G(0),out:G(1),d:D(.03),lp:F('lowpass',20000,.5),sh:new WaveShaperNode(ctx),fb:G(0),lfo:O(.3),lg:G(.002)};fg.d.delayTime.value=.004;
+  cn(ga.out,fg.dry,fg.out);cn(ga.out,fg.d,fg.lp,fg.sh,fg.wet,fg.out);cn(fg.sh,fg.fb,fg.d);cn(fg.lfo,fg.lg,fg.d.delayTime);
   const nb=new AudioBuffer({length:ctx.sampleRate*2,sampleRate:ctx.sampleRate}),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   const lf=R.lo={dry:G(1),wet:G(0),out:G(1),d:D(.05),sh:new WaveShaperNode(ctx),hp:F('highpass',180),lp:F('lowpass',5000),wow:O(.6),wg:G(0),hs:new AudioBufferSourceNode(ctx,{buffer:nb,loop:true}),hg:G(0),key:-1};
   lf.d.delayTime.value=.015;lf.hs.start();cn(fg.out,lf.dry,lf.out);cn(fg.out,lf.d,lf.sh,lf.hp,lf.lp,lf.wet,lf.out);cn(lf.wow,lf.wg,lf.d.delayTime);cn(lf.hs,lf.hg,lf.lp);lf.out.connect(R.out);
-  R.apply=imm=>{const t=ctx.currentTime,T=(a,v)=>imm?a.setValueAtTime(v,t):a.setTargetAtTime(v,t,.03),on=S.rkOn,P=S.rk;
-    {const p=P[0],ty=idx(p[1],3),pre=rkPre(p),m=on[0]?p[3]:0;if(s.ty!==ty){s.ty=ty;s.sh.curve=satCv[ty]||(satCv[ty]=mkSat(ty))}
+  R.apply=imm=>{const t=ctx.currentTime,T=(a,v)=>imm?a.setValueAtTime(v,t):a.setTargetAtTime(v,t,.03),on=S.rkOn,P=S.rk,V=!S.sys.fxc;
+    if(R.v!==V){R.v=V;FXT=FXT||{a:fxT(1.3),b:fxT(1.8),c:fxT(2.2)};c.sh.curve=fg.sh.curve=V?FXT.a:null;fl.sh.curve=V?FXT.b:null}
+    T(c.lp.frequency,V?7000:20000);T(fg.lp.frequency,V?6500:20000);
+    {const p=P[0],ty=idx(p[1],3),pre=rkPre(p),m=on[0]?p[3]:0;if(s.ty!==ty){s.ty=ty;s.sh.curve=satCv[ty]||(satCv[ty]=mkSat(ty))}T(s.bump.gain,V?[3,1.5,0][ty]:0);
       T(s.pre.gain,pre/4);T(s.post.gain,Math.pow(pre,-.8));T(s.lp.frequency,1200*2**(p[2]*4));T(s.wet.gain,m);T(s.dry.gain,1-m)}
     {const p=P[1],m=on[1]?p[3]:0;c.lfo.forEach(o=>T(o.frequency,rkRate(p[0])));c.dep.forEach(g=>T(g.gain,.0005+p[1]*.0065));
       c.pan[0].pan.value=-p[2];c.pan[2].pan.value=p[2];T(c.wet.gain,m*.55);T(c.dry.gain,1-m*.35)}
@@ -1955,7 +1988,7 @@ function buildRack(ctx){
     {const p=P[3],k=[p[0],p[1],p[2]].map(v=>Math.round(v*20)).join(),mk=()=>r.cv.buffer=vintIR(ctx,p[0],p[1],p[2]);
       if(k!==R.ir){R.ir=k;clearTimeout(R.irT);if(imm||!r.cv.buffer)mk();else R.irT=setTimeout(mk,150)}T(r.send.gain,on[3]?1:0);T(r.wet.gain,p[3]*2.5)}
     const o2=S.rkOn2,P2=S.rk2,dw=(u,m)=>{T(u.wet.gain,m);T(u.dry.gain,1-m)};
-    {const p=P2[0],m=o2[0]?p[3]:0,q=.7+p[1]*10;T(fl.lp.frequency,fltLp(p[0]));T(fl.hp.frequency,fltHp(p[0]));T(fl.lp.Q,q);T(fl.hp.Q,q);T(fl.lfo.frequency,S.bpm/60);T(fl.lg.gain,p[2]*1800);dw(fl,m)}
+    {const p=P2[0],m=o2[0]?p[3]:0,q=.7+p[1]*10;T(fl.lp.frequency,fltLp(p[0]));T(fl.lp2.frequency,V?fltLp(p[0]):22000);T(fl.hp.frequency,fltHp(p[0]));T(fl.lp.Q,q);T(fl.hp.Q,q);T(fl.lfo.frequency,S.bpm/60);T(fl.lg.gain,p[2]*1800);dw(fl,m)}
     {const p=P2[1],m=o2[1]?p[3]:0,f=S.bpm/60*[1,2,4,8][idx(p[0],4)],k=f.toFixed(3);
       if(ga.key!==k){ga.key=k;if(ga.lfo){try{ga.lfo.stop()}catch(_){}ga.lfo.disconnect()}const o=new OscillatorNode(ctx,{frequency:f});o.connect(ga.sh);
         let st=ctx.currentTime;if(ctx===AC){const bn=beatNow(),bd=60/S.bpm/bn.r;st+=(Math.ceil(bn.b)-bn.b)*bd}o.start(st);ga.lfo=o}
@@ -2283,7 +2316,7 @@ let tzTimer=0;function tzApply(){clearTimeout(tzTimer);tzTimer=setTimeout(()=>{c
 function hwTime(sec){if(!HW.ok)return false;hwPost('/api/time',{epoch:Math.round(Date.now()/1000+sec)}).then(r=>{if(r&&r.ok)status('device clock set')});return true}
 
 /* ───────────── system menu (Shift + 8 in tape mode): battery, time, timezone, storage, display, about ───────────── */
-const SYSN=['BATTERY','TIME','TIMEZONE','STORAGE','DISPLAY','MIDI','CPU','ABOUT'],
+const SYSN=['BATTERY','TIME','TIMEZONE','STORAGE','DISPLAY','MIDI','CPU','SOUND','ABOUT'],
   TZL=[[null,'AUTO (THIS DEVICE)'],[-600,'HONOLULU'],[-480,'LOS ANGELES'],[-420,'DENVER'],[-360,'CHICAGO'],[-300,'NEW YORK'],[-180,'SAO PAULO'],[0,'LONDON'],[60,'PARIS'],[120,'ATHENS'],[180,'MOSCOW'],[240,'DUBAI'],[330,'MUMBAI'],[420,'BANGKOK'],[480,'SINGAPORE'],[540,'TOKYO'],[600,'SYDNEY'],[720,'AUCKLAND']],
   SLEEPS=[0,1,5,10,30],SYS={s:0,i:0,sf:.5/6,iff:0,acc:0,arm:0,msg:'',at:0,bat:null,est:null};
 let lastIn=performance.now();const wake=()=>{lastIn=performance.now()};
@@ -2325,6 +2358,7 @@ function sysItems(){const y=S.sys,b=SYS.bat;switch(SYS.s){
   case 6:return[{n:'AUDIO LOAD',v:()=>PERF.load!=null?Math.round(PERF.load*100)+'% · PEAK '+Math.round((PERF.peak||0)*100)+'%':'NOT REPORTED'},{n:'SCREEN',v:()=>Math.round(PERF.fps)+' FPS'},
     {n:'VOICES',v:()=>voices.filter(v=>!v.off).length+' OF '+vmax()},{n:'VOICE LIMIT',v:()=>S.sys.vl?S.sys.vl+' VOICES':'AUTO ('+PERF.vmax+')',adj:k=>S.sys.vl=VLIM[clamp(VLIM.indexOf(S.sys.vl)+k,0,VLIM.length-1)]},
     {n:'DROPOUTS',v:()=>PERF.under!=null?(PERF.under*100).toFixed(1)+'%':'NOT REPORTED'}];
+  case 7:return[{n:'FX CHARACTER',v:()=>y.fxc?'CLEAN':'VINTAGE',adj:()=>{y.fxc=y.fxc?0:1;applyFx();applyRack()}}];
   default:return[{n:'DEVICE',v:()=>NAME},{n:'VERSION',v:()=>'0.40 · 2026'+(HW.upd&&HW.upd.current?' · '+HW.upd.current:'')},{n:'DESIGN',v:()=>'SNOW BAYLES'},{n:'ENGINES',v:()=>NENG+' ENGINES · 16 SLOTS · 8 KITS'},{n:'GUIDED TOUR',v:()=>TOUR.on?'RUNNING':'START ▸',go:()=>{S.overlay=null;tourStart()}},{n:'DEMO SONG',v:()=>'NEW PROJECT',act:demoProject},
     ...(HW.ok?[{n:'CHECK FOR UPDATE',v:()=>!HW.upd?TW():HW.upd.ok?(HW.upd.behind?HW.upd.behind+' NEW':'UP TO DATE'):'NO CONNECTION',go:()=>{sysMsg('CHECKING…');hwApi('/api/update').then(u=>{HW.upd=u;sysMsg(u.ok?(u.behind?u.behind+' UPDATES':'UP TO DATE'):'NO CONNECTION')}).catch(()=>sysMsg('NO CONNECTION'))}},
       {n:'INSTALL UPDATE',v:()=>HW.upd&&HW.upd.behind?TW():'—',act:()=>{if(!(HW.upd&&HW.upd.behind))return;sysMsg('UPDATING…');hwPost('/api/update',{}).then(r=>{if(r&&r.ok){sysMsg('UPDATED · RESTARTING');setTimeout(()=>location.reload(),2500)}else sysMsg('UPDATE FAILED')})}}]:[]),{n:'TAPE',v:()=>'4 TRACKS × '+TAPE_SECS+' S'},{n:'MIDI',v:()=>midiOK?'CONNECTED':'NOT CONNECTED'}]}}
@@ -2352,6 +2386,8 @@ function drawSys(t){const it=sysItems(),sel=clamp(SYS.i,0,it.length-1),cur=it[se
     g.strokeStyle=ld>.8?COL.red:ld>.6?COL.o:COL.g;g.beginPath();g.arc(L,54,18,a0,a0+(a1-a0)*clamp(ld));g.stroke();txt(PERF.load!=null?Math.round(ld*100)+'%':Math.round(PERF.fps)+' FPS',L,58,COL.w,7,'center');txt(PERF.load!=null?'AUDIO':'SCREEN',L,84,COL.dim,5.5,'center')}
   else if(SYS.s===5){circ(L,48,17,COL.w);for(let k=0;k<5;k++){const a=Math.PI*(1.15+k*.175);circ(L+Math.cos(a)*10,48-Math.sin(a)*-10,1.8,midiOK?COL.g:COL.dim,true)}g.fillStyle=COL.w;g.fillRect(L-3,62,6,3);
     txt(midiOK?(MIDI.ins+' IN · '+MIDI.out.length+' OUT'):'NOT CONNECTED',L,80,midiOK?COL.g:COL.dim,6,'center');txt(S.midi[0]?'CLOCK OUT':S.midi[1]?'FOLLOWS CLOCK':'',L,90,COL.o,5.5,'center')}
+  else if(SYS.s===7){const V=!S.sys.fxc;[-11,11].forEach((dx,k)=>{circ(L+dx,46,9,V?COL.w:COL.dim);for(let j=0;j<3;j++){const a=j*2.094+(V?t*1.4:0);ln(L+dx,46,L+dx+Math.cos(a)*7,46+Math.sin(a)*7,V?COL.o:COL.dim,1)}});
+    ln(L-11,55,L+11,55,COL.dim,.8);txt(V?'VINTAGE':'CLEAN',L,74,V?COL.o:COL.w,8,'center');txt('FX CHARACTER',L,84,COL.dim,5.5,'center')}
   else{bigN(NAME,L,58,COL.w,18,'center');txt('SYSTEM',L,72,COL.dim,6,'center')}
   // middle: sections · right: items with their values
   const list=(x0,w,rows,sel,c,val)=>{const n=rows.length,st=clamp(sel-2,0,Math.max(0,n-6));for(let r=0;r<6&&st+r<n;r++){const i=st+r,y=y0+2+r*12;
@@ -4481,7 +4517,7 @@ function draw(ts){requestAnimationFrame(draw);const t=ts/1000;PERF.n++;if(ts-PER
   g.restore();
   {const pt=String(title).split(' · ').map(x=>x.trim()).filter(Boolean),hint=pt.length>1&&/^SHIFT ▸/.test(pt[pt.length-1])?pt.pop():null,last=pt.pop();let x=6;g.letterSpacing='.25px';if(pt.length){const a=pt.join(' · ')+' · ';txt(a,x,10,'#8d9199',7);x+=g.measureText(a).width}txt(last,x,10,COL.w,7);if(hint){x+=g.measureText(last).width;txt('  ·  '+hint,x,10,'#5d6066',7)}g.letterSpacing='0px'}
   let hx=W-6;const hd=(s,c)=>{txt(s,hx,10,c,7,'right');hx-=g.measureText(s).width+8};
-  hd('♩'+S.bpm,COL.dim);if(S.inst==='synth'&&S.page===0&&!S.overlay&&!S.help&&!S.shift){const gk=ENG[slE(S.slot)].ins,G=gk&&INS[gk];if(G)hd(gearTag(gk,G),G.k==='rot'&&Math.sin(t*.85*6.2832)>0?COL.w:'#6f737b')}if(HW.power&&HW.power.ok)hd((HW.power.charging?'⚡':'')+Math.round(HW.power.soc)+'%',HW.power.soc<15?COL.red:COL.dim);if(!S.sys.vl&&PERF.vmax<10)hd('CPU',COL.o);if(S.inst==='synth'&&synthP[S.slot].pm&&pmOf(synthP[S.slot]))hd(PMN[pmOf(synthP[S.slot])],COL.b);if(kOn())hd(kTag(),COL.g);if(S.sys.clk)hd(clockStr(),COL.w);if(S.oct)hd('OCT'+(S.oct>0?'+':'')+S.oct,COL.g);if(seq.on)hd('SEQ',COL.g);if((S.bs[0]|0)&&S.inst==='synth')hd('BASS '+slotNm((S.bs[0]|0)-1),COL.b);if(S.rkOn.some(x=>x)||S.rkOn2.some(x=>x))hd('FX',COL.o);if(qStep())hd('Q'+QZN[idx(S.tq[1],5)],COL.w);if(S.loop)hd('LOOP',COL.b);if(S.playing)hd(S.rec?'●REC':'▶',S.rec?COL.red:COL.w);if(MIX.rec)hd('●MIX',COL.red);if(SCENE.msg&&performance.now()-SCENE.at<1600)hd(SCENE.msg,COL.o);if(S.solo.some(Boolean)||S.mute.some(Boolean))hd(S.solo.some(Boolean)?'SOLO':'MUTE',S.solo.some(Boolean)?COL.g:COL.o);if(S.shift)hd('SHIFT',COL.o);
+  hd('♩'+S.bpm,COL.dim);if(!S.help&&(S.overlay==='fx'||!S.overlay&&S.mode!=='tape'&&S.mode!=='mixer'&&S.page===2))hd(S.sys.fxc?'CLEAN':S.overlay==='fx'?'VINTAGE':FXV[cur().fxType],'#6f737b');if(S.inst==='synth'&&S.page===0&&!S.overlay&&!S.help&&!S.shift){const gk=ENG[slE(S.slot)].ins,G=gk&&INS[gk];if(G)hd(gearTag(gk,G),G.k==='rot'&&Math.sin(t*.85*6.2832)>0?COL.w:'#6f737b')}if(HW.power&&HW.power.ok)hd((HW.power.charging?'⚡':'')+Math.round(HW.power.soc)+'%',HW.power.soc<15?COL.red:COL.dim);if(!S.sys.vl&&PERF.vmax<10)hd('CPU',COL.o);if(S.inst==='synth'&&synthP[S.slot].pm&&pmOf(synthP[S.slot]))hd(PMN[pmOf(synthP[S.slot])],COL.b);if(kOn())hd(kTag(),COL.g);if(S.sys.clk)hd(clockStr(),COL.w);if(S.oct)hd('OCT'+(S.oct>0?'+':'')+S.oct,COL.g);if(seq.on)hd('SEQ',COL.g);if((S.bs[0]|0)&&S.inst==='synth')hd('BASS '+slotNm((S.bs[0]|0)-1),COL.b);if(S.rkOn.some(x=>x)||S.rkOn2.some(x=>x))hd('FX',COL.o);if(qStep())hd('Q'+QZN[idx(S.tq[1],5)],COL.w);if(S.loop)hd('LOOP',COL.b);if(S.playing)hd(S.rec?'●REC':'▶',S.rec?COL.red:COL.w);if(MIX.rec)hd('●MIX',COL.red);if(SCENE.msg&&performance.now()-SCENE.at<1600)hd(SCENE.msg,COL.o);if(S.solo.some(Boolean)||S.mute.some(Boolean))hd(S.solo.some(Boolean)?'SOLO':'MUTE',S.solo.some(Boolean)?COL.g:COL.o);if(S.shift)hd('SHIFT',COL.o);
   ln(0,14,W,14,'#1c1e22',.6);if(!FULL)ln(0,100,W,100,'#1c1e22',.6);
   if(!FULL)params().forEach((p,i)=>{if(!p)return;const x=i*W/4+W/8;g.letterSpacing='.7px';txt(p.n,x+.35,109.2,'#6f737b',5.2,'center');g.letterSpacing='0px';fitT(p.val(),x,124.25,TC[i],14,W/4-10,'center')});  // equal gaps: line → label → value → bottom edge, all values on one baseline
   if(S.sys.bri<1){g.fillStyle=`rgba(0,0,0,${(1-S.sys.bri)*.8})`;g.fillRect(0,0,W,H)}}
