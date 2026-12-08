@@ -189,6 +189,21 @@ Every synth slot and drum kit has one effect, chosen on the T3 page. There are 8
 - Every effect screen shows its picture on the left and its two main values as big numbers on the right, in the colours of their knobs.
 - Switching banks moves to the effect in the same position: ECHO ↔ BOUNCE, ROOM ↔ COIL, CRUSH ↔ CUBE, SWIRL ↔ RADIO.
 
+**Vintage character.** Each effect is modelled on old gear of its kind. The title bar on the effect page names the model. Some changes are clear and some are subtle; the knobs stay the same.
+
+| Effect | Modelled on | What changes |
+|---|---|---|
+| **ECHO** | Tape echo | Wow and flutter on the repeats, which lose their lows and saturate softly as they go round |
+| **ROOM** | Early digital room | A few early reflections, a tail that builds in, and a band-limited top |
+| **CRUSH** | Early sampler | CRUSH also lowers the sample rate as it lowers the bits, so the sound aliases |
+| **SWIRL** | Analog phaser | Sweeps in octaves, with saturation in the feedback |
+| **BOUNCE** | Tape | A little flutter, and repeats that thin out |
+| **COIL** | Spring tank | The tank's driver clips softly on loud hits |
+| **CUBE** | Rack reverb | Slowly moving delay lines (no metallic ring) and a band-limited top |
+| **RADIO** | Valve radio | The signal fades slowly in and out a little |
+
+SYSTEM → SOUND → **FX CHARACTER** switches every effect, here and in the FX rack, between **VINTAGE** (the default) and **CLEAN**, the plain effects as they were before. The title bar then shows CLEAN.
+
 ### Bank A: keys 1–8
 
 On the screen and in the synths & presets menu, bank A slots are named **A1–A8** and bank B slots **B1–B8**.
@@ -620,6 +635,7 @@ In tape mode, hold **Shift** and press **8** (labelled **MENU**) to open the sys
 | **DISPLAY** | Brightness (20–100%), screen sleep after 1, 5, 10 or 30 minutes (any key or knob wakes it), a clock in the title bar, SYNTH SCREEN (PICTURE: each synth's animated picture, or PANEL: a vintage front panel; see [The screens](#the-screens)), TAPE VIEW (TAPE FOCUS or TRACK FOCUS), and TIPS (on or off; turning them on again shows them all again) |
 | **MIDI** | CONNECT (the same as the connect midi button), CLOCK OUT, CLOCK IN, NOTES OUT and CHANNEL (see MIDI below) |
 | **CPU** | AUDIO LOAD (how busy the sound engine is, with its peak), SCREEN (frames per second), VOICES (notes sounding, out of the limit), VOICE LIMIT and DROPOUTS (audio that came too late). Audio load and dropouts show where the browser reports them. With VOICE LIMIT on AUTO, WEB-1 plays fewer notes at once when the device struggles, and gives them back when it recovers; the title bar shows CPU while it holds back. Or pick a fixed limit from 4 to 16 voices |
+| **SOUND** | FX CHARACTER: **VINTAGE** (the default) or **CLEAN**. VINTAGE models every effect, the sound's own and the FX rack's, on old gear of its kind; CLEAN gives the plain effects. See [Effects](#effects) and [FX rack](#9-fx-rack) |
 | **ABOUT** | Device, version, design, engines, GUIDED TOUR (starts the tour), DEMO SONG (makes the demo in a new project), tape size and MIDI status. On the hardware: CHECK FOR UPDATE, and INSTALL UPDATE, which fetches the new version and restarts WEB-1 |
 
 The settings are saved. In the browser, battery and storage show what the browser can see. The items marked "on the hardware" appear when WEB-1 runs on the device (see [On the WEB-1 hardware](#16-on-the-web-1-hardware)).
@@ -782,6 +798,12 @@ Press **I** for the master rack. It has four effects in a chain:
 | **LO-FI** | CRUSH (12 down to 3 bits, with hiss) · TONE · WOW · MIX |
 
 Delay and reverb tails ring out when you switch them off. Both banks are included in the WAV export.
+
+**Vintage character.** With FX CHARACTER on VINTAGE (SYSTEM → SOUND, the default), the rack sounds like old gear; the title bar shows VINTAGE or CLEAN.
+- **DRIVE:** TAPE gets the low-frequency head bump of a tape machine before the curve, and TUBE a little of it.
+- **CHORUS** and **FLANGER:** bucket-brigade style; the delayed sound is darker and softly saturated (in the flanger's feedback too).
+- **FILTER:** driven softly, with a 24 dB low-pass like an analog ladder.
+- DELAY (tape wobble and saturation), REVERB (plate and spring), GATE and LO-FI already worked this way and are unchanged.
 
 ### Live FX: hold 1–8
 
