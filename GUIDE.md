@@ -197,11 +197,11 @@ On the screen and in the synths & presets menu, bank A slots are named **A1–A8
 |---|---|---|---|
 | 1 | **CLUSTER** | Detuned stack with a sub and a resonant filter | SPREAD · SUB · CUTOFF · RESO |
 | 2 | **FM** | Bells, keys and metallic tones | RATIO · INDEX · STACK · DECAY |
-| 3 | **STRINGS** | Vintage string machine: detuned saws with an octave sparkle, a cello layer an octave down, a body tone, a slow phaser and delayed vibrato. Its screen is a flat vintage string-machine panel: four sliders follow the knobs, a phaser light pulses, and a level meter and small keyboard light up with the notes you hold | TONE · PHASER · CELLO · VIBRATO |
-| 4 | **PULSE** | Pulse-width wave, from thin to hollow | WIDTH · PWM · RATE · SUB |
+| 3 | **STRINGS** | String machine: the 8' strings with a little 4' sparkle on top (more as TONE rises) over a 16' cello an octave down, a soft filter and body, a phaser in step with the clock, vibrato that waits, and a three-line ensemble that turns one oscillator into a section. Its screen is a flat vintage string-machine panel: four sliders follow the knobs, a phaser light pulses, three ensemble lights swell, and a level meter and small keyboard light up with the notes you hold | TONE · PHASER · CELLO · VIBRATO |
+| 4 | **PULSE** | 80s chorus poly: one steady pulse wave, from square to thin, its width swept by a single LFO for every voice (PWM at RATE), a square sub an octave down, a 24 dB filter that opens and closes with the envelope, and a stereo chorus | WIDTH · PWM · RATE · SUB |
 | 5 | **ORGAN** | Drawbar organ | 16' · 8' · 4' · BRIGHT |
 | 6 | **FOLD** | Wavefolder, from soft to gnarly | FOLD · BIAS · OCTAVE · TONE |
-| 7 | **HERO** | 80s–90s solo lead: two detuned saws and a square, warm drive, glide and delayed vibrato. Its screen is an arcade space shooter: the ship follows your pitch and every note fires | DETUNE · BRIGHT · GLIDE · VIBRATO |
+| 7 | **HERO** | Gritty mono lead: two drifting saws driven hard, then a resonant high-pass and low-pass in a row that bite and scream as BRIGHT rises, glide from the last note and vibrato that waits. Its screen is an arcade space shooter: the ship follows your pitch and every note fires | DETUNE · BRIGHT · GLIDE · VIBRATO |
 | 8 | **STORM** | Pitched noise and resonance | RESO · COLOR · TONE · SWEEP |
 
 ### Bank B: Shift + 1–8 (orange light)
@@ -209,13 +209,40 @@ On the screen and in the synths & presets menu, bank A slots are named **A1–A8
 | Keys | Engine | Character | Knobs |
 |---|---|---|---|
 | ⇧1 | **NEON** | Huge 7-voice supersaw, wide stereo, for synthwave leads and pads. Screen: a synthwave sunset over a scrolling grid, in the four flat knob colours | DETUNE · MIX · WIDTH · CUTOFF |
-| ⇧2 | **LADDER** | Fat mono bass and lead, with glide from the previous note | CUTOFF · EMPHASIS · CONTOUR · GLIDE |
-| ⇧3 | **ORBIT** | Poly brass whose filter swells open on each note | SWELL · BITE · DETUNE · HPF |
+| ⇧2 | **LADDER** | Three-oscillator mono for fat basses and leads: two saws (one a few cents sharp) and a square an octave down, driven into a 24 dB ladder filter that CONTOUR sweeps down on every note. EMPHASIS raises the peak and thins the bass; near the top the filter whistles on its own. GLIDE slides from the previous note | CUTOFF · EMPHASIS · CONTOUR · GLIDE |
+| ⇧3 | **ORBIT** | Sci-fi brass: two saws spread left and right (DETUNE pulls them apart) into a 24 dB filter that swells open over SWELL (up to 4 s) as far as BITE lets it, then settles and keeps breathing, with vibrato that waits. HPF trims the bottom | SWELL · BITE · DETUNE · HPF |
 | ⇧4 | **VELVET** | Warm analog poly pad: drifting saws spread wide, a soft filter that swells open. Screen: a retro android whose LED visor lights up with your chord, between pumping speaker stacks | WARMTH · DETUNE · SWELL · SPREAD |
-| ⇧5 | **BRASS** | Punchy poly brass: saws that scoop into pitch, a filter that blooms then settles. Screen: a vintage polysynth in line art whose keys go down as you play, with a VU meter and envelope faders | BITE · SWELL · DETUNE · TONE |
-| ⇧6 | **AURORA** | 80s string ensemble, wide and shimmering. Screen: rippling curtains over stars and hills, in the four flat knob colours | ENSEMBLE · OCTAVE · BRIGHT · SPEED |
+| ⇧5 | **BRASS** | Big classic poly: two drifting saws per voice that scoop into each note, into a 24 dB filter with its own envelope (SWELL is its attack, up to 1.5 s; BITE how far it opens; TONE where it rests), and the chorus on the output. Screen: a vintage polysynth in line art whose keys go down as you play, with a VU meter, voice lights, the filter envelope and envelope faders | BITE · SWELL · DETUNE · TONE |
+| ⇧6 | **AURORA** | Drifting space: two saws a hair apart that wander away from each other (ENSEMBLE sets how far), an octave above (OCTAVE), a filter that breathes slowly (SPEED sets the pace, BRIGHT where it sits), a breath of air and a wide three-line chorus that shimmers at SPEED. Screen: rippling curtains over stars and hills, in the four flat knob colours | ENSEMBLE · OCTAVE · BRIGHT · SPEED |
 | ⇧7 | **ACID** | Squelchy bassline; overlap notes to make them slide | CUTOFF · RESO · ENV MOD · DECAY |
 | ⇧8 | **HOOVER** | 90s rave lead that dives into each note. Screen: three thick saw waves that bend up from a lower pitch at each note, pull apart with DETUNE and sway with CHORUS | DIVE · DETUNE · CHORUS · TONE |
+
+### The vintage engines
+
+Seven engines are modelled on the analog synths of the 70s and 80s: the big polys and monosynths, their modern recreations, and the brassy pads and drifting space sounds of 80s science-fiction film scores. Each has INIT and 8 presets.
+
+| Engine | Modelled on | Presets |
+|---|---|---|
+| **STRINGS** (A3) | A string machine | SPACE STRINGS · VIOLINS · CELLOS · PHASE PAD · WARM ENSEMBLE · DISCO STRINGS · BOWED · FAR STRINGS |
+| **PULSE** (A4) | An 80s chorus poly | SQUARE LEAD · PWM STRINGS · HOLLOW · CHIP · CHORUS PAD · PULSE KEYS · POLY BASS · GLASS |
+| **HERO** (A7) | A gritty mono lead | POWER · SMOOTH · SCREAM · PORTA · GRIT · SOLO · SIREN · BUZZ |
+| **LADDER** (B2) | A three-oscillator mono | PLUCK · LEAD · SUB · SQUELCH · FAT BASS · BIG LEAD · WHISTLE · RUBBER |
+| **ORBIT** (B3) | Sci-fi brass | SOFT HORNS · STAB · WIDE · BRIGHT · SLOW RISE · DUSK HORNS · VAST · HAZE |
+| **BRASS** (B5) | A big classic poly | FANFARE · MELLOW · SFORZANDO · SECTION · POLY PAD · PUNCH · SLOW SWEEP · WARM KEYS |
+| **AURORA** (B6) | Drifting space | CHOIR · BRIGHT · SLOW · THIN · NEBULA · DEEP FIELD · WANDER · COLD AIR |
+
+What makes them sound like old hardware, the **analog layer**:
+
+- **Free-running oscillators:** each oscillator is already running when its note starts, at a random point of its cycle, so no two notes begin quite alike.
+- **Drift:** each oscillator of a voice wanders slowly on its own, by a few cents.
+- **Part tolerance:** for every note, each oscillator is tuned a little off and each filter's cutoff sits a few percent off, like the parts of a real circuit.
+- **One ensemble per sound:** the chorus or ensemble is shared by all the voices of a sound, so a chord sways as one, as on the old polys. PULSE's PWM and the STRINGS phaser work the same way: one LFO for every voice, in step with the clock.
+
+BRASS, ORBIT, LADDER, AURORA and HERO get the full analog layer, STRINGS and PULSE (whose originals had steadier oscillators) a little less, and CLUSTER, NEON, VELVET, ACID and HOOVER a light touch. **DRIFT** on the play-mode page (Shift + T2) turns it up, to 4× at the top.
+
+HERO and LADDER are modelled on monosynths: set PLAY to **MONO** or **LEGATO** (Shift + T2) to play them one note at a time, as the originals did. Their GLIDE knob slides from the last note in any play mode.
+
+Presets you saved on these engines before they had 8 presets are kept: they still sit at the end of the list, after the new ones.
 
 ### Synths & presets menu: Shift + SYNTH
 
@@ -223,7 +250,7 @@ Hold **Shift** and press **SYNTH** (Shift + Z) to open a menu of every synth wit
 
 - **Blue knob:** scroll through the 16 synth slots, bank A and bank B. The synth loads as soon as it is highlighted.
 - **Green knob:** scroll through that synth's presets. Each one loads as you turn, so play the keys while you browse. **INIT** brings back the synth's default sound.
-- Each synth has INIT plus 4 presets, for example E.PIANO, BELL, SLAP BASS and METAL on FM, or FANFARE, MELLOW, SFORZANDO and SECTION on BRASS.
+- Each synth has INIT plus 4 presets, for example E.PIANO, BELL, SLAP BASS and METAL on FM. The seven vintage engines have 8, for example FANFARE, MELLOW, SFORZANDO, SECTION, POLY PAD, PUNCH, SLOW SWEEP and WARM KEYS on BRASS.
 - A preset sets the synth's four knobs, its envelope and its effect. You can tweak any of them afterwards; your changes are saved as usual.
 - **White knob: ENGINE.** Picks the engine that plays in the slot you are on, from the whole engine library (see below). The slot starts from that engine's own sound, and the list on the green knob shows that engine's presets. The left of the screen shows ENGINE 30/38, for example. While you turn it, the list swaps from your 16 slots to the numbered list of all 38 engines, so you can see where you are in the library; it switches back a couple of seconds after you stop.
 - **Orange knob: RANDOM.** Each step you turn it makes a new random sound for the slot, kept within musical limits (a gentle envelope, a light effect, now and then a little LFO). The title shows RANDOM #3, for example. Save one you like with Shift + T1.
@@ -344,7 +371,7 @@ On the ENVELOPE page (T2) of a synth, hold **Shift** and turn the knobs. The set
 |---|---|
 | **Blue: PLAY** | **POLY** plays chords (the usual). **MONO** plays one note at a time, the last key you press. **LEGATO** keeps one voice sounding and glides from note to note while you hold keys, and back when you let go of the top one, like a classic mono lead. **UNISON** plays three voices per note, detuned and spread left and right, for a huge sound |
 | **Green: GLIDE** | How long the pitch takes to slide between notes in MONO and LEGATO, from OFF to 800 ms |
-| **White: DRIFT** | A slow random pitch wander for each voice, so chords breathe like an old analog synth |
+| **White: DRIFT** | A slow random pitch wander for each voice, so chords breathe like an old analog synth. On the vintage engines it also turns up the analog layer (drift and part tolerance), to 4× at the top (see [The vintage engines](#the-vintage-engines)) |
 | **Orange: VELOCITY** | How much your touch (MIDI or the sequencers' velocity) changes the level. At 0 every note is equally loud |
 
 The envelope screen shows the settings while Shift is held, and the title bar shows the play mode when it isn't POLY. CHIP's arpeggio keeps its own pitch steps, so with CHIP, LEGATO plays like MONO.
@@ -534,7 +561,7 @@ In tape mode, hold **Shift** and press **8** (labelled **MENU**) to open the sys
 | **TIME** | Hour, minute, 12 or 24 hour clock, date, and USE DEVICE TIME to go back to the real clock. On the hardware, these set the device's own clock |
 | **TIMEZONE** | AUTO (this device) or a city from UTC−10 to UTC+12, with the local time. Summer time follows each city's own rules. On the hardware, this sets the device's timezone |
 | **STORAGE** | Projects, space used, number of samples and user presets, ERASE SAMPLES, ERASE PRESETS, ERASE TAPE (opens the erase prompt) and ERASE EVERYTHING. On the hardware, also the USB stick: its name and free space, LOAD SAMPLE FROM USB (into the synth slot you were on), BACKUP TO USB (every project in one .web1 file) and EJECT USB |
-| **DISPLAY** | Brightness (20–100%), screen sleep after 1, 5, 10 or 30 minutes (any key or knob wakes it), a clock in the title bar, TAPE VIEW (TAPE FOCUS or TRACK FOCUS), and TIPS (on or off; turning them on again shows them all again) |
+| **DISPLAY** | Brightness (20–100%), screen sleep after 1, 5, 10 or 30 minutes (any key or knob wakes it), a clock in the title bar, SYNTH SCREEN (PICTURE: each synth's animated picture, or PANEL: a vintage front panel; see [The screens](#the-screens)), TAPE VIEW (TAPE FOCUS or TRACK FOCUS), and TIPS (on or off; turning them on again shows them all again) |
 | **MIDI** | CONNECT (the same as the connect midi button), CLOCK OUT, CLOCK IN, NOTES OUT and CHANNEL (see MIDI below) |
 | **CPU** | AUDIO LOAD (how busy the sound engine is, with its peak), SCREEN (frames per second), VOICES (notes sounding, out of the limit), VOICE LIMIT and DROPOUTS (audio that came too late). Audio load and dropouts show where the browser reports them. With VOICE LIMIT on AUTO, WEB-1 plays fewer notes at once when the device struggles, and gives them back when it recovers; the title bar shows CPU while it holds back. Or pick a fixed limit from 4 to 16 voices |
 | **ABOUT** | Device, version, design, engines, GUIDED TOUR (starts the tour), DEMO SONG (makes the demo in a new project), tape size and MIDI status. On the hardware: CHECK FOR UPDATE, and INSTALL UPDATE, which fetches the new version and restarts WEB-1 |
@@ -768,8 +795,10 @@ All three settings are remembered, and **reset all** does not change them.
 
 Every picture is drawn to fill the screen, from edge to edge between the title and the four values. They share one style: thin lines with square corners, small labels in spaced capitals (VOICES, FILTER, DECAY, RESONANCE…), and any extra amount drawn as a labelled bar on a dark track, such as SUB, TONE, OCTAVE, SWELL, BRIGHT or DIVE.
 
-- **Bank A (A1–A8):** CLUSTER (the voices beside the filter curve, with a ring on the resonance), FM (the modulator circling the carrier on a dashed orbit, beside the decay curve), PULSE (the wave with its width in %, and PWM and SUB labelled), ORGAN (four tall drawbars in slots), FOLD (the folded wave with OCTAVE and TONE bars) and STORM each draw their sound large across the screen.
-- **STRINGS (A3):** a vintage string-machine panel in flat lines. Its four sliders (TONE, PHASE, CELLO, VIB) follow the four knobs in their colours, the PHASER light pulses at the phaser's speed, and the level meter and two-octave keyboard light up as you play.
+**Two kinds of synth screen:** SYSTEM → DISPLAY → **SYNTH SCREEN** picks **PICTURE** (the animated pictures below, the default) or **PANEL**. With PANEL, every synth, all 38 engines, shows a vintage front panel instead: the engine laid out in labelled sections like the front of an old synth (oscillators, filter, envelope, ensemble…), with small knobs, sliders and switches in the four knob colours that follow the four encoders, lights for the voices and the notes you hold, and live drawings that move with the sound, such as filter curves, envelopes, waves and meters. The four values along the bottom stay the same. Like the other system settings, it applies to every project.
+
+- **Bank A (A1–A8):** CLUSTER (the voices beside the filter curve, with a ring on the resonance), FM (the modulator circling the carrier on a dashed orbit, beside the decay curve), PULSE (four cycles of the wave with its width in %, the chorus copy sliding behind it, the PWM rate in Hz and the SUB level), ORGAN (four tall drawbars in slots), FOLD (the folded wave with OCTAVE and TONE bars) and STORM each draw their sound large across the screen.
+- **STRINGS (A3):** a vintage string-machine panel in flat lines. Its four sliders (TONE, PHASE, CELLO, VIB) follow the four knobs in their colours, the PHASER light pulses at the phaser's speed, the three ENSEMBLE lights swell with their slow wobble, and the level meter and two-octave keyboard light up as you play.
 - **PLUCK:** six strings over a round sound hole. Every note that sounds shakes the string nearest its pitch, so chords shake several strings; a note you let go of stops shaking quickly. The rings round the hole follow BODY, and an orange mark shows where the strings are plucked.
 - **TINE:** the tines and tone bars of an electric piano, one per key. A held note's tine rings and its hammer lights; two lights at the top swing from left to right with the tremolo.
 - **BOOM:** a subwoofer that pushes out with each note, with the pitch drop drawn beside it and a dot that follows the last note.
@@ -792,13 +821,15 @@ Every picture is drawn to fill the screen, from edge to edge between the title a
 - **RING:** a ring whose edge carries the two waves multiplied, turning at the FINE offset. On the right, the spectrum: the triangle's harmonics in green and the ring's new tones either side of them in blue, which fade as DECAY runs out. TONE or BELL says whether the ratio is a harmonic one.
 - **FUZZ:** a guitar's strings (a held note's string shakes) with the blue pickup where PICKUP puts it, and a cable to an amp. The amp's four knobs follow the encoders, its little screen shows the wave squared off by FUZZ, the speaker pumps with the level, and with FEEDBACK up, rings travel from the speaker back to the strings while a note is held.
 - **BELLOWS:** an accordion. The keyboard end lights up with the notes you hold, the bellows open and close with the air (BELLOWS swells them, SHAKE pulses them, with orange marks), and the round switch on the right shows the register's reeds as dots: 16' low, 8' in the middle with MUSETTE's green dots beside it, 4' high. The HARMONICA register draws a harmonica instead, its holes lighting with the notes.
-- **HERO (A7):** an arcade space shooter. A pixel ship follows your pitch and glides with GLIDE, every note fires a laser, and aliens burst into pixels with a running score.
+- **HERO (A7):** an arcade space shooter. A pixel ship follows your pitch and glides with GLIDE, every note fires a laser, and aliens burst into pixels with a running score. A second exhaust flame pulls away with DETUNE, and a curve at the top shows the high-pass and low-pass pair that BRIGHT moves.
 - **VELVET (B4):** a retro android in thin flat lines. Its LED visor lights up like an equaliser for your chord, its ear discs and the two speaker stacks pump with the level.
-- **BRASS (B5):** a vintage polysynth in isometric line art. Its keys go down in orange as you play, its four panel knobs follow the four encoders, and a raised display traces the filter envelope, with a needle VU meter and A·D·S·R faders beside it.
+- **BRASS (B5):** a vintage polysynth in isometric line art. Its keys go down in orange as you play, its four panel knobs follow the four encoders, and a raised display traces the filter envelope (it rises over SWELL, then settles), with a needle VU meter, lights for the voices playing and A·D·S·R faders beside it.
 - **NEON (B1):** a synthwave sunset in flat colour bands: a striped sun over a perspective grid that scrolls faster as you play.
-- **AURORA (B6):** flat aurora curtains rippling at the ensemble speed, over stars and layered hills.
+- **AURORA (B6):** flat aurora curtains rippling at the ensemble speed, over stars and layered hills. They drift apart and back as the oscillators wander and breathe with the slow filter, a breath of air rises off the hills, and DRIFT (in cents) and BREATH (in Hz) are written along the bottom.
 - **HOOVER (B8):** three thick saw waves in blue, green and white swirling over each other. At each note they bend up from a lower pitch (DIVE, also shown as a labelled bar), DETUNE pulls them apart, CHORUS makes them sway and the orange bar shows TONE.
-- **LADDER, ORBIT, ACID:** live filter curve (with a dashed cutoff mark and its frequency in HZ), ringed planet (with a SWELL bar) and resonant peak (with its Q).
+- **LADDER (B2):** the live 24 dB filter curve with its contour, a dashed cutoff mark with its frequency in Hz, a dot that glides along the pitch, and the three oscillators' drift in cents along the top.
+- **ORBIT (B3):** a ringed planet with one moon per held note; each moon leaves a short trail and wobbles as the oscillators drift. SWELL in seconds and HPF in Hz are drawn as bars, and the two oscillators are shown spread left and right.
+- **ACID (B7):** the resonant peak, with its Q.
 - **Drum machine:** the 24 pads in their colours, with the chosen pad ringed and its name lit; pads with a sample show a small square, and the kit's model (and CHOKE) sits top right. The MIX page has four faders in slots with a scale, and the STEPS page shows the 16-step grid with the beats marked, the chosen row outlined, the playing step in orange, and the 8 patterns and chain on the left.
 - **Sampler and pad sample editor:** both use the same screen: the waveform with flagged START (blue) and END (green) markers, the part that plays lightly shaded, shaded fade ramps, a green bracket for the loop, the play mode, and an orange playhead for each note or hit that is still sounding. Slices are numbered tabs in the four colours; the record page has a REC button, a bar that fills as it records with a tick on each beat, and the tape-piece page labels the tracks T1–T4.
 - **Effects (T3):** all eight effects draw their picture on the left with two big numbers on the right.
@@ -835,7 +866,7 @@ A project is one whole song: its tape, every sound and kit setting, the sequence
 | Action | What it does |
 |---|---|
 | **OPEN** | Opens the selected project. The one you were in is kept exactly as it was, and the page reloads with the new one |
-| **NEW** | Starts a new project (and keeps the one you were in): empty, or from a starter picked with the orange knob. A starter sets the tempo and swing, the key with scale lock on, a keys sound on A1 and a bass on A2, a drum machine beat (already running), a chord progression in CHAIN (tap the low C to play it) and FOLLOW BASS on A2. LO-FI BEAT: 82 BPM in D minor, soft keys and a swung boom-bap beat. HOUSE LOOP: 124 BPM in A minor, stabs, an offbeat bass and four on the floor. TRAP SKETCH: 140 BPM in C minor, a bell, an 808 glide and rolling hats |
+| **NEW** | Starts a new project (and keeps the one you were in): empty, or from a starter picked with the orange knob. A starter sets the tempo and swing, the key with scale lock on, a keys sound on A1 and a bass on A2, a drum machine beat (already running), a chord progression in CHAIN (tap the low C to play it) and FOLLOW BASS on A2. LO-FI BEAT: 82 BPM in D minor, soft keys and a swung boom-bap beat. HOUSE LOOP: 124 BPM in A minor, stabs, an offbeat bass and four on the floor. TRAP SKETCH: 140 BPM in C minor, a bell, a gliding sub bass and rolling hats |
 | **DUPLICATE** | Makes a copy of the selected project, for trying ideas without losing the original |
 | **RENAME** | Opens the naming screen: blue picks a letter, green moves along, white renames (push it or turn it to YES, or type the name and press Enter) |
 | **DELETE** | Deletes the selected project. You can't delete the one that is open: open another one first |
