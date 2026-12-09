@@ -35,7 +35,7 @@ This is the full manual for WEB-1. In the app itself, press the **HELP** key (**
 7. [Mixer mode](#7-mixer-mode)
 8. [Sequencers](#8-sequencers)
 9. [FX rack](#9-fx-rack)
-10. [Tempo, count-in and quantize](#10-tempo-count-in-and-quantize)
+10. [Tempo, count-in, quantize and feel](#10-tempo-count-in-quantize-and-feel)
 11. [MIDI](#11-midi)
 12. [Looks: dark mode, OLED and line art](#12-looks-dark-mode-oled-and-line-art)
 13. [Saving and exporting](#13-saving-and-exporting)
@@ -132,7 +132,7 @@ Turning a knob all the way to YES still works everywhere. On the hardware, the s
 | **Shift + I** | FX menu (Shift + FX): choose the effect in each of the 8 slots |
 | **-** (or **/**) | HELP: what every key does on this screen (tap to keep it up, hold to peek) |
 | **Shift + -** | The controls card (also the **guide** button under the device) |
-| **`** | Tempo screen (the metronome is Shift + orange knob there) |
+| **`** | Tempo screen (the metronome is Shift + orange knob there; T2 there is FEEL, to humanize the drums and sequencers) |
 
 ## 3. Synth mode
 
@@ -930,7 +930,7 @@ With the FX screen open, hold the number keys for performance effects on everyth
 
 You can hold several at once, such as a sweep with a repeat. Of the repeats, FREEZE and TAPE STOP, the last one you pressed wins. The bottom of the screen shows the eight effects with the ones you hold lit, and the effect's name appears big while you hold it. Live FX are for performing: they are in LIVE MIXDOWN and in resampling (sampler RECORD, MASTER), but they are not recorded on the tape.
 
-## 10. Tempo, count-in and quantize
+## 10. Tempo, count-in, quantize and feel
 
 Press **TEMPO** (**`**) for the tempo screen.
 
@@ -945,6 +945,19 @@ Press **TEMPO** (**`**) for the tempo screen.
 - **Count-in:** pressing REC from stop clicks you in, and the tape starts on the downbeat. Press STOP or REC to cancel.
 - **Quantize:** notes from the keys or MIDI snap to the grid, which follows the tape's bars. Notes that are only slightly late play straight away. Sequencers also start on the grid.
 - **Snap:** loop, lift and drop line up with bars and beats.
+
+### Feel: T2 on the tempo screen
+
+Sequencers and the drum machine play exactly on the grid. **FEEL** gives them a human touch. On the tempo screen, press **T2** (T1 goes back to the tempo knobs).
+
+| Knob | Job | Shift + knob | Job |
+|---|---|---|---|
+| **Blue: TIMING** | How far each hit moves off the grid, up to ±25 ms. It drifts slowly, like a player who rushes a little then drags, with a small jitter on top | **APPLY TO** | BOTH, DRUMS (the drum machine) or SYNTH (the step, pattern, arp and chain sequencers) |
+| **Green: VELOCITY** | How much each hit's loudness varies, up to ±35% | **STEADY KICK** | ON keeps the kick close to the grid while the rest moves, like a drummer's foot |
+| **White: LAID BACK** | Plays the whole groove up to 20 ms behind the beat (LATE) or ahead of it (EARLY). In the middle it is ON THE BEAT | | |
+| **Orange: DYNAMICS** | Makes the first beat of the bar the strongest, the other beats a little softer, and the off-beats softer still | | |
+
+The screen shows one bar of sixteenths as they would play: the thin lines are the grid, each hit is drawn where it lands, and its height is its velocity (the beats in blue). It is drawn again every second, so you can watch the variation. With every amount at zero (OFF, ON THE BEAT), nothing changes. The settings are saved with the project and can be undone. Note repeat stays exact, and what you play on the keys is not changed.
 
 ## 11. MIDI
 
