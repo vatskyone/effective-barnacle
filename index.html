@@ -310,6 +310,7 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Shift + DROP</td><td>UNDO the last change, anywhere: a knob turn, a preset, a pattern edit, a mixer move, or a tape change (a recording, LIFT, DROP, Shift + LIFT, CROP, DOUBLE or ERASE). Press it again to go further back (up to 64 steps; the tape keeps its last change). SHIFT + STOP is REDO. Hold SHIFT in tape mode to see what it will undo. Erasing the whole tape can't be undone.</td></tr>
 <tr><td>Shift + 7</td><td>In tape mode: PROJECTS (key 7 is labelled PROJECT). Each project is a whole song: its tape, sounds, sequences, mixer and samples. Blue picks a project, green an action, white turned all the way to YES does it: OPEN · NEW · DUPLICATE · RENAME · DELETE · SAVE FILE (a .web1 file of that project) · BACKUP ALL (every project in one file) · LOAD FILE. Your presets and system settings are shared by all projects. The “save project” and “load project” buttons under the device do the same for the open project.</td></tr>
 <tr><td>Shift + TAPE</td><td>ERASE TAPE: hold T1, T2, T3 and T4 down together to wipe all four tracks (there is no undo; on a computer hold B N M , together). Letting go of a key puts its box out. Shift + TAPE again, or any mode key, cancels before all four are held.</td></tr>
+<tr><td>Shift + 5</td><td>In tape mode: MOTION (key 5 lights orange). It records your knob moves along the tape and plays them back. LANES (T1): blue ARM, then PLAY or REC and turn any FX, mixer or sound knob; live FX you hold are recorded too · green picks a lane · white PLAY turns playback on or off · orange CLEAR removes this lane or ALL (push twice). Touch a knob that has a lane to take it over while the tape plays. BUILD (T2): writes a RISE, SWEEP UP, BREAKDOWN or FADE IN over 2–16 bars from the tape head, or over the loop, using the FILTER, REVERB, GATE and DELAY in the rack (FADE IN uses the track levels); push orange twice. Shift + DROP undoes it. Lanes are saved with the project.</td></tr>
 <tr><td>Shift + 8</td><td>In tape mode: SYSTEM menu (key 8 is labelled MENU). Blue picks a section, green an item, white changes it: BATTERY (on the hardware: POWER OFF saves first) · TIME (hour, minute, 12/24 h, date) · TIMEZONE · STORAGE (space used; erase samples, presets, the tape or everything; on the hardware the USB stick: load a sample, back up all projects, eject) · DISPLAY (brightness, screen sleep, clock in the title bar, SYNTH SCREEN: each synth's picture or a vintage panel, TAPE VIEW: tape focus or track focus, tips) · MIDI (connect, CLOCK OUT, CLOCK IN to follow another device, NOTES OUT from the sequencers or everything, CHANNEL) · CPU (audio load, screen speed, voices, and the VOICE LIMIT, which AUTO lowers when the device struggles) · ABOUT (on the hardware: check for and install updates). To confirm, turn white all the way to YES or push it; erasing takes two pushes.</td></tr>
 <tr><td>Shift + T1–T4</td><td>In tape mode, SHIFT + T1–T4 edit the selected track over the loop (or the bar at the tape head): T1 COPY (then DROP pastes it) · T2 CROP (keep only that part) · T3 DOUBLE (repeat it right after) · T4 ERASE (clear only that part).</td></tr>
 <tr><td>SEQ</td><td>Sequencers. With the screen open, T1–T4 pick the type. ENDLESS: hold SHIFT and tap notes to add steps, then hold any key to play them transposed. PATTERN: blue knob picks a step, tap keys to toggle notes on it, orange knob starts/stops; SHIFT + knobs set the step's VELOCITY (past 100%: ACCENT) · CHANCE · ROLL (below 1×: SLIDE) · COND (1 OF 2 … FILL), and T2 again opens LOCKS: the engine's knobs just for that step (← → pick the step). ARP: hold a chord. SHIFT + SEQ clears.</td></tr>
@@ -341,7 +342,7 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Shift + SYNTH</td><td>SYNTHS &amp; PRESETS menu (Shift + Z): every synth in one list (blue knob) and its presets (green knob); both load as you turn, and the keys still play so you can try them. The white knob picks the ENGINE for the slot you are on, from all 38: the 16 above plus PLUCK (plucked string), TINE (electric piano), BOOM (deep sub bass that glides), MALLET (marimba, vibes, glass), GRAIN (granular clouds from the slot's sample or a built-in texture), VOWEL (choir and talking pads), CHIP (8-bit with a built-in arpeggio), FELT (soft piano), BOW (a bowed string), REED (flute and clarinet), PRISM (32 partials: bells, glass and shimmering pads), BYTE (glitchy 8-bit formula loops in time with the tempo), SPIRAL (an endless rising or falling glissando), CHAOS (a chaotic oscillator, from a clean tone to noise), TALK (a vocoder: the mic or a tape track shapes the synth), BOWL (rubbed singing bowls and gongs), TABLE (wavetables that morph), SYNC (hard-sync leads that tear), KINK (phase distortion: digital keys and resonant basses), RING (a ring modulator: bells, clangs and robots), FUZZ (an electric guitar with fuzz and feedback) and BELLOWS (accordion and harmonica). Each engine has its own presets, and a preset you save belongs to its engine. The orange knob makes a RANDOM sound each step you turn it. Shift + SYNTH again or any T key closes it.</td></tr>
 <tr><td>Shift + T1</td><td>In synth mode (or from the SYNTHS &amp; PRESETS menu): SAVE PRESET for the current synth (orange light on T1). Blue knob picks a letter, green moves along the name, turn white all the way right to save, orange all the way right to delete the user preset with that name. On a computer you can also type the name; Enter saves, Esc closes. User presets show with a dot at the end of the synth's list in the menu.</td></tr>
 <tr><td>Shift + DRUM</td><td>DRUM MACHINE (Shift + X): 12 pads built from 2 synth voices and a filter, plus a 16-step pattern. T1 VOICE 1 · T2 VOICE 2 (TUNE, WAVE, DECAY, BEND) · T3 FILTER (MODE, CUTOFF, RESO, MIX) · T4 STEPS (PAD, LENGTH, PAD LEN: each pad can loop over its own length, RUN; the drum machine's LEVEL is Shift on the DICE &amp; FILL page). Keys play and pick pads; on STEPS the first 16 keys toggle steps (hold Shift to pick a pad instead). Hold a step key and turn the knobs to set that step's VELOCITY · CHANCE · ROLL (1–4 hits) · NUDGE, SHIFT: COND (1 OF 2 … FILL); while holding it, T1–T3 lock that page's knobs just for the step (push a knob to clear). 1–8 pick the pattern, SHIFT + 1–8 copies it there. T4 again: DICE & FILL: DICE rolls a new pattern (turn back for the previous ones) · WHAT · DENSITY · FILL every 2, 4 or 8 passes; hold → for a fill. SHIFT on STEPS: PATTERN (8 patterns) · CHAIN (play patterns 1 to N in turn) · HITS (spreads that many hits evenly for the pad) · ROTATE. Shift + DRUM again closes it; the pattern keeps running. The closed hat cuts off the open hat.</td></tr>
-<tr><td>Kit models</td><td>In drum mode, hold SHIFT on the T1 page: MODEL changes the kit's sounds (CLASSIC · ANALOG classic analog drum machine · PUNCH tight and bright · DUSTY lo-fi early sampler · RHYTHM BOX 70s preset rhythm unit · EARLY DIGITAL grainy 8-bit samples) and CHOKE lets the closed hat cut off the open hat.</td></tr>
+<tr><td>Note repeat</td><td>In drum mode, hold SHIFT and hold pads: they play again and again on the beat, in time with the tape and the drum machine. SHIFT + LOOP opens NOTE REPEAT: RATE (1/4 to 1/32, T for triplets) · SWING · RAMP (repeats grow louder UP, or die away DOWN, over a bar) · MODE (OFF · HOLD SHIFT · ON, where every held pad repeats).</td></tr><tr><td>Kit models</td><td>In drum mode, hold SHIFT on the T1 page: MODEL changes the kit's sounds (CLASSIC · ANALOG classic analog drum machine · PUNCH tight and bright · DUSTY lo-fi early sampler · RHYTHM BOX 70s preset rhythm unit · EARLY DIGITAL grainy 8-bit samples) and CHOKE lets the closed hat cut off the open hat.</td></tr>
 <tr><td>Pad samples</td><td>In drum mode, hit a pad, then “load sample” / “record sample” (or drop a file) to put a sound on that pad only, for the current kit. The kit’s TUNE and TONE still shape it; Shift + 4 trims it and sets how it plays. “clear sample” brings the built-in sound back.</td></tr>
 <tr><td>Shift + 4</td><td>In drum mode: the SAMPLER for the selected pad (orange light on 4; T1 again does the same). T1 EDIT: START · END · TUNE (±12) · REVERSE; hold SHIFT for PLAY (ONE SHOT, GATE, LOOP) · FADE IN · FADE OUT · LEVEL. T2 SLICE: cut the sample across the pads, EVEN or AT HITS. T3 RECORD: resample what you hear (MASTER) or the INPUT, 1 beat to 4 bars, now or from the next bar. T4 FROM TAPE: the lifted piece, the loop or a bar, one track or all. Hit pads to switch pad; Shift + 4 again closes it.</td></tr>
 <tr><td>Shift + 1 – 8</td><td>In synth mode: synth bank B (orange light): NEON supersaw · LADDER three-oscillator mono bass/lead with glide · ORBIT sci-fi brass that swells open · VELVET warm analog poly pad · BRASS big classic poly · AURORA drifting space pad · ACID squelch bass (overlap notes to slide) · HOOVER rave lead.</td></tr>
@@ -359,12 +360,13 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Shift + DROP</td><td>UNDO the last change, anywhere: a knob turn, a preset, a pattern edit, a mixer move, or a tape change (a recording, LIFT, DROP, Shift + LIFT, CROP, DOUBLE or ERASE). Press it again to go further back (up to 64 steps; the tape keeps its last change). SHIFT + STOP is REDO. Hold SHIFT in tape mode to see what it will undo. Erasing the whole tape can't be undone.</td></tr>
 <tr><td>Shift + 7</td><td>In tape mode: PROJECTS (key 7 is labelled PROJECT). Each project is a whole song: its tape, sounds, sequences, mixer and samples. Blue picks a project, green an action, white turned all the way to YES does it: OPEN · NEW · DUPLICATE · RENAME · DELETE · SAVE FILE (a .web1 file of that project) · BACKUP ALL (every project in one file) · LOAD FILE. Your presets and system settings are shared by all projects. The “save project” and “load project” buttons under the device do the same for the open project.</td></tr>
 <tr><td>Shift + TAPE</td><td>ERASE TAPE: hold T1, T2, T3 and T4 down together to wipe all four tracks (there is no undo; on a computer hold B N M , together). Letting go of a key puts its box out. Shift + TAPE again, or any mode key, cancels before all four are held.</td></tr>
+<tr><td>Shift + 5</td><td>In tape mode: MOTION (key 5 lights orange). It records your knob moves along the tape and plays them back. LANES (T1): blue ARM, then PLAY or REC and turn any FX, mixer or sound knob; live FX you hold are recorded too · green picks a lane · white PLAY turns playback on or off · orange CLEAR removes this lane or ALL (push twice). Touch a knob that has a lane to take it over while the tape plays. BUILD (T2): writes a RISE, SWEEP UP, BREAKDOWN or FADE IN over 2–16 bars from the tape head, or over the loop, using the FILTER, REVERB, GATE and DELAY in the rack (FADE IN uses the track levels); push orange twice. Shift + DROP undoes it. Lanes are saved with the project.</td></tr>
 <tr><td>Shift + 8</td><td>In tape mode: SYSTEM menu (key 8 is labelled MENU). Blue picks a section, green an item, white changes it: BATTERY (on the hardware: POWER OFF saves first) · TIME (hour, minute, 12/24 h, date) · TIMEZONE · STORAGE (space used; erase samples, presets, the tape or everything; on the hardware the USB stick: load a sample, back up all projects, eject) · DISPLAY (brightness, screen sleep, clock in the title bar, SYNTH SCREEN: each synth's picture or a vintage panel, TAPE VIEW: tape focus or track focus, tips) · MIDI (connect, CLOCK OUT, CLOCK IN to follow another device, NOTES OUT from the sequencers or everything, CHANNEL) · CPU (audio load, screen speed, voices, and the VOICE LIMIT, which AUTO lowers when the device struggles) · ABOUT (on the hardware: check for and install updates). To confirm, turn white all the way to YES or push it; erasing takes two pushes.</td></tr>
 <tr><td>Shift + T1–T4</td><td>In tape mode, SHIFT + T1–T4 edit the selected track over the loop (or the bar at the tape head): T1 COPY (then DROP pastes it) · T2 CROP (keep only that part) · T3 DOUBLE (repeat it right after) · T4 ERASE (clear only that part).</td></tr>
 <tr><td>Sounds by type</td><td>In the synths &amp; presets menu (Shift + SYNTH), T2 lists every sound by type: BASS · KEYS · PAD · LEAD · PLUCK · PERC · FX · FAVOURITES. Green scrolls and plays a preview; white stars a favourite; orange picks the slot.</td></tr><tr><td>Shift + LOOP</td><td>In synth mode: no wrong notes. SCALE LOCK → CHORDS → FREE PLAY.</td></tr><tr><td>Starters</td><td>PROJECTS → NEW: the orange knob picks EMPTY, LO-FI BEAT, HOUSE LOOP or TRAP SKETCH (drums running, chords on the low C, follow bass).</td></tr><tr><td>Fit to tempo</td><td>Sampler SLICE page + Shift: BARS · FIT · KEEP PITCH fits the loop to whole bars at the tempo.</td></tr><tr><td>Shift + 5</td><td>In drum mode: RESAMPLE what you hear onto the selected pad.</td></tr><tr><td>Song mode</td><td>Tape mode, Shift + LOOP, then T2: a song of parts (bars · drum pattern · mixer scene · chords). T3 switches SONG ON; PLAY runs it, REC records it.</td></tr><tr><td>Sampler</td><td>“load sample” / “record sample” (or drop an audio file on the page) puts a sound into the current synth slot and plays it across the keys. The knobs are START · END · TUNE · REVERSE; hold SHIFT for PLAY (ONE SHOT plays the whole sample from one tap, GATE plays while the key is held, LOOP loops while it is held) · FADE IN · FADE OUT · LEVEL, the same as the drum pad editor. An orange line runs through the waveform as each note plays. “clear sample” brings the engine back. T1 again opens the SAMPLER: T1 EDIT · T2 SLICE (across the pads, evenly or at each hit) · T3 RECORD (resample what you hear, or the input) · T4 FROM TAPE (the lifted piece, the loop or a bar).</td></tr>
 <tr><td>MIDI</td><td>“connect midi” enables any attached keyboard: velocity, pitch bend, mod wheel (LFO amount), sustain pedal. SYSTEM → MIDI: clock out (with song position) and in, notes out on a channel, drums out as GM drum notes on channel 10, knobs out as CC 70–73.</td></tr>
 <tr><td>Saving</td><td>Sounds, sequences, samples and the tape are saved in this browser automatically. “export tape as wav” downloads the mix. Once opened, WEB-1 also works offline.</td></tr>
-<tr><td>I</td><td>FX RACK: four master effects in a chain, DRIVE → CHORUS → DELAY → REVERB. T1–T4 pick an effect, press the same T again to switch it on/off. Shift+FX (Shift+I) switches to bank B: FILTER (DJ low/high-pass with wobble) → GATE (tempo-synced chopper) → FLANGER → LO-FI (bit crush, tape wow and hiss). Shift+FX (Shift+I) again goes back to bank A. LIVE FX: with the FX screen open, hold 1–8: REPEAT 1/4 · 1/8 · 1/16 · 1/32 · FREEZE · SWEEP DOWN · SWEEP UP · TAPE STOP, on everything you hear (not recorded on the tape). The four lights on the FX key show which are on. Delay is synced to the tempo; delay and reverb tails ring out when switched off. The rack is included in the WAV export.</td></tr>
+<tr><td>I</td><td>FX RACK: eight effect slots in a chain on everything you hear, bank A (A1–A4, out of the box DRIVE → CHORUS → DELAY → REVERB) then bank B (B1–B4: FILTER → GATE → FLANGER → LO-FI). FX opens bank A, FX again bank B, once more closes. T1–T4 pick a slot, press the same T again to switch it on/off. Hold SHIFT for up to four more knobs per effect. SHIFT+FX (Shift+I) opens the FX MENU: SLOT · EFFECT (any of 16: also PHASER · TREMOLO · COMP · EQ · PITCH · RING · SHIMMER · VINYL) · PRESET · ON; 1–8 pick the slot, FX goes to it. LIVE FX: with the FX screen open, hold 1–8: REPEAT 1/4 · 1/8 · 1/16 · 1/32 · FREEZE · SWEEP DOWN · SWEEP UP · TAPE STOP, on everything you hear (not recorded on the tape). The four lights on the FX key show which are on. Delay is synced to the tempo; delay, reverb and shimmer tails ring out when switched off. The rack is included in the WAV export.</td></tr>
 <tr><td>- · /</td><td>HELP: what every key does here (Shift for this list)</td></tr>
 <tr><td>`</td><td>TEMPO screen (Shift + ` : key &amp; chords)</td></tr>
 <tr><td>Count-in</td><td>On the TEMPO screen, green knob = COUNT-IN (off / 1 bar / 2 bars). Pressing REC from stop then clicks you in and the tape starts exactly on the downbeat. Press STOP or REC again to cancel.</td></tr>
@@ -394,9 +396,9 @@ const S={tlen:1,mode:'synth',inst:'synth',page:0,slot:0,kit:0,oct:0,shift:false,
   lv:[.8,.8,.8,.8],pn:[.5,.5,.5,.5],eq:[.5,.5,.5,.5],eqf:[.49,.5,.61,.59],mb:[0,0,0,0],mb2:[.45,.5,.3,.4],ms:[.75,.3,.8,0],ms2:[1,.4,.3,.5],
   track:0,playing:false,rec:false,rev:false,loop:false,li:0,lo:0,tpos:0,tspd:0,reel:0,
   rk:[[.35,0,.6,1],[.3,.5,.8,.5],[.55,.4,.3,.3],[.45,.5,.5,.3]],rkOn:[false,false,false,false],rkSel:0,
-  rk2:[[.35,.3,0,1],[.33,.8,.2,1],[.3,.6,.5,.6],[.4,.5,.3,.8]],rkOn2:[false,false,false,false],rkB:false, // FX rack bank B: FILTER GATE FLANGER LO-FI
+  rk2:[[.35,.3,0,1],[.33,.8,.2,1],[.3,.6,.5,.6],[.4,.5,.3,.8]],rkOn2:[false,false,false,false],rkB:false,rks:[0,1,2,3,4,5,6,7],rkp:[0,0,0,0,0,0,0,0],mot:{on:1,lanes:[]}, // FX rack bank B: FILTER GATE FLANGER LO-FI
   tq:[.5,0,1],count:null,fb:0,fbT:0,lastBeat:-1e9,tposAt:0,
-  metro:false,help:false,helpAt:0,bendK:null,pre:Array(16).fill(0),up:Array.from({length:16},()=>[]),scn:[null,null,null,null],midi:[0,0,0,0,1,9,0],mute:[0,0,0,0],solo:[0,0,0,0],srv:[0,0,0,0],sdl:[0,0,0,0],sc:[0,.5,.35,.4],mxB:false,kc:[0,0,0,0],kc2:[0,0,0,1],mk:Array(6).fill(null),mkn:[0,1,2,3,4,5],kp:[0,0,1],bs:[0,0,1,.8],rm:[0,1,0,0],rm2:[.3,0,0,0],sys:{tz:-1,toff:0,h24:1,bri:1,sleep:0,clk:0,vl:0,tips:1,tv:0,sv:0,fxc:0,drc:0},nextClick:0,beatN:0,lvl:0,flash:new Float32Array(24),clipLen:0};
+  metro:false,help:false,helpAt:0,bendK:null,pre:Array(16).fill(0),up:Array.from({length:16},()=>[]),scn:[null,null,null,null],midi:[0,0,0,0,1,9,0],mute:[0,0,0,0],solo:[0,0,0,0],srv:[0,0,0,0],sdl:[0,0,0,0],sc:[0,.5,.35,.4],mxB:false,kc:[0,0,0,0],kc2:[0,0,0,1],mk:Array(6).fill(null),mkn:[0,1,2,3,4,5],kp:[0,0,1],bs:[0,0,1,.8],rm:[0,1,0,0],rm2:[.3,0,0,0],sys:{tz:-1,toff:0,h24:1,bri:1,sleep:0,clk:0,vl:0,tips:1,tv:0,sv:0,fxc:0,drc:0},rp:[.5625,0,.5,.5],nextClick:0,beatN:0,lvl:0,flash:new Float32Array(24),clipLen:0};
 const seq={on:false,type:0,pat:Array.from({length:16},()=>[]),ps:{v:Array(16).fill(.9),p:Array(16).fill(1),c:Array(16).fill(0),r:Array(16).fill(0),lk:Array(16).fill(null),a:Array(16).fill(0),sl:Array(16).fill(0)},lkPg:false,loopN:0,steps:[],ch:[],ins:new Set(),sub:0,held:new Set(),playing:false,i:0,cnt:0,next:0,tr:0,dirS:1,cur:-1};
 /* ── drum machine (Shift + DRUM): 12 pads, each built from 2 synth voices + a filter, and a 16-step pattern ──
    voice v=[TUNE, WAVE, DECAY, BEND] · filter f=[MODE, CUTOFF, RESO, MIX] · sq=[PAD, LENGTH, LEVEL, RUN] */
@@ -621,7 +623,7 @@ const mod24=x=>((x%24)+24)%24;
 
 /* ───────────── saving ───────────── */
 const padP={}; // drum pad sample settings: padP['kit_pad'] = [START, END, TUNE, REVERSE, PLAY, FADE IN, FADE OUT, LEVEL]
-const LSK='web1.v1',SKEYS=['inst','slot','kit','oct','bpm','tm','sqp','tp','lv','pn','eq','ms','rk','rkOn','rkSel','tq','rk2','rkOn2','rkB','pre','eqf','mb','mb2','ms2','up','sys','rm','rm2','kc','kc2','mute','solo','srv','sdl','sc','mxB','scn','midi','mk','mkn','kp','bs','kmem','tlen','song'];
+const LSK='web1.v1',SKEYS=['inst','slot','kit','oct','bpm','tm','sqp','tp','lv','pn','eq','ms','rk','rkOn','rkSel','tq','rk2','rkOn2','rkB','pre','eqf','mb','mb2','ms2','up','sys','rm','rm2','kc','kc2','mute','solo','srv','sdl','sc','mxB','scn','midi','mk','mkn','kp','bs','kmem','tlen','song','rp','rks','rkp','mot'];
 const snapshot=()=>JSON.stringify({S:Object.fromEntries(SKEYS.map(k=>[k,S[k]])),synthP,drumP,seq:{type:seq.type,steps:seq.steps,pat:seq.pat,ch:seq.ch,ps:seq.ps},dm:{pads:DM.pads,pats:DM.pats,sq:DM.sq,sq2:DM.sq2,gz:DM.gz},pp:padP,ver:7});
 const V5E=[2,3,6,9,10,12,13];  // version 5: STRINGS, PULSE, HERO, LADDER, ORBIT, BRASS and AURORA went from 4 to 8 factory presets
 const V6E=[...Array(38).keys()].filter(e=>!V5E.includes(e));  // version 6: every other engine went from 4 to 8 too
@@ -632,7 +634,7 @@ try{const d=JSON.parse(localStorage.getItem(LSK)||'null');if(d){const old=!(d.ve
   // version 4: the LFO has 9 destinations and 6 shapes (was 4 and 4)
   if(!(d.ver>=4)){const m4=L=>{if(L&&L.length>=4){L[2]=(idx(L[2],4)+.5)/9;L[3]=(idx(L[3],4)+.5)/6}};synthP.forEach(P=>m4(P.lfo));drumP.forEach(P=>m4(P.lfo));(S.up||[]).forEach(U=>(U||[]).forEach(u=>m4(u.lfo)))}
   S.mode=S.inst}}catch(_){}
-if(![1,2,4,6].includes(S.tlen))S.tlen=1;while(S.midi.length<7)S.midi.push([0,0,0,0,1,9,0][S.midi.length]);TAPE_SECS=60*S.tlen;BINS=TAPE_SECS*10;
+if(!S.mot||!Array.isArray(S.mot.lanes))S.mot={on:1,lanes:[]};if(!Array.isArray(S.rp)||S.rp.length<4)S.rp=[.5625,0,.5,.5];if(![1,2,4,6].includes(S.tlen))S.tlen=1;while(S.midi.length<7)S.midi.push([0,0,0,0,1,9,0][S.midi.length]);TAPE_SECS=60*S.tlen;BINS=TAPE_SECS*10;
 synthP.forEach(P=>{if(!P.lfo2)P.lfo2=[...LF2D];if(!P.mac)P.mac=[...MACD]});if(!seq.ps.a)seq.ps.a=Array(16).fill(0);if(!seq.ps.sl)seq.ps.sl=Array(16).fill(0);
 [...synthP,...drumP].forEach(P=>{const f=fxDef(-1);for(let i=P.fx.length;i<f.length;i++)P.fx[i]=f[i];if(!(P.fxType<f.length))P.fxType=0});
 let lastSnap=snapshot(),tapeDirty=false;
@@ -1698,7 +1700,7 @@ async function micSample(btn){if(micRec){micRec.stop();return}
     mr.onstop=async()=>{micRec=null;aSess('playback');btn.classList.remove('rec');btn.textContent='record sample';st.getTracks().forEach(t=>t.stop());try{await decodeToSample(await new Blob(ch).arrayBuffer(),'recording')}catch(_){status('could not read that recording')}};
     mr.start();setTimeout(()=>{if(micRec===mr)mr.stop()},6000);status('recording from the '+(S.rm2[3]>.5?'line input':'microphone')+'… (6 seconds max)')}catch(_){aSess('playback');status('microphone not available')}}
 async function buildWav(){const d=await dumpTape(),sr=d.sr;let end=-1;d.dump.forEach(a=>{let e=a.length-1;while(e>end&&a[e]===0)e--;if(e>end)end=e});if(end<0)return null;
-  const sends=S.srv.some(v=>v>.01)||S.sdl.some(v=>v>.01),tail=S.rkOn[2]||S.rkOn[3]||sends?Math.floor(sr*6):0,oc=new OfflineAudioContext(2,end+1+tail,sr),rk=buildRack(oc);rk.out.connect(oc.destination);
+  const sends=S.srv.some(v=>v>.01)||S.sdl.some(v=>v>.01),tail=rkTail()||sends?Math.floor(sr*6):0,oc=new OfflineAudioContext(2,end+1+tail,sr),rk=buildRack(oc);rk.out.connect(oc.destination);
   const anyS=S.solo.some(Boolean),src=scSrc();let duck=false;if(src>=1&&src<=4&&S.sc[1]>.01&&WKURL){try{await oc.audioWorklet.addModule(WKURL);duck=true}catch(_){}}
   const rv=new ConvolverNode(oc,{buffer:N.revCv.buffer}),rvR=new GainNode(oc,{gain:.9});rv.connect(rvR);rvR.connect(rk.in);
   const dl=new DelayNode(oc,{maxDelayTime:2,delayTime:60/S.bpm*.75}),fb=new GainNode(oc,{gain:.35}),dlp=new BiquadFilterNode(oc,{type:'lowpass',frequency:3200,Q:.7}),dR=new GainNode(oc,{gain:.8});dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(dR);dR.connect(rk.in);
@@ -1999,62 +2001,233 @@ function vintIR(ctx,dec,tone,spr){const sr=ctx.sampleRate,RT=rkDecay(dec),len=Ma
       for(let j=0;j<cl&&st+j<len;j++){const v=j/cl,f=4200*Math.pow(140/4200,v);ph+=2*Math.PI*f/sr;d[st+j]+=A*Math.sin(ph)*Math.sin(Math.PI*v)*(1+.5*(Math.random()-.5)*Math.min(1,k/6))}}
     let lp=0,lp2=0;for(let i=0;i<len;i++){lp+=(d[i]-lp)*lpc;lp2+=(lp-lp2)*hpc;d[i]=(lp-lp2)*(i>len-fade?(len-i)/fade:1)}}
   return b}
+/* ── the FX rack: 8 slots on the master bus in a chain, bank A (slots A1–A4) then bank B (B1–B4). Each slot holds any effect of the
+   library FXL; Shift + FX opens the FX MENU to pick them. An effect has 4 knobs, 4 more with SHIFT (null where it has none), presets
+   (the first is INIT, its defaults), and builds its own unit: u.in → … → u.out, set by u.apply(p,on,T,V,imm) from its 8 values,
+   on = switched on, T = a smoothed setter, V = vintage character (SYSTEM › SOUND › FX CHARACTER). A unit that rings on (delay,
+   reverb, shimmer) feeds its effect through a send, so the tail keeps ringing after it is switched off. Old saves held the first
+   8 effects in this order, with 4 values each; rkFix fills in the rest. ── */
+const FXSL=['A1','A2','A3','A4','B1','B2','B3','B4'];
+const rkTy=i=>S.rks[i]|0,rkArr=i=>i<4?S.rk[i]:S.rk2[i-4],rkIsOn=i=>i<4?S.rkOn[i]:S.rkOn2[i-4];
+const TRR=['1/2','1/4','1/8','1/16','1/4T','1/8T'],TRB=[2,1,.5,.25,2/3,1/3],FRT=['1 BAR','1/2','1/4','1/8','1/16'],FRB=[.25,.5,1,2,4],STG=[4,6,8,12];
+const fxDb=v=>{const x=Math.round((v-.5)*24);return(x>0?'+':'')+x+'dB'},fxG=v=>10**((v-.5)*24/20),fxHz=f=>f<1000?Math.round(f)+'Hz':(f/1000).toFixed(1)+'k';
+const onf=v=>v>.5?'ON':'OFF',semis=v=>Math.round((v-.5)*24);
+// a tempo-locked LFO (GATE, TREMOLO): rebuilt when its rate changes, started on a beat so it swings with the music
+function beatOsc(ctx,u,f,dst){const k=f.toFixed(4);if(u.key===k)return;u.key=k;if(u.lfo){try{u.lfo.stop()}catch(_){}u.lfo.disconnect()}
+  const o=new OscillatorNode(ctx,{frequency:f});o.connect(dst);let st=ctx.currentTime;if(ctx===AC){const bn=beatNow(),bd=60/S.bpm/bn.r;st+=(Math.ceil(bn.b)-bn.b)*bd}o.start(st);u.lfo=o}
+// a rising sawtooth (half: started half a turn on), for the pitch shifter's two delay taps
+const SAWW=new WeakMap();function sawW(ctx,half){let m=SAWW.get(ctx);if(!m)SAWW.set(ctx,m={});if(!m[half]){const n=48,re=new Float32Array(n),im=new Float32Array(n);
+  for(let j=1;j<n;j++)im[j]=half?-2/Math.PI/j:2/Math.PI*(j%2?1:-1)/j;m[half]=new PeriodicWave(ctx,{real:re,imag:im,disableNormalization:true})}return m[half]}
+/* the pitch shifter: two delay taps whose delay sweeps down (pitch up) or up (pitch down) like a saw, half a turn apart, each faded
+   in and out over its sweep so the jumps back are never heard (the way the first digital pitch shifters worked). w = the window in s */
+function pshift(ctx,H){const{G,D,cn}=H,u={in:G(1),out:G(1),o:[]},cv=new Float32Array(257);for(let i=0;i<257;i++)cv[i]=Math.sin(Math.PI*i/256);
+  [0,1].forEach(h=>{const o=new OscillatorNode(ctx,{frequency:1});o.setPeriodicWave(sawW(ctx,h));const dg=G(0),d=D(.3),sh=new WaveShaperNode(ctx,{curve:cv}),vg=G(0);
+    d.delayTime.value=.05;cn(o,dg,d.delayTime);cn(o,sh,vg.gain);cn(u.in,d,vg,u.out);o.start();u.o.push({o,dg,d});H.srcs.push(o)});
+  u.set=(r,w,T)=>{const f=Math.max(.02,Math.abs(r-1)/w),s=r>1?-1:1;u.o.forEach(x=>{T(x.o.frequency,f);T(x.dg.gain,s*w/2);T(x.d.delayTime,w/2+.002)})};return u}
+// VINYL's surface: sparse clicks and pops of random size over a faint hiss, 4 s long and looped (made once per audio context)
+const CRKB=new WeakMap();function crackB(ctx){let b=CRKB.get(ctx);if(b)return b;const sr=ctx.sampleRate,n=sr*4;b=new AudioBuffer({length:n,sampleRate:sr});const d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*.02;for(let k=0;k<90;k++){const at=Math.floor(Math.random()*(n-400)),a=(Math.random()<.15?.9:.35)*(Math.random()*.7+.3)*(Math.random()<.5?-1:1),L=4+Math.floor(Math.random()*(Math.random()<.2?120:24));
+    for(let j=0;j<L;j++)d[at+j]+=a*Math.exp(-j/(L/4))*(j%2?-.6:1)}CRKB.set(ctx,b);return b}
+// the drawings share this: an effect's own picture, between the slot boxes and the ON / OFF line
+const fxPicEQ={f:new Float32Array(120),m:new Float32Array(120),ph:new Float32Array(120)};for(let i=0;i<120;i++)fxPicEQ.f[i]=20*1000**(i/119);
+const FXL=[
+ {n:'DRIVE',s:'TAPE, VALVE OR FUZZ SATURATION',k:['DRIVE','TYPE','TONE','MIX','LOW CUT','LOW','PRESENCE','OUTPUT'],f:[0,v=>SATT[idx(v,3)],0,0,v=>fxHz(18*2**(v*4)),fxDb,fxDb,fxDb],
+  d:[.35,0,.6,1,0,.5,.5,.5],pre:[['INIT'],['WARM TAPE',[.25,0,.45,1,0,.6,.45,.5]],['VALVE PUSH',[.5,.4,.6,.8,.1,.5,.6,.5]],['FUZZ WALL',[.8,.9,.5,.7,.25,.45,.55,.42]]],
+  b(ctx,{G,F,cn}){const u={in:G(1),out:G(1),dry:G(1),pre:G(.25),bump:F('peaking',95,.8),lo:F('lowshelf',120),pr:F('peaking',3000,.8),sh:new WaveShaperNode(ctx,{oversample:'4x'}),hp:F('highpass',18),lp:F('lowpass',12000),post:G(1),wet:G(0),ty:-1};
+    cn(u.in,u.dry,u.out);cn(u.in,u.pre,u.bump,u.sh,u.hp,u.lo,u.pr,u.lp,u.post,u.wet,u.out);
+    // vintage: TAPE gets the head bump of a tape machine, TUBE a little of it, before the curve
+    u.apply=(p,on,T,V)=>{const ty=idx(p[1],3),pre=rkPre(p),m=on?p[3]:0;if(u.ty!==ty){u.ty=ty;u.sh.curve=satCv[ty]||(satCv[ty]=mkSat(ty))}T(u.bump.gain,V?[3,1.5,0][ty]:0);
+      T(u.pre.gain,pre/4);T(u.post.gain,Math.pow(pre,-.8)*fxG(p[7]));T(u.lp.frequency,1200*2**(p[2]*4));T(u.hp.frequency,18*2**(p[4]*4));T(u.lo.gain,(p[5]-.5)*24);T(u.pr.gain,(p[6]-.5)*24);
+      T(u.wet.gain,m);T(u.dry.gain,1-m)};return u},
+  dr(t,p,c,vy){const ty=idx(p[1],3),k=rkPre(p);plot(u=>vy-Math.sin(u*6.283*2+t*2)*18,24,W-24,'rgba(255,255,255,.18)');
+    plot(u=>vy-satF(ty,Math.sin(u*6.283*2+t*2)*.3*k)*Math.min(1,.6+.4/Math.sqrt(k))*20,24,W-24,c,1.5,300)}},
+ {n:'CHORUS',s:'BUCKET-BRIGADE CHORUS, THREE VOICES',k:['RATE','DEPTH','WIDTH','MIX','DELAY','TONE','FEEDBK','VIBRATO'],f:[v=>rkRate(v).toFixed(2)+'Hz',0,0,0,v=>(2+v*28.6).toFixed(1)+'ms',0,0,onf],
+  d:[.3,.5,.8,.5,.35,.5,0,0],pre:[['INIT'],['ENSEMBLE',[.4,.35,1,.6,.25,.5,0,0]],['SLOW DETUNE',[.1,.7,.6,.5,.45,.45,0,0]],['VIBRATO',[.55,.5,.3,1,.2,.5,0,1]]],
+  b(ctx,{G,F,D,PN,O,cn}){const u={in:G(1),out:G(1),dry:G(1),wet:G(0),sh:new WaveShaperNode(ctx),lp:F('lowpass',20000,.5),lfo:[],dep:[],pan:[],dl:[],fb:[]};
+    cn(u.in,u.dry,u.out);cn(u.wet,u.sh,u.lp,u.out);
+    // three modulated voices 120° apart, spread left / centre / right. Vintage: bucket-brigade, the delayed voices darker and softly saturated
+    for(let k=0;k<3;k++){const ph=k*2.0944,pw=new PeriodicWave(ctx,{real:[0,Math.sin(ph)],imag:[0,Math.cos(ph)],disableNormalization:true}),o=O(.5,pw),dg=G(.002),dl=D(.06),pn=PN(k-1),fb=G(0);
+      dl.delayTime.value=.012;cn(o,dg,dl.delayTime);cn(u.in,dl,pn,u.wet);cn(dl,fb,dl);u.lfo.push(o);u.dep.push(dg);u.pan.push(pn);u.dl.push(dl);u.fb.push(fb)}
+    u.apply=(p,on,T,V)=>{const m=on?p[3]:0,dep=.0005+p[1]*.0065,base=Math.max(.002+p[4]*.0286,dep+.0006);if(u.v!==V){u.v=V;u.sh.curve=V?FXT.a:null}
+      u.lfo.forEach(o=>T(o.frequency,rkRate(p[0])));u.dep.forEach(g=>T(g.gain,dep));u.dl.forEach(d=>T(d.delayTime,base));u.fb.forEach(g=>T(g.gain,p[6]*.6));
+      u.pan[0].pan.value=-p[2];u.pan[2].pan.value=p[2];T(u.lp.frequency,Math.min(20000,(V?7000:20000)*2**((p[5]-.5)*3)));
+      T(u.wet.gain,m*.55);T(u.dry.gain,(1-m*.35)*(on&&p[7]>.5?0:1))};return u},
+  dr(t,p,c,vy){const r=rkRate(p[0]);for(let k=0;k<3;k++)plot(u=>vy+(k-1)*(4+p[2]*9)+Math.sin(u*6.283*2.5+t*r*3+k*2.094)*(2+p[1]*9),24,W-24,TC[k===1?2:k],1.2)}},
+ {n:'DELAY',s:'TAPE ECHO, PING-PONG, ON THE BEAT',k:['TIME','FEEDBK','AGE','MIX','STEREO','FREE TIME','WOBBLE',null],f:[(v,p)=>p&&p[5]>=.02?'FREE':rkDiv(v)[1],0,0,0,0,v=>v<.02?'SYNC':Math.round(20*75**v)+'ms',0],
+  d:[.55,.4,.3,.3,1,0,.5,0],pre:[['INIT'],['SLAPBACK',[.55,.1,.4,.35,0,.348,.5]],['DUB ECHO',[.6875,.7,.7,.4,1,0,.8]],['DOTTED',[.5625,.45,.2,.3,1,0,.4]]],
+  b(ctx,{G,F,D,PN,O,cn}){const u={in:G(1),out:G(1),send:G(0),dL:D(4),dR:D(4),lp:F('lowpass',6000),hp:F('highpass',80),sh:new WaveShaperNode(ctx,{curve:loopCv}),x:G(.4),fb:G(.4),pL:PN(-1),pR:PN(1),wet:G(.3),wow:O(.55),flut:O(6.3),wg:G(0),fg:G(0),tail:1};
+    // tempo-synced ping-pong with tape wobble and saturation in the loop
+    u.in.connect(u.out);cn(u.in,u.send,u.dL,u.lp,u.hp,u.sh);cn(u.sh,u.pL,u.wet);cn(u.sh,u.x,u.dR,u.pR,u.wet);cn(u.dR,u.fb,u.dL);u.wet.connect(u.out);
+    cn(u.wow,u.wg);cn(u.flut,u.fg);[u.wg,u.fg].forEach(m=>{m.connect(u.dL.delayTime);m.connect(u.dR.delayTime)});
+    u.apply=(p,on,T)=>{const dt=p[5]>=.02?.02*75**p[5]:60/S.bpm*rkDiv(p[0])[0],a=p[2],wb=p[6]*2;T(u.dL.delayTime,dt);T(u.dR.delayTime,dt);T(u.x.gain,p[1]*.92);T(u.fb.gain,p[1]*.92);
+      T(u.lp.frequency,10000*2**(-a*3.6));T(u.hp.frequency,40+a*260);T(u.wg.gain,a*.0022*wb);T(u.fg.gain,a*.00035*wb);T(u.pL.pan,-p[4]);T(u.pR.pan,p[4]);T(u.send.gain,on?1:0);T(u.wet.gain,p[3]*1.1)};return u},
+  dr(t,p,c,vy){const dv=p[5]>=.02?.02*75**p[5]*S.bpm/60:rkDiv(p[0])[0],sp=10+Math.min(2,dv)*22,a=p[2];txt('L',18,vy-14,COL.dim,6);txt('R',18,vy+20,COL.dim,6);
+    for(let k=0;k<14;k++){const x=32+k*sp+Math.sin(t*3+k)*a*3;if(x>W-14)break;const h=22*Math.pow(Math.max(.12,p[1]*.92),k*.75)*(k?.5+p[3]*.5:1);if(h<.8)break;
+      ln(x,vy,x,k%2&&p[4]>.3?vy+h:vy-h,k?c:COL.w,2.5)}ln(28,vy,W-14,vy,COL.dim,.5)}},
+ {n:'REVERB',s:'PLATE AND SPRING TANK',k:['DECAY','TONE','SPRING','MIX','PRE-DELAY','LOW CUT','WIDTH',null],f:[v=>rkDecay(v).toFixed(1)+'s',0,v=>v<.05?'PLATE':pct(v),0,v=>Math.round(v*100)+'ms',v=>fxHz(20*2**(v*5)),0],
+  d:[.45,.5,.5,.3,.18,0,.5,0],pre:[['INIT'],['SPRING TANK',[.4,.45,.9,.35,.05,.1,.4]],['BIG PLATE',[.8,.6,0,.35,.3,.05,.6]],['SMALL ROOM',[.15,.5,.2,.25,.05,.15,.5]]],
+  b(ctx,{G,F,D,cn}){const u={in:G(1),out:G(1),send:G(0),pre:D(.11),cv:new ConvolverNode(ctx),hp:F('highpass',20,.6),sp:new ChannelSplitterNode(ctx,{numberOfOutputs:2}),mg:new ChannelMergerNode(ctx,{numberOfInputs:2}),
+      a:G(1),b:G(0),c:G(0),d:G(1),wet:G(.3),ir:'',irT:0,tail:1};u.pre.delayTime.value=.018;
+    // generated plate / spring impulse; WIDTH narrows or widens its stereo (mid and side)
+    u.in.connect(u.out);cn(u.in,u.send,u.pre,u.cv,u.hp,u.sp);u.sp.connect(u.a,0);u.sp.connect(u.b,1);u.sp.connect(u.c,0);u.sp.connect(u.d,1);u.a.connect(u.mg,0,0);u.b.connect(u.mg,0,0);u.c.connect(u.mg,0,1);u.d.connect(u.mg,0,1);cn(u.mg,u.wet,u.out);
+    u.apply=(p,on,T,V,imm)=>{const k=[p[0],p[1],p[2]].map(v=>Math.round(v*20)).join(),mk=()=>u.cv.buffer=vintIR(ctx,p[0],p[1],p[2]),w=p[6]*2;
+      if(k!==u.ir){u.ir=k;clearTimeout(u.irT);if(imm||!u.cv.buffer)mk();else u.irT=setTimeout(mk,150)}T(u.pre.delayTime,p[4]*.1);T(u.hp.frequency,20*2**(p[5]*5));
+      T(u.a.gain,.5+.5*w);T(u.d.gain,.5+.5*w);T(u.b.gain,.5-.5*w);T(u.c.gain,.5-.5*w);T(u.send.gain,on?1:0);T(u.wet.gain,p[3]*2.5)};return u},
+  dr(t,p,c,vy){const sp=p[2],dec=rkDecay(p[0]);plot(u=>vy+16-Math.exp(-u*12/dec)*34,24,W-24,COL.dim,1);
+    plot(u=>vy+Math.sin(u*6.283*14+t*9)*(3+sp*7)*Math.exp(-u*3/dec)*(.6+.4*Math.sin(t*5+u*20)),24,W-24,c,1.2,400);
+    for(let k=0;k<(1-sp)*50;k++)circ(24+hash(k)*(W-48),vy+(hash(k+50)-.5)*30*(1-hash(k)*.5),.8,COL.w,true)}},
+ {n:'FILTER',s:'DJ FILTER WITH A WOBBLE ON THE BEAT',k:['FREQ','RESO','WOBBLE','MIX','RATE','DRIVE',null,null],f:[v=>Math.abs(v-.5)<.02?'OPEN':v<.5?'LP '+Math.round(fltLp(v)):'HP '+Math.round(fltHp(v)),0,0,0,v=>FRT[idx(v,5)],0],
+  d:[.35,.3,0,1,.5,0,0,0],pre:[['INIT'],['LOW SWEEP',[.3,.5,.2,1,.3]],['HIGH LIFT',[.75,.4,0,1,.5]],['WOBBLE BASS',[.25,.7,.8,1,.7,.3]]],
+  b(ctx,{G,F,O,cn}){const u={in:G(1),out:G(1),dry:G(1),wet:G(0),dg:G(1),sh:new WaveShaperNode(ctx),hp:F('highpass',20),lp:F('lowpass',20000),lp2:F('lowpass',22000,.5),mg:G(1),lfo:O(2),lg:G(0)};
+    // vintage: driven softly, with a 24 dB low-pass like an analog ladder
+    cn(u.in,u.dry,u.out);cn(u.in,u.dg,u.sh,u.hp,u.lp,u.lp2,u.mg,u.wet,u.out);cn(u.lfo,u.lg);u.lg.connect(u.lp.detune);u.lg.connect(u.hp.detune);u.lg.connect(u.lp2.detune);
+    u.apply=(p,on,T,V)=>{const m=on?p[3]:0,q=.7+p[1]*10,dr=1+p[5]*6,cv=V||p[5]>.01;if(u.cv!==cv){u.cv=cv;u.sh.curve=cv?FXT.b:null}
+      T(u.lp.frequency,fltLp(p[0]));T(u.lp2.frequency,V?fltLp(p[0]):22000);T(u.hp.frequency,fltHp(p[0]));T(u.lp.Q,q);T(u.hp.Q,q);T(u.lfo.frequency,S.bpm/60*FRB[idx(p[4],5)]);T(u.lg.gain,p[2]*1800);
+      T(u.dg.gain,dr);T(u.mg.gain,Math.pow(dr,-.75));T(u.wet.gain,m);T(u.dry.gain,1-m)};return u},
+  dr(t,p,c,vy){const wob=2**(p[2]*1.5*Math.sin(t*6.283*S.bpm/60*FRB[idx(p[4],5)])),lp=fltLp(p[0])*wob,hp=fltHp(p[0])*wob,q=.7+p[1]*10;
+    plot(u=>{const f=20*1000**u;let a=1;if(p[0]<.5)a*=lpResp(f,lp,q);if(p[0]>.5)a*=lpResp(hp*hp/f,hp,q);return clamp(vy-6-20*Math.log10(a)*1.1,34,84)},16,W-16,c,1.6,240);ln(16,vy-6,W-16,vy-6,COL.dim,.5)}},
+ {n:'GATE',s:'A GATE THAT CHOPS ON THE BEAT',k:['RATE','DEPTH','SMOOTH','MIX',null,null,null,null],f:[v=>GTR[idx(v,4)],0,0,0],
+  d:[.33,.8,.2,1,0,0,0,0],pre:[['INIT'],['TRANCE',[.625,1,.1,1]],['SOFT PULSE',[.375,.6,.7,1]],['STUTTER',[.875,1,0,1]]],
+  b(ctx,{G,cn}){const u={in:G(1),out:G(1),dry:G(1),wet:G(0),vca:G(1),sh:new WaveShaperNode(ctx),dep:G(0),lfo:null,key:'',sk:-1};
+    cn(u.in,u.dry,u.out);cn(u.in,u.vca,u.wet,u.out);cn(u.sh,u.dep,u.vca.gain);u.stop=()=>{if(u.lfo)try{u.lfo.stop()}catch(_){}};
+    u.apply=(p,on,T)=>{const m=on?p[3]:0;beatOsc(ctx,u,S.bpm/60*[1,2,4,8][idx(p[0],4)],u.sh);
+      const sk=Math.round(p[2]*20);if(u.sk!==sk){u.sk=sk;const kk=1+(1-sk/20)*30,c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=Math.tanh(kk*x)/Math.tanh(kk)}u.sh.curve=c}
+      const dp=on?p[1]/2:0;T(u.dep.gain,dp);T(u.vca.gain,1-dp);T(u.wet.gain,m);T(u.dry.gain,1-m)};return u},
+  dr(t,p,c,vy){const n=4*[1,2,4,8][idx(p[0],4)],w=(W-32)/n,bb=AC?beatNow().b:0,cur=Math.floor(((bb/4)%1+1)%1*n),ga=g.globalAlpha;
+    for(let k=0;k<n;k++){const x=16+k*w,hh=28*(1-p[1]);g.fillStyle=k===cur?COL.w:c;g.fillRect(x+1,vy+14-28,w*.5-1,28);g.globalAlpha=ga*.5;g.fillRect(x+w*.5,vy+14-hh,w*.5-1,hh);g.globalAlpha=ga}}},
+ {n:'FLANGER',s:'BUCKET-BRIGADE FLANGER',k:['RATE','DEPTH','FEEDBK','MIX','MANUAL','POLARITY',null,null],f:[v=>(.05*2**(v*7)).toFixed(2)+'Hz',0,0,0,0,v=>v>.5?'−':'+'],
+  d:[.3,.6,.5,.6,.5,0,0,0],pre:[['INIT'],['JET',[.15,.8,.75,.6,.5,0]],['METALLIC',[.4,.3,.85,.6,.3,1]],['SUBTLE',[.2,.4,.3,.35,.6,0]]],
+  b(ctx,{G,F,D,O,cn}){const u={in:G(1),out:G(1),dry:G(1),wet:G(0),d:D(.03),lp:F('lowpass',20000,.5),sh:new WaveShaperNode(ctx),fb:G(0),lfo:O(.3),lg:G(.002)};u.d.delayTime.value=.004;
+    // vintage: bucket-brigade, the delay darker and its feedback saturated
+    cn(u.in,u.dry,u.out);cn(u.in,u.d,u.lp,u.sh,u.wet,u.out);cn(u.sh,u.fb,u.d);cn(u.lfo,u.lg,u.d.delayTime);
+    u.apply=(p,on,T,V)=>{const m=on?p[3]:0;if(u.v!==V){u.v=V;u.sh.curve=V?FXT.a:null}T(u.lp.frequency,V?6500:20000);
+      T(u.lfo.frequency,.05*2**(p[0]*7));T(u.lg.gain,.0002+p[1]*.0028);T(u.d.delayTime,(.001+p[1]*.003)*2**((p[4]-.5)*2));T(u.fb.gain,p[2]*.85*(p[5]>.5?-1:1));T(u.wet.gain,m*.85);T(u.dry.gain,1)};return u},
+  dr(t,p,c,vy){const dl=(.001+p[1]*.003)*2**((p[4]-.5)*2)+Math.sin(t*.05*2**(p[0]*7)*6.283)*(.0002+p[1]*.0028)*.9;
+    plot(u=>{const f=u*2400;return vy+8-(.5+.5*Math.cos(6.283*f*dl+(p[5]>.5?Math.PI:0)))*(10+p[2]*16)},16,W-16,c,1.6,400)}},
+ {n:'LO-FI',s:'BIT CRUSH, WOW AND HISS',k:['CRUSH','TONE','WOW','MIX','HISS',null,null,null],f:[v=>Math.round(12-v*9)+'BIT',0,0,0,0],
+  d:[.4,.5,.3,.8,.5,0,0,0],pre:[['INIT'],['CASSETTE',[.15,.45,.5,.8,.4]],['8-BIT',[.6,.7,.1,1,.2]],['OLD RADIO',[.35,.2,.2,1,.8]]],
+  b(ctx,{G,F,D,O,cn,srcs}){const nb=new AudioBuffer({length:ctx.sampleRate*2,sampleRate:ctx.sampleRate}),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+    const u={in:G(1),out:G(1),dry:G(1),wet:G(0),d:D(.05),sh:new WaveShaperNode(ctx),hp:F('highpass',180),lp:F('lowpass',5000),wow:O(.6),wg:G(0),hs:new AudioBufferSourceNode(ctx,{buffer:nb,loop:true}),hg:G(0),key:-1};
+    u.d.delayTime.value=.015;u.hs.start();srcs.push(u.hs);cn(u.in,u.dry,u.out);cn(u.in,u.d,u.sh,u.hp,u.lp,u.wet,u.out);cn(u.wow,u.wg,u.d.delayTime);cn(u.hs,u.hg,u.lp);
+    u.apply=(p,on,T)=>{const m=on?p[3]:0,b=Math.round(12-p[0]*9);if(u.key!==b){u.key=b;const st=2**b/2,c=new Float32Array(4096);for(let i=0;i<4096;i++)c[i]=Math.round((i/2047.5-1)*st)/st;u.sh.curve=c}
+      T(u.lp.frequency,1500*2**(p[1]*3));T(u.wg.gain,p[2]*.003);T(u.wow.frequency,.4+p[2]*.8);T(u.hg.gain,on?(.004+p[0]*.02)*p[4]*2:0);T(u.wet.gain,m);T(u.dry.gain,1-m)};return u},
+  dr(t,p,c,vy){const b=Math.round(12-p[0]*9),st=Math.min(2**b/2,10);plot(u=>vy-Math.round(Math.sin(u*6.283*2+t*2+Math.sin(t*(.4+p[2]*.8)*6.283)*p[2]*.6)*st)/st*22,16,W-16,c,1.5,300);
+    for(let k=0;k<p[0]*60*p[4]*2;k++)circ(16+Math.random()*(W-32),vy+(Math.random()-.5)*44,.6,COL.w,true)}},
+ // ── new effects ──
+ {n:'PHASER',s:'ANALOG PHASE SHIFTER, 4 TO 12 STAGES',k:['RATE','DEPTH','FEEDBK','MIX','STAGES','CENTRE',null,null],f:[v=>rkRate(v).toFixed(2)+'Hz',0,0,0,v=>STG[idx(v,4)]+'',v=>fxHz(150*2**(v*4))],
+  d:[.3,.6,.4,.5,.125,.5,0,0],pre:[['INIT'],['SLOW SWEEP',[.15,.8,.3,.5,.125,.4]],['DEEP SPACE',[.08,1,.7,.6,.625,.5]],['FAST WARBLE',[.7,.5,.2,.5,.375,.6]]],
+  b(ctx,{G,F,D,O,cn}){const u={in:G(1),out:G(1),dry:G(1),wet:G(0),ap:[],fb:G(0),fd:D(.01),sh:new WaveShaperNode(ctx),lp:F('lowpass',20000,.5),lfo:O(.5),lg:G(0),n:0};u.fd.delayTime.value=.0001;
+    // up to 12 all-pass stages swept together by one LFO; the stages' output is mixed with the dry sound, so their phase turns into moving notches.
+    // Vintage: the stages are driven softly (in the feedback too) and the top is a little rounder, as in the transistor phasers
+    for(let k=0;k<12;k++){const a=F('allpass',600,.6);u.ap.push(a);u.lg.connect(a.detune)}cn(u.lfo,u.lg);cn(u.in,u.dry,u.out);cn(u.sh,u.lp,u.wet,u.out);cn(u.fb,u.fd);
+    const wire=n=>{if(u.n===n)return;u.n=n;u.fd.disconnect();u.ap.forEach(a=>a.disconnect());try{u.in.disconnect(u.ap[0])}catch(_){}
+      u.in.connect(u.ap[0]);u.fd.connect(u.ap[0]);for(let k=0;k<n-1;k++)u.ap[k].connect(u.ap[k+1]);u.ap[n-1].connect(u.sh);u.ap[n-1].connect(u.fb)};
+    u.apply=(p,on,T,V)=>{const m=on?p[3]:0;wire(STG[idx(p[4],4)]);if(u.v!==V){u.v=V;u.sh.curve=V?FXT.b:null}T(u.lp.frequency,V?9000:20000);
+      u.ap.forEach(a=>T(a.frequency,150*2**(p[5]*4)));T(u.lfo.frequency,rkRate(p[0]));T(u.lg.gain,p[1]*2400);T(u.fb.gain,p[2]*.8);T(u.wet.gain,m*.8);T(u.dry.gain,1-m*.3)};return u},
+  dr(t,p,c,vy){const sw=Math.sin(t*rkRate(p[0])*6.283)*p[1],n=STG[idx(p[4],4)]/2;
+    plot(u=>{const x=Math.log2(20*1000**u/(150*2**(p[5]*4)*2**(sw*2)));return vy-12+26*Math.pow(Math.abs(Math.cos(Math.atan(2**x)*n)),1+p[2]*3)},16,W-16,c,1.5,300);ln(16,vy+14,W-16,vy+14,COL.dim,.5)}},
+ {n:'TREMOLO',s:'VALVE-AMP TREMOLO AND AUTO-PAN, ON THE BEAT',k:['RATE','DEPTH','SHAPE','PAN',null,null,null,null],f:[v=>TRR[idx(v,6)],0,v=>v<.05?'SINE':v>.95?'SQUARE':pct(v),v=>v<.05?'TREMOLO':v>.95?'AUTO-PAN':pct(v)],
+  d:[.4167,.5,.1,0,0,0,0,0],pre:[['INIT'],['VALVE TREM',[.25,.5,0,0]],['CHOP',[.5833,1,1,0]],['AUTO-PAN',[.0833,.8,.2,1]]],
+  b(ctx,{G,PN,cn}){const u={in:G(1),out:G(1),dry:G(1),wet:G(0),vca:G(1),pn:PN(0),shp:new WaveShaperNode(ctx),ga:G(0),gp:G(0),lfo:null,key:'',ck:''};
+    // one tempo-locked LFO: to the level (TREMOLO) or to the pan (AUTO-PAN), or between; SHAPE squares it off.
+    // Vintage: the curve leans like a valve amp's bias tremolo, softer on the way down
+    cn(u.in,u.dry,u.out);cn(u.in,u.vca,u.pn,u.wet,u.out);cn(u.shp,u.ga,u.vca.gain);cn(u.shp,u.gp,u.pn.pan);u.stop=()=>{if(u.lfo)try{u.lfo.stop()}catch(_){}};
+    u.apply=(p,on,T,V)=>{const m=on?1:0,d=p[1],pn=p[3];beatOsc(ctx,u,S.bpm/60/TRB[idx(p[0],6)],u.shp);
+      const ck=Math.round(p[2]*20)+(V?'v':'');if(u.ck!==ck){u.ck=ck;const kk=1+p[2]*20,c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;let y=Math.tanh(kk*x)/Math.tanh(kk);if(V&&y<0)y*=.82;c[i]=y}u.shp.curve=c}
+      T(u.vca.gain,1-d/2*(1-pn));T(u.ga.gain,d/2*(1-pn));T(u.gp.gain,d*pn);T(u.wet.gain,m);T(u.dry.gain,1-m)};return u},
+  dr(t,p,c,vy){const cyc=4/TRB[idx(p[0],6)],bb=AC?beatNow().b:0,kk=1+p[2]*20,f=x=>Math.tanh(kk*Math.sin(x))/Math.tanh(kk);
+    plot(u=>vy-f((u*cyc-bb/TRB[idx(p[0],6)])*6.283)*p[1]*18*(1-p[3]*.6),16,W-16,c,1.6,300);
+    if(p[3]>.02)plot(u=>vy+f((u*cyc-bb/TRB[idx(p[0],6)])*6.283)*p[1]*18*p[3],16,W-16,COL.dim,1,300);ln(16,vy,W-16,vy,'#2a2d33',.5)}},
+ {n:'COMP',s:'BUS COMPRESSOR, WITH A PARALLEL MIX',k:['AMOUNT','ATTACK','RELEASE','MIX','RATIO','MAKEUP',null,null],f:[v=>'−'+Math.round(v*40)+'dB',v=>{const a=.001*100**v;return a<.01?(a*1000).toFixed(1)+'ms':Math.round(a*1000)+'ms'},v=>Math.round(50*20**v)+'ms',0,v=>(1+v*19).toFixed(1)+':1',fxDb],
+  d:[.4,.3,.4,1,.16,.5,0,0],pre:[['INIT'],['GLUE',[.3,.5,.5,1,.1,.5]],['SMASH',[.85,.1,.25,.5,.9,.55]],['PUMP',[.7,.6,.15,1,.5,.5]]],
+  b(ctx,{G,F,cn}){const u={in:G(1),out:G(1),dry:G(1),wet:G(0),c:new DynamicsCompressorNode(ctx),mk:G(1),sh:new WaveShaperNode(ctx),lp:F('lowpass',20000,.5)};
+    // vintage: a softer knee, a slower attack and a gently saturating output stage, like an old valve or optical compressor
+    cn(u.in,u.dry,u.out);cn(u.in,u.c,u.mk,u.sh,u.lp,u.wet,u.out);
+    u.apply=(p,on,T,V)=>{const m=on?p[3]:0,th=-p[0]*40,ra=1+p[4]*19,C=u.c;if(u.v!==V){u.v=V;u.sh.curve=V?FXT.a:null}T(u.lp.frequency,V?16000:20000);
+      T(C.threshold,th);T(C.knee,V?12:4);T(C.ratio,ra);T(C.attack,Math.min(1,.001*100**p[1]*(V?1.5:1)));T(C.release,.05*20**p[2]);
+      T(u.mk.gain,fxG(p[5]));T(u.wet.gain,m);T(u.dry.gain,1-m)};return u},
+  dr(t,p,c,vy,u){const th=-p[0]*40,ra=1+p[4]*19,x0=30,x1=120,y0=vy+22,y1=vy-26,gr=u&&u.c?Math.min(0,u.c.reduction):0;
+    plot(q=>{const i=-48+q*48,o=i<th?i:th+(i-th)/ra;return y0+(o+48)/48*(y1-y0)},x0,x1,c,1.6,120);ln(x0,y0,x1,y1,COL.dim,.5);
+    g.strokeStyle='#2a2d33';g.lineWidth=.7;g.strokeRect(x0+.5,y1+.5,x1-x0,y0-y1);txt('GAIN REDUCTION',150,vy-16,COL.dim,6);
+    g.fillStyle='#1d2025';g.fillRect(150,vy-8,W-170,10);g.fillStyle=c;g.fillRect(W-20+gr/24*(W-170),vy-8,-gr/24*(W-170),10);txt(gr.toFixed(1)+' dB',W-20,vy+14,COL.w,8,'right')}},
+ {n:'EQ',s:'THREE-BAND CONSOLE EQ',k:['LOW','MID','HIGH','MID FREQ','LOW FREQ','HIGH FREQ','MID WIDTH',null],f:[fxDb,fxDb,fxDb,v=>fxHz(200*25**v),v=>fxHz(40*10**v),v=>fxHz(2000*8**v),0],
+  d:[.5,.5,.5,.5,.5,.5,.5,0],pre:[['INIT'],['WARM',[.62,.46,.42,.3]],['BRIGHT',[.45,.5,.66,.6,.5,.55]],['TELEPHONE',[.1,.7,.1,.55,.8,.2,.8]]],
+  b(ctx,{G,F,cn}){const u={in:G(1),out:G(1),dry:G(1),wet:G(0),lo:F('lowshelf',126),mid:F('peaking',1000,1.1),hi:F('highshelf',5600),sh:new WaveShaperNode(ctx),lp:F('lowpass',20000,.5)};
+    // vintage: the gentle saturation and rounder top of a console's transformers and valves
+    cn(u.in,u.dry,u.out);cn(u.in,u.lo,u.mid,u.hi,u.sh,u.lp,u.wet,u.out);
+    u.apply=(p,on,T,V)=>{if(u.v!==V){u.v=V;u.sh.curve=V?FXT.a:null}T(u.lp.frequency,V?18000:20000);T(u.lo.gain,(p[0]-.5)*24);T(u.mid.gain,(p[1]-.5)*24);T(u.hi.gain,(p[2]-.5)*24);
+      T(u.mid.frequency,200*25**p[3]);T(u.lo.frequency,40*10**p[4]);T(u.hi.frequency,2000*8**p[5]);T(u.mid.Q,4*(.3/4)**p[6]);T(u.wet.gain,on?1:0);T(u.dry.gain,on?0:1)};return u},
+  dr(t,p,c,vy,u){const Q=fxPicEQ;let D=null;if(u&&u.lo){D=new Float32Array(120).fill(0);[u.lo,u.mid,u.hi].forEach(b=>{b.getFrequencyResponse(Q.f,Q.m,Q.ph);for(let i=0;i<120;i++)D[i]+=20*Math.log10(Q.m[i]||1e-9)})}
+    ln(16,vy,W-16,vy,COL.dim,.5);plot(q=>vy-clamp(D?D[Math.min(119,Math.round(q*119))]:0,-15,15)*1.6,16,W-16,c,1.6,119);
+    [[0,TC[0],40*10**p[4]],[1,TC[1],200*25**p[3]],[2,TC[2],2000*8**p[5]]].forEach(([k,cc,f])=>{const x=16+(W-32)*Math.log(f/20)/Math.log(1000);circ(x,vy-(p[k]-.5)*24*1.6,2.4,cc,true)})}},
+ {n:'PITCH',s:'EARLY DIGITAL PITCH SHIFTER',k:['SHIFT','FINE','FEEDBK','MIX','WINDOW',null,null,null],f:[v=>{const s=semis(v);return(s>0?'+':'')+s+' ST'},v=>{const c=Math.round((v-.5)*100);return(c>0?'+':'')+c+'¢'},0,0,v=>Math.round((.02+v*.1)*1000)+'ms'],
+  d:[1,.5,0,.5,.4,0,0,0],pre:[['INIT'],['OCTAVE DOWN',[0,.5,0,.5]],['FIFTH',[.7917,.5,0,.4]],['DOUBLER',[.5,.62,0,.5,.3]]],
+  b(ctx,H){const{G,F,cn}=H,ps=pshift(ctx,H),u={in:G(1),out:G(1),dry:G(1),wet:G(0),sum:G(1),fb:G(0),lp:F('lowpass',20000,.5),sh:new WaveShaperNode(ctx)};
+    // vintage: the darker, slightly gritty output of the early digital pitch shifters
+    cn(u.in,u.dry,u.out);cn(u.in,u.sum,ps.in);cn(ps.out,u.lp,u.sh,u.wet,u.out);cn(ps.out,u.fb,u.sum);
+    u.apply=(p,on,T,V)=>{const m=on?p[3]:0;if(u.v!==V){u.v=V;u.sh.curve=V?FXT.a:null}T(u.lp.frequency,V?8000:20000);ps.set(2**((semis(p[0])+(p[1]-.5))/12),.02+p[4]*.1,T);
+      T(u.fb.gain,p[2]*.7);T(u.wet.gain,m);T(u.dry.gain,1-m*.5)};return u},
+  dr(t,p,c,vy){const s=semis(p[0]),r=2**(s/12),w=.02+p[4]*.1,f=Math.abs(r-1)/w;txt((s>0?'+':'')+s,CX,vy+12,c,30,'center');
+    for(let h=0;h<2;h++)plot(u=>{const ph=((u*3+t*f*.05+h*.5)%1+1)%1;return vy+16-(r>1?1-ph:ph)*30},20,CX-34,TC[h*2],1.2,200);
+    for(let h=0;h<2;h++)plot(u=>vy+16-Math.sin(Math.PI*((((u*3+t*f*.05+h*.5)%1)+1)%1))*30,CX+34,W-20,TC[h*2],1.2,200)}},
+ {n:'RING',s:'DIODE RING MODULATOR',k:['FREQ','WAVE','WOBBLE','MIX','RATE',null,null,null],f:[v=>fxHz(20*100**v),v=>v<.05?'SINE':v>.95?'SQUARE':pct(v),0,0,v=>(.05*2**(v*8)).toFixed(2)+'Hz'],
+  d:[.45,0,0,.5,.3,0,0,0],pre:[['INIT'],['BELL',[.62,0,0,.6]],['ROBOT',[.3,.6,0,.8]],['WOBBLE',[.5,0,.6,.6,.5]]],
+  b(ctx,{G,F,O,cn}){const u={in:G(1),out:G(1),dry:G(1),wet:G(0),rg:G(0),car:O(160),ws:new WaveShaperNode(ctx),lfo:O(.3),lg:G(0),sh:new WaveShaperNode(ctx),lp:F('lowpass',20000,.5),wk:-1};
+    // the sound times a carrier: sum and difference tones, metallic or bell-like. Vintage: a diode ring, the carrier leaking through a little,
+    // the output softly clipped and darker
+    cn(u.in,u.dry,u.out);cn(u.in,u.rg,u.sh,u.lp,u.wet,u.out);cn(u.car,u.ws,u.rg.gain);cn(u.lfo,u.lg,u.car.detune);
+    u.apply=(p,on,T,V)=>{const m=on?p[3]:0,wk=Math.round(p[1]*20);if(u.wk!==wk){u.wk=wk;const kk=1+p[1]*20,c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=Math.tanh(kk*x)/Math.tanh(kk)}u.ws.curve=c}
+      if(u.v!==V){u.v=V;u.sh.curve=V?FXT.b:null}T(u.lp.frequency,V?9000:20000);T(u.rg.gain,V?.06:0);T(u.car.frequency,20*100**p[0]);T(u.lfo.frequency,.05*2**(p[4]*8));T(u.lg.gain,p[2]*1200);
+      T(u.wet.gain,m);T(u.dry.gain,1-m)};return u},
+  dr(t,p,c,vy){const fr=6+p[0]*40,kk=1+p[1]*20,w=Math.sin(t*.05*2**(p[4]*8)*6.283)*p[2];
+    plot(u=>vy-Math.sin(u*6.283*3+t*2)*Math.tanh(kk*Math.sin(u*fr*(1+w*.5)*6.283))/Math.tanh(kk)*22,16,W-16,c,1.3,500)}},
+ {n:'SHIMMER',s:'A REVERB THAT RISES AN OCTAVE AS IT RINGS',k:['DECAY','SHINE','TONE','MIX',null,null,null,null],f:[v=>rkDecay(v).toFixed(1)+'s',0,0,0],
+  d:[.6,.5,.6,.35,0,0,0,0],pre:[['INIT'],['HALO',[.75,.6,.7,.4]],['CATHEDRAL',[1,.7,.5,.5]],['SOFT GLOW',[.45,.3,.4,.3]]],
+  b(ctx,H){const{G,F,D,cn}=H,ps=pshift(ctx,H),u={in:G(1),out:G(1),send:G(0),pre:D(.1),mx:G(1),cv:new ConvolverNode(ctx),wet:G(.3),fb:G(0),lp:F('lowpass',8000,.5),hp:F('highpass',250,.5),ir:'',irT:0,tail:1};
+    // a plate whose sound is sent back into it an octave up (SHINE), so it climbs as it rings. Vintage: darker, as the early digital units were
+    u.pre.delayTime.value=.03;u.in.connect(u.out);cn(u.in,u.send,u.pre,u.mx,u.cv,u.wet,u.out);cn(u.cv,ps.in);cn(ps.out,u.hp,u.lp,u.fb,u.mx);
+    u.apply=(p,on,T,V,imm)=>{const k=[p[0],p[2]].map(v=>Math.round(v*20)).join(),mk=()=>u.cv.buffer=vintIR(ctx,p[0],p[2],0);
+      if(k!==u.ir){u.ir=k;clearTimeout(u.irT);if(imm||!u.cv.buffer)mk();else u.irT=setTimeout(mk,150)}ps.set(2,.08,T);T(u.lp.frequency,V?5500:9000);T(u.fb.gain,p[1]*.6);
+      T(u.send.gain,on?1:0);T(u.wet.gain,p[3]*2.5)};return u},
+  dr(t,p,c,vy){const dec=rkDecay(p[0]);plot(u=>vy+16-Math.exp(-u*12/dec)*34,24,W-24,COL.dim,1);
+    for(let k=0;k<40;k++){const ph=((t*(.15+hash(k)*.2)+hash(k+9))%1),x=24+hash(k+20)*(W-48),y=vy+18-ph*44*(.5+p[1]*.5);circ(x,y,.6+(1-ph)*1.2*p[1],k%3?c:COL.w,true)}}},
+ {n:'VINYL',s:'RECORD CRACKLE, WARP AND AGE',k:['CRACKLE','WARP','AGE','MIX',null,null,null,null],f:[0,0,0,0],
+  d:[.4,.3,.4,1,0,0,0,0],pre:[['INIT'],['DUSTY',[.6,.25,.55,1]],['WARPED',[.3,.8,.4,1]],['OLD 78',[.9,.4,.9,1]]],
+  b(ctx,{G,F,D,O,cn,srcs}){const u={in:G(1),out:G(1),dry:G(1),wet:G(0),d:D(.05),hp:F('highpass',40,.6),lp:F('lowpass',12000,.6),sh:new WaveShaperNode(ctx),wow:O(.55),wg:G(0),
+      cs:new AudioBufferSourceNode(ctx,{buffer:crackB(ctx),loop:true}),cg:G(0),ch:F('highpass',900,.5)};
+    // the sound as if played from an old record: the warp of the disc, a narrower band as it ages, the soft limit of the groove, and its surface noise
+    u.d.delayTime.value=.012;u.cs.start();srcs.push(u.cs);cn(u.in,u.dry,u.out);cn(u.in,u.d,u.hp,u.lp,u.sh,u.wet,u.out);cn(u.wow,u.wg,u.d.delayTime);cn(u.cs,u.ch,u.cg,u.wet);
+    u.apply=(p,on,T,V)=>{const m=on?p[3]:0;if(u.v!==V){u.v=V;u.sh.curve=V?FXT.b:FXT.a}T(u.wg.gain,p[1]*.0025);T(u.hp.frequency,40+p[2]*220);T(u.lp.frequency,12000*2**(-p[2]*3.5));
+      T(u.cg.gain,on?p[0]*.6:0);T(u.wet.gain,m);T(u.dry.gain,1-m)};return u},
+  dr(t,p,c,vy){const a=t*(33.3/60)*6.283,cx=CX,r=30;circ(cx,vy,r,'#2a2d33',false);for(let k=1;k<6;k++)circ(cx,vy,r-k*4,k%2?'#22252a':'#2a2d33',false);circ(cx,vy,8,c,true);
+    ln(cx+Math.cos(a)*9,vy+Math.sin(a)*9,cx+Math.cos(a)*(r-1),vy+Math.sin(a)*(r-1),COL.dim,.6);
+    for(let k=0;k<p[0]*16;k++){const q=hash(k+Math.floor(t*6));if(q<.5)circ(24+q*2*(W-48),vy+(hash(k+3)-.5)*40,.7+hash(k+7),COL.w,true)}
+    plot(u=>vy+28+Math.sin(u*6.283+t*3.5)*p[1]*4,24,W-24,COL.dim,1)}}];
+FXL.forEach(E=>E.pre.forEach(r=>{const v=[...E.d];(r[1]||[]).forEach((x,i)=>v[i]=x);r[1]=v}));  // each preset: all 8 values, the rest from INIT
+// old saves and scenes: the 8 effects in their old slots, and 4 values per slot. Called on load and before the rack is set
+function rkFix(){if(!Array.isArray(S.rks)||S.rks.length!==8)S.rks=[0,1,2,3,4,5,6,7];if(!Array.isArray(S.rkp)||S.rkp.length!==8)S.rkp=Array(8).fill(0);
+  for(let i=0;i<8;i++){if(!(S.rks[i]>=0&&S.rks[i]<FXL.length))S.rks[i]=i;const a=rkArr(i),d=FXL[rkTy(i)].d;for(let j=0;j<8;j++)if(typeof a[j]!=='number')a[j]=d[j]}}
+rkFix();
+const fxBase=i=>{const E=FXL[rkTy(i)],r=E.pre[S.rkp[i]|0]||E.pre[0];return r[1]};
+// put effect e in slot i (the FX menu): its INIT values, switched on as it was
+function fxSet(i,e){S.rks[i]=e;S.rkp[i]=0;const a=rkArr(i);FXL[e].d.forEach((v,j)=>a[j]=v);applyRack()}
+function fxPreset(i,k){S.rkp[i]=k;const a=rkArr(i);fxBase(i).forEach((v,j)=>a[j]=v);applyRack()}
+// a slot rings on after it is switched off (for the export's tail)
+const rkTail=()=>[...Array(8).keys()].some(i=>rkIsOn(i)&&[2,3,14].includes(rkTy(i)));
 function buildRack(ctx){
   const G=v=>new GainNode(ctx,{gain:v}),F=(type,frequency,Q=.707)=>new BiquadFilterNode(ctx,{type,frequency,Q}),D=m=>new DelayNode(ctx,{maxDelayTime:m}),
-    PN=pan=>new StereoPannerNode(ctx,{pan}),O=(f,pw)=>{const o=new OscillatorNode(ctx,{frequency:f});if(pw)o.setPeriodicWave(pw);o.start();return o},
-    cn=(...a)=>{for(let i=0;i<a.length-1;i++)a[i].connect(a[i+1])};
-  if(!loopCv){loopCv=new Float32Array(1024);for(let i=0;i<1024;i++)loopCv[i]=Math.tanh((i/511.5-1)*1.5)/1.5}
-  const R={in:G(1),out:G(1),ir:'',irT:0};
-  // drive
-  // vintage (SYSTEM › SOUND › FX CHARACTER): TAPE gets the head bump of a tape machine, TUBE a little of it, before the curve
-  const s=R.s={dry:G(1),pre:G(.25),bump:F('peaking',95,.8),sh:new WaveShaperNode(ctx,{oversample:'4x'}),hp:F('highpass',18),lp:F('lowpass',12000),post:G(1),wet:G(0),out:G(1),ty:-1};
-  cn(R.in,s.dry,s.out);cn(R.in,s.pre,s.bump,s.sh,s.hp,s.lp,s.post,s.wet,s.out);
-  // chorus: three modulated voices 120° apart, spread left / centre / right
-  // vintage: a bucket-brigade chorus, its delayed voices darker and softly saturated
-  const c=R.c={dry:G(1),wet:G(0),out:G(1),lfo:[],dep:[],pan:[],sh:new WaveShaperNode(ctx),lp:F('lowpass',20000,.5)};cn(s.out,c.dry,c.out);cn(c.wet,c.sh,c.lp,c.out);
-  for(let k=0;k<3;k++){const ph=k*2.0944,pw=new PeriodicWave(ctx,{real:[0,Math.sin(ph)],imag:[0,Math.cos(ph)],disableNormalization:true}),o=O(.5,pw),dg=G(.002),dl=D(.05),pn=PN(k-1);
-    dl.delayTime.value=.012;cn(o,dg,dl.delayTime);cn(s.out,dl,pn,c.wet);c.lfo.push(o);c.dep.push(dg);c.pan.push(pn)}
-  // delay: tempo-synced ping-pong with tape wobble and saturation in the loop
-  const d=R.d={send:G(0),dL:D(4),dR:D(4),lp:F('lowpass',6000),hp:F('highpass',80),sh:new WaveShaperNode(ctx,{curve:loopCv}),x:G(.4),fb:G(.4),pL:PN(-1),pR:PN(1),wet:G(.3),out:G(1),wow:O(.55),flut:O(6.3),wg:G(0),fg:G(0)};
-  c.out.connect(d.out);cn(c.out,d.send,d.dL,d.lp,d.hp,d.sh);cn(d.sh,d.pL,d.wet);cn(d.sh,d.x,d.dR,d.pR,d.wet);cn(d.dR,d.fb,d.dL);d.wet.connect(d.out);
-  cn(d.wow,d.wg);cn(d.flut,d.fg);[d.wg,d.fg].forEach(m=>{m.connect(d.dL.delayTime);m.connect(d.dR.delayTime)});
-  // reverb: generated plate / spring impulse
-  const r=R.r={send:G(0),pre:D(.1),cv:new ConvolverNode(ctx),wet:G(.3),out:G(1)};r.pre.delayTime.value=.018;
-  d.out.connect(r.out);cn(d.out,r.send,r.pre,r.cv,r.wet,r.out);
-  // bank B: DJ filter → tempo gate → flanger → lo-fi tape
-  // vintage: the filter is driven softly and its low-pass is 24 dB, like an analog ladder
-  const fl=R.f={dry:G(1),wet:G(0),out:G(1),sh:new WaveShaperNode(ctx),hp:F('highpass',20),lp:F('lowpass',20000),lp2:F('lowpass',22000,.5),lfo:O(2),lg:G(0)};
-  cn(r.out,fl.dry,fl.out);cn(r.out,fl.sh,fl.hp,fl.lp,fl.lp2,fl.wet,fl.out);cn(fl.lfo,fl.lg);fl.lg.connect(fl.lp.detune);fl.lg.connect(fl.hp.detune);fl.lg.connect(fl.lp2.detune);
-  const ga=R.g={dry:G(1),wet:G(0),out:G(1),vca:G(1),sh:new WaveShaperNode(ctx),dep:G(0),lfo:null,key:'',sk:-1};
-  cn(fl.out,ga.dry,ga.out);cn(fl.out,ga.vca,ga.wet,ga.out);cn(ga.sh,ga.dep,ga.vca.gain);
-  // vintage: a bucket-brigade flanger, the delay darker and its feedback saturated
-  const fg=R.fl={dry:G(1),wet:G(0),out:G(1),d:D(.03),lp:F('lowpass',20000,.5),sh:new WaveShaperNode(ctx),fb:G(0),lfo:O(.3),lg:G(.002)};fg.d.delayTime.value=.004;
-  cn(ga.out,fg.dry,fg.out);cn(ga.out,fg.d,fg.lp,fg.sh,fg.wet,fg.out);cn(fg.sh,fg.fb,fg.d);cn(fg.lfo,fg.lg,fg.d.delayTime);
-  const nb=new AudioBuffer({length:ctx.sampleRate*2,sampleRate:ctx.sampleRate}),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
-  const lf=R.lo={dry:G(1),wet:G(0),out:G(1),d:D(.05),sh:new WaveShaperNode(ctx),hp:F('highpass',180),lp:F('lowpass',5000),wow:O(.6),wg:G(0),hs:new AudioBufferSourceNode(ctx,{buffer:nb,loop:true}),hg:G(0),key:-1};
-  lf.d.delayTime.value=.015;lf.hs.start();cn(fg.out,lf.dry,lf.out);cn(fg.out,lf.d,lf.sh,lf.hp,lf.lp,lf.wet,lf.out);cn(lf.wow,lf.wg,lf.d.delayTime);cn(lf.hs,lf.hg,lf.lp);lf.out.connect(R.out);
-  R.apply=imm=>{const t=ctx.currentTime,T=(a,v)=>imm?a.setValueAtTime(v,t):a.setTargetAtTime(v,t,.03),on=S.rkOn,P=S.rk,V=!S.sys.fxc;
-    if(R.v!==V){R.v=V;FXT=FXT||{a:fxT(1.3),b:fxT(1.8),c:fxT(2.2)};c.sh.curve=fg.sh.curve=V?FXT.a:null;fl.sh.curve=V?FXT.b:null}
-    T(c.lp.frequency,V?7000:20000);T(fg.lp.frequency,V?6500:20000);
-    {const p=P[0],ty=idx(p[1],3),pre=rkPre(p),m=on[0]?p[3]:0;if(s.ty!==ty){s.ty=ty;s.sh.curve=satCv[ty]||(satCv[ty]=mkSat(ty))}T(s.bump.gain,V?[3,1.5,0][ty]:0);
-      T(s.pre.gain,pre/4);T(s.post.gain,Math.pow(pre,-.8));T(s.lp.frequency,1200*2**(p[2]*4));T(s.wet.gain,m);T(s.dry.gain,1-m)}
-    {const p=P[1],m=on[1]?p[3]:0;c.lfo.forEach(o=>T(o.frequency,rkRate(p[0])));c.dep.forEach(g=>T(g.gain,.0005+p[1]*.0065));
-      c.pan[0].pan.value=-p[2];c.pan[2].pan.value=p[2];T(c.wet.gain,m*.55);T(c.dry.gain,1-m*.35)}
-    {const p=P[2],dt=60/S.bpm*rkDiv(p[0])[0],a=p[2];T(d.dL.delayTime,dt);T(d.dR.delayTime,dt);T(d.x.gain,p[1]*.92);T(d.fb.gain,p[1]*.92);
-      T(d.lp.frequency,10000*2**(-a*3.6));T(d.hp.frequency,40+a*260);T(d.wg.gain,a*.0022);T(d.fg.gain,a*.00035);T(d.send.gain,on[2]?1:0);T(d.wet.gain,p[3]*1.1)}
-    {const p=P[3],k=[p[0],p[1],p[2]].map(v=>Math.round(v*20)).join(),mk=()=>r.cv.buffer=vintIR(ctx,p[0],p[1],p[2]);
-      if(k!==R.ir){R.ir=k;clearTimeout(R.irT);if(imm||!r.cv.buffer)mk();else R.irT=setTimeout(mk,150)}T(r.send.gain,on[3]?1:0);T(r.wet.gain,p[3]*2.5)}
-    const o2=S.rkOn2,P2=S.rk2,dw=(u,m)=>{T(u.wet.gain,m);T(u.dry.gain,1-m)};
-    {const p=P2[0],m=o2[0]?p[3]:0,q=.7+p[1]*10;T(fl.lp.frequency,fltLp(p[0]));T(fl.lp2.frequency,V?fltLp(p[0]):22000);T(fl.hp.frequency,fltHp(p[0]));T(fl.lp.Q,q);T(fl.hp.Q,q);T(fl.lfo.frequency,S.bpm/60);T(fl.lg.gain,p[2]*1800);dw(fl,m)}
-    {const p=P2[1],m=o2[1]?p[3]:0,f=S.bpm/60*[1,2,4,8][idx(p[0],4)],k=f.toFixed(3);
-      if(ga.key!==k){ga.key=k;if(ga.lfo){try{ga.lfo.stop()}catch(_){}ga.lfo.disconnect()}const o=new OscillatorNode(ctx,{frequency:f});o.connect(ga.sh);
-        let st=ctx.currentTime;if(ctx===AC){const bn=beatNow(),bd=60/S.bpm/bn.r;st+=(Math.ceil(bn.b)-bn.b)*bd}o.start(st);ga.lfo=o}
-      const sk=Math.round(p[2]*20);if(ga.sk!==sk){ga.sk=sk;const kk=1+(1-sk/20)*30,c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=Math.tanh(kk*x)/Math.tanh(kk)}ga.sh.curve=c}
-      const dp=o2[1]?p[1]/2:0;T(ga.dep.gain,dp);T(ga.vca.gain,1-dp);dw(ga,m)}
-    {const p=P2[2],m=o2[2]?p[3]:0;T(fg.lfo.frequency,.05*2**(p[0]*7));T(fg.lg.gain,.0002+p[1]*.0028);T(fg.d.delayTime,.001+p[1]*.003);T(fg.fb.gain,p[2]*.85);T(fg.wet.gain,m*.85);T(fg.dry.gain,1)}
-    {const p=P2[3],m=o2[3]?p[3]:0,b=Math.round(12-p[0]*9);if(lf.key!==b){lf.key=b;const st=2**b/2,c=new Float32Array(4096);for(let i=0;i<4096;i++)c[i]=Math.round((i/2047.5-1)*st)/st;lf.sh.curve=c}
-      T(lf.lp.frequency,1500*2**(p[1]*3));T(lf.wg.gain,p[2]*.003);T(lf.wow.frequency,.4+p[2]*.8);T(lf.hg.gain,o2[3]?.004+p[0]*.02:0);dw(lf,m)}};
+    PN=pan=>new StereoPannerNode(ctx,{pan}),cn=(...a)=>{for(let i=0;i<a.length-1;i++)a[i].connect(a[i+1])};
+  if(!loopCv){loopCv=new Float32Array(1024);for(let i=0;i<1024;i++)loopCv[i]=Math.tanh((i/511.5-1)*1.5)/1.5}FXT=FXT||{a:fxT(1.3),b:fxT(1.8),c:fxT(2.2)};
+  const R={in:G(1),out:G(1),u:[],ty:[],J:[]};for(let i=0;i<=8;i++)R.J.push(i===0?R.in:i===8?R.out:G(1));
+  // a slot gets a new unit when its effect changes; the old one is unhooked and its oscillators stopped
+  const put=i=>{const old=R.u[i];if(old){try{R.J[i].disconnect(old.in)}catch(_){}old.out.disconnect();(old.srcs||[]).forEach(o=>{try{o.stop()}catch(_){}});old.stop&&old.stop();clearTimeout(old.irT)}
+    const srcs=[],O=(f,pw)=>{const o=new OscillatorNode(ctx,{frequency:f});if(pw)o.setPeriodicWave(pw);o.start();srcs.push(o);return o},ty=rkTy(i),u=FXL[ty].b(ctx,{ctx,G,F,D,PN,O,cn,srcs});
+    u.srcs=srcs;R.J[i].connect(u.in);u.out.connect(R.J[i+1]);R.u[i]=u;R.ty[i]=ty};
+  for(let i=0;i<8;i++)put(i);
+  R.apply=imm=>{const t=ctx.currentTime,V=!S.sys.fxc;rkFix();
+    for(let i=0;i<8;i++){let im=imm;if(R.ty[i]!==rkTy(i)){put(i);im=true}const T=(a,v)=>im?a.setValueAtTime(v,t):a.setTargetAtTime(v,t,.03);R.u[i].apply(rkArr(i),!!rkIsOn(i),T,V,im)}};
   R.apply(true);return R}
+
 function applyRack(){if(AC&&N.rack)N.rack.apply();if(AC&&N.dly)N.dly.delayTime.setTargetAtTime(60/S.bpm*.75,AC.currentTime,.05)}
 
 /* ───────────── advanced REC (Shift + REC): source, keep/replace, start, auto stop · Shift: threshold, monitor, punch, count-in ───────────── */
@@ -2161,13 +2334,13 @@ function drawMixerB(t){const pg=S.page,sh=S.shift;for(let i=0;i<4;i++){const pk=
 
 /* ───────────── mixer scenes: in mixer mode, Shift + 5–8 store the mix and FX in scene 1–4, Shift + 1–4 bring it back.
    Mute, solo and the FX on/off switches change at once, the knobs glide there over one beat, the FX settings land at the end ───────────── */
-const SCK=['lv','pn','mute','solo','srv','sdl','sc','eq','eqf','mb','mb2','ms','ms2','rk','rkOn','rk2','rkOn2'],SCSW=['mute','solo','rkOn','rkOn2'],SCFX=['rk','rk2'],SCENE={tm:0,cur:-1,msg:'',at:0};
+const SCK=['lv','pn','mute','solo','srv','sdl','sc','eq','eqf','mb','mb2','ms','ms2','rk','rkOn','rk2','rkOn2','rks','rkp'],SCSW=['mute','solo','rkOn','rkOn2','rks','rkp'],SCFX=['rk','rk2'],SCENE={tm:0,cur:-1,msg:'',at:0};
 const cl=o=>JSON.parse(JSON.stringify(o)),lerpInto=(d,a,b,u)=>{for(let i=0;i<d.length;i++){if(Array.isArray(d[i]))lerpInto(d[i],a[i],b[i],u);else if(typeof b[i]==='number'&&typeof a[i]==='number')d[i]=a[i]+(b[i]-a[i])*u}};
 function sceneStore(k){S.scn[k]=cl(Object.fromEntries(SCK.map(x=>[x,S[x]])));SCENE.msg='SCENE '+(k+1)+' STORED';SCENE.at=performance.now();status('scene '+(k+1)+' stored: Shift + '+(k+1)+' brings it back')}
 function sceneRecall(k){const sc=S.scn[k];if(!sc){SCENE.msg='SCENE '+(k+1)+' IS EMPTY';SCENE.at=performance.now();status('scene '+(k+1)+' is empty: Shift + '+(k+5)+' stores the mix in it');return}
-  SCSW.forEach(x=>S[x]=cl(sc[x]));const from=cl(Object.fromEntries(SCK.map(x=>[x,S[x]]))),T=60/S.bpm*1000,t0=performance.now();clearInterval(SCENE.tm);
-  SCENE.tm=setInterval(()=>{const u=Math.min(1,(performance.now()-t0)/T);SCK.forEach(x=>{if(SCSW.includes(x)||SCFX.includes(x))return;lerpInto(S[x],from[x],sc[x],u)});
-    if(u>=1){SCFX.forEach(x=>S[x]=cl(sc[x]));clearInterval(SCENE.tm);applyRack()}applyMix()},30);applyRack();SCENE.cur=k;SCENE.msg='SCENE '+(k+1);SCENE.at=performance.now()}
+  SCSW.forEach(x=>{if(sc[x]!==undefined)S[x]=cl(sc[x])});const from=cl(Object.fromEntries(SCK.map(x=>[x,S[x]]))),T=60/S.bpm*1000,t0=performance.now();clearInterval(SCENE.tm);
+  SCENE.tm=setInterval(()=>{const u=Math.min(1,(performance.now()-t0)/T);SCK.forEach(x=>{if(SCSW.includes(x)||SCFX.includes(x)||sc[x]===undefined)return;lerpInto(S[x],from[x],sc[x],u)});
+    if(u>=1){SCFX.forEach(x=>{if(sc[x]!==undefined)S[x]=cl(sc[x])});clearInterval(SCENE.tm);applyRack()}applyMix()},30);applyRack();SCENE.cur=k;SCENE.msg='SCENE '+(k+1);SCENE.at=performance.now()}
 
 /* ───────────── MIDI: clock out (24 per beat, start / stop with the tape), clock in (follow another device's tempo and transport),
    notes out from the sequencers or from everything you play, on one channel. Settings live in the system menu (MIDI) ───────────── */
@@ -2189,17 +2362,20 @@ function shiftMap(){const m=S.mode,o=S.overlay,A=[];
   if(o==='dm')A.push(['DRUM','CLOSE THE DRUM MACHINE'],['KNOBS ON T4','PATTERN · CHAIN · HITS · ROTATE'],['A KEY','PICK A PAD (ON STEPS)'],['1–8','COPY THIS PATTERN TO 1–8'],['KNOBS (STEP HELD)','CONDITION (1 OF 2, FILL…)']);
   else if(o==='seq')A.push(['KEYS','ADD STEPS (ENDLESS, CHAIN)'],['→ / ←','REST / REMOVE (CHAIN)'],['SEQ','CLEAR THE SEQUENCE'],['KNOBS (PATTERN)','VEL · CHANCE · ROLL · COND']);
   else if(!o&&m==='synth')A.push(['LOOP','SCALE LOCK · CHORDS · FREE'],['1–8','SYNTH BANK B'],['T1','SAVE PRESET'],['T3','FX BANK B (SOUND FX)'],['KNOBS ON T1','MACRO'],['KNOBS ON T2','PLAY MODE · GLIDE · DRIFT · VEL'],['KNOBS ON T4','LFO 2']);
-  else if(!o&&m==='drum')A.push(['4','SAMPLER (THIS PAD)'],['5','RESAMPLE WHAT YOU HEAR → PAD'],['KNOBS ON T1','KIT MODEL · CHOKE'],['T3','FX BANK B (SOUND FX)'],['KNOBS ON T4','LFO 2']);
-  else if(!o&&m==='tape')A.push(['T1–T4','COPY · CROP · DOUBLE · ERASE'],['4','LIFTED PIECE → SAMPLER'],['LOOP','SECTIONS (SONG MARKERS)'],['7','PROJECTS'],['8','SYSTEM MENU']);
+  else if(!o&&m==='drum')A.push(['KEYS','NOTE REPEAT (HOLD PADS)'],['LOOP','NOTE REPEAT: RATE, SWING…'],['4','SAMPLER (THIS PAD)'],['5','RESAMPLE WHAT YOU HEAR → PAD'],['KNOBS ON T1','KIT MODEL · CHOKE'],['T3','FX BANK B (SOUND FX)'],['KNOBS ON T4','LFO 2']);
+  else if(!o&&m==='tape')A.push(['T1–T4','COPY · CROP · DOUBLE · ERASE'],['4','LIFTED PIECE → SAMPLER'],['5','MOTION: RECORD KNOB MOVES'],['LOOP','SECTIONS (SONG MARKERS)'],['7','PROJECTS'],['8','SYSTEM MENU']);
   else if(!o&&m==='mixer')A.push(['1–4','RECALL SCENE 1–4'],['5–8','STORE SCENE 1–4'],['KNOBS','PAN · X-OVER · FREQ · LIMITER']);
-  A.push(['SYNTH','SYNTHS & PRESETS'],['DRUM','DRUM MACHINE'],['TAPE','ERASE TAPE'],['MIXER','MIXER BANK B'],['FX','FX BANK B'],['TEMPO','KEY & CHORDS'],
+  A.push(['SYNTH','SYNTHS & PRESETS'],['DRUM','DRUM MACHINE'],['TAPE','ERASE TAPE'],['MIXER','MIXER BANK B'],['FX','FX MENU (PICK THE EFFECTS)'],['TEMPO','KEY & CHORDS'],
     ['REC','ADVANCED REC'],['PLAY','PLAY BACKWARDS'],['LIFT','ERASE THE TRACK'],['DROP','UNDO (ANYTHING)'],['STOP','REDO'],['← →','OCTAVE DOWN / UP']);
   return A.slice(0,18)}
 // HELP: what the keys do on this screen, and with Shift. Tap HELP to keep it up, hold it to peek; any key closes it
 function keyMap(){const m=S.mode,o=S.overlay;
   if(o==='tempo')return[['KNOBS','BPM · COUNT-IN · QUANTIZE · CLICK'],['SHIFT + KNOBS','SWING · BEATS · SNAP · METRONOME'],['TEMPO','CLOSE'],['SHIFT + TEMPO','KEY & CHORDS']];
+  if(o==='mot')return MOT.pg?[['T1','LANES'],['KNOBS','LENGTH · STYLE · WHERE · WRITE'],['ORANGE (PUSH ×2)','WRITE THE BUILD'],['SHIFT + 5','CLOSE']]:[['T2','BUILD A RISE OR A DROP'],['KNOBS','ARM · LANE · PLAY · CLEAR'],['PLAY / REC','ROLL THE TAPE'],['ANY KNOB','RECORDED WHILE ARMED'],['SHIFT + 5','CLOSE']];
+  if(o==='rpt')return[['KEYS','PLAY THE PADS'],['SHIFT + KEYS','REPEAT THEM ON THE BEAT'],['KNOBS','RATE · SWING · RAMP · MODE'],['SHIFT + LOOP','CLOSE']];
   if(o==='key')return[['T1–T3','KEY · PROGRESSION · FOLLOW BASS'],['KNOBS','THE FOUR COLOURED VALUES'],['TEMPO','CLOSE']];
-  if(o==='fx')return[['T1–T4','PICK AN EFFECT · AGAIN = ON/OFF'],['KNOBS','THE EFFECT'],['HOLD 1–8','LIVE FX WHILE YOU PLAY'],['FX','CLOSE']];
+  if(o==='fx')return[['T1–T4','PICK A SLOT · AGAIN = ON/OFF'],['KNOBS','THE EFFECT'],['SHIFT + KNOBS','4 MORE OF IT'],['HOLD 1–8','LIVE FX WHILE YOU PLAY'],['FX','BANK B, THEN CLOSE'],['SHIFT + FX','FX MENU: PICK THE EFFECTS']];
+  if(o==='fxm')return[['KNOBS','SLOT · EFFECT · PRESET · ON'],['1–8','PICK SLOT A1–B4'],['KEYS','PLAY AND LISTEN'],['FX','THIS SLOT ON THE FX SCREEN'],['SHIFT + FX','CLOSE']];
   if(o==='seq')return[['T1–T4','PICK A SEQUENCER'],['KEYS','ADD OR PLAY NOTES'],['KNOBS','THE FOUR COLOURED VALUES'],['SEQ','CLOSE']];
   if(o==='dm')return[['T1–T4','VOICE 1 · VOICE 2 · FILTER · STEPS'],['KEYS','PLAY · PICK A PAD · STEPS ON T4'],['1–8','PICK A PATTERN'],['DRUM','CLOSE']];
   if(o==='mk')return MK.pg===1?[['T1','MARKERS'],['T2','SONG: THE PARTS'],['T3','SONG ON / OFF'],['KNOBS','PART · BARS · DRUMS · SCENE'],['SHIFT + KNOBS','NAME · CHORDS · MOVE · DELETE'],['PLAY / REC','RUN / RECORD THE SONG'],['SHIFT + LOOP','CLOSE']]:[['1–6','SET A MARKER, OR JUMP TO IT'],['T2','SONG (THE ARRANGER)'],['KNOBS','MARKER · NAME · MOVE · CLEAR'],['SHIFT + LOOP','CLOSE']];
@@ -2580,16 +2756,18 @@ function params(){
       {n:'ROTATE',val:()=>{const L=dmPL(pt,DM.pad);return''+(((pt.rot[DM.pad]%L)+L)%L)},turn(d){stp('aR',d,dmRotate)}}];
     return[mk(DM.sq,0,'PAD',x=>DN[idx(x,12)],()=>DM.pad=idx(DM.sq[0],12)),{n:'LENGTH',val:()=>''+pt.len,turn(d){stp('aL',d,k=>pt.len=clamp(pt.len+k,1,16))}},
       {n:'PAD LEN',val:()=>pt.pl[DM.pad]?''+pt.pl[DM.pad]:'ALL',turn(d){stp('aPL',d,k=>pt.pl[DM.pad]=clamp(dmPL(pt,DM.pad)+k,1,16))},step(k){pt.pl[DM.pad]=clamp(dmPL(pt,DM.pad)+k,1,16)},push(){pt.pl[DM.pad]=0}},mk(DM.sq,3,'RUN',x=>PRUN[idx(x,3)])]}
-  if(S.overlay==='fx'&&S.rkB){const p=S.rk2[S.rkSel],A=applyRack,m=mk(p,3,'MIX',pct,A);return[
-    [mk(p,0,'FREQ',v=>Math.abs(v-.5)<.02?'OPEN':v<.5?'LP '+Math.round(fltLp(v)):'HP '+Math.round(fltHp(v)),A),mk(p,1,'RESO',pct,A),mk(p,2,'WOBBLE',pct,A),m],
-    [mk(p,0,'RATE',v=>GTR[idx(v,4)],A),mk(p,1,'DEPTH',pct,A),mk(p,2,'SMOOTH',pct,A),m],
-    [mk(p,0,'RATE',v=>(.05*2**(v*7)).toFixed(2)+'Hz',A),mk(p,1,'DEPTH',pct,A),mk(p,2,'FEEDBK',pct,A),m],
-    [mk(p,0,'CRUSH',v=>Math.round(12-v*9)+'BIT',A),mk(p,1,'TONE',pct,A),mk(p,2,'WOW',pct,A),m]][S.rkSel]}
-  if(S.overlay==='fx'){const p=S.rk[S.rkSel],A=applyRack,m=mk(p,3,'MIX',pct,A);return[
-    [mk(p,0,'DRIVE',pct,A),mk(p,1,'TYPE',v=>SATT[idx(v,3)],A),mk(p,2,'TONE',pct,A),m],
-    [mk(p,0,'RATE',v=>rkRate(v).toFixed(2)+'Hz',A),mk(p,1,'DEPTH',pct,A),mk(p,2,'WIDTH',pct,A),m],
-    [mk(p,0,'TIME',v=>rkDiv(v)[1],A),mk(p,1,'FEEDBK',pct,A),mk(p,2,'AGE',pct,A),m],
-    [mk(p,0,'DECAY',v=>rkDecay(v).toFixed(1)+'s',A),mk(p,1,'TONE',pct,A),mk(p,2,'SPRING',v=>v<.05?'PLATE':pct(v),A),m]][S.rkSel]}
+  // the FX screen: the selected slot's effect, its 4 knobs, or 4 more with SHIFT; a push sets a knob back to the preset's value
+  if(S.overlay==='fx'){const i=(S.rkB?4:0)+S.rkSel,p=rkArr(i),E=FXL[rkTy(i)],o=S.shift?4:0;return[0,1,2,3].map(j=>{const k=o+j,n=E.k[k];if(!n)return null;
+    const kn=mk(p,k,n,v=>(E.f[k]||pct)(v,p),applyRack);kn.push=()=>{p[k]=fxBase(i)[k];applyRack();toast(n+' RESET')};return kn})}
+  // the FX MENU: which effect each of the 8 slots holds
+  if(S.overlay==='fxm'){const i=FXM.sl,st=(k,d,f)=>{FXM[k]=(FXM[k]||0)+d*15;while(Math.abs(FXM[k])>=1){const s2=Math.sign(FXM[k]);FXM[k]-=s2;f(s2)}};return[
+    {n:'SLOT',val:()=>FXSL[i],turn(d){st('a',d,k=>FXM.sl=clamp(FXM.sl+k,0,7))}},
+    {n:'EFFECT',val:()=>FXL[rkTy(i)].n,turn(d){st('b',d,k=>fxSet(i,(rkTy(i)+k+FXL.length)%FXL.length))}},
+    {n:'PRESET',val:()=>FXL[rkTy(i)].pre[S.rkp[i]|0][0],turn(d){st('c',d,k=>fxPreset(i,clamp((S.rkp[i]|0)+k,0,FXL[rkTy(i)].pre.length-1)))}},
+    {n:'ON',val:()=>rkIsOn(i)?'ON':'OFF',turn(d){st('d',d,k=>{(i<4?S.rkOn:S.rkOn2)[i%4]=k>0;applyRack();leds()})},push(){const A=i<4?S.rkOn:S.rkOn2;A[i%4]=!A[i%4];applyRack();leds()}}]}
+  if(S.overlay==='mot')return motParams();
+  if(S.overlay==='rpt')return[mk(S.rp,0,'RATE',v=>RPN[idx(v,8)]),mk(S.rp,1,'SWING',v=>Math.round(50+v*25)+'%'),
+    mk(S.rp,2,'RAMP',v=>{const r=Math.round((v*2-1)*100);return Math.abs(r)<3?'EVEN':(r>0?'UP ':'DOWN ')+Math.abs(r)+'%'}),mk(S.rp,3,'MODE',v=>RPM[idx(v,3)])];
   if(S.overlay==='tempo'&&S.shift)return[mk(S.tm,1,'SWING'),mk(S.tm,2,'BEATS',()=>beats()+'/4'),mk(S.tq,2,'SNAP',v=>v>.5?'ON':'OFF'),
     {n:'METRONOME',val:()=>S.metro?'ON':'OFF',turn(d){if(d)metroSet(d>0)},push(){metroSet(!S.metro)}}];
   if(S.overlay==='tempo')return[mk(S.tm,0,'BPM',v=>Math.round(40+v*160)+'',()=>{S.bpm=Math.round(40+S.tm[0]*160);applyRack();if(S.loop){S.lo=Math.min(S.li+loopBars()*barS(),TAPE_SECS*AC.sampleRate-1);tapeSet()}}),
@@ -2634,7 +2812,7 @@ function encStep(i,k){initAudio();wake();if(S.shift)S.shiftUsed=true;const p=par
   else if(p.arr){const a=p.arr,ix=p.i,fm=p.fm,D=new Set(),E=ENC[i],kd=KDEF[i];for(let q=0;q<=200;q++)D.add(fm(q/200));if(kd&&!kd.has(kkey(p)))kd.set(kkey(p),a[ix]);
     const now=performance.now(),fast=D.size>24&&now-E.t<70?Math.min(6,E.n+1):1;E.t=now;E.n=fast;
     let v=a[ix];const dir=Math.sign(k);for(let s=0;s<Math.abs(k)*fast;s++){const c0=fm(v);let w=v;for(let q=0;q<800;q++){w=clamp(w+dir/800);if(fm(w)!==c0||w<=0||w>=1)break}if(fm(w)===c0)break;v=w}
-    if(v!==a[ix])p.turn(v-a[ix])}
+    if(v!==a[ix]){p.turn(v-a[ix]);motRec(p)}}
   else p.turn(k/15+Math.sign(k)*1e-4);
   leds()}
 function encPush(i){initAudio();wake();if(KR[i])KR[i]()}
@@ -2668,7 +2846,7 @@ function bindTurn(el,turn,reset){let y=null,tap=0,mv=0;el.addEventListener('poin
   ['b','g','w','o'].forEach((c,i)=>{const e=document.createElement('div');e.className='enc';e.style.gridColumn=OS1?(15+i*5)+'/span 5':(9+i*2)+'/'+(11+i*2);e.style.setProperty('--c',`var(--${c})`);
     e.innerHTML='<div class="base"><div class="cap"></div></div>';dev.appendChild(e);encEl.push(e);let ang=0;const defs=KDEF[i]=new Map();
     KR[i]=()=>{const p=params()[i];if(p&&p.push){p.push();return}if(p&&p.arr){let v=kdefault(p);const k=kkey(p);if(typeof v!=='number'&&defs.has(k))v=defs.get(k);if(typeof v==='number'){uLab(p.n);p.turn(v-p.arr[p.i]);toast(p.n+' RESET')}}};
-    bindTurn(e,d=>{wake();if(S.shift)S.shiftUsed=true;const p=params()[i];if(p)uLab(p.n);setTimeout(()=>midiKnob(i,p),0);ang+=d*320;e.style.setProperty('--a',ang+'deg');if(!p)return;if(p.arr){const k=kkey(p);if(!defs.has(k))defs.set(k,p.arr[p.i])}p.turn(d)},
+    bindTurn(e,d=>{wake();if(S.shift)S.shiftUsed=true;const p=params()[i];if(p)uLab(p.n);setTimeout(()=>midiKnob(i,p),0);ang+=d*320;e.style.setProperty('--a',ang+'deg');if(!p)return;if(p.arr){const k=kkey(p);if(!defs.has(k))defs.set(k,p.arr[p.i])}p.turn(d);motRec(p)},
       ()=>KR[i]())});
   addKey(17,1,'fx','FX<span class="dots">'+TC.map(c=>`<i style="--c:${c}"></i>`).join('')+'</span>',COL.o);if(!OS1)addKey(17,2,'tempo');addKey(17,3,'seq',null,COL.g).style.color='#2fb673';
   ['synth','drum','tape','mixer'].forEach((m,i)=>addKey(i+1,3,m,null,TC[i]).style.color=['#3f7fe8','#2fb673','#ff6427',''][i]);
@@ -2823,10 +3001,10 @@ function leds(){const L=(a,on)=>actEl[a].classList.toggle('lit',!!on);
   actEl.t0.classList.toggle('alt',S.overlay==='save');actEl.t3.classList.toggle('alt',S.overlay==='dm'&&DM.page===4&&!DM.hold);actEl.t1.classList.toggle('alt',S.overlay==='seq'&&seq.type===1&&seq.lkPg);actEl.t2.classList.toggle('alt',!S.overlay&&(S.mode==='synth'||S.mode==='drum')&&S.page===2&&cur().fxType>=4);
   actEl.mixer.classList.toggle('alt',S.mode==='mixer'&&!!S.mxB);
   if(S.mode==='mixer'&&!S.overlay){const bp=S.mxB&&S.page===2;for(let i=0;i<8;i++){L('s'+i,bp?i<4&&!!BN.f[i]:i<4?!!S.mute[i]:!!S.solo[i-4]);actEl['s'+i].classList.toggle('alt',!bp&&i<4&&!!S.mute[i])}}else
-  for(let i=0;i<8;i++){const pe=S.overlay==='pse',sy=S.overlay==='sys'?7:S.overlay==='proj'?6:-1;if(S.overlay==='dm'){L('s'+i,DM.pe===i);actEl['s'+i].classList.toggle('alt',false);continue}
+  for(let i=0;i<8;i++){const pe=S.overlay==='pse',sy=S.overlay==='sys'?7:S.overlay==='proj'?6:S.overlay==='mot'?4:-1;if(S.overlay==='dm'){L('s'+i,DM.pe===i);actEl['s'+i].classList.toggle('alt',false);continue}
     if(S.overlay==='mk'){L('s'+i,i<6&&S.mk[i]!=null);actEl['s'+i].classList.toggle('alt',!!(MK.pend&&MK.pend.i===i));continue}
     if(S.overlay==='fx'){const h=LV.held.includes(i);L('s'+i,h);actEl['s'+i].classList.toggle('alt',h);continue}if(sy>=0){L('s'+i,i===sy);actEl['s'+i].classList.toggle('alt',i===sy);continue}const pp=pe&&SMPX.to==='pad';L('s'+i,pp?i===3:(S.inst==='synth'?S.slot%8:S.kit)===i);actEl['s'+i].classList.toggle('alt',pp?i===3:S.inst==='synth'&&S.slot>=8)}
-  L('fx',S.overlay==='fx');actEl.fx.classList.toggle('alt',S.overlay==='fx'&&S.rkB);actEl.fx.querySelectorAll('.dots i').forEach((e,i)=>e.classList.toggle('on',S.rkOn[i]||S.rkOn2[i]));L('help',S.help);L('seq',seq.on);L('tempo',S.overlay==='tempo'||S.overlay==='key');L('loop',S.loop);L('rec',S.rec&&!S.count);L('play',S.playing);L('shift',S.shift)}
+  L('fx',S.overlay==='fx'||S.overlay==='fxm');actEl.fx.classList.toggle('alt',S.overlay==='fx'&&S.rkB||S.overlay==='fxm');actEl.fx.querySelectorAll('.dots i').forEach((e,i)=>e.classList.toggle('on',S.rkOn[i]||S.rkOn2[i]));L('help',S.help);L('seq',seq.on);L('tempo',S.overlay==='tempo'||S.overlay==='key');L('loop',S.loop||S.overlay==='rpt');actEl.loop.classList.toggle('alt',S.overlay==='rpt');L('rec',S.rec&&!S.count);L('play',S.playing);L('shift',S.shift)}
 leds();
 
 /* ───────────── actions ───────────── */
@@ -2845,11 +3023,117 @@ function noteOn1(n,vel=1){const now=AC.currentTime,ty=seq.type;wake();if(S.overl
     else{seq.held.add(n);if(!seq.playing){seq.playing=true;seq.i=0;seq.cnt=0;seq.k=null}return}}
   const tq=qt(now);
   if(S.midi[2]===2&&!MIDI.fromIn){if(S.inst==='drum')midiDrum(mod24(n-base()),vel,tq);else midiNote(n,vel,tq)}
-  if(S.inst==='drum'){S.pad=mod24(n-base());drumHit(S.pad,tq,vel);return}
+  if(S.inst==='drum'){S.pad=mod24(n-base());drumHit(S.pad,tq,vel);rpDown(S.pad,vel,0,tq);return}
   if(held[n]){voiceOff(held[n],tq);htEnd(n,tq)}held[n]=voiceOn(n,tq,vel);held[n].qt=tq;htAdd(n,tq)}
-function noteOff1(n){if(S.midi[2]===2&&!MIDI.fromIn&&MIDI.out.length&&S.inst!=='drum')midiSend([0x80|S.midi[3],clamp(n,0,127),0]);if(S.overlay==='dm'&&DM.page===3)dmUp(mod24(n-base()));seq.ins.delete(n);if(S.inst==='drum'&&AC)padRelease(mod24(n-base()));
+function noteOff1(n){if(S.midi[2]===2&&!MIDI.fromIn&&MIDI.out.length&&S.inst!=='drum')midiSend([0x80|S.midi[3],clamp(n,0,127),0]);if(S.overlay==='dm'&&DM.page===3)dmUp(mod24(n-base()));seq.ins.delete(n);RP.held.delete(mod24(n-base()));if(S.inst==='drum'&&AC)padRelease(mod24(n-base()));
   if(seq.held.delete(n)&&!seq.held.size&&(seq.type===2||(seq.type===0&&S.sqp[0][3]<=.5)||(seq.type===3&&S.sqp[3][3]<=.5)))seq.playing=false;
   if(held[n]){const te=Math.max(AC.currentTime,(held[n].qt||0)+.06);voiceOff(held[n],te);htEnd(n,te);delete held[n]}}
+/* ── note repeat: hold SHIFT (or set MODE to ON on the NOTE REPEAT screen, Shift + LOOP in drum mode) and each pad you hold plays
+   again and again on the beat grid, at RATE (1/4 to 1/32, straight or triplet). The first hit is the press itself; the repeats fall
+   on the grid lines after it, from the shared beat clock, so they sit with the tape, the drum machine and the sequencers. SWING
+   delays every second hit, RAMP makes the hits grow louder (UP) or die away (DOWN) over a bar. Works in drum mode and in the drum machine ── */
+const RPN=['1/4','1/4T','1/8','1/8T','1/16','1/16T','1/32','1/32T'],RPB=[1,2/3,.5,1/3,.25,1/6,.125,1/12],RPM=['OFF','HOLD SHIFT','ON'];
+const RP={held:new Map(),act:false,fl:{}};
+const rpMode=()=>idx(S.rp[3],3),rpSt=()=>RPB[idx(S.rp[0],8)],rpOn=()=>rpMode()===2||(rpMode()===1&&S.shift);
+const rpRamp=()=>Math.round((S.rp[2]*2-1)*100);
+function rpDown(k,vel,dm,t){if(!AC)return;RP.held.set(k,{vel,dm,kit:S.kit,b0:beatNow(t).b,k:null,first:rpOn()})}
+function rpTick(now,bn,beat){let act=false;if(!RP.held.size){RP.act=false;return}const on=rpOn(),st=rpSt(),bpb=beats(),rm=rpRamp()/100;
+  RP.held.forEach((h,k)=>{if(!on||(h.dm&&S.overlay!=='dm')||(!h.dm&&S.inst!=='drum')){h.k=null;return}act=true;
+    // the next grid line: after a press, one at least 0.4 of a step after it (no double hit); when SHIFT comes later, the next line from now
+    if(h.k==null||h.st!==st){const from=h.first&&h.st==null?h.b0+st*.4:bn.b;h.k=Math.ceil(from/st-1e-6);if(!h.first||h.st!=null)h.b0=bn.b;h.st=st}
+    for(let i=0;i<64;i++){const b=h.k*st,t0=beatT(b,bn,now,beat);if(t0>=now+.1)break;const odd=h.k&1;h.k++;if(t0<now-.03)continue;
+      const sec=st*beat/Math.max(.5,bn.r),tt=Math.max(now,t0)+(odd?S.rp[1]*.5*sec:0),p=clamp((b-h.b0)/bpb),v=h.vel*Math.max(.08,rm>0?1-rm*.85*(1-p):1+rm*.85*p);
+      if(h.dm)dmHit(k,tt,v);else{const kt=S.kit;S.kit=h.kit;try{drumHit(k,tt,v,sec*.9)}finally{S.kit=kt}}
+      if(S.midi[2]===2&&!h.dm)midiDrum(k,v,tt);setTimeout(()=>{RP.fl[k]=performance.now();S.pad=h.dm?S.pad:k},Math.max(0,(tt-now)*1000))}});
+  RP.act=act}
+function drawRpt(t){const st=rpSt(),bpb=beats(),n=Math.min(48,Math.round(bpb/st)),md=rpMode(),rm=rpRamp()/100,x0=150,x1=W-12,y0=88,hh=56;
+  txt(RPN[idx(S.rp[0],8)],14,58,COL.b,30);txt(md===0?'REPEAT IS OFF':md===1?'HOLD SHIFT + PADS':'HOLD ANY PAD',14,74,md?COL.o:COL.dim,7);
+  txt('SWING '+Math.round(50+S.rp[1]*25)+'%',14,86,COL.g,6);
+  // one bar of repeats: each hit where it falls (every second one late by the swing), as tall as it plays
+  const bb=AC?beatNow().b:0,ph=((bb%bpb)+bpb)%bpb;g.strokeStyle='#2a2d33';g.lineWidth=.6;for(let i=0;i<=bpb;i++){const x=x0+(x1-x0)*i/bpb;ln(x,y0+3,x,y0+6,'#4a4d54',.6)}
+  ln(x0,y0+.5,x1,y0+.5,'#2a2d33',.6);
+  for(let i=0;i<n;i++){const off=(i&1)?S.rp[1]*.5:0,x=x0+(x1-x0)*(i+off)/n,p=i/n,v=Math.max(.08,rm>0?1-rm*.85*(1-p):1+rm*.85*p),
+      lit=RP.act&&ph>=(i+off)*st&&ph<(i+off)*st+st*.6;g.fillStyle=lit?COL.w:(i&1)&&S.rp[1]>.02?COL.g:COL.b;g.fillRect(x,y0-v*hh,Math.max(1.2,(x1-x0)/n*.45),v*hh)}
+  const px=x0+(x1-x0)*ph/bpb;ln(px,y0-hh-4,px,y0+6,COL.o,.8);
+  const ks=[...RP.held.keys()].map(k=>padNm(k%12)).filter((v,i,a)=>a.indexOf(v)===i);txt(ks.length?ks.join(' · '):'',x1,26,RP.act?COL.w:COL.dim,6,'right')}
+/* ── MOTION: automation. With ARM on (tape mode, Shift + 5) and the tape rolling forwards (PLAY or REC), every knob you turn on the FX
+   rack, a sound (engine, envelope, effect, LFO, macro), a drum kit or the mixer is recorded against the tape's time, and played back
+   every time the tape passes there, with the tape, its loops and its speed. Live FX held on the FX screen (1–8) are recorded too.
+   Each recorded knob is a lane: points [tape seconds, value]. Touching a knob takes it over while you turn it (and just after), then
+   the lane plays again; while armed, a held knob writes over what was there. BUILD writes ready-made rises and drops into lanes. ── */
+const MOT={arm:false,pg:0,sel:0,ca:0,bl:2,bs:0,bw:0,touch:{},tw:{},lv:[],busy:false,fl:0};
+const MOTS=['rk','rk2','rkOn','rkOn2','lv','pn','eq','eqf','mb','mb2','ms','ms2','srv','sdl','sc'];
+const motFwd=()=>!!(AC&&S.playing&&!S.rev&&S.tposAt&&S.trick<0&&!S.count),motSec=now=>beatNow(now).b*60/S.bpm;
+// where a knob's values live, as a path that survives a reload: S.rk.2 (slot A3's values), P.4.eng (synth slot 5's engine knobs), D.0.fx.1…
+function motPath(a){for(const k of MOTS){const o=S[k];if(o===a)return'S.'+k;if(Array.isArray(o)){const j=o.indexOf(a);if(j>=0)return'S.'+k+'.'+j}}
+  for(const[R,L]of[['P',synthP],['D',drumP]])for(let s=0;s<L.length;s++){const P=L[s];for(const k in P){const o=P[k];if(o===a)return R+'.'+s+'.'+k;if(Array.isArray(o)&&Array.isArray(o[0])){const j=o.indexOf(a);if(j>=0)return R+'.'+s+'.'+k+'.'+j}}}return null}
+function motArr(p){const q=p.split('.');let o=q[0]==='S'?S[q[1]]:q[0]==='P'?(synthP[+q[1]]||{})[q[2]]:q[0]==='D'?(drumP[+q[1]]||{})[q[2]]:null;const r=q[0]==='S'?q[2]:q[3];if(o&&r!=null)o=o[+r];return Array.isArray(o)?o:null}
+function motName(p,i,n){const q=p.split('.');if(q[0]==='S'&&/^rk/.test(q[1])){const s=(/2$/.test(q[1])?4:0)+(+(q[2]??i)),E=FXL[rkTy(s)];return FXSL[s]+' '+E.n+' · '+(q[1].startsWith('rkOn')?'ON':n||E.k[i]||'')}
+  if(q[0]==='S')return'MIX · '+(n||q[1].toUpperCase()+' '+(i+1));if(q[0]==='P')return slotNm(+q[1])+' '+ENG[slE(+q[1])].name+' · '+n;if(q[0]==='D')return'KIT '+(+q[1]+1)+' · '+n;return n||''}
+const motApply=p=>p[0]==='S'?(/^S\.rk/.test(p)?applyRack():applyMix()):p[0]==='L'?0:applyPatch();
+function motLane(p,i,n,step){const L=S.mot.lanes;let l=L.find(x=>x.p===p&&x.i===i);if(!l){l={p,i,n:motName(p,i,n),s:step?1:0,pts:[]};L.push(l);MOT.sel=L.length-1}return l}
+// write v at time t, wiping what the lane had since this pass last wrote (so a held or moved knob writes over the old moves)
+function motWrite(l,t,v){const P=l.pts,k=l.p+'#'+l.i,tl=MOT.tw[k],a=tl!=null&&t>tl&&t-tl<.6?tl:t-.001;let i=0;while(i<P.length&&P[i][0]<=a)i++;let j=i;while(j<P.length&&P[j][0]<=t)j++;
+  P.splice(i,j-i,[+t.toFixed(3),+(+v).toFixed(4)]);MOT.tw[k]=t}
+function motAt(P,t,step){if(!P.length)return null;if(t<=P[0][0])return P[0][1];let lo=0,hi=P.length-1;if(t>=P[hi][0])return P[hi][1];while(hi-lo>1){const m=(lo+hi)>>1;if(P[m][0]<=t)lo=m;else hi=m}
+  if(step)return P[lo][1];const[a,va]=P[lo],[b,vb]=P[hi];return va+(vb-va)*(t-a)/(b-a)}
+// a knob was turned (from the knob code): it is touched, and recorded when armed and the tape rolls
+function motRec(p){if(!p||!p.arr)return;const path=motPath(p.arr);if(!path)return;const k=path+'#'+p.i;MOT.touch[k]=performance.now();
+  if(!MOT.arm||!motFwd())return;motWrite(motLane(path,p.i,p.n,typeof p.arr[p.i]==='boolean'),motSec(AC.currentTime),+p.arr[p.i])}
+function motLive(i,on){if(MOT.busy||!MOT.arm||!motFwd())return;motWrite(motLane('L',i,'LIVE FX · '+LVN[i],1),motSec(AC.currentTime),on?1:0)}
+// live FX that the lanes are holding let go (the tape stopped, or PLAY went off)
+function motLetGo(){if(!MOT.lv.some(Boolean))return;MOT.busy=true;MOT.lv.forEach((v,i)=>{if(v)liveKey(i,false)});MOT.lv=[];MOT.busy=false}
+// every 20 ms: held knobs keep writing while armed; the lanes play back
+function motTick(now){const fwd=motFwd(),L=S.mot.lanes,pn=performance.now();
+  if(!fwd){motLetGo();MOT.tw={};return}
+  const t=motSec(now),ap=new Set();
+  for(const l of L){const k=l.p+'#'+l.i,a=l.p==='L'?null:motArr(l.p);if(l.p!=='L'&&!a)continue;
+    if(pn-(MOT.touch[k]||0)<500){if(MOT.arm&&a&&t-(MOT.tw[k]??-9)>.04)motWrite(l,t,+a[l.i]);continue}
+    if(!S.mot.on)continue;const v=l.p==='L'&&l.pts.length&&t<l.pts[0][0]?0:motAt(l.pts,t,l.s);if(v==null)continue;
+    if(l.p==='L'){const on=v>.5;if(!!MOT.lv[l.i]!==on){MOT.lv[l.i]=on;MOT.busy=true;liveKey(l.i,on);MOT.busy=false}continue}
+    const cur=a[l.i];if(typeof cur==='boolean'){if(cur!==(v>.5)){a[l.i]=v>.5;ap.add(l.p)}}else if(Math.abs(cur-v)>1e-4){a[l.i]=v;ap.add(l.p)}}
+  ap.forEach(motApply);if(ap.size)MOT.fl=pn}
+/* BUILD: a rise or a drop written into lanes over 2–16 bars, from the bar the tape is on (or over the loop), using the effects in the rack:
+   RISE opens a low-pass FILTER and brings up the REVERB, with the GATE chopping the last quarter; SWEEP UP lifts a high-pass FILTER and the
+   DELAY; BREAKDOWN closes the FILTER down; FADE IN brings the four tracks up. At the end everything goes back as it was: the drop */
+const BLDL=[2,4,8,16],BLDS=['RISE','SWEEP UP','BREAKDOWN','FADE IN'];
+function bldPlan(){const fs=S.rks.indexOf(4),rs=S.rks.indexOf(3),gs=S.rks.indexOf(5),ds=S.rks.indexOf(2),W=[],sl=s=>s<4?['S.rk.'+s,'S.rkOn',s]:['S.rk2.'+(s-4),'S.rkOn2',s-4];
+  const fx=(s,i,f)=>{if(s<0)return;const[p,po,j]=sl(s);W.push({p,i,f});W.push({p:po,i:j,f:()=>1,st:1})};
+  const st=MOT.bs;
+  if(st===0){fx(fs,0,u=>.1+.4*u**1.6);fx(fs,1,u=>.2+.45*u);fx(rs,3,u=>.1+.5*u);if(gs>=0){const[p,po,j]=sl(gs);W.push({p:po,i:j,f:u=>u>=.75?1:0,st:1});W.push({p,i:0,f:u=>u<.875?.625:.875})}}
+  else if(st===1){fx(fs,0,u=>.52+.42*u**1.4);fx(fs,1,u=>.3+.35*u);fx(ds,3,u=>.1+.35*u)}
+  else if(st===2){fx(fs,0,u=>.5-.32*Math.sqrt(u));fx(fs,1,u=>.25+.3*u)}
+  else for(let i=0;i<4;i++)W.push({p:'S.lv',i,f:(c=>u=>c*u*u)(S.lv[i])});
+  return W}
+function buildWrite(){if(!AC)return;uLab('BUILD');const sr=AC.sampleRate,bar=barS()/sr,n=BLDL[MOT.bl],t0=MOT.bw&&S.loop?S.li/sr:Math.floor(S.tpos/sr/bar+1e-6)*bar,t1=MOT.bw&&S.loop?S.lo/sr:t0+n*bar,W=bldPlan();
+  if(!W.length){status(MOT.bs===2||MOT.bs===0?'BUILD needs a FILTER in the rack: Shift + FX':'BUILD needs a FILTER or DELAY in the rack: Shift + FX');return}
+  W.forEach(w=>{const a=motArr(w.p);if(!a)return;const l=motLane(w.p,w.i,null,w.st),P=l.pts,was=motAt(P,t1+.02,l.s)??+a[w.i],bef=motAt(P,t0-.02,l.s)??+a[w.i];
+    for(let k=P.length-1;k>=0;k--)if(P[k][0]>=t0-.011&&P[k][0]<=t1+.011)P.splice(k,1);
+    const add=[[t0-.01,bef]],N=Math.max(8,Math.round((t1-t0)/bar*8));for(let k=0;k<=N;k++)add.push([t0+(t1-t0-.01)*k/N,w.f(k/N)]);add.push([t1,was]);
+    add.forEach(([t,v])=>P.push([+t.toFixed(3),+(+v).toFixed(4)]));P.sort((x,y)=>x[0]-y[0])});
+  status(BLDS[MOT.bs]+' written: bars '+(Math.round(t0/bar)+1)+'–'+Math.round(t1/bar)+' · '+W.length+' lanes');toast(BLDS[MOT.bs]+' WRITTEN')}
+function motParams(){const L=S.mot.lanes,st=(k,d,f)=>{MOT['a'+k]=(MOT['a'+k]||0)+d*15;while(Math.abs(MOT['a'+k])>=1){const s2=Math.sign(MOT['a'+k]);MOT['a'+k]-=s2;f(s2)}};
+  if(MOT.pg===1)return[{n:'LENGTH',val:()=>MOT.bw&&S.loop?'LOOP':BLDL[MOT.bl]+' BARS',turn(d){st('l',d,k=>MOT.bl=clamp(MOT.bl+k,0,3))}},
+    {n:'STYLE',val:()=>BLDS[MOT.bs],turn(d){st('s',d,k=>MOT.bs=clamp(MOT.bs+k,0,BLDS.length-1))}},
+    {n:'WHERE',val:()=>MOT.bw?'LOOP':'FROM HERE',turn(d){st('w',d,k=>MOT.bw=k>0?1:0)}},
+    {n:'WRITE',val:()=>armed('bld')?'PUSH AGAIN':'PUSH',turn(){},push(){twoStep('bld',buildWrite)}}];
+  return[{n:'ARM',val:()=>MOT.arm?'REC':'OFF',turn(d){st('r',d,k=>MOT.arm=k>0)},push(){MOT.arm=!MOT.arm}},
+    {n:'LANE',val:()=>L.length?(MOT.sel+1)+'/'+L.length:'NONE',turn(d){st('n',d,k=>MOT.sel=clamp(MOT.sel+k,0,Math.max(0,L.length-1)))}},
+    {n:'PLAY',val:()=>S.mot.on?'ON':'OFF',turn(d){st('p',d,k=>{S.mot.on=k>0?1:0;motLetGo()})},push(){S.mot.on=S.mot.on?0:1;motLetGo()}},
+    {n:'CLEAR',val:()=>armed('mclr')?'PUSH AGAIN':MOT.ca?'ALL':'THIS LANE',turn(d){st('c',d,k=>MOT.ca=k>0?1:0)},push(){if(!L.length)return;twoStep('mclr',()=>{uLab('MOTION CLEAR');if(MOT.ca)L.length=0;else L.splice(MOT.sel,1);MOT.sel=clamp(MOT.sel,0,Math.max(0,L.length-1));toast('MOTION CLEARED')})}}]}
+function drawMot(t){const L=S.mot.lanes,sr=AC?AC.sampleRate:48000,head=S.tpos/sr,bar=AC?barS()/sr:2,gx0=150,gx1=W-10,gy0=26,gy1=86;
+  if(MOT.pg===1){const n=BLDL[MOT.bl],Wp=bldPlan(),t0=Math.floor(head/bar+1e-6)*bar;txt(BLDS[MOT.bs],12,40,COL.b,16);txt(MOT.bw&&S.loop?'OVER THE LOOP':'BARS '+(Math.round(t0/bar)+1)+'–'+(Math.round(t0/bar)+n),12,52,COL.g,6.5);
+    const names=[...new Set(Wp.map(w=>motName(w.p,w.i)))];names.slice(0,4).forEach((s,k)=>fitT(s,12,64+k*7.5,'#8b8d93',5.5,130));if(!names.length)fitT('PUT A FILTER IN THE RACK (SHIFT + FX)',12,64,COL.o,5.5,130);
+    g.strokeStyle='#2a2d33';g.lineWidth=.7;g.strokeRect(gx0+.5,gy0+.5,gx1-gx0,gy1-gy0);for(let k=1;k<n;k++){const x=gx0+(gx1-gx0)*k/n;ln(x,gy0,x,gy1,'#1d2025',.5)}
+    Wp.filter(w=>!w.st).forEach((w,k)=>plot(u=>gy1-w.f(u)*(gy1-gy0),gx0,gx1,TC[k%4],1.4,120));txt('PUSH ORANGE TWICE TO WRITE',W-10,95,COL.dim,5.5,'right');return}
+  if(!L.length){txt('NO MOTION YET',CX,48,COL.w,10,'center');txt(MOT.arm?'ROLL THE TAPE (PLAY OR REC) AND TURN ANY KNOB':'TURN BLUE TO ARM, THEN PLAY AND TURN ANY KNOB',CX,62,MOT.arm?COL.red:COL.dim,6,'center');txt('T2: BUILD A RISE OR A DROP',CX,74,COL.dim,5.5,'center');return}
+  const s0=clamp(MOT.sel-2,0,Math.max(0,L.length-6));for(let k=s0;k<Math.min(L.length,s0+6);k++){const y=22+(k-s0)*10.4,sel=k===MOT.sel;if(sel){g.strokeStyle=COL.b;g.lineWidth=.8;g.strokeRect(8.5,y+.5,134,9)}
+    fitT(L[k].n,12,y+7,sel?COL.w:'#8b8d93',5.6,104);txt(''+L[k].pts.length,139,y+7,COL.dim,5,'right')}
+  const l=L[MOT.sel],tm=Math.max(8,head+2,...L.map(x=>x.pts.length?x.pts[x.pts.length-1][0]+1:0)),X=s=>gx0+(gx1-gx0)*s/tm;
+  g.strokeStyle='#2a2d33';g.lineWidth=.7;g.strokeRect(gx0+.5,gy0+.5,gx1-gx0,gy1-gy0);for(let b=bar;b<tm;b+=bar*(tm/bar>40?4:1))ln(X(b),gy0,X(b),gy1,'#1d2025',.5);
+  if(l&&l.pts.length){g.strokeStyle=COL.g;g.lineWidth=1.3;g.beginPath();l.pts.forEach(([s,v],k)=>{const x=X(s),y=gy1-clamp(v)*(gy1-gy0);if(!k)g.moveTo(gx0,y);if(l.s&&k)g.lineTo(x,gy1-clamp(l.pts[k-1][1])*(gy1-gy0));g.lineTo(x,y)});g.lineTo(gx1,gy1-clamp(l.pts[l.pts.length-1][1])*(gy1-gy0));g.stroke()}
+  ln(X(head),gy0-2,X(head),gy1+2,COL.o,.9);
+  const rec=MOT.arm&&motFwd();txt(MOT.arm?(rec?'● RECORDING MOTION':'● ARMED: PLAY OR REC, THEN TURN A KNOB'):S.mot.on?'PLAYING BACK · TOUCH A KNOB TO TAKE IT OVER':'PLAYBACK OFF',10,95,MOT.arm?(rec&&Math.floor(t*3)%2?COL.dim:COL.red):COL.dim,5.5)}
 function keyDown(ki){initAudio();if(S.shift)S.shiftUsed=true;if(!AC||downNote[ki]!==undefined)return;const n=base()+ki;downNote[ki]=n;keyEl[ki].classList.add('on');noteOn(n,1)}
 function keyUp(ki){const n=downNote[ki];if(n===undefined)return;delete downNote[ki];keyEl[ki].classList.remove('on');noteOff(n)}
 /* ── MIDI ── */
@@ -2893,7 +3177,7 @@ function press(a){initAudio();wake();
   else if(a==='tape'&&S.shift){if(S.overlay==='erase'&&!ER.t0)S.overlay=null;else if(S.overlay!=='erase')eraseOpen()}
   else if(a==='mixer'&&S.shift){if(!(S.overlay==='erase'&&ER.t0)){S.mode='mixer';S.overlay=null;S.mxB=!S.mxB}}
   else if(['synth','drum','tape','mixer'].includes(a)){if(S.overlay==='erase'&&ER.t0){leds();return}S.mode=a;S.overlay=null;if(a==='synth'||a==='drum'){S.inst=a;applyPatch()}}
-  else if(a[0]==='t'&&a.length===2){const i=+a[1];if(S.overlay==='erase')eraseKey(i);else if(S.shift&&i===0&&S.inst==='synth'&&S.mode==='synth'&&(!S.overlay||S.overlay==='menu'||S.overlay==='save')){if(S.overlay==='save')S.overlay=SAVE.back;else openSave()}else if(S.overlay==='seq'){if(i===1&&seq.type===1)seq.lkPg=!seq.lkPg;else{seq.type=i;seq.lkPg=false;seq.playing=false;seq.held.clear();seq.cur=-1}}else if(S.overlay==='fx'){if(S.rkSel===i){rkO()[i]=!rkO()[i];applyRack()}else S.rkSel=i}else if(S.overlay==='dm'){if(DM.hold)DM.hold.pg=i;else if(i===3&&DM.page>=3)DM.page=DM.page===3?4:3;else DM.page=i}else if(S.overlay==='pse'){if(i===0&&SMPX.pg===0)S.overlay=null;else{SMPX.pg=i;SMPX.go=0}}else if(S.overlay==='key'){if(i<3){KC.pg=i;SMPX.go=0}else S.overlay=null}else if(S.overlay==='mk'&&i<3){if(i<2)MK.pg=i;else{MK.pg=1;songOn(!songP().on)}}else if(S.overlay==='menu'&&i<2){MENU.pg=i;if(i===1){const e=slE(S.slot),k=S.pre[S.slot];MENU.ty=synthP[S.slot].rnd?0:soundTy(e,k);MENU.si=Math.max(0,soundsOf(MENU.ty).findIndex(x=>x.e===e&&x.k===k))}}else if(S.overlay)S.overlay=null;else if(S.mode==='tape'&&S.shift&&tape)tapeEdit(i);else if(S.mode==='tape'){S.track=i;tapeSet()}else if(i===0&&S.page===0&&S.mode!=='mixer'){smpOpen()}else if(i===2&&S.mode!=='mixer'){const P=cur(),ty=P.fxType,b=ty>=4;
+  else if(a[0]==='t'&&a.length===2){const i=+a[1];if(S.overlay==='erase')eraseKey(i);else if(S.overlay==='mot'){if(i<2)MOT.pg=i}else if(S.shift&&i===0&&S.inst==='synth'&&S.mode==='synth'&&(!S.overlay||S.overlay==='menu'||S.overlay==='save')){if(S.overlay==='save')S.overlay=SAVE.back;else openSave()}else if(S.overlay==='seq'){if(i===1&&seq.type===1)seq.lkPg=!seq.lkPg;else{seq.type=i;seq.lkPg=false;seq.playing=false;seq.held.clear();seq.cur=-1}}else if(S.overlay==='fx'){if(S.rkSel===i){rkO()[i]=!rkO()[i];applyRack()}else S.rkSel=i}else if(S.overlay==='dm'){if(DM.hold)DM.hold.pg=i;else if(i===3&&DM.page>=3)DM.page=DM.page===3?4:3;else DM.page=i}else if(S.overlay==='pse'){if(i===0&&SMPX.pg===0)S.overlay=null;else{SMPX.pg=i;SMPX.go=0}}else if(S.overlay==='key'){if(i<3){KC.pg=i;SMPX.go=0}else S.overlay=null}else if(S.overlay==='mk'&&i<3){if(i<2)MK.pg=i;else{MK.pg=1;songOn(!songP().on)}}else if(S.overlay==='menu'&&i<2){MENU.pg=i;if(i===1){const e=slE(S.slot),k=S.pre[S.slot];MENU.ty=synthP[S.slot].rnd?0:soundTy(e,k);MENU.si=Math.max(0,soundsOf(MENU.ty).findIndex(x=>x.e===e&&x.k===k))}}else if(S.overlay)S.overlay=null;else if(S.mode==='tape'&&S.shift&&tape)tapeEdit(i);else if(S.mode==='tape'){S.track=i;tapeSet()}else if(i===0&&S.page===0&&S.mode!=='mixer'){smpOpen()}else if(i===2&&S.mode!=='mixer'){const P=cur(),ty=P.fxType,b=ty>=4;
       // T3 = effects ECHO ROOM CRUSH SWIRL · Shift+T3 = BOUNCE COIL CUBE RADIO; pressing again on the FX page steps through the bank
       if(S.page!==2){if(S.shift&&!b)P.fxType=ty+4}else if(S.shift)P.fxType=b?4+(ty-3)%4:ty+4;else P.fxType=b?ty-4:(ty+1)%4;if(P.fxType!==ty)applyFx();S.page=2}
     else S.page=i}
@@ -2901,17 +3185,20 @@ function press(a){initAudio();wake();
     // in the drum machine, 1–8 pick the pattern and Shift + 1–8 copies this pattern there
     if(S.overlay==='mk'&&MK.pg===0&&i<6&&!S.shift){mkKey(i);leds();return}
     if(S.overlay==='fx'&&!S.shift){liveKey(i,true);leds();return}
+    if(S.overlay==='fxm'&&!S.shift){FXM.sl=i;leds();return}
     if(S.overlay==='dm'){if(S.shift){if(i!==DM.pe){DM.pats[i]=dmCopy(DM.pats[DM.pe]);status('pattern '+(DM.pe+1)+' copied to pattern '+(i+1))}}else{DM.pe=i;DM.sq2[0]=(i+.5)/8}leds();return}
     if(S.shift&&S.mode==='synth'){S.slot=8+i}
     else if(S.shift&&S.mode==='drum'){if(i===4){quickResample();leds();return}if(i===3){if(S.overlay==='pse')S.overlay=null;else{smpOpen();SMPX.to='pad'}}}
     else if(S.shift&&S.mode==='tape'&&i===3){clipToSampler()}
+    else if(S.shift&&S.mode==='tape'&&i===4){if(S.overlay==='mot')S.overlay=null;else if(S.overlay!=='erase')S.overlay='mot'}
     else if(S.shift&&S.mode==='tape'&&i===6){if(S.overlay==='proj')S.overlay=null;else if(S.overlay!=='erase')pjPage()}
     else if(S.shift&&S.mode==='tape'&&i===7){if(S.overlay==='sys')S.overlay=null;else if(S.overlay!=='erase')sysOpen()}
     else if(S.shift&&S.mode==='mixer'&&!S.overlay){if(i<4)sceneRecall(i);else sceneStore(i-4);applyMix();leds();return}
     else if(S.shift){}
     else if(S.mode==='mixer'&&!S.overlay){if(S.mxB&&S.page===2&&i<4)BN.f[i]=BN.f[i]?0:1;else if(i<4)S.mute[i]=S.mute[i]?0:1;else S.solo[i-4]=S.solo[i-4]?0:1;applyMix();leds();return}
     else if(S.mode==='tape'&&!S.overlay&&i<3)trick(i,true);else if(S.inst==='synth')S.slot=i;else S.kit=i;applyPatch()}
-  else if(a==='fx'){if(S.shift){S.rkB=!S.rkB;S.overlay='fx'}else S.overlay=S.overlay==='fx'?null:'fx'}
+  else if(a==='fx'){if(S.shift){if(S.overlay==='fxm')S.overlay='fx';else{FXM.sl=(S.rkB?4:0)+S.rkSel;S.overlay='fxm'}}
+    else if(S.overlay==='fxm'){S.rkB=FXM.sl>=4;S.rkSel=FXM.sl%4;S.overlay='fx'}else if(S.overlay==='fx'){if(S.rkB){S.rkB=false;S.overlay=null}else S.rkB=true}else S.overlay='fx'}
   else if(a==='tempo'&&S.shift){S.overlay=S.overlay==='key'?null:'key'}
   else if(a==='tempo'){S.overlay=S.overlay==='tempo'?null:'tempo'}
   else if(a==='seq'){if(S.shift){if(seq.type===1)seq.pat.forEach(p=>p.length=0);else if(seq.type===3)seq.ch=[];else seq.steps=[];seq.playing=false}else if(S.overlay==='seq'){S.overlay=null;seq.on=false;seq.playing=false;seq.held.clear()}else{S.overlay='seq';seq.on=true}}
@@ -2935,6 +3222,7 @@ function press(a){initAudio();wake();
   else if(a==='left'||a==='right'){if(S.shift)S.oct=clamp(S.oct+(a==='left'?-1:1),-3,3);else if(tape)tape.port.postMessage({t:'set',v:{scrub:a==='left'?-7:7}})}
   else if(a==='loop'&&S.shift&&S.mode==='synth'&&!S.overlay){noWrong()}
   else if(a==='loop'&&S.shift&&S.mode==='tape'){if(S.overlay==='mk')S.overlay=null;else if(S.overlay!=='erase')S.overlay='mk'}
+  else if(a==='loop'&&S.shift&&S.mode==='drum'&&(!S.overlay||S.overlay==='rpt')){S.overlay=S.overlay==='rpt'?null:'rpt'}
   else if(a==='loop'&&AC){S.loop=!S.loop;if(S.loop){S.li=Math.floor(snapTo(S.tpos,barS()));S.lo=Math.min(S.li+loopBars()*barS(),TAPE_SECS*AC.sampleRate-1)}tapeSet()}
   else if(a==='lift'&&tape){const sr=AC.sampleRate;if(S.shift){ovSnap(S.track);tape.port.postMessage({t:'clear',track:S.track});ov[S.track].fill(0);tapeDirty=true}else{
     const A=S.loop?S.li:snapTo(S.tpos,barS()/beats()),B=S.loop?S.lo:Math.min(A+barS(),TAPE_SECS*sr);ovSnap(S.track);tape.port.postMessage({t:'lift',a:A,b:B,track:S.track});
@@ -3058,7 +3346,7 @@ setInterval(()=>{if(!AC)return;const now=AC.currentTime,beat=60/S.bpm;let bn=bea
         trig(list[i],tt,d*(.1+q[1]*.9));shown=i}
       setTimeout(()=>seq.cur=shown,Math.max(0,(tt-now)*1000));seq.cnt++;seq.k++}}
   else{seq.k=null;seq.cur=-1;patSlideEnd(now)}
-  bassTick(now,beat);
+  bassTick(now,beat);rpTick(now,bn,beat);motTick(now);
   bn=beatNow(now);S.fb=bn.b;S.fbT=now;
   if(!S.count&&(bn.b-S.lastBeat>4||bn.b<S.lastBeat-1))S.lastBeat=Math.ceil(bn.b)-1;
   if(S.metro||S.count){const bpb=beats();
@@ -4032,7 +4320,7 @@ function dmHit(k,t,vel=1,lk){if(S.midi[2]>=1&&!dmHit.quiet)midiDrum(k,Math.min(1
   if(mode===6){const rg=gn(0),lp=flt('lowpass',fc,.7);vox[0].connect(rg);vox[1].connect(rg.gain);rg.connect(lp);lp.connect(out)}else vox.forEach(v=>v.connect(dest));
   setTimeout(()=>out.disconnect(),(t-AC.currentTime+end)*1000+600);setTimeout(()=>DM.hit=[ty,performance.now()],Math.max(0,(t-AC.currentTime)*1000))}
 function dmKey(k,now,vel){if(DM.page===3&&!S.shift){const st=k%16,pt=DM.pats[DM.pe];if(st<pt.len){const row=pt.s[DM.pad],was=!!row[st];if(!was){row[st]=1;dmHit(DM.pad,now,pt.v[DM.pad][st])}DM.hold={st,was,turned:false,pg:3}}return}
-  DM.pad=k%12;DM.sq[0]=(DM.pad+.5)/12;dmHit(k,qt(now),vel)}
+  DM.pad=k%12;DM.sq[0]=(DM.pad+.5)/12;const tq=qt(now);dmHit(k,tq,vel);if(DM.page<3)rpDown(k,vel,1,tq)}
 function drawDM(t){const H=DM.hold,lkd=H&&H.pg<3,P=lkd?dmLocked(DM.pads[DM.pad],DM.pats[DM.pe].lk[DM.pad][H.st]||{}):DM.pads[DM.pad],pg=lkd?H.pg:DM.page,fl=DM.hit&&DM.hit[0]===DM.pad?clamp(1-(performance.now()-DM.hit[1])/200):0;
   for(let i=0;i<12;i++){const x=10+(i%6)*10.6,y=20+Math.floor(i/6)*10.6,on=i===DM.pad,has=DM.pat[i].some(v=>v),hit=DM.hit&&DM.hit[0]===i&&performance.now()-DM.hit[1]<120;
     g.fillStyle=on?COL.o:hit?TC[DG[i]]:'#14161a';g.beginPath();g.rect(x,y,9,9,1.6);g.fill();if(!on){g.strokeStyle=has?TC[DG[i]]:'#33363d';g.lineWidth=.7;g.beginPath();g.rect(x+.5,y+.5,8,8,1.3);g.stroke()}}
@@ -4216,7 +4504,7 @@ function drawMixer(){const pg=S.page,sh=S.shift;
 /* ── LIVE FX (hold 1–8 while the FX screen is open): 1–4 repeat the last 1/4, 1/8, 1/16 or 1/32 in time, 5 freezes the sound,
    6 closes a low-pass and 7 opens a high-pass over two beats, 8 slows everything to a stop. They work on everything you hear ── */
 const LVN=['REPEAT 1/4','REPEAT 1/8','REPEAT 1/16','REPEAT 1/32','FREEZE','SWEEP DOWN','SWEEP UP','TAPE STOP'],LVS=['1/4','1/8','1/16','1/32','FRZ','LP','HP','STOP'],LV={held:[]};
-function liveKey(i,on){if(!N.live)return;const H=LV.held,j=H.indexOf(i);if(on&&j<0)H.push(i);if(!on&&j>=0)H.splice(j,1);
+function liveKey(i,on){if(!N.live)return;motLive(i,on);const H=LV.held,j=H.indexOf(i);if(on&&j<0)H.push(i);if(!on&&j>=0)H.splice(j,1);
   const P=N.live.port,bd=60/S.bpm;
   if(i===5||i===6){P.postMessage(i===5?{lp:on?1:0,T:bd*2}:{hp:on?1:0,T:bd*2});return}
   const top=[...H].reverse().find(k=>k<5||k===7);if(top===undefined){P.postMessage({off:1});return}
@@ -4225,34 +4513,26 @@ function liveKey(i,on){if(!N.live)return;const H=LV.held,j=H.indexOf(i);if(on&&j
 function drawLive(t){const H=LV.held,x0=84,w=26;for(let i=0;i<8;i++){const on=H.includes(i),x=x0+i*w;if(on){g.fillStyle=COL.o;g.fillRect(x,89,w-2,9)}txt((i+1)+' '+LVS[i],x+(w-2)/2,95.6,on?'#07080a':'#4a4d54',4.6,'center')}
   if(H.length){const k=H[H.length-1],nm=H.filter(i=>i!==k).map(i=>LVS[i]);g.fillStyle='rgba(7,8,10,.86)';g.fillRect(CX-70,42,140,30);txt(LVN[k],CX,58,COL.o,11,'center');txt(nm.length?'+ '+nm.join(' + '):'LIVE FX',CX,67,COL.dim,5.5,'center')}}
 function drawRack(t){drawRack0(t);drawLive(t)}
-function drawRack0(t){const sel=S.rkSel,on=rkO(),p=rkP()[sel],c=TC[sel],vy=68,NM=S.rkB?RKN2:RKN;
+function drawRack0(t){const b0=S.rkB?4:0,sel=S.rkSel,on=rkO(),i0=b0+sel,p=rkArr(i0),c=TC[sel],vy=68,E=FXL[rkTy(i0)];
   for(let i=0;i<4;i++){const x=15+i*79,y=20,w=67,h=17;
     if(i)ln(x-12,y+h/2,x-1,y+h/2,on[i-1]&&on[i]?COL.w:COL.dim,1);
     if(on[i]){g.fillStyle=TC[i];g.globalAlpha=.16;g.fillRect(x,y,w,h);g.globalAlpha=1}
     g.lineWidth=i===sel?1.6:.7;g.strokeStyle=on[i]||i===sel?TC[i]:COL.dim;g.strokeRect(x+.5,y+.5,w,h);
-    circ(x+8,y+h/2,2.2,on[i]?TC[i]:'#2a2d33',true);txt(NM[i],x+w/2+4,y+11.5,on[i]?TC[i]:i===sel?COL.w:COL.dim,7,'center');
+    circ(x+8,y+h/2,2.2,on[i]?TC[i]:'#2a2d33',true);fitT(FXL[rkTy(b0+i)].n,x+w/2+4,y+11.5,on[i]?TC[i]:i===sel?COL.w:COL.dim,7,w-20,'center');
     if(i===sel){g.fillStyle=TC[i];g.beginPath();g.moveTo(x+w/2-4,y+h+3);g.lineTo(x+w/2+4,y+h+3);g.lineTo(x+w/2,y+h+7);g.fill()}}
-  g.globalAlpha=on[sel]?1:.35;
-  if(S.rkB){
-    if(sel===0){const wob=2**(p[2]*1.5*Math.sin(t*6.283*S.bpm/60)),lp=fltLp(p[0])*wob,hp=fltHp(p[0])*wob,q=.7+p[1]*10;
-      plot(u=>{const f=20*1000**u;let a=1;if(p[0]<.5)a*=lpResp(f,lp,q);if(p[0]>.5)a*=lpResp(hp*hp/f,hp,q);return clamp(vy-6-20*Math.log10(a)*1.1,34,84)},16,W-16,c,1.6,240);ln(16,vy-6,W-16,vy-6,COL.dim,.5)}
-    else if(sel===1){const n=4*[1,2,4,8][idx(p[0],4)],w=(W-32)/n,bb=AC?beatNow().b:0,cur=Math.floor(((bb/4)%1+1)%1*n);
-      for(let k=0;k<n;k++){const x=16+k*w,hh=28*(1-p[1]);g.fillStyle=k===cur?COL.w:c;g.fillRect(x+1,vy+14-28,w*.5-1,28);g.globalAlpha*=.5;g.fillRect(x+w*.5,vy+14-hh,w*.5-1,hh);g.globalAlpha=on[sel]?1:.35}}
-    else if(sel===2){const dl=.001+p[1]*.003+Math.sin(t*.05*2**(p[0]*7)*6.283)*(.0002+p[1]*.0028)*.9;
-      plot(u=>{const f=u*2400;return vy+8-(.5+.5*Math.cos(6.283*f*dl))*(10+p[2]*16)},16,W-16,c,1.6,400)}
-    else{const b=Math.round(12-p[0]*9),st=Math.min(2**b/2,10);plot(u=>vy-Math.round(Math.sin(u*6.283*2+t*2+Math.sin(t*(.4+p[2]*.8)*6.283)*p[2]*.6)*st)/st*22,16,W-16,c,1.5,300);
-      for(let k=0;k<p[0]*60;k++)circ(16+Math.random()*(W-32),vy+(Math.random()-.5)*44,.6,COL.w,true)}
-    g.globalAlpha=1;txt(on[sel]?'ON':'OFF',W-10,95,on[sel]?c:COL.dim,7,'right');txt('T'+(sel+1)+' AGAIN = ON/OFF',10,95,COL.dim,5.5);return}
-  if(sel===0){const ty=idx(p[1],3),k=rkPre(p);plot(u=>vy-Math.sin(u*6.283*2+t*2)*18,24,W-24,'rgba(255,255,255,.18)');
-    plot(u=>vy-satF(ty,Math.sin(u*6.283*2+t*2)*.3*k)*Math.min(1,.6+.4/Math.sqrt(k))*20,24,W-24,c,1.5,300)}
-  else if(sel===1){const r=rkRate(p[0]);for(let k=0;k<3;k++)plot(u=>vy+(k-1)*(4+p[2]*9)+Math.sin(u*6.283*2.5+t*r*3+k*2.094)*(2+p[1]*9),24,W-24,TC[k===1?2:k],1.2)}
-  else if(sel===2){const dv=rkDiv(p[0])[0],sp=10+dv*22,a=p[2];txt('L',18,vy-14,COL.dim,6);txt('R',18,vy+20,COL.dim,6);
-    for(let k=0;k<14;k++){const x=32+k*sp+Math.sin(t*3+k)*a*3;if(x>W-14)break;const h=22*Math.pow(Math.max(.12,p[1]*.92),k*.75)*(k?.5+p[3]*.5:1);if(h<.8)break;
-      ln(x,vy,x,k%2?vy+h:vy-h,k?c:COL.w,2.5)}ln(28,vy,W-14,vy,COL.dim,.5)}
-  else{const sp=p[2],dec=rkDecay(p[0]);plot(u=>vy+16-Math.exp(-u*12/dec)*34,24,W-24,COL.dim,1);
-    plot(u=>vy+Math.sin(u*6.283*14+t*9)*(3+sp*7)*Math.exp(-u*3/dec)*(.6+.4*Math.sin(t*5+u*20)),24,W-24,c,1.2,400);
-    for(let k=0;k<(1-sp)*50;k++)circ(24+hash(k)*(W-48),vy+(hash(k+50)-.5)*30*(1-hash(k)*.5),.8,COL.w,true)}
-  g.globalAlpha=1;txt(on[sel]?'ON':'OFF',W-10,95,on[sel]?c:COL.dim,7,'right');txt('T'+(sel+1)+' AGAIN = ON/OFF',10,95,COL.dim,5.5)}
+  g.save();g.beginPath();g.rect(0,39,W,52);g.clip();g.globalAlpha=on[sel]?1:.35;E.dr(t,p,c,vy,N.rack&&N.rack.u[i0]);g.restore();g.globalAlpha=1;
+  txt(on[sel]?'ON':'OFF',W-10,95,on[sel]?c:COL.dim,7,'right');
+  txt(S.shift?(E.k.slice(4).some(Boolean)?'SHIFT ▸ MORE':'NO MORE KNOBS'):'T'+(sel+1)+' AGAIN = ON/OFF',10,95,S.shift?COL.o:COL.dim,5.5)}
+// the FX MENU: the 8 slots in their chain on the left, the effect of the one picked on the right with its preset and what it is,
+// and the library around it (turn EFFECT to go through it; the sound changes as you turn)
+const FXM={sl:0};
+function drawFxm(t){const i=FXM.sl,E=FXL[rkTy(i)],c=TC[i%4];
+  for(let k=0;k<8;k++){const y=21+k*9.4+(k>=4?3:0),on=rkIsOn(k),sel=k===i;if(sel){g.fillStyle='#1d2025';g.fillRect(8,y,104,8.4);g.strokeStyle=c;g.lineWidth=.8;g.strokeRect(8.5,y+.5,103,7.4)}
+    txt(FXSL[k],12,y+6.3,k>=4?COL.o:COL.b,5.5);fitT(FXL[rkTy(k)].n,28,y+6.3,sel?COL.w:on?TC[k%4]:'#8b8d93',6,62);circ(104,y+4.2,1.8,on?TC[k%4]:'#2a2d33',true)}
+  ln(8,59.5,112,59.5,'#2a2d33',.6);ln(122,22,122,96,'#1f2227',.6);
+  fitT(E.n,132,44,c,20,W-140);txt('PRESET · '+E.pre[S.rkp[i]|0][0],132,56,COL.g,6.5);fitT(E.s,132,66,COL.dim,5.5,W-140);
+  const L=FXL.length,e=rkTy(i);for(let d=-2;d<=2;d++){const k=(e+d+L)%L,x=132+(d+2)*(W-140)/5;fitT(FXL[k].n,x,86,d?'#5a5d64':COL.w,d?5.5:6.5,(W-140)/5-4);if(!d){g.fillStyle=c;g.fillRect(x,89,(W-140)/5-6,1.4)}}
+  txt((e+1)+'/'+L,W-10,26,COL.dim,6,'right');txt(rkIsOn(i)?'ON':'OFF',W-10,56,rkIsOn(i)?c:COL.dim,7,'right')}
 function drawTempo(t){const bb=AC?beatNow().b:0,ph=((bb%2)+2)%2,a=Math.sin(ph*Math.PI)*.6;g.strokeStyle=COL.w;g.lineWidth=1.2;g.beginPath();g.moveTo(60,94);g.lineTo(78,22);g.lineTo(92,22);g.lineTo(110,94);g.closePath();g.stroke();
   const bx=85+Math.sin(a)*62,by=90-Math.cos(a)*62;ln(85,90,bx,by,COL.o,1.6);circ(85+Math.sin(a)*38,90-Math.cos(a)*38,4,COL.o,true);
   txt(''+S.bpm,W-40,66,COL.b,34,'right');txt('BPM',W-36,66,COL.dim,8);
@@ -4525,11 +4805,11 @@ setInterval(()=>{if(!TOUR.on){if(TOURHL)tourHL(null);return}const st=TST[TOUR.i]
 
 /* ───────────── tips: the first few times you open a screen, one short tip at the bottom of the screen (SYSTEM → DISPLAY → TIPS) ───────────── */
 const TIPS={tempo:['HOLD SHIFT AND TURN ORANGE TO SWITCH THE METRONOME ON'],synth:['PRESS T1 AGAIN FOR THE SAMPLER','HOLD SHIFT ON T1 FOR THE MACRO KNOB','SHIFT + SYNTH: EVERY SOUND AND ITS PRESETS','T4 HAS TWO LFOS: HOLD SHIFT FOR LFO 2'],
-  drum:['1–8 PICK A KIT','SHIFT + DRUM OPENS THE DRUM MACHINE','SHIFT + 4: A SAMPLER FOR THE PAD YOU HIT','HOLD SHIFT ON T1 FOR THE KIT MODEL'],
+  drum:['1–8 PICK A KIT','SHIFT + DRUM OPENS THE DRUM MACHINE','SHIFT + 4: A SAMPLER FOR THE PAD YOU HIT','HOLD SHIFT ON T1 FOR THE KIT MODEL','HOLD SHIFT AND HOLD PADS: THEY REPEAT ON THE BEAT'],
   tape:['T1–T4 PICK THE TRACK · ● REC RECORDS ON IT','HOLD 1, 2 OR 3 WHILE IT PLAYS: BRAKE, STUTTER, REVERSE','SHIFT + LOOP: SONG SECTIONS TO JUMP BETWEEN','LIFT CUTS A BAR, DROP PASTES IT, SHIFT + DROP UNDOES'],
   mixer:['1–4 MUTE A TRACK, 5–8 SOLO ONE','HOLD SHIFT FOR PANS AND MORE ON EVERY PAGE','SHIFT + MIXER: SENDS, SIDECHAIN, BOUNCE, EXPORT'],
   dm:['ON T4 (STEPS) THE KEYS TURN STEPS ON AND OFF','HOLD A STEP, THEN T1–T3, TO CHANGE A KNOB JUST FOR IT','T4 AGAIN: DICE A NEW GROOVE, AND FILLS','1–8 PICK THE PATTERN'],
-  seq:['T1–T4 PICK THE SEQUENCER','PATTERN: HOLD SHIFT FOR VELOCITY, CHANCE AND CONDITIONS'],fx:['T1–T4 PICK AN EFFECT, THE SAME T AGAIN TURNS IT ON','HOLD 1–8 FOR LIVE EFFECTS ON EVERYTHING'],
+  seq:['T1–T4 PICK THE SEQUENCER','PATTERN: HOLD SHIFT FOR VELOCITY, CHANCE AND CONDITIONS'],fx:['T1–T4 PICK AN EFFECT, THE SAME T AGAIN TURNS IT ON','HOLD 1–8 FOR LIVE EFFECTS ON EVERYTHING','SHIFT + FX: CHOOSE THE EFFECT IN EACH SLOT','HOLD SHIFT FOR MORE KNOBS · FX AGAIN: BANK B'],fxm:['TURN GREEN: ANOTHER EFFECT IN THIS SLOT, AS YOU LISTEN'],rpt:['MODE ON: EVERY PAD YOU HOLD REPEATS, NO SHIFT NEEDED'],mot:['ARM, ROLL THE TAPE, TURN A KNOB: IT PLAYS BACK EVERY PASS','T2: BUILD WRITES A RISE OR A DROP FOR YOU'],
   key:['T2 MAKES CHORD PROGRESSIONS, T3 A BASS THAT FOLLOWS YOU','CHORD: ONE KEY PLAYS A WHOLE CHORD'],pse:['T2 SLICE · T3 RECORD · T4 FROM TAPE'],menu:['THE ORANGE KNOB MAKES A RANDOM SOUND'],mk:['1–6 SET A MARKER, OR JUMP TO IT ON THE NEXT BAR']},TIP={ctx:'',at:0,txt:''};
 let TIPN={};try{TIPN=JSON.parse(localStorage.getItem('web1.tips')||'{}')||{}}catch(_){}
 function tipTick(){const c=S.overlay?(TIPS[S.overlay]?S.overlay:''):S.mode;if(c===TIP.ctx)return;TIP.ctx=c;if(!c||!S.sys.tips||TOUR.on||DEMO.busy)return;const L=TIPS[c],n=TIPN[c]|0;if(!L||n>=L.length)return;
@@ -4555,8 +4835,11 @@ function draw(ts){requestAnimationFrame(draw);const t=ts/1000;PERF.n++;if(ts-PER
   else if(S.overlay==='proj'){title='PROJECTS · '+(pjCur()||{name:''}).name;drawProj(t)}
   else if(S.overlay==='menu'){title=MENU.pg===1?'SOUNDS BY TYPE · '+slotNm(S.slot)+' · '+engOf().name:'SYNTHS & PRESETS · '+engOf().name+' · '+(synthP[S.slot].rnd?'RANDOM #'+synthP[S.slot].rnd:presetsSl(S.slot)[S.pre[S.slot]][0]);drawMenu(t)}
   else if(S.overlay==='tempo'){title='TEMPO';drawTempo(t)}
+  else if(S.overlay==='mot'){title='MOTION · '+(MOT.pg?'BUILD':'LANES');drawMot(t)}
+  else if(S.overlay==='rpt'){title='NOTE REPEAT · DRUM '+(S.kit+1)+' · '+KITS[S.kit];drawRpt(t)}
   else if(S.overlay==='seq'){title='SEQ · '+SEQT[seq.type]+(seq.type===1&&seq.lkPg?' · LOCKS':'');drawSeq()}
-  else if(S.overlay==='fx'){title=(S.rkB?'FX RACK B · '+RKN2[S.rkSel]:'FX RACK · '+RKN[S.rkSel])+'  ·  SHIFT+FX ▸ BANK '+(S.rkB?'A':'B');drawRack(t)}
+  else if(S.overlay==='fx'){const i=(S.rkB?4:0)+S.rkSel;title='FX RACK '+FXSL[i]+' · '+FXL[rkTy(i)].n+(S.shift?' ▸ MORE':'  ·  FX ▸ '+(S.rkB?'CLOSE':'BANK B'));drawRack(t)}
+  else if(S.overlay==='fxm'){title='FX MENU · SLOT '+FXSL[FXM.sl]+' · '+FXL[rkTy(FXM.sl)].n;drawFxm(t)}
   else if(S.overlay==='mk'){if(MK.pg===1){title='SECTIONS · SONG';drawSong(t)}else{title='SECTIONS · '+mkSorted().length+' MARKER'+(mkSorted().length===1?'':'S');drawMarkers(t)}}
   else if(S.mode==='tape'){title='TAPE · '+(pjCur()||{name:''}).name+' · TRACK '+(S.track+1);drawTape()}
   else if(S.mode==='mixer'&&S.mxB){title='MIXER B · '+['SENDS','SIDECHAIN','BOUNCE','EXPORT'][S.page]+(S.page===0?(S.shift?' ▸ DELAY':'  ·  SHIFT ▸ DELAY'):'');drawMixerB(t)}
@@ -4577,7 +4860,7 @@ function draw(ts){requestAnimationFrame(draw);const t=ts/1000;PERF.n++;if(ts-PER
   g.restore();
   {const pt=String(title).split(' · ').map(x=>x.trim()).filter(Boolean),hint=pt.length>1&&/^SHIFT ▸/.test(pt[pt.length-1])?pt.pop():null,last=pt.pop();let x=6;g.letterSpacing='.25px';if(pt.length){const a=pt.join(' · ')+' · ';txt(a,x,10,'#8d9199',7);x+=g.measureText(a).width}txt(last,x,10,COL.w,7);if(hint){x+=g.measureText(last).width;txt('  ·  '+hint,x,10,'#5d6066',7)}g.letterSpacing='0px'}
   let hx=W-6;const hd=(s,c)=>{txt(s,hx,10,c,7,'right');hx-=g.measureText(s).width+8};
-  hd('♩'+S.bpm,COL.dim);if(!S.help&&(S.overlay==='dm'||!S.overlay&&S.mode!=='tape'&&S.mode!=='mixer'&&S.inst==='drum'&&S.page===0))hd(S.sys.drc?'CLEAN':'VINTAGE','#6f737b');if(!S.help&&(S.overlay==='fx'||!S.overlay&&S.mode!=='tape'&&S.mode!=='mixer'&&S.page===2))hd(S.sys.fxc?'CLEAN':S.overlay==='fx'?'VINTAGE':FXV[cur().fxType],'#6f737b');if(S.inst==='synth'&&S.page===0&&!S.overlay&&!S.help&&!S.shift){const gk=ENG[slE(S.slot)].ins,G=gk&&INS[gk];if(G)hd(gearTag(gk,G),G.k==='rot'&&Math.sin(t*.85*6.2832)>0?COL.w:'#6f737b')}if(HW.power&&HW.power.ok)hd((HW.power.charging?'⚡':'')+Math.round(HW.power.soc)+'%',HW.power.soc<15?COL.red:COL.dim);if(!S.sys.vl&&PERF.vmax<10)hd('CPU',COL.o);if(S.inst==='synth'&&synthP[S.slot].pm&&pmOf(synthP[S.slot]))hd(PMN[pmOf(synthP[S.slot])],COL.b);if(kOn())hd(kTag(),COL.g);if(S.sys.clk)hd(clockStr(),COL.w);if(S.oct)hd('OCT'+(S.oct>0?'+':'')+S.oct,COL.g);if(seq.on)hd('SEQ',COL.g);if((S.bs[0]|0)&&S.inst==='synth')hd('BASS '+slotNm((S.bs[0]|0)-1),COL.b);if(S.rkOn.some(x=>x)||S.rkOn2.some(x=>x))hd('FX',COL.o);if(qStep())hd('Q'+QZN[idx(S.tq[1],5)],COL.w);if(S.loop)hd('LOOP',COL.b);if(S.playing)hd(S.rec?'●REC':'▶',S.rec?COL.red:COL.w);if(MIX.rec)hd('●MIX',COL.red);if(SCENE.msg&&performance.now()-SCENE.at<1600)hd(SCENE.msg,COL.o);if(S.solo.some(Boolean)||S.mute.some(Boolean))hd(S.solo.some(Boolean)?'SOLO':'MUTE',S.solo.some(Boolean)?COL.g:COL.o);if(S.shift)hd('SHIFT',COL.o);
+  hd('♩'+S.bpm,COL.dim);if(MOT.arm)hd('● MOTION',motFwd()&&Math.floor(t*3)%2?COL.dim:COL.red);else if(S.mot.on&&S.mot.lanes.length&&motFwd())hd('MOTION','#6f737b');if(!S.help&&(S.overlay==='dm'||!S.overlay&&S.mode!=='tape'&&S.mode!=='mixer'&&S.inst==='drum'&&S.page===0))hd(S.sys.drc?'CLEAN':'VINTAGE','#6f737b');if((S.inst==='drum'||S.overlay==='dm')&&(RP.act||rpMode()===2))hd('RPT '+RPN[idx(S.rp[0],8)],RP.act?COL.o:COL.dim);if(!S.help&&(S.overlay==='fx'||!S.overlay&&S.mode!=='tape'&&S.mode!=='mixer'&&S.page===2))hd(S.sys.fxc?'CLEAN':S.overlay==='fx'?'VINTAGE':FXV[cur().fxType],'#6f737b');if(S.inst==='synth'&&S.page===0&&!S.overlay&&!S.help&&!S.shift){const gk=ENG[slE(S.slot)].ins,G=gk&&INS[gk];if(G)hd(gearTag(gk,G),G.k==='rot'&&Math.sin(t*.85*6.2832)>0?COL.w:'#6f737b')}if(HW.power&&HW.power.ok)hd((HW.power.charging?'⚡':'')+Math.round(HW.power.soc)+'%',HW.power.soc<15?COL.red:COL.dim);if(!S.sys.vl&&PERF.vmax<10)hd('CPU',COL.o);if(S.inst==='synth'&&synthP[S.slot].pm&&pmOf(synthP[S.slot]))hd(PMN[pmOf(synthP[S.slot])],COL.b);if(kOn())hd(kTag(),COL.g);if(S.sys.clk)hd(clockStr(),COL.w);if(S.oct)hd('OCT'+(S.oct>0?'+':'')+S.oct,COL.g);if(seq.on)hd('SEQ',COL.g);if((S.bs[0]|0)&&S.inst==='synth')hd('BASS '+slotNm((S.bs[0]|0)-1),COL.b);if(S.rkOn.some(x=>x)||S.rkOn2.some(x=>x))hd('FX',COL.o);if(qStep())hd('Q'+QZN[idx(S.tq[1],5)],COL.w);if(S.loop)hd('LOOP',COL.b);if(S.playing)hd(S.rec?'●REC':'▶',S.rec?COL.red:COL.w);if(MIX.rec)hd('●MIX',COL.red);if(SCENE.msg&&performance.now()-SCENE.at<1600)hd(SCENE.msg,COL.o);if(S.solo.some(Boolean)||S.mute.some(Boolean))hd(S.solo.some(Boolean)?'SOLO':'MUTE',S.solo.some(Boolean)?COL.g:COL.o);if(S.shift)hd('SHIFT',COL.o);
   ln(0,14,W,14,'#1c1e22',.6);if(!FULL)ln(0,100,W,100,'#1c1e22',.6);
   if(!FULL)params().forEach((p,i)=>{if(!p)return;const x=i*W/4+W/8;g.letterSpacing='.7px';txt(p.n,x+.35,109.2,'#6f737b',5.2,'center');g.letterSpacing='0px';fitT(p.val(),x,124.25,TC[i],14,W/4-10,'center')});  // equal gaps: line → label → value → bottom edge, all values on one baseline
   if(S.sys.bri<1){g.fillStyle=`rgba(0,0,0,${(1-S.sys.bri)*.8})`;g.fillRect(0,0,W,H)}}
