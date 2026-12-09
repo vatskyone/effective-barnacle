@@ -1,6 +1,6 @@
 # WEB-1 Guide
 
-This is the full manual for WEB-1. In the app itself, press the **HELP** key (**?**, or **-** on a computer) at any time to see what every key does on the screen you are on; **Shift + HELP** or the **guide** button under the device opens a short controls card. New to WEB-1? Read [Start here](#start-here) first.
+This is the full manual for WEB-1. In the app itself, press the **HELP** key (**?**, or **-** on a computer) at any time to see what every key does on the screen you are on; **Shift + HELP** or the **guide** button under the device opens a short controls card. New to WEB-1? Read [Start here](#start-here) first. The manual for the physical WEB-1, with pictures of every screen, is in [`guide/`](guide/) (online, or as a PDF).
 
 ## Start here
 
