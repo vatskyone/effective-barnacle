@@ -119,6 +119,7 @@ Turning a knob all the way to YES still works everywhere. On the hardware, the s
 | **Shift + 5** (drum mode) | RESAMPLE what you hear onto the selected pad |
 | **Shift + pad keys** (drum mode) | Note repeat: the pads you hold play again and again on the beat |
 | **Shift + Q** (drum mode) | NOTE REPEAT screen (Shift + LOOP): RATE · SWING · RAMP · MODE |
+| **Shift + Q** (mixer mode) | SCENE MORPH (Shift + LOOP): FROM · TO · MORPH · GLIDE, one knob between two scenes |
 | **Shift + Q** (tape mode) | SECTIONS: song markers. Then 1–6 set a marker or jump to it; T2 is SONG mode, T3 SONG ON |
 | **1 – 8** (FX screen open) | Hold for live FX: REPEAT 1/4–1/32 · FREEZE · SWEEP DOWN · SWEEP UP · TAPE STOP |
 | **1 – 8** (drum machine) | Pick the pattern; Shift + 1–8 copies the pattern there |
@@ -812,6 +813,23 @@ Press **MIXER** (V). Each T page gives the four knobs a different job, and holdi
 ### Scenes: Shift + 1–8 in mixer mode
 
 A scene remembers the whole mix and the master FX: levels, pans, mutes and solos, sends, sidechain, EQ, compressors, master settings and the FX rack. In mixer mode, hold **Shift** and press **5–8** to store the mix in scene 1–4, and **Shift + 1–4** to bring a scene back. Mutes, solos and the FX on/off switches change at once, the knobs glide to their new places over one beat so the change sounds smooth, and the FX settings land at the end. The title bar flashes SCENE 2 or SCENE 2 STORED. Scenes are saved with the project.
+
+### Scene morph: Shift + LOOP in mixer mode
+
+Morph moves the whole mix from one scene to another with a single knob, so you can turn a verse mix into a chorus mix, or a dry intro into a wide drop, as slowly or as fast as you like. In mixer mode, hold **Shift** and press **LOOP** (Shift + Q) to open **SCENE MORPH**. The LOOP key lights orange.
+
+| Knob | Job |
+|---|---|
+| **Blue: FROM** | The scene at 0% (SCENE 1–4) |
+| **Green: TO** | The scene at 100% |
+| **White: MORPH** | Where the mix is between the two |
+| **Orange: GLIDE** | JUMP, or 1, 2, 4 or 8 bars. **Push** it and the morph travels to the other end in that time, in step with the tempo. The knob shows GLIDING… while it moves; turning MORPH stops it |
+
+Everything a scene holds that has a value glides with the knob: levels, pans, sends, sidechain, EQ, compressors, master settings and the effects' knobs. What can only be on or off changes when MORPH passes 50%: mutes, solos, an effect switched on or off, and a slot that holds a different effect in each scene.
+
+The screen shows the two scenes with the slider between them, the four track levels (the blue tick is where FROM has the level, the green tick where TO has it, the bar is where it is now), and a list of what the two scenes do differently. Store the scenes with **Shift + 5–8** as usual, also while the morph screen is open; until both are stored, the screen says which one is empty and the knob does nothing. Keys **1–4** and **5–8** still mute and solo, and **Shift + 1–4** still recalls a scene.
+
+The morph only changes the mix when you move MORPH, FROM or TO (or glide), so you can still adjust any knob by hand afterwards. MOTION records the MORPH knob like any other (its lane is called MIX · MORPH), so a morph can play back on every pass of the tape. The settings are saved with the project, and Shift + DROP undoes a morph.
 
 ### Mixer bank B: Shift + MIXER
 
