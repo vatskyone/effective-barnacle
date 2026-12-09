@@ -109,6 +109,7 @@ Turning a knob all the way to YES still works everywhere. On the hardware, the s
 | **Shift + C** | Erase tape (Shift + TAPE): then hold B N M , together |
 | **Shift + 7** (tape mode) | Projects |
 | **Shift + 5** (tape mode) | MOTION: record knob moves along the tape (T1 LANES), or write a build (T2 BUILD) |
+| **Shift + 6** (tape mode) | ENGINE CREATOR: build your own engine on the synth slot you are on (also T4 in the synths & presets menu) |
 | **Shift + 8** (tape mode) | System menu |
 | **Space** | PLAY (Shift + PLAY plays in reverse) |
 | **Enter** | STOP (press twice to rewind) |
@@ -327,14 +328,14 @@ Hold **Shift** and press **SYNTH** (Shift + Z) to open a menu of every synth wit
 - **Green knob:** scroll through that synth's presets. Each one loads as you turn, so play the keys while you browse. **INIT** brings back the synth's default sound.
 - Each synth has INIT plus 8 presets, for example E.PIANO, BELL, SLAP BASS, METAL, TINE PIANO, WOOD BASS, CRYSTAL and DIGI BRASS on FM.
 - A preset sets the synth's four knobs, its envelope and its effect. You can tweak any of them afterwards; your changes are saved as usual.
-- **White knob: ENGINE.** Picks the engine that plays in the slot you are on, from the whole engine library (see below). The slot starts from that engine's own sound, and the list on the green knob shows that engine's presets. The left of the screen shows ENGINE 30/38, for example. While you turn it, the list swaps from your 16 slots to the numbered list of all 38 engines, so you can see where you are in the library; it switches back a couple of seconds after you stop.
+- **White knob: ENGINE.** Picks the engine that plays in the slot you are on, from the whole engine library (see below). The slot starts from that engine's own sound, and the list on the green knob shows that engine's presets. The left of the screen shows ENGINE 30/38, for example. While you turn it, the list swaps from your 16 slots to the numbered list of all 39 engines, so you can see where you are in the library; it switches back a couple of seconds after you stop.
 - **Orange knob: RANDOM.** Each step you turn it makes a new random sound for the slot, kept within musical limits (a gentle envelope, a light effect, now and then a little LFO). The title shows RANDOM #3, for example. Save one you like with Shift + T1.
 - Your own presets appear at the end of each synth's list, marked with a dot. A preset you save belongs to the engine it was made with, so it is there in any slot that plays that engine.
-- Press **Shift + SYNTH** again, or T3 or T4, to close the menu.
+- **T4** opens the [engine creator](#the-engine-creator-tape-mode-shift--6-or-t4-in-the-menu) on the slot you are on. Press **Shift + SYNTH** again, or T3, to close the menu.
 
 #### Sounds by type: T2 in the menu
 
-**T1** is the list by slot above; **T2** lists every sound by what it is, across all 38 engines, so you can look for "a bass" rather than a slot or an engine.
+**T1** is the list by slot above; **T2** lists every sound by what it is, across all 39 engines, so you can look for "a bass" rather than a slot or an engine.
 
 | Knob | Job |
 |---|---|
@@ -405,9 +406,9 @@ Another synth slot plays a bass line under whatever you play: your chords on the
 
 The title bar shows **BASS B1**, for example, while it is on. The bass plays through the current sound's effect, and it records onto the tape together with what you play. Make a progression on T2, pick a bass slot on T3, tap the low C, and you have chords and a bass line from one key.
 
-### The engine library: 38 engines for 16 slots
+### The engine library: 39 engines for 16 slots
 
-Any engine can play in any slot. The 16 slots start with the engines in the tables above, and twenty-two more engines are in the library. To put one in a slot, open the synths & presets menu (Shift + SYNTH) and turn the **white knob**: the list shows all 38 engines while you turn it.
+Any engine can play in any slot. The 16 slots start with the engines in the tables above, and twenty-three more engines are in the library, the last one being CUSTOM, the engine you build yourself (see [The engine creator](#the-engine-creator-tape-mode-shift--6-or-t4-in-the-menu)). To put one in a slot, open the synths & presets menu (Shift + SYNTH) and turn the **white knob**: the list shows all 39 engines while you turn it.
 
 | Engine | Sound | Knobs | Presets |
 |---|---|---|---|
@@ -437,6 +438,29 @@ Any engine can play in any slot. The 16 slots start with the engines in the tabl
 BOW and REED behave like the real instruments: at extreme settings (a very light bow right by the bridge, for example) a note can jump to its octave, as a real string or flute would. Move PRESSURE or BREATH a little to bring it back.
 
 Changing a slot's engine replaces that slot's sound, so save it as a preset first (Shift + T1) if you want to keep it. Each project remembers which engine is in each slot.
+
+### The engine creator: tape mode Shift + 6, or T4 in the menu
+
+Build your own engine and play it like any other. In tape mode hold **Shift** and press **6** (key 6 lights orange), or press **T4** in the synths & presets menu. The creator works on the synth slot you are on, and the keys play it while you build.
+
+If the slot plays another engine, the screen says so: **push any knob** to put a new engine of your own on the slot (Shift + DROP undoes it). The slot then plays **CUSTOM**, the last engine in the library.
+
+The screen shows the path the sound takes: the two oscillators A and B on the left (with SUB, NOISE and STACK under them), the SHAPE curve, the FILTER's response, and the output. Under it are the four settings on the slot's own knobs. **T1–T3** pick a page and light up its part of the path; hold **Shift** for four more settings on each page.
+
+| Page | Knobs | Shift + knobs |
+|---|---|---|
+| **T1: SOURCE** | WAVE A · WAVE B (SINE, TRI, SAW, SQUARE, PULSE or NOISE) · TUNE B (−12 to +12 semitones) · MIX (A to B) | DETUNE (up to 50 cents between A and B) · SUB (a sine an octave down) · NOISE · STACK (×1, ×2 or ×3 copies of each oscillator, spread by DETUNE) |
+| **T2: SHAPE** | FM (B moves A's pitch: bells, metal, growl) · RING (A times B) · DRIVE · FOLD (a wavefolder) | PITCH ENV (−24 to +24 semitones at the start of each note) · PITCH TIME · VIBRATO (it waits a moment, then grows) · OCTAVE (−2 to +2) |
+| **T3: FILTER** | FILTER (LOW 12, LOW 24, HIGH or BAND) · CUTOFF · RESO · FILTER ENV (how far the filter opens, or closes, at each note) | ENV DECAY · KEY TRACK (higher notes, brighter) · AGE (how much the oscillators and the filter drift, like old analog) · LEVEL |
+| **T4: KNOBS** | KNOB 1–4: which setting each of the slot's four knobs turns | START FROM (INIT, the factory designs and your own) · LOAD IT (push twice) · RANDOM (push twice: a new design inside musical limits) · SAVE (names it as a preset) |
+
+A setting that sits on one of the slot's knobs shows **●** after its name. Turning it in the creator or on the synth's ENGINE page (T1) is the same thing, so the macro and the LFOs (aimed at that knob) move it too. Pushing a knob puts it back to the design's value.
+
+The amplitude envelope, the effect, the LFOs and the play modes are the slot's usual ones (T2–T4 in synth mode). Your engine also follows DRIFT and velocity like the others.
+
+**Saving and the presets.** CUSTOM has nine factory designs as presets: SQUARE BASS · FM BELL · RING METAL · FOLD LEAD · ZAP PERC · BIG STACK · HOLLOW PAD · ACID · WIND. SAVE on the T4 page (Shift), or Shift + T1 in synth mode, names your design and saves it as a preset of CUSTOM, with the envelope and effect. It then appears in the synths & presets menu and in SOUNDS BY TYPE, can go on any other slot, and is saved with the project.
+
+**Shift + 6** again, or any mode key, closes the creator.
 
 ### Play modes, glide, drift and velocity: Shift + T2
 
@@ -960,7 +984,7 @@ All three settings are remembered, and **reset all** does not change them.
 
 Every picture is drawn to fill the screen, from edge to edge between the title and the four values. They share one style: thin lines with square corners, small labels in spaced capitals (VOICES, FILTER, DECAY, RESONANCE…), and any extra amount drawn as a labelled bar on a dark track, such as SUB, TONE, OCTAVE, SWELL, BRIGHT or DIVE.
 
-**Two kinds of synth screen:** SYSTEM → DISPLAY → **SYNTH SCREEN** picks **PICTURE** (the animated pictures below, the default) or **PANEL**. With PANEL, every synth, all 38 engines, shows a vintage front panel instead: the engine laid out in labelled sections like the front of an old synth (oscillators, filter, envelope, ensemble…), with small knobs, sliders and switches in the four knob colours that follow the four encoders, lights for the voices and the notes you hold, and live drawings that move with the sound, such as filter curves, envelopes, waves and meters. The four values along the bottom stay the same. Like the other system settings, it applies to every project.
+**Two kinds of synth screen:** SYSTEM → DISPLAY → **SYNTH SCREEN** picks **PICTURE** (the animated pictures below, the default) or **PANEL**. With PANEL, every synth, all 39 engines, shows a vintage front panel instead: the engine laid out in labelled sections like the front of an old synth (oscillators, filter, envelope, ensemble…), with small knobs, sliders and switches in the four knob colours that follow the four encoders, lights for the voices and the notes you hold, and live drawings that move with the sound, such as filter curves, envelopes, waves and meters. The four values along the bottom stay the same. Like the other system settings, it applies to every project.
 
 - **Bank A (A1–A8):** CLUSTER (the voices beside the filter curve, with a ring on the resonance), FM (the modulator circling the carrier on a dashed orbit, beside the decay curve), PULSE (four cycles of the wave with its width in %, the chorus copy sliding behind it, the PWM rate in Hz and the SUB level), ORGAN (four tall drawbars in slots), FOLD (the folded wave with OCTAVE and TONE bars) and STORM each draw their sound large across the screen.
 - **STRINGS (A3):** a vintage string-machine panel in flat lines. Its four sliders (TONE, PHASE, CELLO, VIB) follow the four knobs in their colours, the PHASER light pulses at the phaser's speed, the three ENSEMBLE lights swell with their slow wobble, and the level meter and two-octave keyboard light up as you play.
@@ -1001,7 +1025,7 @@ Every picture is drawn to fill the screen, from edge to edge between the title a
 - **Tape:** two views, picked in SYSTEM → DISPLAY → TAPE VIEW, both using the whole screen with no knob values along the bottom. **TAPE FOCUS** has two big turning reels with the tape running over rollers and the head, the time, bar and section between them, the track number large in its colour with a hollow FX box that turns orange while effects are on, a LOOP box that fills green while the tape loops, the record level (with a live meter) and speed gauges on the right edge, and one thin coloured line per track along the bottom. **TRACK FOCUS** has small reels and the time on top, a strip of the whole tape with its sections, and four tall lanes with each track's audio, level and MUTE, SOLO or REC, plus the LOOP box and the record level along the top. In both, hold Shift to see the four edits (COPY · CROP · DOUBLE · ERASE) and an outline around the part they will change; the name of the edit you just used flashes on screen.
 - **Mixer:** channel strips with faders on a scale, meters and L–R pans (T1), three compressor bands (T2), the real EQ curve with dB labels and four dots (T3), and output and gain-reduction meters with a scale (T4). Bank B shows the send bars, the filled sidechain dip, the bounce and the export choice. Any title that ends with a Shift hint shows the hint in grey, so the page name stays bright.
 - **Key & chords:** the key large in blue, the last chord in orange, a keyboard showing the notes that sound, and the chord on each step of the scale.
-- **Menus:** the synths & presets menu shows the slot number large on the left with two scrolling lists (the slot list swaps to the numbered list of all 38 engines while you turn the white knob); the CHAIN sequencer shows its step count large above the chain of steps.
+- **Menus:** the synths & presets menu shows the slot number large on the left with two scrolling lists (the slot list swaps to the numbered list of all 39 engines while you turn the white knob); the CHAIN sequencer shows its step count large above the chain of steps.
 - The NEON, AURORA, VELVET and BRASS screens use only the four knob colours, as flat lines and fills.
 
 ## 13. Saving and exporting
@@ -1083,7 +1107,7 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 | All my tracks keep dipping | The sidechain is on: Shift + MIXER, T2, set SOURCE to OFF. |
 | I recorded over something by mistake | Press **Shift + DROP** straight away to undo the take. |
 | The PATTERN sequencer or the drum machine is off the beat when I record | Set its **RUN** knob to **TAPE** (PATTERN: orange knob; drum machine: orange knob on T4 STEPS) and record with a count-in (press TEMPO, green knob: COUNT-IN): it starts with the tape, on the first beat of the take. With RUN ON it keeps playing in time with the bars too. |
-| The synths menu only lists 16 synths | That list is your 16 slots. Turn the **white knob** (ENGINE) and the list shows all 38 engines; the one you stop on plays in the slot you are on. If the screen never says ENGINE …/38, reload the page to get the latest version. |
+| The synths menu only lists 16 synths | That list is your 16 slots. Turn the **white knob** (ENGINE) and the list shows all 39 engines; the one you stop on plays in the slot you are on. If the screen never says ENGINE …/38, reload the page to get the latest version. |
 | I want my work on another computer | Open PROJECTS (Shift + 7 in tape mode), choose **BACKUP ALL**, and load the file there with **load project**. |
 | A key plays a different note, or a whole chord | KEY & CHORDS is on (the title bar shows it, for example A MIN · TRIAD). Open it with Shift + TEMPO and set SCALE and CHORD to OFF. |
 | No sound | Click the device or press a key first, since browsers need a click before audio can play. Check the volume knob and the MIXER levels. |
