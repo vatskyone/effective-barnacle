@@ -95,7 +95,7 @@ Turning a knob all the way to YES still works everywhere. On the hardware, the s
 | **Shift + V** | Mixer bank B (Shift + MIXER): sends, sidechain, bounce, export |
 | **Shift + 1 – 8** (mixer mode) | Scenes: Shift + 5–8 store, Shift + 1–4 recall |
 | **Shift + Z** | Synths & presets menu (Shift + SYNTH) |
-| **Shift + `** | Key & chords (Shift + TEMPO): scale lock and chord mode |
+| **Shift + `** | Key & chords (Shift + TEMPO): scale lock, chord mode, progressions, follow bass and melody |
 | **Shift + B** (synth mode) | Save preset (Shift + T1) |
 | **Shift + X** | Drum machine (Shift + DRUM) |
 | **B N M ,** | T1 · T2 · T3 · T4 |
@@ -379,7 +379,7 @@ With SCALE set to OFF, the chord types still follow the key's major scale, and t
 
 **With the sequencers:** with ARP, holding one key arpeggiates its chord. In CHAIN, Shift + a key adds the whole chord as one step. ENDLESS and CHAIN take the scale note when you transpose them, and PATTERN toggles the whole chord on a step.
 
-**Pages:** T1–T3 pick the page of KEY & CHORDS: T1 KEY (above), T2 PROGRESSION, T3 FOLLOW BASS. T4 closes it.
+**Pages:** T1–T4 pick the page of KEY & CHORDS: T1 KEY (above), T2 PROGRESSION, T3 FOLLOW BASS, T4 MELODY. Shift + TEMPO closes it.
 
 #### T2: PROGRESSION
 
@@ -406,6 +406,21 @@ Another synth slot plays a bass line under whatever you play: your chords on the
 | **Orange: LEVEL** | How loud the bass plays |
 
 The title bar shows **BASS B1**, for example, while it is on. The bass plays through the current sound's effect, and it records onto the tape together with what you play. Make a progression on T2, pick a bass slot on T3, tap the low C, and you have chords and a bass line from one key.
+
+#### T4: MELODY
+
+Writes a phrase in your key into the **PATTERN** sequencer and starts it. Push MAKE again for a new one; **Undo** brings back the pattern you had before.
+
+| Knob | Job |
+|---|---|
+| **Blue: STYLE** | **HOOK** (a short motif that comes back, then a new ending) · **LEAD** (a flowing line, mostly steps) · **BASS** (roots and fifths, an octave lower) · **ARP** (broken chords) · **RIFF** (a short syncopated cell, repeated) |
+| **Green: LENGTH** | 1, 2 or 4 bars (it sets the PATTERN rate to 1/16, 1/8 or 1/4, so the 16 steps fill that length) |
+| **White: MAKE** | Push it, or turn it all the way to YES, to write a melody |
+| **Orange: DENSITY** | SPARSE, MEDIUM or BUSY: how many of the 16 steps play. Strong beats are picked first |
+
+With **Shift**: **RANGE** (1 or 2 octaves) · **OCTAVE** (LOW, MIDDLE or HIGH) · **ACCENT·SLIDE** (ON adds accents and slides, for an acid line) · **RUN** (the PATTERN sequencer's OFF, TAPE or ON).
+
+Every note is in the key and scale (major when SCALE is OFF). The strong beats land on notes of the chord: the tonic chord, or the chords of a progression made on T2 (the melody follows them as if both start on bar 1), and the phrase ends on a chord note. The screen shows the phrase as a piano roll, the chord names on top, accents in white, slides in green and the step that plays in orange. Writing a melody replaces what was in PATTERN; edit it there like any other pattern (SEQ, then T2).
 
 ### The engine library: 39 engines for 16 slots
 
