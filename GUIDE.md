@@ -54,12 +54,12 @@ This is the full manual for WEB-1. In the app itself, press the **HELP** key (**
 - **TEMPO key** (right edge, between FX and SEQ, the **`** key): opens the tempo screen, and blinks on every beat while the metronome is on. Shift + TEMPO opens KEY & CHORDS.
 - **Mode keys:** SYNTH, DRUM, TAPE and MIXER. SYNTH lights orange while the synths & presets menu is open (Shift + SYNTH), DRUM while the drum machine is open (Shift + DRUM).
 - **T1–T4:** pick the page inside a mode.
-- **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns orange. Keys 1–3 are labelled with the tape tricks, key 4 with SAMPLE, the sampler (Shift + 4), and key 5 with RESAMPLE (Shift + 5 in drum mode). All eight numbers sit at the same height in their rings, labelled or not.
+- **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns orange. Keys 1–3 are labelled with the tape tricks, key 4 with SAMPLE, the sampler (Shift + 4), and key 5 with RESAMPLE (Shift + 5 in drum mode; in tape mode Shift + 5 opens MOTION). All eight numbers sit at the same height in their rings, labelled or not.
 - **Transport:** REC (a red disc inside the key's ring, Shift + REC for advanced recording), PLAY and STOP, plus the ← → arrows: pitch bend in synth mode, tape winding in the other modes.
 - **Musical keys:** the keyboard along the bottom, with white and black keys.
 - **Lights on the right edge:** the output level meter. The red light at the top means you are near the maximum level.
 - **Speaker grille** (top left corner, a round grille of dots): decoration only; the sound comes from your computer.
-- **FX key:** its four dots show which master effects are on, in either bank; it lights orange while FX bank B is on screen.
+- **FX key:** its four dots show which master effects are on, in either bank; it lights orange while FX bank B or the FX menu is on screen.
 
 All the controls sit in one block, separated by thin black lines, so each key reads as its own button. Each key has a large ring with a bold icon or number. In the black keys' row, the outer key of each group widens out to the next white-key line, so the row has no gaps, while each round black cap stays centred over its note. The row sits on the same black plate as everything else, so the rounded corners of the black keys meet clean black lines with no light specks. The WEB-1 name and the "by Snow Bayles - 2026" engraving run up the right edge of the case.
 
@@ -108,6 +108,7 @@ Turning a knob all the way to YES still works everywhere. On the hardware, the s
 | **Shift + R** | Advanced REC (Shift + REC) |
 | **Shift + C** | Erase tape (Shift + TAPE): then hold B N M , together |
 | **Shift + 7** (tape mode) | Projects |
+| **Shift + 5** (tape mode) | MOTION: record knob moves along the tape (T1 LANES), or write a build (T2 BUILD) |
 | **Shift + 8** (tape mode) | System menu |
 | **Space** | PLAY (Shift + PLAY plays in reverse) |
 | **Enter** | STOP (press twice to rewind) |
@@ -115,6 +116,8 @@ Turning a knob all the way to YES still works everywhere. On the hardware, the s
 | **Q** | Loop on/off |
 | **Shift + Q** (synth mode) | No wrong notes: SCALE LOCK → CHORDS → FREE PLAY |
 | **Shift + 5** (drum mode) | RESAMPLE what you hear onto the selected pad |
+| **Shift + pad keys** (drum mode) | Note repeat: the pads you hold play again and again on the beat |
+| **Shift + Q** (drum mode) | NOTE REPEAT screen (Shift + LOOP): RATE · SWING · RAMP · MODE |
 | **Shift + Q** (tape mode) | SECTIONS: song markers. Then 1–6 set a marker or jump to it; T2 is SONG mode, T3 SONG ON |
 | **1 – 8** (FX screen open) | Hold for live FX: REPEAT 1/4–1/32 · FREEZE · SWEEP DOWN · SWEEP UP · TAPE STOP |
 | **1 – 8** (drum machine) | Pick the pattern; Shift + 1–8 copies the pattern there |
@@ -124,7 +127,8 @@ Turning a knob all the way to YES still works everywhere. On the hardware, the s
 | **Shift + Enter** | Redo (Shift + STOP) |
 | **Shift + B N M ,** (tape mode) | Tape edits: COPY · CROP · DOUBLE · ERASE |
 | **=** | Sequencer screen (Shift + = clears it) |
-| **I** | FX rack (Shift + I switches between bank A and bank B) |
+| **I** | FX rack: bank A, again for bank B, once more to close |
+| **Shift + I** | FX menu (Shift + FX): choose the effect in each of the 8 slots |
 | **-** (or **/**) | HELP: what every key does on this screen (tap to keep it up, hold to peek) |
 | **Shift + -** | The controls card (also the **guide** button under the device) |
 | **`** | Tempo screen (the metronome is Shift + orange knob there) |
@@ -489,6 +493,21 @@ These apply to every model except EARLY DIGITAL, whose samples never change. CLA
 
 SYSTEM → SOUND → **DRUM CHARACTER** switches between **VINTAGE** (the default) and **CLEAN**: the plain drum sounds as they were before, with the title bar showing CLEAN. The new RHYTHM BOX and EARLY DIGITAL models are in both. Kits saved before there were six models keep their model.
 
+### Note repeat: hold Shift + pads
+
+Hold **Shift** and hold one or more pads: each one plays again and again on the beat, at 1/16 to start with, for hat runs, snare rolls and build-ups. Let go of the pad, or of Shift, and it stops. The first hit is the press itself; the repeats then fall on the beat grid, so they stay in time with the tape, the drum machine and the sequencers (the tape's bars while it rolls). Hold several pads for a run on each, and they record onto the tape like anything else you play.
+
+**Shift + LOOP** in drum mode opens the **NOTE REPEAT** screen (the LOOP key lights orange). It shows the rate, one bar of repeats with each hit as tall as it plays, and the pads you hold. Keys play the pads there too.
+
+| Knob | What it does |
+|---|---|
+| **Blue: RATE** | 1/4 · 1/4T · 1/8 · 1/8T · **1/16** · 1/16T · 1/32 · 1/32T (T is triplets: three in the time of two) |
+| **Green: SWING** | 50% (straight) to 75%: every second repeat comes later, for a shuffle |
+| **White: RAMP** | **EVEN** in the middle. Turn right for **UP**: the repeats start soft and grow louder over a bar, for a build. Turn left for **DOWN**: they die away over a bar |
+| **Orange: MODE** | **OFF** · **HOLD SHIFT** (the default: pads repeat only while you hold Shift) · **ON** (every pad you hold repeats, no Shift needed) |
+
+With MODE on ON, the title bar shows **RPT** and the rate in grey; while pads are repeating it lights orange. Note repeat also works in the drum machine on the VOICE and FILTER pages, with its pads. The settings are saved with the project.
+
 ### Pad samples
 
 Each kit can have your own sample on any pad, so you could put kick.wav on KICK and keep the built-in sounds everywhere else.
@@ -716,6 +735,39 @@ Build a whole song from parts, and let WEB-1 play it for you. On SECTIONS, **T1*
 
 The screen shows the song as a row of blocks, as wide as their bars, with the part that plays lit and a red line that follows the tape. Above it: the number of parts, the bars and the song's length, in orange if the song is longer than the tape.
 
+### MOTION: Shift + 5
+
+MOTION records your knob moves along the tape and plays them back on every pass, so a filter can open over an intro, a delay can swell into a chorus, or a live FX repeat can land on the same beat each time. In tape mode, hold **Shift** and press **5** to open it. Key 5 lights orange. **T1** shows the LANES page and **T2** the BUILD page; **Shift + 5** again closes it.
+
+**Recording a move (T1: LANES)**
+
+1. Turn the **blue** knob to **REC** (or push it) to arm MOTION. The title bar shows **● MOTION** in red.
+2. Press **PLAY** or **REC** so the tape rolls forward.
+3. Close MOTION if you like, and turn any knob: an FX rack knob, an effect's ON switch, a mixer level, pan, EQ or send, or a synth or kit sound knob. Live FX you hold on 1–8 (FX screen open) are recorded too. Each knob gets its own **lane**, and **● MOTION** blinks while it writes.
+4. Turn blue back to **OFF** when you are done. From then on the lanes play back whenever the tape plays, and the title bar shows **MOTION** in grey.
+
+Moving a knob that already has a lane, while armed, records over that part of the lane. With MOTION not armed, touching a knob that has a lane takes it over while you hold it, and the lane picks up again half a second after you let go.
+
+| Knob | Job |
+|---|---|
+| **Blue: ARM** | OFF or REC |
+| **Green: LANE** | Picks a lane. The list shows each lane's name and how many points it has; the graph shows the selected lane along the tape, with bar lines and the tape head in orange |
+| **White: PLAY** | ON plays the lanes back; OFF leaves every knob where it is |
+| **Orange: CLEAR** | THIS LANE or ALL; push twice to remove them |
+
+**Writing a build (T2: BUILD)**
+
+BUILD writes the lanes for you: an intro, a rise into a drop, or a breakdown.
+
+| Knob | Job |
+|---|---|
+| **Blue: LENGTH** | 2, 4, 8 or 16 bars |
+| **Green: STYLE** | **RISE**: the filter opens, the reverb grows, and the gate starts chopping on the last quarter · **SWEEP UP**: the filter sweeps up with more delay · **BREAKDOWN**: the filter closes down · **FADE IN**: the four tracks fade in from silence |
+| **White: WHERE** | FROM HERE (from the bar at the tape head) or LOOP (over the loop, when LOOP is on) |
+| **Orange: WRITE** | Push twice to write it |
+
+The screen draws the curves it will write, one per lane. RISE, SWEEP UP and BREAKDOWN use the FILTER, REVERB, GATE and DELAY you have in the FX rack and switch them on for the build; when the rack has no FILTER, the screen says to add one in the FX menu (Shift + FX). When the build ends, every knob goes back to where it was. **Shift + DROP** undoes a build or a CLEAR, and the lanes are saved with the project.
+
 ## 7. Mixer mode
 
 Press **MIXER** (V). Each T page gives the four knobs a different job, and holding **Shift** while you turn a knob reaches a second set of settings on every page. The title bar shows what Shift does on the page.
@@ -788,33 +840,53 @@ Sequencers follow the tempo, and they record onto the tape like anything else yo
 
 ## 9. FX rack
 
-Press **I** for the master rack. It has four effects in a chain:
+Press **I** for the master rack: eight effect slots in a chain, on everything you hear. **Bank A** is slots **A1–A4**, **bank B** slots **B1–B4**, after bank A in the chain. Each slot can hold any of the 16 effects below; out of the box they hold:
 
-**DRIVE → CHORUS → DELAY → REVERB**
+**DRIVE → CHORUS → DELAY → REVERB** (bank A) **→ FILTER → GATE → FLANGER → LO-FI** (bank B)
 
-- T1–T4 select an effect. Press the same T again to switch it on or off.
-- **Shift + FX** (Shift + I) switches to **bank B**, a second chain of four effects; the FX key lights orange while bank B is on screen. Shift + FX again goes back to bank A. Effects in both banks can be on at the same time.
+- **FX** (I) opens bank A. Press **FX** again for bank B (the FX key lights orange), and once more to close the rack.
+- T1–T4 select a slot. Press the same T again to switch its effect on or off. Effects in both banks can be on at the same time.
+- The knobs are the effect's four main values. Hold **Shift** for up to four more (the title shows ▸ MORE; the knob row shows them). Push a knob (double-click) to set it back to the preset's value.
 - The four lights on the FX key show which effects are on, in either bank.
 
-| Effect | Knobs |
+### The FX menu: Shift + FX
+
+**Shift + FX** (Shift + I) opens the **FX MENU**, to choose which effect each slot holds (the FX key lights orange). On the left are the eight slots in their chain, with a dot for each one that is on; on the right the effect in the slot you picked, its preset, what it is, and the effects before and after it in the list.
+
+| Knob | What it does |
 |---|---|
-| **DRIVE** | DRIVE · TYPE (TAPE, TUBE, FUZZ) · TONE · MIX |
-| **CHORUS** | RATE · DEPTH · WIDTH · MIX |
-| **DELAY** | TIME (synced to tempo) · FEEDBK · AGE · MIX |
-| **REVERB** | DECAY · TONE · SPRING (PLATE at zero) · MIX |
+| **Blue: SLOT** | A1 to B4 (or press **1–8**) |
+| **Green: EFFECT** | Goes through the 16 effects. The slot changes as you turn, so play or let the tape roll and listen |
+| **White: PRESET** | INIT (the effect's starting point) and three ready-made settings |
+| **Orange: ON** | Switches the slot on or off (push to toggle) |
 
-**Bank B** (Shift + FX), after bank A in the chain: **FILTER → GATE → FLANGER → LO-FI**
+Press **FX** to go to that slot on the FX screen and tweak it, or **Shift + FX** to close the menu. The effects in the slots, their presets and values are saved with the project, kept in the mixer's scenes, and included in the WAV export. Projects from before the menu open with the effects where they always were.
 
-| Effect | Knobs |
-|---|---|
-| **FILTER** | FREQ (turn left for low-pass, right for high-pass, centre is open) · RESO · WOBBLE (sweeps with the beat) · MIX |
-| **GATE** | RATE (1/4 to 1/32, synced to tempo) · DEPTH · SMOOTH · MIX |
-| **FLANGER** | RATE · DEPTH · FEEDBK · MIX |
-| **LO-FI** | CRUSH (12 down to 3 bits, with hiss) · TONE · WOW · MIX |
+### The effects
 
-Delay and reverb tails ring out when you switch them off. Both banks are included in the WAV export.
+| Effect | Knobs | Shift + knobs | Presets |
+|---|---|---|---|
+| **DRIVE** | DRIVE · TYPE (TAPE, TUBE, FUZZ) · TONE · MIX | LOW CUT · LOW (±12 dB) · PRESENCE (±12 dB) · OUTPUT | WARM TAPE · VALVE PUSH · FUZZ WALL |
+| **CHORUS** | RATE · DEPTH · WIDTH · MIX | DELAY (2–31 ms) · TONE · FEEDBK · VIBRATO (only the moving voices, no dry sound) | ENSEMBLE · SLOW DETUNE · VIBRATO |
+| **DELAY** | TIME (synced to tempo) · FEEDBK · AGE · MIX | STEREO (ping-pong width) · FREE TIME (SYNC, or 20 ms to 1.5 s, in place of TIME) · WOBBLE (the tape's wow and flutter) | SLAPBACK · DUB ECHO · DOTTED |
+| **REVERB** | DECAY · TONE · SPRING (PLATE at zero) · MIX | PRE-DELAY (0–100 ms) · LOW CUT · WIDTH | SPRING TANK · BIG PLATE · SMALL ROOM |
+| **FILTER** | FREQ (turn left for low-pass, right for high-pass, centre is open) · RESO · WOBBLE (sweeps with the beat) · MIX | RATE of the wobble (1 BAR to 1/16) · DRIVE | LOW SWEEP · HIGH LIFT · WOBBLE BASS |
+| **GATE** | RATE (1/4 to 1/32, synced to tempo) · DEPTH · SMOOTH · MIX | — | TRANCE · SOFT PULSE · STUTTER |
+| **FLANGER** | RATE · DEPTH · FEEDBK · MIX | MANUAL (where the sweep sits) · POLARITY (+ or −: a hollower sound) | JET · METALLIC · SUBTLE |
+| **LO-FI** | CRUSH (12 down to 3 bits) · TONE · WOW · MIX | HISS | CASSETTE · 8-BIT · OLD RADIO |
+| **PHASER** | RATE · DEPTH · FEEDBK · MIX | STAGES (4, 6, 8 or 12: more notches) · CENTRE (where it sweeps) | SLOW SWEEP · DEEP SPACE · FAST WARBLE |
+| **TREMOLO** | RATE (1/2 to 1/16, or triplets, on the beat) · DEPTH · SHAPE (SINE to SQUARE) · PAN (TREMOLO, through to AUTO-PAN, which moves the sound left and right) | — | VALVE TREM · CHOP · AUTO-PAN |
+| **COMP** | AMOUNT (threshold, 0 to −40 dB) · ATTACK · RELEASE · MIX (turn it down for parallel compression) | RATIO (1:1 to 20:1) · MAKEUP (±12 dB). The screen shows the gain reduction | GLUE · SMASH · PUMP |
+| **EQ** | LOW · MID · HIGH (each ±12 dB) · MID FREQ | LOW FREQ · HIGH FREQ · MID WIDTH. The screen draws the curve | WARM · BRIGHT · TELEPHONE |
+| **PITCH** | SHIFT (−12 to +12 semitones) · FINE (±50 cents) · FEEDBK (climbing or falling repeats) · MIX | WINDOW (smoother for pads when longer, tighter for drums when shorter) | OCTAVE DOWN · FIFTH · DOUBLER |
+| **RING** | FREQ (20 Hz to 2 kHz) · WAVE (SINE to SQUARE) · WOBBLE (the carrier's pitch swaying) · MIX | RATE of the wobble | BELL · ROBOT · WOBBLE |
+| **SHIMMER** | DECAY · SHINE (how much climbs an octave) · TONE · MIX | — | HALO · CATHEDRAL · SOFT GLOW |
+| **VINYL** | CRACKLE · WARP (the record's wow) · AGE (a narrower, duller sound) · MIX | — | DUSTY · WARPED · OLD 78 |
+
+Delay, reverb and shimmer tails ring out when you switch them off. An effect that is in a slot but off costs a little of the device's power; PHASER, PITCH and SHIMMER cost the most.
 
 **Vintage character.** With FX CHARACTER on VINTAGE (SYSTEM → SOUND, the default), the rack sounds like old gear; the title bar shows VINTAGE or CLEAN.
+- **PHASER:** its stages are driven softly, in the feedback too, with a rounder top, like a transistor phaser. **TREMOLO:** the curve leans like a valve amp's bias tremolo. **COMP:** a softer knee, a slower attack and a gently saturating output. **EQ:** the soft saturation and rounder top of a console. **PITCH:** the darker output of an early digital pitch shifter. **RING:** a diode ring, the carrier leaking through a little, softly clipped. **SHIMMER:** darker, as the early digital units were. VINYL is vintage either way.
 - **DRIVE:** TAPE gets the low-frequency head bump of a tape machine before the curve, and TUBE a little of it.
 - **CHORUS** and **FLANGER:** bucket-brigade style; the delayed sound is darker and softly saturated (in the flanger's feedback too).
 - **FILTER:** driven softly, with a 24 dB low-pass like an analog ladder.
