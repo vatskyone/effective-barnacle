@@ -72,6 +72,7 @@ html.dark .sd{background:#8a8d90}html.line .sc>.sd{background:var(--ln)}html.lin
 #help.show{display:flex}
 #help .card{background:#f4f4f1;color:#2b2c2e;border-radius:14px;padding:22px 26px;max-width:760px;max-height:90vh;overflow:auto;user-select:text;-webkit-user-select:text}
 #help h2{margin:0 0 10px;font-size:14px;letter-spacing:.12em}
+#help .fullg{margin:0 0 14px;font-size:13px;font-weight:600}#help .fullg a{color:#e0521b}
 #help table{border-collapse:collapse;width:100%}
 #help td{padding:3px 10px 3px 0;vertical-align:top;border-top:1px solid #dddeda}
 #help td:first-child{white-space:nowrap;font-weight:700}
@@ -291,6 +292,7 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <div id="bar"><button data-b="wav">export tape as wav</button><button data-b="file">load sample</button><button data-b="browse">browse samples</button><button data-b="mic">record sample</button><button data-b="clr">clear sample</button><button data-b="psave">save project</button><button data-b="pload">load project</button><button data-b="midi" id="midi" class="nomob">connect midi</button><button data-b="guide" class="h-web1">guide</button><button data-b="build">how to build</button><button data-b="theme" id="themeBtn">theme: classic</button><button data-b="dark" class="tg">dark mode</button><button data-b="oled" class="tg">oled</button><button data-b="line" class="tg">line art</button><button data-b="reset">reset all</button></div>
 <input type="file" id="file" accept="audio/*" hidden><input type="file" id="dir" webkitdirectory multiple hidden><input type="file" id="pfile" accept=".web1" hidden><canvas id="probe" width="640" height="230"></canvas>
 <div id="help"><div class="card">
+<p class="fullg"><a href="guide/" target="_blank" rel="noopener">The full guide, with pictures ↗</a> · <a href="guide/WEB-1-guide.pdf" download>PDF</a></p>
 <div class="h-os1">
 <h2>OS-1 · CONTROLS</h2>
 <table>

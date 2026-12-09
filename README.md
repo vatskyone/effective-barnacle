@@ -8,6 +8,8 @@ Designed and built by Snow Bayles, 2026.
 
 ### ▶ [Play WEB-1 in your browser](https://vatskyone.github.io/effective-barnacle/)
 
+**📖 [The WEB-1 manual](https://vatskyone.github.io/effective-barnacle/guide/)** for the physical instrument: charging and first start, the guided tour, every key and screen, with pictures of every screen, also as a **[PDF to download](https://vatskyone.github.io/effective-barnacle/guide/WEB-1-guide.pdf)**.
+
 ---
 
 ## Quick start
@@ -82,6 +84,8 @@ Your sounds, sequences, samples and tape are saved automatically in your browser
 
 Read **[GUIDE.md](GUIDE.md)** for the full manual: every mode, key and knob, plus a first-song walkthrough.
 
+The manual for the physical WEB-1 (power switch, battery, sockets, USB stick, device keys only), with a first-start chapter and pictures of every screen, is in [`guide/`](guide/), written in [`guide/MANUAL.md`](guide/MANUAL.md): open `guide/index.html`, or download [`guide/WEB-1-guide.pdf`](guide/WEB-1-guide.pdf) (A4).
+
 ## Technical notes
 
 - Plain HTML, CSS and JavaScript in a single file: [`index.html`](index.html).
@@ -90,6 +94,7 @@ Read **[GUIDE.md](GUIDE.md)** for the full manual: every mode, key and knob, plu
 - The vintage engines share an analog layer made of plain Web Audio nodes: oscillators started mid-cycle, drift read from a shared looping buffer at the control rate (so it costs little CPU), a small random tolerance on each oscillator and filter per note, and one chorus or ensemble per output for all its voices.
 - The demo song is written as notes in the code and played by WEB-1's own engines into an `OfflineAudioContext`, in 2-bar pieces, straight onto the tape tracks, so it needs no audio files and takes about a second to make.
 - Settings are saved in `localStorage`. The tape and samples are saved in IndexedDB.
+- The illustrated manual is made from `guide/MANUAL.md` and the app itself: `node guide/tools/capture.js` takes the screenshots (Playwright with Chromium, ImageMagick, Python with Pillow), `node guide/tools/build.js` writes `guide/index.html`, and `node guide/tools/pdf.js` writes the PDF (it needs `pdftotext`). Run them again after changing MANUAL.md or a screen. GUIDE.md and MANUAL.md cover the same features: change both.
 - Once opened, WEB-1 works offline: a small service worker ([`sw.js`](sw.js)) keeps a copy, and loads from the network first, so updates show up at once. A web app manifest lets it be installed.
 - Nothing is sent anywhere: everything runs and stays on your machine.
 
