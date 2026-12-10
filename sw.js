@@ -1,6 +1,6 @@
-/* WEB-1 offline cache.
+/* KS-1 offline cache.
    Pages and files are fetched from the network first, so an update shows up as soon as you are online,
-   and each one is kept in the cache, so WEB-1 (and OS-1 on a phone) still opens with no connection. */
+   and each one is kept in the cache, so KS-1 (and OS-1 on a phone) still opens with no connection. */
 const CACHE = 'web1-v1';
 const CORE = ['./', 'index.html', 'os1-icon.png', 'manifest.webmanifest'];
 

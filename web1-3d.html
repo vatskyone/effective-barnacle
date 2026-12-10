@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WEB-1 Hardware Model</title>
-<meta name="description" content="A detailed three.js model of a physical WEB-1 synthesizer, with the list of 3D-printed parts, the hardware, wiring, software and assembly steps.">
+<title>KS-1 Hardware Model · KESSA-ONE</title>
+<meta name="description" content="A detailed three.js model of a physical KESSA-ONE (KS-1) synthesizer, with the list of 3D-printed parts, the hardware, wiring, software and assembly steps.">
 <style>
 :root{--bg:#d9dad6;--bg2:#ecedea;--panel:#f6f6f3;--ink:#2b2c2e;--hint:#6c6d6a;--line:#d5d6d1;--acc:#ff6427;--b:#3f7fe8;--g:#2fb673;--chip:#e7e8e4;--code:#1b1c1e;--codeink:#e6e6e1}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121315;--bg2:#1b1c1f;--panel:#18191b;--ink:#e6e6e1;--hint:#8f908c;--line:#2c2d30;--chip:#25262a;--code:#0d0e0f;--codeink:#e6e6e1}}
@@ -83,11 +83,11 @@ code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip
 <body>
 <div id="app">
   <header>
-    <h1>WEB-1</h1>
+    <h1>KS-1</h1>
     <span class="sub">Physical build · 3D model, printed parts, hardware and wiring</span>
     <span class="spacer"></span>
     <span class="sub" id="dimtxt"></span>
-    <a class="back" href="index.html">← play WEB-1</a>
+    <a class="back" href="index.html">← play KESSA-ONE</a>
   </header>
   <div id="view">
     <canvas id="c"></canvas>
@@ -126,9 +126,9 @@ code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--chip
 /* Source files shown in the Software tab. Kept as plain strings so they can be copied as-is. */
 window.SRC = {
 hw: `<!doctype html>
-<html><head><meta charset="utf-8"><title>WEB-1 hardware</title>
-<!-- WEB-1 on the device. The helper (web1-helper.py) serves this page at http://localhost:8000/hw.html.
-     It runs WEB-1 in a hidden frame, shows only its screen on the 800x480 panel, and links the
+<html><head><meta charset="utf-8"><title>KS-1 hardware</title>
+<!-- KS-1 on the device. The helper (web1-helper.py) serves this page at http://localhost:8000/hw.html.
+     It runs KS-1 in a hidden frame, shows only its screen on the 800x480 panel, and links the
      controller (the RP2040 on USB serial) to the app: keys, knob clicks and pushes, volume, and the key lights. -->
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
 #f{position:fixed;inset:0;width:100%;height:100%;border:0}
@@ -161,7 +161,7 @@ function fire(el, type, init) {
   el.dispatchEvent(new C(type, Object.assign({ bubbles: true, cancelable: true }, init || {})));
 }
 // Lines from the controller: K <semitone 0-23> <1|0> · E <knob 0-3> <clicks> · P <knob 0-3> · V <0-1000>
-// Knob clicks and pushes go straight to WEB-1 (encStep / encPush): one click moves a menu or list exactly one step,
+// Knob clicks and pushes go straight to KS-1 (encStep / encPush): one click moves a menu or list exactly one step,
 // and a push confirms the action on that knob. Older copies of index.html get the wheel and double-click instead.
 function onLine(line) {
   var p = line.trim().split(' '), i = +p[1], el;
@@ -201,7 +201,7 @@ function leds() {
 boot: `# boot.py: one USB serial port for data (no REPL), plus the default USB keyboard
 import usb_cdc
 usb_cdc.enable(console=False, data=True)`,
-code: `# code.py: WEB-1 controller for Raspberry Pi Pico (CircuitPython 9)
+code: `# code.py: KS-1 controller for Raspberry Pi Pico (CircuitPython 9)
 # Needs lib/adafruit_hid and lib/neopixel.mpy from the Adafruit CircuitPython bundle.
 import board, keypad, rotaryio, analogio, neopixel, usb_cdc, usb_hid
 from adafruit_hid.keyboard import Keyboard
@@ -286,7 +286,7 @@ while True:
 service: `mkdir -p ~/.config/systemd/user
 cat > ~/.config/systemd/user/web1.service <<'EOF'
 [Unit]
-Description=WEB-1 helper: local web server, battery, USB stick, clock, updates
+Description=KS-1 helper: local web server, battery, USB stick, clock, updates
 [Service]
 ExecStart=/usr/bin/python3 %h/web1/hardware/pi/web1-helper.py --root %h/web1
 Restart=always
@@ -332,7 +332,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
 /* ───────────────────────── Units and layout ─────────────────────────
-   The desktop app draws WEB-1 on a 1215 × 454 px grid (65 px keys, 2 px black lines).
+   The desktop app draws KS-1 on a 1215 × 454 px grid (65 px keys, 2 px black lines).
    One key pitch (67 px) becomes 19.05 mm, the standard keyboard pitch, so 1 px = 0.2843 mm.
    X runs left→right, Z runs back (screen side) → front (player side), Y is up. */
 const S = 19.05 / 67;
@@ -356,7 +356,7 @@ const OPEN = { x0: X(18), x1: X(1159), z0: Z(18), z1: Z(436), r: 8.5 * S }; // b
 document.getElementById('dimtxt').textContent = `${W.toFixed(1)} × ${D.toFixed(1)} × ${CAP_TOP.toFixed(1)} mm`;
 
 /* ───────────────────────── Controls taken from the app ───────────────────────── */
-const INK = '#3a3b3d', ORANGE = '#ff6427', BLUE = '#3f7fe8', GREEN = '#2fb673', WHITE = '#f4f4ef';
+const INK = '#3a3b3d', ORANGE = '#FF4F3E', BLUE = '#4DA6F2', GREEN = '#62D063', WHITE = '#FFCF45';
 const ICON = {
   synth: { p: ['M2 12c3-9 6-9 9 0s6 9 9 0'] },
   drum: { c: [[12, 12, 7], [12, 12, 2]] },
@@ -402,7 +402,7 @@ const NOTE = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A�
 const WKEYS = WHITE_SEMI.map((s, i) => ({ x: 221 + 67 * i, y: 302, w: 65, h: 132, semi: s }));
 const BKEYS = [[0, 98.5, 66], [100.5, 98.5, 32.5], [201, 98.5, 66], [301.5, 65, 32.5], [368.5, 98.5, 32.5], [469, 98.5, 66], [569.5, 98.5, 32.5], [670, 98.5, 66], [770.5, 65, 32.5], [837.5, 98.5, 32.5]]
   .map((b, i) => ({ x: 221 + b[0], y: 235, w: b[1], h: 65, cx: 221 + b[0] + b[2], semi: BLACK_SEMI[i] }));
-const ENCS = [[556, BLUE, 'Blue'], [690, GREEN, 'Green'], [824, WHITE, 'White'], [958, ORANGE, 'Orange']].map(e => ({ x: e[0], y: 20, w: 132, h: 146, col: e[1], name: e[2] }));
+const ENCS = [[556, BLUE, 'Blue'], [690, GREEN, 'Green'], [824, WHITE, 'Yellow'], [958, ORANGE, 'Red']].map(e => ({ x: e[0], y: 20, w: 132, h: 146, col: e[1], name: e[2] }));
 const VOL = { x: 154, y: 20, w: 65, h: 72 }, SCR = { x: 221, y: 20, w: 333, h: 146 }, SPK = { x: 20, y: 20, w: 132, h: 146 };
 const tc = t => ({ x: X(t.x + t.w / 2), z: Z(t.y + t.h / 2), w: t.w * S, d: t.h * S });
 
@@ -411,7 +411,7 @@ const PRINT = [
   ['P01', 'Bottom shell, left half', 1, 'PETG', '#c9cbcc', 'Silver', `${(SEAM + W / 2).toFixed(1)} × ${D.toFixed(1)} × ${SPLIT}`, 75, 'Print floor down, 5 walls, 40 % gyroid: a 2 mm floor (1 mm under the battery pockets) and 3 mm walls. Pockets and fences for three of the five cells, the speaker ring, the two jack cradles (Ø6.3 holes for IN and OUT in the left wall) and the PCB posts.'],
   ['P02', 'Bottom shell, right half', 1, 'PETG', '#c9cbcc', 'Silver', `${(W / 2 - SEAM).toFixed(1)} × ${D.toFixed(1)} × ${SPLIT}`, 90, 'Same walls. USB-C slot and the charge-light hole in the back wall, the ON/OFF slot with a finger recess in the right wall and the switch bracket inside. Cooling grille (20 slots) beside a 56 × 40 mm pocket for the heat spreader under the CM5, Ø3.2 hole for the eMMC boot button, right cell pocket.'],
   ['P03', 'Top frame, left half', 1, 'PLA, matte or silk silver', '#c9cbcc', 'Aluminium grey', `${(SEAM + W / 2).toFixed(1)} × ${D.toFixed(1)} × ${(FRAME_TOP - SPLIT).toFixed(1)}`, 85, 'The top band rests on the plate and rises to the keytops, so the case top is flush with the keys. Hollow underneath with a 1.6 mm top skin, 4.5 mm corner radius. Print the top face on smooth PEI, or face up with ironing.'],
-  ['P04', 'Top frame, right half', 1, 'PLA, matte or silk silver', '#c9cbcc', 'Aluminium grey', `${(W / 2 - SEAM).toFixed(1)} × ${D.toFixed(1)} × ${(FRAME_TOP - SPLIT).toFixed(1)}`, 100, 'Holds the right rail: "WEB-1" and the signature engraved 0.4 mm, five Ø1.5 VU light-pipe holes and the 2 × 2 mic holes, open into the pocket of the VU + mic strip.'],
+  ['P04', 'Top frame, right half', 1, 'PLA, matte or silk silver', '#c9cbcc', 'Aluminium grey', `${(W / 2 - SEAM).toFixed(1)} × ${D.toFixed(1)} × ${(FRAME_TOP - SPLIT).toFixed(1)}`, 100, 'Holds the right rail: "KS-1" engraved 0.4 mm, five Ø1.5 VU light-pipe holes and the 2 × 2 mic holes, open into the pocket of the VU + mic strip.'],
   ['P05', 'Seam joiner', 1, 'PETG', '#1b1c1e', 'Black', '26.0 × 12.0 × 3.0', 1, 'Lies across the seam just behind the cells; one M3×5 countersunk thread-forming screw from below into a Ø2.5 pilot hole at each end. The back steel plate and the steel switch plate also span the seam.'],
   ['P06', 'Knob pods', 4, 'PLA', '#eeefee', 'White', `${(132 * S - GAP).toFixed(1)} × ${(146 * S - GAP).toFixed(1)} × ${(POD_TOP - PLATE_TOP).toFixed(1)}`, 9, 'Ø28.4 mm dish, 1.2 mm deep. Sits on the plate around each EC11 and is clamped by the encoder nut.'],
   ['P07', 'Knob caps', 4, 'PLA', '#3f7fe8', 'Blue, green, white, orange', 'Ø21.3 × 9.0', 3, 'Body Ø17.6 mm with a white Ø20.5 skirt and a dark hairline. 6 mm D bore with a 4.5 mm deep recess for the encoder nut. Print skirt down at 0.12 mm layers, two colours or painted.'],
@@ -751,7 +751,7 @@ function drawScreen(t) {
   const g = scrCanvas.getContext('2d'), w = scrCanvas.width, h = scrCanvas.height;
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   g.fillStyle = '#030304'; g.fillRect(0, 0, w, h);
-  g.fillStyle = '#f4f4ef'; g.font = `400 34px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('WEB-1', w / 2, h * 0.2);
+  g.fillStyle = '#f4f4ef'; g.font = `400 34px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('KESSA-ONE', w / 2, h * 0.2);
   g.globalCompositeOperation = 'lighter'; g.lineWidth = 3.2; g.lineJoin = 'round';
   [BLUE, GREEN, WHITE, ORANGE].forEach((col, i) => {
     g.strokeStyle = col; g.globalAlpha = 0.9; g.beginPath();
@@ -863,7 +863,7 @@ function pcbArt(bottom) {
     });
     box(v.x, v.z, 9.8, 11); [-2.5, 0, 2.5].forEach(a => th(v.x + a, v.z + 5)); text('VR1 VOL', v.x, v.z - 6.6, 1.1);
     box(J.u3[0], J.u3[1], 3, 1.8); [-0.95, 0, 0.95].forEach(a => rect(J.u3[0] + a, J.u3[1] + 1.3, 0.5, 0.8, PAD)); [-0.95, 0.95].forEach(a => rect(J.u3[0] + a, J.u3[1] - 1.3, 0.5, 0.8, PAD)); text('U3', J.u3[0], J.u3[1] - 2.8, 1);
-    text('WEB-1 MAIN BOARD', 62, -55.2, 3);
+    text('KS-1 MAIN BOARD', 62, -55.2, 3);
     text('rev B · 2026 · CM5 carrier · 53 keys · 35 LEDs · 4 knobs · WM8960 · BQ25895', 62, -51.6, 1.3);
   } else {
     // key-matrix columns: Pico GP8–GP15 to the switch pins
@@ -916,7 +916,7 @@ function pcbArt(bottom) {
     rect(RP.x, RP.z, 3.2, 3.2, PAD); dot(RP.x - 3.2, RP.z - 3.2, 0.3, SILK);
     box(RP.x - 9, RP.z + 1.5, 3.4, 2.4); box(RP.x + 8, RP.z - 1, 3.6, 2.9); box(RP.x + 8, RP.z + 4, 3.3, 2.0); box(RP.x - 9, RP.z - 4.5, 4.6, 3.6);
     text('U2  RP2040', RP.x, RP.z + 6.2, 1.4); text('BOOTSEL', RP.x - 9, RP.z - 7.4, 0.9);
-    text('WEB-1 · BOTTOM · GND POUR', -60, PCBR.z1 - 4, 2.4);
+    text('KS-1 · BOTTOM · GND POUR', -60, PCBR.z1 - 4, 2.4);
     text('Designed by Snow Bayles · 2026', -60, PCBR.z1 - 7.6, 1.3);
     text('JLCJLCJLCJLC', 132, PCBR.z1 - 4, 1.3);
   }
@@ -1258,11 +1258,11 @@ ${HW.map(h => `<tr data-part="${h[0]}"><td class="id">${h[0]}</td><td>${esc(h[1]
 <tr class="total"><td></td><td>Total, not counting filament</td><td></td><td class="q">≈ $${Math.round(total)}</td></tr>
 </tbody></table>
 <h2>How it works</h2>
-<p>WEB-1 is a web page, so the physical instrument runs the real app. A <b>Raspberry Pi Compute Module 5</b>, plugged in under the main PCB, runs <code>index.html</code> in Chromium in kiosk mode, and a small page (<code>hw.html</code>) shows only the app's screen on the 4.3" panel behind the window.</p>
-<p>An <b>RP2040</b> on the main PCB (the Raspberry Pi Pico circuit, without the module) scans the 53 keys and 4 knob pushes as an 8 × 8 diode matrix. The function keys type the same keyboard shortcuts as the desktop app (Z X C V, B N M, 1–8, R, Space…), so they work with no change to WEB-1. The musical keys, the knobs and the volume send short lines over USB serial, which <code>hw.html</code> passes to the app: one click of a knob moves a menu or a value exactly one step, and pushing a knob confirms (SAVE, ERASE, BOUNCE…). The same link sends the key lights and the level meter back to 34 RGB LEDs.</p>
+<p>KS-1 is a web page, so the physical instrument runs the real app. A <b>Raspberry Pi Compute Module 5</b>, plugged in under the main PCB, runs <code>index.html</code> in Chromium in kiosk mode, and a small page (<code>hw.html</code>) shows only the app's screen on the 4.3" panel behind the window.</p>
+<p>An <b>RP2040</b> on the main PCB (the Raspberry Pi Pico circuit, without the module) scans the 53 keys and 4 knob pushes as an 8 × 8 diode matrix. The function keys type the same keyboard shortcuts as the desktop app (Z X C V, B N M, 1–8, R, Space…), so they work with no change to KS-1. The musical keys, the knobs and the volume send short lines over USB serial, which <code>hw.html</code> passes to the app: one click of a knob moves a menu or a value exactly one step, and pushing a knob confirms (SAVE, ERASE, BOUNCE…). The same link sends the key lights and the level meter back to 34 RGB LEDs.</p>
 <p>Sound goes over I²S to a <b>WM8960</b> codec on the PCB. It drives the OUT jack (line or headphones) and, through its own 1 W amplifier, the slim 40 mm speaker under the grille. It also records from the IN jack and from the built-in MEMS microphone under the four dots on the right rail.</p>
 <p>A small <b>helper program</b> on the CM5 (<code>hardware/pi/web1-helper.py</code>) serves the app and does what a web page can't do on its own. It reads the battery level and charging state from the fuel gauge and the charger, and sets the clock and timezone. It reads and writes a USB stick, switches the codec between the mic and the IN jack, and installs updates. It also saves your work before powering off.</p>
-<p><b>Battery:</b> five 2000 mAh LiPo cells in parallel (10 000 mAh, 37 Wh) lie in a row under the keys. The synth draws about 5.3 W (CM5 running Chromium 3.5 W, display 0.9 W, LEDs 0.3 W, audio 0.4 W), about 5.8 W from the cells through the boost, so a full charge plays for <b>about 6 hours</b>: about 4.5 h with the CPU flat out, 7 h or more with the screen dimmed. A BQ25895 charges them at up to 3 A from the USB-C port (about 3.5 hours from empty) and boosts them to 5.1 V for the CM5; a MAX17048 reports the charge level, and a light beside the USB-C port shows charging. The ON/OFF slide switch on the right side cuts power to the CM5 but lets the cells keep charging. To turn off without losing anything, choose SYSTEM → BATTERY → POWER OFF first: WEB-1 saves and shuts down, and then you slide the switch.</p>
+<p><b>Battery:</b> five 2000 mAh LiPo cells in parallel (10 000 mAh, 37 Wh) lie in a row under the keys. The synth draws about 5.3 W (CM5 running Chromium 3.5 W, display 0.9 W, LEDs 0.3 W, audio 0.4 W), about 5.8 W from the cells through the boost, so a full charge plays for <b>about 6 hours</b>: about 4.5 h with the CPU flat out, 7 h or more with the screen dimmed. A BQ25895 charges them at up to 3 A from the USB-C port (about 3.5 hours from empty) and boosts them to 5.1 V for the CM5; a MAX17048 reports the charge level, and a light beside the USB-C port shows charging. The ON/OFF slide switch on the right side cuts power to the CM5 but lets the cells keep charging. To turn off without losing anything, choose SYSTEM → BATTERY → POWER OFF first: KS-1 saves and shuts down, and then you slide the switch.</p>
 <p><b>Built to feel solid:</b> 3 mm walls and a 2 mm floor. The cells sit in 1 mm floor pockets between 1.2 mm fences, and the posts in the 7.2 mm gaps between them hold them sideways and carry the PCB; 18 supports in all. A 1.2 mm steel switch plate and a 4 mm steel plate at the back bring it to about 1.14 kg, with the centre of mass within 4 mm of the middle. The case halves join at a gap between two cells, tied by the back steel, a seam joiner and the steel plate. Poron foam between the PCB and the plate, foam on the floor and gaskets around the speaker, mic, cells and display take out the hollow click.</p>
 <p>The keys use <b>Kailh Choc v2</b> switches: low-profile like Choc v1, but with the MX-style "+" cross stem, so the printed keycaps press onto a round socket with a cross hole.</p>
 <h2>Fit notes</h2>
@@ -1318,14 +1318,14 @@ document.getElementById('t-soft').innerHTML = `
 <h2>1 · Raspberry Pi OS</h2>
 <p>The CM5 boots from its eMMC. Hold the boot button under the case, connect the power USB-C port to a computer, and run <code>rpiboot</code> so the eMMC shows up as a drive. Then flash <b>Raspberry Pi OS (64-bit)</b> with Raspberry Pi Imager and set up your user and Wi-Fi. Add the audio and display overlays:</p>${codeBlock('config')}
 <p>Then pick the DAC as the default output in the audio menu, or with <code>wpctl</code>.</p>
-<h2>2 · WEB-1 and the hardware page</h2>${codeBlock('clone')}
+<h2>2 · KS-1 and the hardware page</h2>${codeBlock('clone')}
 <p>The clone has everything the device runs: the app, the hardware page and the helper. Keep it a git clone, because SYSTEM → ABOUT → INSTALL UPDATE pulls new versions into it.</p>
-<p>The hardware page (<code>hardware/pi/hw.html</code>) runs WEB-1 in a hidden frame, shows only its screen on the panel, and links the controller to the app. There is nothing to save: the helper serves it at <code>http://localhost:8000/hw.html</code>. Here it is for reference:</p>${codeBlock('hw')}
+<p>The hardware page (<code>hardware/pi/hw.html</code>) runs KS-1 in a hidden frame, shows only its screen on the panel, and links the controller to the app. There is nothing to save: the helper serves it at <code>http://localhost:8000/hw.html</code>. Here it is for reference:</p>${codeBlock('hw')}
 <h2>3 · The helper</h2>
 <p>Web MIDI, the microphone and Web Serial need <code>localhost</code>, so the helper serves the folder there. It also gives the app what a browser can't reach: the battery level and charging state (MAX17048 and BQ25895 on I²C), the clock and timezone, a USB stick, the mic / line-in switch on the codec, updates, and a clean power off. It is Python 3 with the standard library only, so there is nothing to install. Run it as a user service:</p>${codeBlock('service')}
 <p class="note">The helper uses <code>sudo -n</code> to set the clock and timezone, to mount a USB stick and to power off. Raspberry Pi OS gives the first user passwordless sudo, so this works as it is.</p>
 <p class="note">The mic / line-in switch uses the codec driver's mixer controls. List them with <code>amixer -c wm8960soundcard scontrols</code>; if the names differ, edit <code>INPUT_CMDS</code> at the top of the helper. The fuel gauge and charger addresses are there too.</p>
-<p class="note">A USB stick needs a USB host port. The USB-C port is the charging port and can't take a stick, so the PCB needs a second port wired to one of the CM5's free USB ports. WEB-1 keeps its files in a WEB-1 folder on the stick.</p>
+<p class="note">A USB stick needs a USB host port. The USB-C port is the charging port and can't take a stick, so the PCB needs a second port wired to one of the CM5's free USB ports. KS-1 keeps its files in a KS-1 folder on the stick.</p>
 <p class="note">The ON/OFF switch cuts the power directly, so nothing can save at that moment. Use SYSTEM → BATTERY → POWER OFF, which saves and shuts down, then slide the switch. For the switch to save on its own, the PCB needs two changes: the switch also goes to a GPIO, and a second GPIO keeps the load switch on until the CM5 has shut down (for example <code>dtoverlay=gpio-poweroff,gpiopin=…,active_low=1</code>). Then set <code>POWER_GPIO</code> in the helper.</p>
 <p>To try the helper on a computer first:</p>${codeBlock('helpertry')}
 <h2>4 · Chromium permissions</h2>
@@ -1335,7 +1335,7 @@ document.getElementById('t-soft').innerHTML = `
 <p>The RP2040 on the PCB is wired like a Pico, so it runs the Pico build of CircuitPython. Hold the BOOTSEL button on the PCB (reach it before closing the case) while powering on, and the RP2040 shows up as a drive: copy the CircuitPython 9 UF2 for the Pico onto it. Copy <code>adafruit_hid/</code> and <code>neopixel.mpy</code> from the Adafruit CircuitPython bundle into <code>CIRCUITPY/lib</code>, then save these two files to the drive:</p>
 ${codeBlock('boot')}${codeBlock('code')}
 <p class="note">boot.py turns the REPL off, so the only serial port is the data link. To get the REPL back, start the RP2040 in safe mode and delete boot.py.</p>
-<p class="note">The firmware, hw.html and the helper are a starting point and have not been tested on assembled hardware. hw.html calls WEB-1's encStep and encPush for the knobs, and uses its keyEl, volEl and S for the keys and the volume, so check them again if index.html changes.</p>`;
+<p class="note">The firmware, hw.html and the helper are a starting point and have not been tested on assembled hardware. hw.html calls KS-1's encStep and encPush for the knobs, and uses its keyEl, volEl and S for the keys and the volume, so check them again if index.html changes.</p>`;
 
 document.getElementById('t-build').innerHTML = `
 <h2>Assembly</h2>

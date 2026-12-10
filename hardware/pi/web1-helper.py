@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""WEB-1 helper for the physical WEB-1 (Raspberry Pi Compute Module 5).
+"""KS-1 helper for the physical KS-1 (Raspberry Pi Compute Module 5).
 
-It replaces `python3 -m http.server`: it serves WEB-1 on http://localhost:8000 (and hw.html at /hw.html), and it gives
+It replaces `python3 -m http.server`: it serves KS-1 on http://localhost:8000 (and hw.html at /hw.html), and it gives
 the page what a browser cannot do on its own:
 
   GET  /api/ping              is the helper there (the page turns its device features on)
   GET  /api/power             battery from the MAX17048 fuel gauge, charging from the BQ25895 charger (I2C bus 1)
   POST /api/time              {"epoch": seconds}  set the system clock (and the CM5's RTC)
   POST /api/timezone          {"zone": "Europe/Paris"}
-  GET  /api/usb               the USB stick and the files in its WEB-1 folder
+  GET  /api/usb               the USB stick and the files in its KS-1 folder
   GET  /api/usb/file?name=    read a file from the stick        PUT /api/usb/file?name=   write one (the request body)
   POST /api/usb/eject         flush and unmount the stick
   POST /api/input             {"source": "mic" | "line"}  switch the WM8960's input (amixer commands below)
@@ -26,11 +26,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 VERSION = '1.0'
 
-# ---- settings for the WEB-1 board ----
+# ---- settings for the KS-1 board ----
 I2C_BUS = 1                 # dtparam=i2c_arm=on
 FUEL_GAUGE = 0x36           # MAX17048: VCELL 0x02, SOC 0x04
 CHARGER = 0x6A              # BQ25895: REG0B status
-USB_FOLDER = 'WEB-1'        # the folder WEB-1 uses on a USB stick
+USB_FOLDER = 'KS-1'         # the folder the KS-1 uses on a USB stick
+OLD_USB_FOLDER = 'WEB-1'   # the folder name before the rename: a stick that has it keeps using it
 SOUNDCARD = 'wm8960soundcard'
 # Which WM8960 input records: the built-in mic is on LINPUT1, the line-in jack on LINPUT3 / RINPUT3.
 # The names are the codec driver's simple mixer controls; list yours with `amixer -c wm8960soundcard scontrols`.
@@ -165,7 +166,7 @@ def usb_drive():
                 dev = '/dev/' + p
                 ok = run(['udisksctl', 'mount', '-b', dev, '--no-user-interaction'])[0]
                 if not ok and run(['sudo', '-n', 'mkdir', '-p', USB_MNT])[0]:
-                    # FAT and exFAT sticks: mount them as this user, so WEB-1 can write to them
+                    # FAT and exFAT sticks: mount them as this user, so KS-1 can write to them
                     ok = (run(['sudo', '-n', 'mount', '-o', 'uid=%d,gid=%d' % (os.getuid(), os.getgid()), dev, USB_MNT])[0]
                           or run(['sudo', '-n', 'mount', dev, USB_MNT])[0])
                 if ok:
@@ -178,7 +179,8 @@ def usb_drive():
 
 
 def usb_folder(d):
-    f = os.path.join(d['path'], USB_FOLDER)
+    old = os.path.join(d['path'], OLD_USB_FOLDER)
+    f = old if os.path.isdir(old) and not os.path.isdir(os.path.join(d['path'], USB_FOLDER)) else os.path.join(d['path'], USB_FOLDER)
     os.makedirs(f, exist_ok=True)
     return f
 
@@ -458,8 +460,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 def main():
     global ARGS, ROOT, DEV
-    ap = argparse.ArgumentParser(description='WEB-1 helper')
-    ap.add_argument('--root', default=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')), help='the WEB-1 folder (the git checkout)')
+    ap = argparse.ArgumentParser(description='KS-1 helper')
+    ap.add_argument('--root', default=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')), help='the KS-1 folder (the git checkout)')
     ap.add_argument('--port', type=int, default=8000)
     ap.add_argument('--dev', action='store_true', help='try it on a computer: no root commands, a folder as the USB stick')
     ap.add_argument('--verbose', action='store_true')
@@ -469,7 +471,7 @@ def main():
     threading.Thread(target=watch_power_switch, daemon=True).start()
     srv = ThreadingHTTPServer(('127.0.0.1', ARGS.port), Handler)
     srv.daemon_threads = True
-    log('WEB-1 helper %s serving %s on http://localhost:%d%s' % (VERSION, ROOT, ARGS.port, ' (dev)' if DEV else ''))
+    log('KS-1 helper %s serving %s on http://localhost:%d%s' % (VERSION, ROOT, ARGS.port, ' (dev)' if DEV else ''))
     srv.serve_forever()
 
 

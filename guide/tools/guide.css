@@ -1,6 +1,6 @@
-/* WEB-1 guide: dark pages like the device's screen, the four knob colours as accents, square corners */
+/* KS-1 guide: dark pages like the device's screen, the four knob colours as accents, square corners */
 :root{--bg:#0c0d0f;--panel:#141619;--line:#24272d;--txt:#c3c5c0;--dim:#7b7e85;--hi:#f2f2ec;
-  --b:#4f8fff;--g:#35d083;--w:#f2f2ec;--o:#ff6a2b;--r:#ff3b3b;
+  --b:#4DA6F2;--g:#62D063;--w:#FFCF45;--o:#FF4F3E;--r:#FF4F3E;
   --sans:Inter,"IBM Plex Sans","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box;border-radius:0!important}
 html{background:var(--bg);color:var(--txt);font:15px/1.62 var(--sans);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:16px;

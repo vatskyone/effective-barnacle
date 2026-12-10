@@ -1,8 +1,8 @@
-// Builds the WEB-1 guide page from GUIDE.md: node guide/tools/build.js
+// Builds the KS-1 guide page from GUIDE.md: node guide/tools/build.js
 // Writes guide/index.html. Pictures come from guide/img (make them with capture.js). The PDF is made by pdf.js from this page.
 const fs=require('fs'),path=require('path');
 const ROOT=path.resolve(__dirname,'../..'),G=path.join(ROOT,'guide'),IMG=path.join(G,'img');
-const md=fs.readFileSync(path.join(G,'MANUAL.md'),'utf8');  // the manual for the physical WEB-1 (GUIDE.md is the one for the app in a browser)
+const md=fs.readFileSync(path.join(G,'MANUAL.md'),'utf8');  // the manual for the physical KS-1 (GUIDE.md is the one for the app in a browser)
 const has=f=>fs.existsSync(path.join(IMG,f));
 const ENGINES=has('engines.json')?JSON.parse(fs.readFileSync(path.join(IMG,'engines.json'),'utf8')):[];
 const TOC=JSON.parse(process.env.GUIDE_PAGES||'null');
@@ -97,7 +97,7 @@ const FIG={
 
 /* ───────── the hand-written chapters ───────── */
 const TOUR=[['1','Press PLAY','The demo song plays from the tape: drums, bass, pads and a lead, on four tracks.'],
-  ['2','Press MIXER','The four tracks, one colour each: blue, green, white, orange.'],
+  ['2','Press MIXER','The four tracks, one colour each: blue, green, yellow, red.'],
   ['3','Turn the blue knob','The four knobs change the four coloured values. Here: track 1\'s level, one click at a time.'],
   ['4','Press SYNTH, play some keys','The keyboard is set to the song\'s key, A minor, so every note fits.'],
   ['5','Press T2','T1–T4 pick the page. 1–8, and Shift + 1–8, pick the sound.'],
@@ -106,7 +106,7 @@ const TOUR=[['1','Press PLAY','The demo song plays from the tape: drums, bass, p
   ['8','Press any key','Where to find help, and how to start your own song.']];
 const firstStart=()=>`
 <section class="chapter" id="first-start"><div class="ch-head ch-o"><span class="ch-n">0</span><h2>First start${mk('first-start')}</h2></div>
-<p class="lead">From the box to playing your own sounds over a song in ten minutes. The first time you switch WEB-1 on, it makes a demo song and walks you through the keys with a short tour.</p>
+<p class="lead">From the box to playing your own sounds over a song in ten minutes. The first time you switch KS-1 on, it makes a demo song and walks you through the keys with a short tour.</p>
 
 <h3 id="what-you-need">What you need</h3>
 <div class="cards">
@@ -117,23 +117,23 @@ const firstStart=()=>`
 </div>
 
 <h3 id="charge-it">1 · Charge it</h3>
-<p>Plug a USB-C charger into the port in the back. The charge light next to it is on while the battery charges. Once WEB-1 is on, the title bar shows the charge, with ⚡ while it charges.</p>
+<p>Plug a USB-C charger into the port in the back. The charge light next to it is on while the battery charges. Once KS-1 is on, the title bar shows the charge, with ⚡ while it charges.</p>
 
 <h3 id="switch-it-on">2 · Switch it on</h3>
-<p>Slide the switch in the right side to <b>ON</b>. WEB-1 starts with the sound ready. The very first time, it makes a <b>demo song</b> with its own sounds on the four tape tracks, in a project called DEMO SONG: drums on track 1, bass on 2, pads on 3 and a lead on 4, in A minor at 108 BPM. The tape screen shows it, and the tour starts at the bottom of the screen. Every time after that, WEB-1 opens straight into the project you were in.</p>
-${screens([['start-01-tour1','The tape screen with the demo song, and the first step of the tour. The key to press blinks orange.']],1)}
+<p>Slide the switch in the right side to <b>ON</b>. KS-1 starts with the sound ready. The very first time, it makes a <b>demo song</b> with its own sounds on the four tape tracks, in a project called DEMO SONG: drums on track 1, bass on 2, pads on 3 and a lead on 4, in A minor at 108 BPM. The tape screen shows it, and the tour starts at the bottom of the screen. Every time after that, KS-1 opens straight into the project you were in.</p>
+${screens([['start-01-tour1','The tape screen with the demo song, and the first step of the tour. The key to press blinks red.']],1)}
 
 <h3 id="the-tour">3 · The guided tour</h3>
-<p>Eight steps, each pointing at one key or knob: its light blinks orange. Use it and the tour moves on. <b>Shift + STOP</b> ends the tour; <b>SYSTEM → ABOUT → GUIDED TOUR</b> starts it again.</p>
+<p>Eight steps, each pointing at one key or knob: its light blinks red. Use it and the tour moves on. <b>Shift + STOP</b> ends the tour; <b>SYSTEM → ABOUT → GUIDED TOUR</b> starts it again.</p>
 <div class="tour">${TOUR.map(([n,t,d],i)=>{const f=i===7?'start-09-tourend':'start-0'+(i+2)+'-tour'+(i+2);
   return`<div class="step"><div class="st-txt"><span class="st-n c-${C[i%4]}">${n}</span><b>${t}</b><p>${d}</p></div>${fig(f+'.png',i===7?'The end of the tour: where to find help.':'After step '+n+'.','scr')}</div>`}).join('')}</div>
 
 <h3 id="the-one-rule">4 · The one rule: colours</h3>
-<p>WEB-1 has four knobs: <b class="t-b">blue</b>, <b class="t-g">green</b>, <b class="t-w">white</b> and <b class="t-o">orange</b>. On every screen, the four values along the bottom are drawn in the same four colours, and each knob changes the value of its colour. The knobs click as they turn: one click is one step. Hold <b>Shift</b> and they change four more values, shown while you hold it. Press a knob to <b>push</b> it: it puts the value back to its default, or does the knob's action, such as SAVE.</p>
+<p>KS-1 has four knobs: <b class="t-b">blue</b>, <b class="t-g">green</b>, <b class="t-w">yellow</b> and <b class="t-o">red</b>. On every screen, the four values along the bottom are drawn in the same four colours, and each knob changes the value of its colour. The knobs click as they turn: one click is one step. Hold <b>Shift</b> and they change four more values, shown while you hold it. Press a knob to <b>push</b> it: it puts the value back to its default, or does the knob's action, such as SAVE.</p>
 ${anatomy()}
 
 <h3 id="switch-it-off">5 · Switch it off</h3>
-<p>In tape mode press <b>Shift + 8</b> for the system menu. It opens on <b>BATTERY</b>: turn the green knob to <b>POWER OFF</b> and push the white knob twice. WEB-1 saves everything, shows SAVED and shuts down; then slide the switch to OFF. The switch on its own cuts the power at once, so use POWER OFF first.</p>
+<p>In tape mode press <b>Shift + 8</b> for the system menu. It opens on <b>BATTERY</b>: turn the green knob to <b>POWER OFF</b> and push the yellow knob twice. KS-1 saves everything, shows SAVED and shuts down; then slide the switch to OFF. The switch on its own cuts the power at once, so use POWER OFF first.</p>
 
 <h3 id="where-next">6 · Where next</h3>
 <div class="cards">
@@ -146,11 +146,11 @@ ${anatomy()}
 </section>`;
 
 const conventions=`<div class="conv"><h3>How to read this guide</h3><ul>
-<li><b>SYNTH</b>, <b>T1</b>, <b>REC</b>: keys on WEB-1, in capitals as they are printed.</li>
+<li><b>SYNTH</b>, <b>T1</b>, <b>REC</b>: keys on KS-1, in capitals as they are printed.</li>
 <li><b>Shift + 7</b>: hold SHIFT and press 7.</li>
-<li><b class="t-b">Blue</b> · <b class="t-g">green</b> · <b class="t-w">white</b> · <b class="t-o">orange</b>: the four knobs, and the values of the same colour on screen.</li>
+<li><b class="t-b">Blue</b> · <b class="t-g">green</b> · <b class="t-w">yellow</b> · <b class="t-o">red</b>: the four knobs, and the values of the same colour on screen.</li>
 <li><b>Turn</b> a knob: one click is one step. <b>Push</b> a knob: press it down.</li>
-<li>The pictures are WEB-1's real screens.</li></ul></div>`;
+<li>The pictures are KS-1's real screens.</li></ul></div>`;
 
 /* ───────── assemble ───────── */
 const L=md.split('\n');let start=L.findIndex(l=>/^## /.test(l));
@@ -175,28 +175,28 @@ const missing=Object.keys(FIG).filter(id=>!body.includes('id="'+id+'"'));if(miss
 
 const pg=id=>MARK?'<span class="pg">000</span>':TOC&&TOC[id]?'<span class="pg">'+TOC[id]+'</span>':'';
 const tocHtml='<nav class="toc"><h2>Contents</h2><ol><li><a href="#first-start"><span class="tn">0</span>First start</a>'+pg('first-start')+'</li>'+toc.map(c=>'<li><a href="#'+c.id+'"><span class="tn">'+(c.n||'●')+'</span>'+esc(c.t)+'</a>'+pg(c.id)+(c.sub.length?'<ul>'+c.sub.map(s=>'<li><a href="#'+s.id+'">'+inline(s.t)+'</a>'+pg(s.id)+'</li>').join('')+'</ul>':'')+'</li>').join('')+'</ol></nav>';
-const side='<aside class="side"><a class="brand" href="#top">WEB-1 <span>guide</span></a><a class="dl" href="WEB-1-guide.pdf" download>Download PDF ↓</a><ol><li><a href="#first-start">0 · First start</a></li>'+toc.map(c=>'<li><a href="#'+c.id+'">'+(c.n?c.n+' · ':'')+esc(c.t)+'</a></li>').join('')+'</ol></aside>';
+const side='<aside class="side"><a class="brand" href="#top">KS-1 <span>guide</span></a><a class="dl" href="KS-1-guide.pdf" download>Download PDF ↓</a><ol><li><a href="#first-start">0 · First start</a></li>'+toc.map(c=>'<li><a href="#'+c.id+'">'+(c.n?c.n+' · ':'')+esc(c.t)+'</a></li>').join('')+'</ol></aside>';
 const today=new Date().toISOString().slice(0,10);
 
 const html=`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WEB-1 Guide</title><meta name="description" content="The complete guide to WEB-1, a synth, drum machine, sampler and 4-track tape recorder in one portable instrument.">
+<title>KS-1 Guide · KESSA-ONE</title><meta name="description" content="The complete guide to the KS-1 (KESSA-ONE), the open-source synth, drum machine, sampler and 4-track tape recorder in one portable instrument.">
 <style>${fs.readFileSync(path.join(__dirname,'guide.css'),'utf8')}</style></head>
 <body id="top">${side}<main>
 <header class="cover">
-  <div class="cv-top"><span>WEB-1</span><span>Guide · ${today}</span></div>
-  <h1>WEB-1<span>Guide</span></h1>
-  <p class="cv-sub">A synth, drum machine, sampler and 4-track tape recorder in one portable instrument.</p>
+  <div class="cv-top"><span>KS-1 Guide</span><span>${today}</span></div>
+  <h1>KS-1<span>KESSA-ONE</span></h1>
+  <p class="cv-sub">The open-source synthesizer: a synth, drum machine, sampler and 4-track tape recorder in one portable instrument.</p>
   <div class="cv-bar"><i class="b"></i><i class="g"></i><i class="w"></i><i class="o"></i></div>
-  <div class="cv-foot"><span>Designed and built by Snow Bayles · 2026</span><a class="dl screen" href="WEB-1-guide.pdf" download>Download the PDF ↓</a></div>
+  <div class="cv-foot"><span>Designed and built by Snow Bayles · 2026</span><a class="dl screen" href="KS-1-guide.pdf" download>Download the PDF ↓</a></div>
 </header>
 ${tocHtml}
 <section class="chapter intro"><div class="ch-head ch-b"><span class="ch-n ch-dot">●</span><h2>About this guide</h2></div>
 ${intro.map(b=>'<p>'+inline(b.s)+'</p>').join('')}
-<p>It covers everything: charging and the first start, the guided tour, the device and its keys, every mode, menu and screen, and a step-by-step first song. The pictures are WEB-1's real screens.</p>${conventions}</section>
+<p>It covers everything: charging and the first start, the guided tour, the device and its keys, every mode, menu and screen, and a step-by-step first song. The pictures are KS-1's real screens.</p>${conventions}</section>
 ${paginate(firstStart())}
 ${body}
-<footer class="end"><div class="cv-bar"><i class="b"></i><i class="g"></i><i class="w"></i><i class="o"></i></div><p>WEB-1 · designed and built by Snow Bayles · 2026</p><p class="screen"><a href="WEB-1-guide.pdf" download>Download this guide as a PDF</a></p></footer>
+<footer class="end"><div class="cv-bar"><i class="b"></i><i class="g"></i><i class="w"></i><i class="o"></i></div><p>KS-1 · KESSA-ONE · designed and built by Snow Bayles · 2026</p><p class="screen"><a href="KS-1-guide.pdf" download>Download this guide as a PDF</a></p></footer>
 </main>
 <script>/* highlight the chapter you are reading in the side bar */
 (()=>{const L=[...document.querySelectorAll('.side ol a')],M=new Map(L.map(a=>[a.getAttribute('href').slice(1),a]));

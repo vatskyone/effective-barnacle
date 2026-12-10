@@ -2,7 +2,7 @@
 import numpy as np
 cScene = coll('Lights & camera')
 
-# Screen picture: the WEB-1 splash (four coloured waves on black), drawn into an image texture
+# Screen picture: the KESSA-ONE splash, drawn into an image texture
 Wpx, Hpx = 1000, 438
 img = bpy.data.images.get('WEB1 screen') or bpy.data.images.new('WEB1 screen', Wpx, Hpx, alpha=False)
 px = np.zeros((Hpx, Wpx, 4), np.float32); px[..., :3] = 0.012; px[..., 3] = 1
@@ -29,14 +29,14 @@ if win:   # the window glass becomes a thin clear-coat layer over the picture
     if 'Transmission Weight' in b.inputs: b.inputs['Transmission Weight'].default_value = 1.0
     b.inputs['Base Color'].default_value = (0.3, 0.3, 0.3, 1)
     win.location.z = SCREEN_TOP - 0.5; win.scale.z = 0.25
-# "WEB-1" title on the screen
+# "KESSA-ONE" title on the screen
 bpy.ops.object.text_add(location=(sc['x'], sc['y'] + sc['d'] * 0.3, SCREEN_TOP - 0.95))
-tx = bpy.context.active_object; tx.name = 'Screen title'; tx.data.body = 'WEB-1'; tx.data.size = 3.2; tx.data.align_x = 'CENTER'; tx.data.align_y = 'CENTER'
+tx = bpy.context.active_object; tx.name = 'Screen title'; tx.data.body = 'KESSA-ONE'; tx.data.size = 3.2; tx.data.align_x = 'CENTER'; tx.data.align_y = 'CENTER'
 tx.data.materials.append(mat('WEB1 Screen text', '#f4f4ef', 0.5, 0.0, 0.0, 2.0)); finish(tx, [], coll('Screen'), 0)
 
-# Engraving on the right rail: WEB-1 (reading upward) and the signature
+# Engraving on the right rail: KS-1 (reading upward)
 rail = mat('WEB1 Engraving', '#7d8081', 0.7)
-for body, size, x, y in (('WEB-1', 30 * S * 0.72, X(1181), Y(384)), ('by Snow Bayles - 2026', 7.5 * S * 0.8, X(1205), Y(384.5))):
+for body, size, x, y in (('KS-1', 30 * S * 0.72, X(1181), Y(384)),):
     bpy.ops.object.text_add(location=(x, y, FRAME_TOP - 0.25), rotation=(0, 0, PI / 2))
     t = bpy.context.active_object; t.name = 'Rail text ' + body.split()[0]; t.data.body = body; t.data.size = size
     t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'; t.data.extrude = 0.15
@@ -58,8 +58,8 @@ light('Fill light', 'AREA', (320, -120, 220), (math.radians(60), 0, math.radians
 light('Rim light', 'AREA', (60, 380, 260), (math.radians(-55), 0, math.radians(175)), 9e5, 220)
 bpy.ops.mesh.primitive_plane_add(size=3000, location=(0, 0, -FEET))
 fl = bpy.context.active_object; fl.name = 'Floor'; fl.data.materials.append(mat('WEB1 Floor', '#d9dad6', 0.8)); finish(fl, [], cScene, 0)
-cam_d = bpy.data.cameras.new('WEB-1 camera'); cam_d.lens = 70; cam_d.clip_start = 1; cam_d.clip_end = 10000
-cam = bpy.data.objects.new('WEB-1 camera', cam_d); cScene.objects.link(cam)
+cam_d = bpy.data.cameras.new('KS-1 camera'); cam_d.lens = 70; cam_d.clip_start = 1; cam_d.clip_end = 10000
+cam = bpy.data.objects.new('KS-1 camera', cam_d); cScene.objects.link(cam)
 cam.location = (250, -520, 360)
 cam.rotation_euler = (Vector((0, 0, 4)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 bpy.context.scene.camera = cam

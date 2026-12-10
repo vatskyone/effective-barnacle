@@ -92,7 +92,7 @@ vx = X(1189.5); vy0_ = Y(92.5) - (64 * S + 8) / 2; vy1_ = L['mic'][1] + 3.2     
 cutR += [tmp([rr(vx, (vy0_ + vy1_) / 2, 5.4, vy1_ - vy0_ + 0.6, 0.4)], PLATE_TOP - 0.1, 1.7)]
 cutR += [tcyl(vx, Y(64.5 + 14 * i), PLATE_TOP + 1.0, 0.75, FRAME_TOP - PLATE_TOP, 20) for i in range(5)]
 cutR += [tcyl(X(x + 2), Y(y + 2), PLATE_TOP + 1.0, 2 * S + 0.05, FRAME_TOP, 20) for (x, y) in ((1184, 24), (1191, 24), (1184, 31), (1191, 31))]   # mic holes: open into the pocket
-for n in ('Rail text WEB-1', 'Rail text by'):        # engrave the rail text 0.4 mm deep
+for n in ('Rail text KS-1',):        # engrave the rail text 0.4 mm deep
     t = bpy.data.objects.get(n)
     if not t: continue
     t.data.extrude = 0.35; t.location.z = FRAME_TOP - 0.05; bpy.context.view_layer.update()

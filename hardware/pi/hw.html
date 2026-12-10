@@ -1,7 +1,7 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>WEB-1 hardware</title>
-<!-- WEB-1 on the device. The helper (web1-helper.py) serves this page at http://localhost:8000/hw.html.
-     It runs WEB-1 in a hidden frame, shows only its screen on the 800x480 panel, and links the
+<html><head><meta charset="utf-8"><title>KS-1 hardware</title>
+<!-- KS-1 on the device. The helper (web1-helper.py) serves this page at http://localhost:8000/hw.html.
+     It runs KS-1 in a hidden frame, shows only its screen on the 800x480 panel, and links the
      controller (the RP2040 on USB serial) to the app: keys, knob clicks and pushes, volume, and the key lights. -->
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
 #f{position:fixed;inset:0;width:100%;height:100%;border:0}
@@ -34,7 +34,7 @@ function fire(el, type, init) {
   el.dispatchEvent(new C(type, Object.assign({ bubbles: true, cancelable: true }, init || {})));
 }
 // Lines from the controller: K <semitone 0-23> <1|0> · E <knob 0-3> <clicks> · P <knob 0-3> · V <0-1000>
-// Knob clicks and pushes go straight to WEB-1 (encStep / encPush): one click moves a menu or list exactly one step,
+// Knob clicks and pushes go straight to KS-1 (encStep / encPush): one click moves a menu or list exactly one step,
 // and a push confirms the action on that knob. Older copies of index.html get the wheel and double-click instead.
 function onLine(line) {
   var p = line.trim().split(' '), i = +p[1], el;
