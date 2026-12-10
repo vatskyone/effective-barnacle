@@ -4,6 +4,7 @@ This is the full manual for WEB-1. In the app itself, press the **HELP** key (**
 
 ## Start here
 
+- **The start screen.** While WEB-1 waits for its first key press, the screen plays a short start-up in an old-tube look: a cube of eight glass slices in the four knob colours turns, stops side-on, then spreads out so a slice lands between each letter of **KESSA-ONE**, with **KS-1 · THE OPEN-SOURCE SYNTHESIZER** underneath. Press any key to start; it does not hold you up.
 - **The demo song.** The first time you open WEB-1, it makes a demo song with its own sounds and puts it on the four tape tracks, in a project called **DEMO SONG**. Press **PLAY** to hear it: drums on track 1, bass on 2, pads on 3 and a lead on 4, in A minor at 108 BPM, with section markers for the INTRO, VERSE, CHORUS and OUTRO. Mute tracks in the mixer, jump between the sections (Shift + LOOP in tape mode), play along on the keys (they are set to A minor), or try the live effects on it. **PROJECTS → DEMO SONG** (Shift + 7 in tape mode), or **SYSTEM → ABOUT → DEMO SONG**, makes it again in a new project. Your other projects are kept.
 - **The guided tour.** On first launch a short tour starts too: eight steps at the bottom of the screen, each pointing at the key or knob to use (it blinks orange and gets an orange outline), and moving on once you use it. On a computer, each step also shows the keyboard key in brackets. **Shift + STOP** ends it; **SYSTEM → ABOUT → GUIDED TOUR** (Shift + 8 in tape mode) starts it again.
 
