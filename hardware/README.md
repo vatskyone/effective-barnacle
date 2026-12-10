@@ -1,6 +1,6 @@
-# WEB-1 hardware model (Blender)
+# KS-1 hardware model (Blender)
 
-`web1.blend` is the CAD-accurate Blender model of the physical WEB-1 (Blender 5.3, millimetres, +Y = back, Z = up).
+`web1.blend` is the CAD-accurate Blender model of the physical KS-1 (Blender 5.3, millimetres, +Y = back, Z = up).
 Every printed part (names containing `(Pxx)`) is a closed, manifold solid ready to export as STL.
 Hardware parts are named with their `(Hxx)` id from the parts list in `../web1-3d.html`.
 
@@ -21,6 +21,6 @@ cooling grille under the CM5. Keycaps are single solids: flat underside with the
 
 `renders/` has the latest renders.
 
-`pi/` has the software that runs on the device: `hw.html` (shows WEB-1's screen on the panel and links the
+`pi/` has the software that runs on the device: `hw.html` (shows KS-1's screen on the panel and links the
 key and knob controller) and `web1-helper.py` (serves the app, and handles the battery, clock, USB stick, line in,
 updates and power off). Setup is in the Software tab of `../web1-3d.html`.

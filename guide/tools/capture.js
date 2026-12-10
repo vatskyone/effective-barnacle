@@ -1,6 +1,6 @@
-// Makes the screenshots for the WEB-1 guide: node guide/tools/capture.js
+// Makes the screenshots for the KS-1 guide: node guide/tools/capture.js
 // Needs Playwright with Chromium. Serves the repo from disk inside the browser (no server needed).
-// Writes guide/img/*.png: WEB-1's screens.
+// Writes guide/img/*.png: KS-1's screens.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const ROOT=path.resolve(__dirname,'../..'),OUT=path.join(ROOT,'guide/img'),BG='#0c0d0f';
 const MIME={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
@@ -16,7 +16,7 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
       r.fulfill({status:200,contentType:MIME[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)})});
     await p.route('http://localhost:8779/api/**',r=>{const u=new URL(r.request().url()).pathname,J=o=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(o)});
       if(u==='/api/ping')return J({ok:true,helper:'1',dev:false});if(u==='/api/power')return J({ok:true,soc:84,volts:3.98,charging:false,plugged:false});
-      if(u==='/api/usb')return J({ok:true,drive:{label:'WEB1 STICK',free:14.2e9},files:[{name:'MY SONG.web1',size:2400000},{name:'BREAKS.wav',size:880000}]});
+      if(u==='/api/usb')return J({ok:true,drive:{label:'KS-1 STICK',free:14.2e9},files:[{name:'MY SONG.web1',size:2400000},{name:'BREAKS.wav',size:880000}]});
       if(u==='/api/update')return J({ok:true,current:'a1b2c3d',latest:'a1b2c3d',behind:0,dirty:false});if(u==='/api/events')return r.fulfill({status:204,body:''});return J({ok:true})});  // the device's helper, faked (the device answers the same)
     if(!fresh)await p.addInitScript(()=>{try{localStorage.setItem('web1.intro','1')}catch(_){}});
     p.on('pageerror',e=>console.log('pageerror',e.message));

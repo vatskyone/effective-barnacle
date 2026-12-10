@@ -41,11 +41,11 @@ ENCS = [(556, BLUE, 'Blue'), (690, GREEN, 'Green'), (824, WHITE, 'White'), (958,
 VOL, SCR, SPK = (154, 20, 65, 72), (221, 20, 333, 146), (20, 20, 132, 146)
 
 # ── Collections and materials ──
-def coll(name, parent='WEB-1'):
-    root = bpy.data.collections.get('WEB-1')
+def coll(name, parent='KS-1'):
+    root = bpy.data.collections.get('KS-1')
     if root is None:
-        root = bpy.data.collections.new('WEB-1'); bpy.context.scene.collection.children.link(root)
-    if name == 'WEB-1': return root
+        root = bpy.data.collections.new('KS-1'); bpy.context.scene.collection.children.link(root)
+    if name == 'KS-1': return root
     c = bpy.data.collections.get(name)
     if c is None:
         c = bpy.data.collections.new(name); (bpy.data.collections.get(parent) or root).children.link(c)
