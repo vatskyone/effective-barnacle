@@ -18,7 +18,7 @@ The fastest way is the **[live version](https://vatskyone.github.io/effective-ba
 
 1. Download or clone this repository.
 2. Open `index.html` in a recent desktop browser (Chrome, Edge, Firefox or Safari).
-3. Click the device or press any key to switch the sound on.
+3. Click the device or press any key to switch the sound on. Until you do, the screen plays the short KESSA-ONE start-up.
 4. Play notes with the **A W S E D F T G Y H U J K** keys, and press **-** for HELP: it shows what every key does on the screen you are on (Shift + - or the **guide** button opens the controls card).
 
 The first time you open it, WEB-1 makes a **demo song** with its own sounds on the four tape tracks and starts a short **guided tour** that points at each key to press. Small tips show the first few times you open each screen. Start the tour again from SYSTEM → ABOUT, and make the demo again from PROJECTS → DEMO SONG. For a quick start of your own, PROJECTS → NEW opens a LO-FI BEAT, HOUSE LOOP or TRAP SKETCH with the beat running and chords ready, and the HELP key (?) shows what every key does on any screen.
