@@ -48,11 +48,14 @@ This is the full manual for KESSA-ONE. In the app itself, press the **HELP** key
 
 ## 1. The device at a glance
 
-- **Screen** (top left, set flush into the case with no frame): shows the current mode and an animated picture of the sound. It fills its whole tile: the title runs along the top edge (where you are in grey, the page you are on in white, for example SYNTH A1 · CLUSTER), the picture sits in the middle, and the knob bar along the bottom edge shows the four knobs: each knob's name small, with its value large underneath in the knob's colour. The tape screen leaves them out to make room for the tape. It is always a black display, whichever finish you choose.
+- **Screen** (top left, set flush into the case with no frame, exactly as wide as T1–T4 below it): shows the current mode and an animated picture of the sound. It fills its whole tile: the title runs along the top edge (where you are in grey, the page you are on in white, for example SYNTH A1 · CLUSTER), the picture sits in the middle, and the knob bar along the bottom edge shows the four knobs: each knob's name small, with its value large underneath in the knob's colour. The tape screen leaves them out to make room for the tape. It is always a black display, whichever finish you choose.
 - **Four coloured knobs** (blue, green, yellow, red), each sitting in a ring with a short pointer near its edge: each changes the value of the same colour on the screen. Drag up or down or scroll over a knob to turn it. Double-click (double-tap on a phone) **pushes** the knob: it resets the value to its default (the value the loaded preset set, or the factory value), or does the knob's action, such as SAVE. The screen confirms it, for example CUTOFF RESET. See [Knob clicks and pushes](#knob-clicks-and-pushes).
 - **Volume knob** (small white knob, top left): the master output level.
 - **HELP key (?)** (below the volume knob, the **-** key): shows what every key does on the screen you are on. Shift + HELP opens the controls card.
-- **TEMPO key** (right edge, between FX and SEQ, the **`** key): opens the tempo screen, and blinks on every beat while the metronome is on. Shift + TEMPO opens KEY & CHORDS.
+- **FX key** (beside the volume knob, the **I** key): opens the master effects (see below).
+- **TEMPO key** (beside HELP, under FX, the **`** key): opens the tempo screen, and blinks on every beat while the metronome is on. Shift + TEMPO opens KEY & CHORDS.
+- **INPUT / SAMPLE key** (top right, the **.** key): opens the sampler on RECORD, to sample the input. Press it again to close.
+- **ALBUM / USB key** (under INPUT, the **\\** key): opens your projects. Shift + ALBUM opens the USB stick (on the KS-1 device). Press it again to close.
 - **Mode keys:** SYNTH, DRUM, TAPE and MIXER. SYNTH lights red while the synths & presets menu is open (Shift + SYNTH), DRUM while the drum machine is open (Shift + DRUM).
 - **T1–T4:** pick the page inside a mode.
 - **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns red. Keys 1–3 are labelled with the tape tricks, key 4 with SAMPLE, the sampler (Shift + 4), and key 5 with RESAMPLE (Shift + 5 in drum mode; in tape mode Shift + 5 opens MOTION). All eight numbers sit at the same height in their rings, labelled or not.
@@ -135,6 +138,8 @@ Turning a knob all the way to YES still works everywhere. On the hardware, the s
 | **-** (or **/**) | HELP: what every key does on this screen (tap to keep it up, hold to peek) |
 | **Shift + -** | The controls card (also the **guide** button under the device) |
 | **`** | Tempo screen (the metronome is Shift + red knob there; T2 there is FEEL, to humanize the drums and sequencers) |
+| **.** | INPUT / SAMPLE: the sampler, on RECORD |
+| **\\** | ALBUM / USB: your projects (Shift: the USB stick) |
 
 ## 3. Synth mode
 

@@ -43,7 +43,7 @@ html.dark .sd{background:#8a8d90}html.line .sc>.sd{background:var(--ln)}html.lin
 .bk::after{content:"";position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#3b3c3e,#121213 72%);box-shadow:0 1px 0 rgba(255,255,255,.6),inset 0 -1px 2px rgba(0,0,0,.5);pointer-events:none}
 .bk.on{transform:translateY(1px);box-shadow:inset 0 1px 3px rgba(0,0,0,.2)}
 .spk{grid-column:1/3;grid-row:1/3;border-radius:8px;background:radial-gradient(circle,#2a2b2d 1.5px,transparent 2px) 3px 3px/9.4px 9.4px;margin:10px;opacity:.85}
-.scr{grid-column:4/9;grid-row:1/3;background:#030304;border-radius:7px;padding:0;box-shadow:none;overflow:hidden;position:relative;margin:0}
+.scr{grid-column:5/9;grid-row:1/3;background:#030304;border-radius:7px;padding:0;box-shadow:none;overflow:hidden;position:relative;margin:0}
 .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(155deg,rgba(255,255,255,.07),transparent 40%);pointer-events:none}
 .scr canvas{width:100%;height:100%;display:block}
 .enc{grid-row:1/3;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;border-radius:8px;background:linear-gradient(#f3f4f3,#e3e4e3);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(0,0,0,.05) inset,0 1px 1px rgba(0,0,0,.28),0 2px 4px rgba(0,0,0,.12)}
@@ -316,6 +316,7 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Shift + 6</td><td>In tape mode (or T4 in the synths &amp; presets menu): ENGINE CREATOR, on the synth slot you are on (key 6 lights red). If the slot plays another engine, push any knob to put your own engine, CUSTOM, on it. T1 SOURCE: wave A · wave B (sine, tri, saw, square, pulse, noise) · tune B · mix, Shift: detune · sub · noise · stack. T2 SHAPE: FM · ring · drive · fold, Shift: pitch env · pitch time · vibrato · octave. T3 FILTER: low 12, low 24, high or band · cutoff · reso · filter env, Shift: env decay · key track · age · level. T4 KNOBS: which setting each of the slot's four knobs turns (● marks them), Shift: start from a design · load it · random · save as a preset. The keys play it while you build.</td></tr>
 <tr><td>Shift + LOOP</td><td>In mixer mode: SCENE MORPH (LOOP lights red). FROM and TO pick two stored scenes (Shift + 5–8 stores them, also here); MORPH moves the whole mix between them: levels, pans, sends, EQ, compressors, master and the effects' knobs glide, mutes, solos and effects switched on or off change at 50%. GLIDE: JUMP or 1, 2, 4, 8 bars; push it to travel to the other scene in time. MOTION records the MORPH knob. 1–8 still mute and solo.</td></tr>
 <tr><td>Shift + 8</td><td>In tape mode: SYSTEM menu (key 8 is labelled MENU). Blue picks a section, green an item, yellow changes it: BATTERY (on the hardware: POWER OFF saves first) · TIME (hour, minute, 12/24 h, date) · TIMEZONE · STORAGE (space used; erase samples, presets, the tape or everything; on the hardware the USB stick: load a sample, back up all projects, eject) · DISPLAY (brightness, screen sleep, clock in the title bar, SYNTH SCREEN: each synth's picture or a vintage panel, TAPE VIEW: tape focus or track focus, tips) · MIDI (connect, CLOCK OUT, CLOCK IN to follow another device, NOTES OUT from the sequencers or everything, CHANNEL) · CPU (audio load, screen speed, voices, and the VOICE LIMIT, which AUTO lowers when the device struggles) · ABOUT (on the hardware: check for and install updates). To confirm, turn yellow all the way to YES or push it; erasing takes two pushes.</td></tr>
+<tr><td>Input · Album</td><td>INPUT / SAMPLE (top right) opens the sampler on RECORD, to sample the input. ALBUM / USB (under it) opens your projects; Shift + ALBUM opens the USB stick (on the KS-1 device). Press again to close.</td></tr>
 <tr><td>Shift + T1–T4</td><td>In tape mode, SHIFT + T1–T4 edit the selected track over the loop (or the bar at the tape head): T1 COPY (then DROP pastes it) · T2 CROP (keep only that part) · T3 DOUBLE (repeat it right after) · T4 ERASE (clear only that part).</td></tr>
 <tr><td>SEQ</td><td>Sequencers. With the screen open, T1–T4 pick the type. ENDLESS: hold SHIFT and tap notes to add steps, then hold any key to play them transposed. PATTERN: blue knob picks a step, tap keys to toggle notes on it, red knob starts/stops; SHIFT + knobs set the step's VELOCITY (past 100%: ACCENT) · CHANCE · ROLL (below 1×: SLIDE) · COND (1 OF 2 … FILL), and T2 again opens LOCKS: the engine's knobs just for that step (← → pick the step). ARP: hold a chord. SHIFT + SEQ clears.</td></tr>
 <tr><td>CHAIN</td><td>CHAIN (T4): an endless step sequencer. Hold SHIFT and press keys to add steps (keys pressed together make a chord); keep the keys held and press → to make the last note longer; SHIFT + → adds a rest; SHIFT + ← removes the last step. Then press any key to play the chain transposed (the low C plays it as written). Knobs: RATE · GATE · OCTAVE · HOLD.</td></tr>
@@ -375,6 +376,8 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>I</td><td>FX RACK: eight effect slots in a chain on everything you hear, bank A (A1–A4, out of the box DRIVE → CHORUS → DELAY → REVERB) then bank B (B1–B4: FILTER → GATE → FLANGER → LO-FI). FX opens bank A, FX again bank B, once more closes. T1–T4 pick a slot, press the same T again to switch it on/off. Hold SHIFT for up to four more knobs per effect. SHIFT+FX (Shift+I) opens the FX MENU: SLOT · EFFECT (any of 16: also PHASER · TREMOLO · COMP · EQ · PITCH · RING · SHIMMER · VINYL) · PRESET · ON; 1–8 pick the slot, FX goes to it. LIVE FX: with the FX screen open, hold 1–8: REPEAT 1/4 · 1/8 · 1/16 · 1/32 · FREEZE · SWEEP DOWN · SWEEP UP · TAPE STOP, on everything you hear (not recorded on the tape). The four lights on the FX key show which are on. Delay is synced to the tempo; delay, reverb and shimmer tails ring out when switched off. The rack is included in the WAV export.</td></tr>
 <tr><td>- · /</td><td>HELP: what every key does here (Shift for this list)</td></tr>
 <tr><td>`</td><td>TEMPO screen (Shift + ` : key &amp; chords)</td></tr>
+<tr><td>.</td><td>INPUT / SAMPLE (top right): the sampler, open on RECORD so you can sample the input. Press again to close.</td></tr>
+<tr><td>\</td><td>ALBUM / USB (under INPUT): your projects. Shift + ALBUM opens the USB stick (on the KS-1 device). Press again to close.</td></tr>
 <tr><td>Count-in</td><td>On the TEMPO screen, green knob = COUNT-IN (off / 1 bar / 2 bars). Pressing REC from stop then clicks you in and the tape starts exactly on the downbeat. Press STOP or REC again to cancel.</td></tr>
 <tr><td>Quantize</td><td>On the TEMPO screen, yellow knob = QUANTIZE (off, 1/4, 1/8, 1/16, 1/32). Notes you play on the keys or over MIDI snap to that grid, which follows the tape's bars; notes only a hair late play straight away. Sequencers start on the grid too. Hold SHIFT on the TEMPO screen for SWING, BEATS and SNAP (loop, lift and drop line up with bars and beats).</td></tr>
 <tr><td>Feel</td><td>On the TEMPO screen, T2 = FEEL (humanize): TIMING (hits move up to ±25 ms off the grid, drifting like a player) · VELOCITY (±35%) · LAID BACK (the groove up to 20 ms late or early) · DYNAMICS (stronger downbeats, softer off-beats). Shift: APPLY TO (both, the drum machine, or the synth sequencers) · STEADY KICK (the kick stays close to the grid). All at zero, nothing changes. T1 goes back.</td></tr>
@@ -2430,7 +2433,7 @@ function shiftMap(){const m=S.mode,o=S.overlay,A=[];
   else if(!o&&m==='drum')A.push(['KEYS','NOTE REPEAT (HOLD PADS)'],['LOOP','NOTE REPEAT: RATE, SWING…'],['4','SAMPLER (THIS PAD)'],['5','RESAMPLE WHAT YOU HEAR → PAD'],['KNOBS ON T1','KIT MODEL · CHOKE'],['T3','FX BANK B (SOUND FX)'],['KNOBS ON T4','LFO 2']);
   else if(!o&&m==='tape')A.push(['T1–T4','COPY · CROP · DOUBLE · ERASE'],['4','LIFTED PIECE → SAMPLER'],['5','MOTION: RECORD KNOB MOVES'],['6','ENGINE CREATOR'],['LOOP','SECTIONS (SONG MARKERS)'],['7','PROJECTS'],['8','SYSTEM MENU']);
   else if(!o&&m==='mixer')A.push(['1–4','RECALL SCENE 1–4'],['5–8','STORE SCENE 1–4'],['LOOP','SCENE MORPH'],['KNOBS','PAN · X-OVER · FREQ · LIMITER']);
-  A.push(['SYNTH','SYNTHS & PRESETS'],['DRUM','DRUM MACHINE'],['TAPE','ERASE TAPE'],['MIXER','MIXER BANK B'],['FX','FX MENU (PICK THE EFFECTS)'],['TEMPO','KEY & CHORDS'],
+  A.push(['SYNTH','SYNTHS & PRESETS'],['DRUM','DRUM MACHINE'],['TAPE','ERASE TAPE'],['MIXER','MIXER BANK B'],['FX','FX MENU (PICK THE EFFECTS)'],['TEMPO','KEY & CHORDS'],['ALBUM','USB STICK'],
     ['REC','ADVANCED REC'],['PLAY','PLAY BACKWARDS'],['LIFT','ERASE THE TRACK'],['DROP','UNDO (ANYTHING)'],['STOP','REDO'],['← →','OCTAVE DOWN / UP']);
   return A.slice(0,18)}
 // HELP: what the keys do on this screen, and with Shift. Tap HELP to keep it up, hold it to peek; any key closes it
@@ -2451,7 +2454,7 @@ function keyMap(){const m=S.mode,o=S.overlay;
   const tr=[['REC ▶ ■','RECORD · PLAY · STOP'],['TEMPO','TEMPO, COUNT-IN, METRONOME']];
   if(m==='synth')return[['KEYS','PLAY THE SYNTH'],['1–8','PICK A SYNTH (A1–A8)'],['T1–T4','SOUND · ENVELOPE · FX · LFO'],['T1 · T3 AGAIN','SAMPLER · NEXT EFFECT'],['← →','BEND THE PITCH'],['SEQ','SEQUENCERS'],...tr,['KNOBS','THE FOUR COLOURED VALUES']];
   if(m==='drum')return[['KEYS','PLAY THE PADS'],['1–8','PICK A KIT'],['T1–T4','KIT · MIX · FX · LFO'],['← →','WIND THE TAPE'],['SEQ','SEQUENCERS'],...tr,['KNOBS','THE FOUR COLOURED VALUES']];
-  if(m==='tape')return[['T1–T4','PICK TRACK 1–4'],['REC','RECORD ONTO THE TRACK'],['▶ ■','PLAY · STOP (TWICE: REWIND)'],['LOOP','LOOP ON / OFF'],['LIFT · DROP','CUT · PASTE AT THE HEAD'],['HOLD 1 2 3','BRAKE · STUTTER · REVERSE'],['← →','WIND THE TAPE'],['KNOBS','JOG · LOOP · REC LVL · SPEED']];
+  if(m==='tape')return[['T1–T4','PICK TRACK 1–4'],['REC','RECORD ONTO THE TRACK'],['▶ ■','PLAY · STOP (TWICE: REWIND)'],['LOOP','LOOP ON / OFF'],['LIFT · DROP','CUT · PASTE AT THE HEAD'],['HOLD 1 2 3','BRAKE · STUTTER · REVERSE'],['← →','WIND THE TAPE'],['INPUT · ALBUM','SAMPLER · PROJECTS'],['KNOBS','JOG · LOOP · REC LVL · SPEED']];
   return[['T1–T4','LEVEL · COMP · EQ · MASTER'],['1–4','MUTE TRACK 1–4'],['5–8','SOLO TRACK 1–4'],['KNOBS','THE FOUR COLOURED VALUES'],...tr]}
 function drawHelp(){const K=keyMap().slice(0,9),Sh=shiftMap().slice(0,9);g.fillStyle='#07080a';g.fillRect(0,14,W,86);
   ln(CX,20,CX,95,'#1f2227',.6);lab('KEYS',8,24,COL.w);lab('SHIFT +',CX+8,24,COL.o);
@@ -2894,8 +2897,9 @@ const ICON={fx:'FX',synth:svg('<path d="M2 12c3-9 6-9 9 0s6 9 9 0"/>'),drum:svg(
   play:svg('<path class="f" d="M8 5l11 7-11 7z"/>'),stop:svg('<rect class="f" x="6.5" y="6.5" width="11" height="11" rx="1"/>'),rec:svg('<circle class="f" cx="12" cy="12" r="7.2"/>'),
   left:svg('<path d="M14 6l-6 6 6 6"/>'),right:svg('<path d="M10 6l6 6-6 6"/>'),loop:svg('<path d="M5 13a7 5 0 1 0 7-6M12 4l-3 3 3 3"/>'),
   lift:svg('<path d="M12 19V6M7 11l5-5 5 5"/>'),drop:svg('<path d="M12 5v13M7 13l5 5 5-5"/>'),
-  seq:svg('<path d="M3 18h4v-4h4v-4h4V6h6"/>'),tempo:svg('<path d="M8 20l3-16h2l3 16zM12 16l4-6"/>'),help:'<span class="num" style="font-size:13px">?</span>',shift:'shift',metro:svg('<circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/>')};
-const POS={};if(OS1)[['synth','drum','tape','mixer','t0','t1','t2','t3','s0','s1','s2','s3','s4','s5','s6','s7','fx'],['lift','drop','loop','rec','play','stop','left','right','shift','seq','tempo','help']].forEach((r,j)=>r.forEach((a,i)=>POS[a]=[1+i*2,2+j,2]));
+  seq:svg('<path d="M3 18h4v-4h4v-4h4V6h6"/>'),tempo:svg('<path d="M8 20l3-16h2l3 16zM12 16l4-6"/>'),help:'<span class="num" style="font-size:13px">?</span>',shift:'shift',metro:svg('<circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/>'),
+  inp:svg('<circle cx="15" cy="12" r="5"/><path d="M2 12h8M7 9l3 3-3 3"/>'),alb:svg('<rect x="4" y="4" width="16" height="16" rx="1.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>')};
+const POS={};if(OS1)[['synth','drum','tape','mixer','t0','t1','t2','t3','s0','s1','s2','s3','s4','s5','s6','s7','fx'],['lift','drop','loop','rec','play','stop','left','right','shift','seq','tempo','help','inp','alb']].forEach((r,j)=>r.forEach((a,i)=>POS[a]=[1+i*2,2+j,2]));
 function addKey(col,row,act,html,color){if(OS1){const p=POS[act];col=p[0]+'/span '+p[2];row=p[1]}const b=document.createElement('button');b.className='k';b.style.gridColumn=col;b.style.gridRow=row;b.innerHTML='<span class="ring">'+(html||ICON[act]||act)+'</span><i class="led"></i>';
   if(color)b.style.setProperty('--c',color);b.dataset.a=act;dev.appendChild(b);actEl[act]=b;bindPress(b,()=>press(act),()=>release(act));return b}
 function bindPress(el,dn,up){let down=false;el.addEventListener('pointerdown',e=>{e.preventDefault();down=true;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('on');dn()});
@@ -2919,7 +2923,7 @@ function bindTurn(el,turn,reset){let y=null,tap=0,mv=0;el.addEventListener('poin
     KR[i]=()=>{const p=params()[i];if(p&&p.push){p.push();return}if(p&&p.arr){let v=kdefault(p);const k=kkey(p);if(typeof v!=='number'&&defs.has(k))v=defs.get(k);if(typeof v==='number'){uLab(p.n);p.turn(v-p.arr[p.i]);toast(p.n+' RESET')}}};
     bindTurn(e,d=>{wake();if(S.shift)S.shiftUsed=true;const p=params()[i];if(p)uLab(p.n);setTimeout(()=>midiKnob(i,p),0);ang+=d*320;e.style.setProperty('--a',ang+'deg');if(!p)return;if(p.arr){const k=kkey(p);if(!defs.has(k))defs.set(k,p.arr[p.i])}p.turn(d);motRec(p)},
       ()=>KR[i]())});
-  addKey(17,1,'fx','FX<span class="dots">'+TC.map(c=>`<i style="--c:${c}"></i>`).join('')+'</span>',COL.o);if(!OS1)addKey(17,2,'tempo');addKey(17,3,'seq',null,COL.g).style.color='#62D063';
+  addKey(OS1?0:4,1,'fx','FX<span class="dots">'+TC.map(c=>`<i style="--c:${c}"></i>`).join('')+'</span>',COL.o);if(!OS1)addKey(4,2,'tempo');addKey(17,1,'inp');addKey(17,2,'alb');addKey(17,3,'seq',null,COL.g).style.color='#62D063';
   ['synth','drum','tape','mixer'].forEach((m,i)=>addKey(i+1,3,m,null,TC[i]).style.color=['#4DA6F2','#62D063','#FF4F3E',''][i]);
   for(let i=0;i<4;i++)addKey(5+i,3,'t'+i,'T'+(i+1),TC[i]);
   const TRK=['brake','stutter','reverse','sample','resample',0,'project','menu'];for(let i=0;i<8;i++)addKey(9+i,3,'s'+i,`<span class="num">${i+1}</span>`+(TRK[i]?`<span class="sub">${TRK[i]}</span>`:'<span class="sub" style="visibility:hidden">·</span>'),'#3a3b3d').classList.add('sl');
@@ -3073,7 +3077,7 @@ function leds(){const L=(a,on)=>actEl[a].classList.toggle('lit',!!on);
   for(let i=0;i<8;i++){const pe=S.overlay==='pse',sy=S.overlay==='sys'?7:S.overlay==='proj'?6:S.overlay==='mot'?4:S.overlay==='ue'?5:-1;if(S.overlay==='dm'){L('s'+i,DM.pe===i);actEl['s'+i].classList.toggle('alt',false);continue}
     if(S.overlay==='mk'){L('s'+i,i<6&&S.mk[i]!=null);actEl['s'+i].classList.toggle('alt',!!(MK.pend&&MK.pend.i===i));continue}
     if(S.overlay==='fx'){const h=LV.held.includes(i);L('s'+i,h);actEl['s'+i].classList.toggle('alt',h);continue}if(sy>=0){L('s'+i,i===sy);actEl['s'+i].classList.toggle('alt',i===sy);continue}const pp=pe&&SMPX.to==='pad';L('s'+i,pp?i===3:(S.inst==='synth'?S.slot%8:S.kit)===i);actEl['s'+i].classList.toggle('alt',pp?i===3:S.inst==='synth'&&S.slot>=8)}
-  L('fx',S.overlay==='fx'||S.overlay==='fxm');actEl.fx.classList.toggle('alt',S.overlay==='fx'&&S.rkB||S.overlay==='fxm');actEl.fx.querySelectorAll('.dots i').forEach((e,i)=>e.classList.toggle('on',S.rkOn[i]||S.rkOn2[i]));L('help',S.help);L('seq',seq.on);L('tempo',S.overlay==='tempo'||S.overlay==='key');L('loop',S.loop||S.overlay==='rpt');actEl.loop.classList.toggle('alt',S.overlay==='rpt'||S.overlay==='morph');L('rec',S.rec&&!S.count);L('play',S.playing);L('shift',S.shift)}
+  L('fx',S.overlay==='fx'||S.overlay==='fxm');actEl.fx.classList.toggle('alt',S.overlay==='fx'&&S.rkB||S.overlay==='fxm');actEl.fx.querySelectorAll('.dots i').forEach((e,i)=>e.classList.toggle('on',S.rkOn[i]||S.rkOn2[i]));L('help',S.help);L('seq',seq.on);L('inp',S.overlay==='pse');L('alb',S.overlay==='proj'||S.overlay==='usb');L('tempo',S.overlay==='tempo'||S.overlay==='key');L('loop',S.loop||S.overlay==='rpt');actEl.loop.classList.toggle('alt',S.overlay==='rpt'||S.overlay==='morph');L('rec',S.rec&&!S.count);L('play',S.playing);L('shift',S.shift)}
 leds();
 
 /* ───────────── actions ───────────── */
@@ -3269,6 +3273,9 @@ function press(a){initAudio();wake();
     else if(S.mode==='tape'&&!S.overlay&&i<3)trick(i,true);else if(S.inst==='synth')S.slot=i;else S.kit=i;applyPatch()}
   else if(a==='fx'){if(S.shift){if(S.overlay==='fxm')S.overlay='fx';else{FXM.sl=(S.rkB?4:0)+S.rkSel;S.overlay='fxm'}}
     else if(S.overlay==='fxm'){S.rkB=FXM.sl>=4;S.rkSel=FXM.sl%4;S.overlay='fx'}else if(S.overlay==='fx'){if(S.rkB){S.rkB=false;S.overlay=null}else S.rkB=true}else S.overlay='fx'}
+  else if(a==='inp'){if(S.overlay==='pse')S.overlay=null;else if(S.overlay!=='erase'){smpOpen();SMPX.pg=2}}  // INPUT / SAMPLE: the sampler, on RECORD (the input)
+  else if(a==='alb'&&S.shift){if(S.overlay==='usb')S.overlay=null;else if(S.overlay!=='erase')usbOpen('project')}  // SHIFT + ALBUM / USB: the USB stick
+  else if(a==='alb'){if(S.overlay==='proj')S.overlay=null;else if(S.overlay!=='erase')pjPage()}  // ALBUM / USB: your projects
   else if(a==='tempo'&&S.shift){S.overlay=S.overlay==='key'?null:'key'}
   else if(a==='tempo'){S.overlay=S.overlay==='tempo'?null:'tempo';HZ.pg=0}
   else if(a==='seq'){if(S.shift){if(seq.type===1)seq.pat.forEach(p=>p.length=0);else if(seq.type===3)seq.ch=[];else seq.steps=[];seq.playing=false}else if(S.overlay==='seq'){S.overlay=null;seq.on=false;seq.playing=false;seq.held.clear()}else{S.overlay='seq';seq.on=true}}
@@ -3324,7 +3331,7 @@ addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e
 
 const NOTEK={KeyA:0,KeyW:1,KeyS:2,KeyE:3,KeyD:4,KeyF:5,KeyT:6,KeyG:7,KeyY:8,KeyH:9,KeyU:10,KeyJ:11,KeyK:12,KeyO:13,KeyL:14,KeyP:15,Semicolon:16,Quote:17};
 const ACTK={KeyZ:'synth',KeyX:'drum',KeyC:'tape',KeyV:'mixer',KeyB:'t0',KeyN:'t1',KeyM:'t2',Comma:'t3',Space:'play',Enter:'stop',KeyR:'rec',ArrowLeft:'left',ArrowRight:'right',
-  ShiftLeft:'shift',ShiftRight:'shift',KeyQ:'loop',BracketLeft:'lift',BracketRight:'drop',Minus:'help',Equal:'seq',Backquote:'tempo',Slash:'help',KeyI:'fx'};
+  ShiftLeft:'shift',ShiftRight:'shift',KeyQ:'loop',BracketLeft:'lift',BracketRight:'drop',Minus:'help',Equal:'seq',Backquote:'tempo',Slash:'help',KeyI:'fx',Period:'inp',Backslash:'alb'};
 for(let i=1;i<=8;i++)ACTK['Digit'+i]='s'+(i-1);
 addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const c=e.code;
   if(S.overlay==='save'&&svKey(e)){e.preventDefault();return}
