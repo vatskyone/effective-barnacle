@@ -35,10 +35,12 @@ KS-1 is 345 × 129 × 21 mm and weighs about 1.1 kg. Everything you play is on t
 - **Speaker** (top left, the round grille of dots): KS-1's own speaker.
 - **Volume knob** (the small white knob beside the speaker): the output level, for the speaker and the OUT socket.
 - **HELP key (?)** (under the volume knob): shows what every key does on the screen you are on. Shift + HELP opens the controls card.
-- **Screen** (4.3", always black): shows the current mode and an animated picture of the sound. The title runs along the top edge (where you are in grey, the page you are on in white, for example SYNTH A1 · CLUSTER), the picture sits in the middle, and the knob bar along the bottom edge shows the four knobs: each knob's name small, with its value large underneath in the knob's colour. The tape screen leaves them out to make room for the tape.
+- **Screen** (4.3", always black, exactly as wide as T1–T4 below it): shows the current mode and an animated picture of the sound. The title runs along the top edge (where you are in grey, the page you are on in white, for example SYNTH A1 · CLUSTER), the picture sits in the middle, and the knob bar along the bottom edge shows the four knobs: each knob's name small, with its value large underneath in the knob's colour. The tape screen leaves them out to make room for the tape.
 - **Four coloured knobs** (blue, green, yellow, red): each changes the value of the same colour on the screen. They click as they turn, one click per step, and you can press them: pressing a knob **pushes** it. See [Knob clicks and pushes](#knob-clicks-and-pushes).
-- **FX key** (top right): the master effects. Its four dots show which effects are on, in either bank; it lights red while FX bank B or the FX menu is on screen.
-- **TEMPO key** (under FX): opens the tempo screen, and blinks on every beat while the metronome is on. Shift + TEMPO opens KEY & CHORDS.
+- **FX key** (beside the volume knob): the master effects. Its four dots show which effects are on, in either bank; it lights red while FX bank B or the FX menu is on screen.
+- **TEMPO key** (beside HELP, under FX): opens the tempo screen, and blinks on every beat while the metronome is on. Shift + TEMPO opens KEY & CHORDS.
+- **INPUT / SAMPLE key** (top right): opens the sampler on RECORD, to sample the input. Press it again to close.
+- **ALBUM / USB key** (under INPUT): opens your projects. Shift + ALBUM opens the USB stick. Press it again to close.
 - **Mode keys:** SYNTH, DRUM, TAPE and MIXER, the first four keys under the speaker. SYNTH lights red while the synths & presets menu is open (Shift + SYNTH), DRUM while the drum machine is open (Shift + DRUM).
 - **T1–T4:** pick the page inside a mode, or the track in tape mode.
 - **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns red. Keys 1–3 are labelled with the tape tricks, key 4 with SAMPLE, the sampler (Shift + 4), and key 5 with RESAMPLE (Shift + 5 in drum mode; in tape mode Shift + 5 opens MOTION). Keys 7 and 8 are labelled PROJECT and MENU: Shift + 7 and Shift + 8 in tape mode.
