@@ -97,7 +97,7 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
   await k(p,'c');await k(p,'Shift+8');await shot(p,'system');await ev(p,()=>params()[0].step(3));await shot(p,'system-storage');await ev(p,()=>params()[0].step(99));await shot(p,'system-about');await calm(p);
 
   // mixer
-  await k(p,'v b');await shot(p,'mixer-t1');await k(p,'n');await shot(p,'mixer-t2');await k(p,'m');await shot(p,'mixer-t3');await k(p,',');await shot(p,'mixer-t4');
+  await k(p,'v b');await shot(p,'mixer-t1');await k(p,'n');await ev(p,()=>{window.__mb=S.mb.slice();S.mb[0]=.45;S.mb[1]=.3;S.mb[2]=.2;applyMix()});await p.waitForTimeout(300);await shot(p,'mixer-t2');await ev(p,()=>{S.mb.splice(0,S.mb.length,...__mb);applyMix()});await k(p,'m');await shot(p,'mixer-t3');await k(p,',');await shot(p,'mixer-t4');
   await k(p,'b');await k(p,'Shift+V');await k(p,'b');await shot(p,'mixerb-t1');await k(p,'n');await shot(p,'mixerb-t2');await k(p,'m');await shot(p,'mixerb-t3');await k(p,',');await shot(p,'mixerb-t4');await calm(p);
   await k(p,'v');await k(p,'Shift+Q');await shot(p,'mixer-morph');await calm(p);
 

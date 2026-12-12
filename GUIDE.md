@@ -19,7 +19,7 @@ This is the full manual for KESSA-ONE. In the app itself, press the **HELP** key
   | 7 | Press **FX** (I), then hold **2** | The master effects, and a live beat repeat on the song |
   | 8 | Any key | Where to find help, and how to start your own song |
 - **Tips.** The first few times you open a screen, a one-line tip shows at the bottom of the screen for a few seconds. Turn them off, or on again to see them all again, in **SYSTEM → DISPLAY → TIPS**.
-- **The HELP key (?).** On any screen, tap **HELP** (the **-** key) to see what every key does there, in two columns: **KEYS** and **SHIFT +**. It stays up until you press another key, which then does its job. Hold HELP instead to peek, and it closes when you let go. **Shift + HELP** opens the full controls card.
+- **The HELP key (?).** On any screen, tap **HELP** (the **-** key) to see what every key does there, in two columns: **KEYS** and **SHIFT +**, over the whole screen (the knob row too). It stays up until you press another key, which then does its job. Hold HELP instead to peek, and it closes when you let go. **Shift + HELP** opens the full controls card.
 - **Start from a starter.** PROJECTS → NEW (Shift + 7 in tape mode) can open a **LO-FI BEAT**, a **HOUSE LOOP** or a **TRAP SKETCH** instead of an empty tape: the beat is already running, tap the low C for the chords, and play over them on the keys. See [Projects](#projects-shift--7).
 - **Find a sound by what it is.** Shift + SYNTH, then **T2**: every BASS, KEYS, PAD, LEAD, PLUCK, PERC or FX sound from all the engines, each playing a short preview as you scroll. Star the ones you like. See [Sounds by type](#sounds-by-type-t2-in-the-menu).
 - **No wrong notes.** In synth mode, **Shift + LOOP** locks the keys to the song's key; press it again and each key plays a whole chord that fits; once more for free play.
@@ -107,7 +107,7 @@ Turning a knob all the way to YES still works everywhere. On the hardware, the s
 | **Shift + 1 – 8** | Synth bank B (in synth mode) |
 | **Shift + 4** | In drum mode: the sampler for the selected pad (EDIT · SLICE · RECORD · FROM TAPE on T1–T4). In tape mode: sends the piece you lifted or copied to the sampler |
 | **B** again (T1 on the T1 page) | The sampler: for the synth slot, or for the selected pad in drum mode |
-| **Shift + M** | Shift + T3: effect bank B (BOUNCE · COIL · CUBE · RADIO) |
+| **Shift + M** | Shift + T3: on a synth, the SYNTH FX MENU (pick its effect); on drums, effect bank B (BOUNCE · COIL · CUBE · RADIO) |
 | **R** | REC |
 | **Shift + R** | Advanced REC (Shift + REC) |
 | **Shift + C** | Erase tape (Shift + TAPE): then hold B N M , together |
@@ -149,7 +149,7 @@ Press **SYNTH** (Z). The T keys choose the page:
 |---|---|
 | **T1 ENGINE** | The engine's own four parameters (listed below). Hold Shift for the **MACRO** (see below). Press T1 again for the **SAMPLER** (section 5) |
 | **T2 ENVELOPE** | ATTACK · DECAY · SUSTAIN · RELEASE. Hold Shift for PLAY · GLIDE · DRIFT · VELOCITY (see below) |
-| **T3 FX** | The sound's own effect. Press T3 again to switch between ECHO, ROOM, CRUSH and SWIRL. Shift + T3 switches to the bank B effects (see below). |
+| **T3 FX** | The sound's own effect. Press T3 again to turn it off or on; Shift + T3 opens the SYNTH FX MENU to pick one of the eight effects (see below). |
 | **T4 LFO** | **LFO 1**: RATE · AMOUNT · DEST · SHAPE. Hold Shift for **LFO 2** (see below) |
 
 Each slot remembers its own engine settings, envelope, effect, LFOs and macro.
@@ -178,11 +178,11 @@ Hold **Shift** on the T1 page to turn the sound's **MACRO**: one knob that moves
 | **Yellow: TONE** | A low-pass that the macro opens (+) or closes (−) |
 | **Red: FX** | How much effect the macro adds (+) or takes away (−) |
 
-The screen shows the macro dial and, for each engine knob, where it is (grey tick) and where the macro takes it (white line). Engine knobs change on the next notes you play; TONE and FX change at once. The macro is saved with the sound and in your presets. Sample slots keep Shift + T1 for the sample's own settings.
+The screen shows the macro dial, named MACRO, and, for each engine knob, a wide bar: where it is (thin line) and where the macro takes it (white line), with the span in the knob's colour. The amounts are in the knob row. Engine knobs change on the next notes you play; TONE and FX change at once. The macro is saved with the sound and in your presets. Sample slots keep Shift + T1 for the sample's own settings.
 
 ### Effects
 
-Every synth slot and drum kit has one effect, chosen on the T3 page. There are 8 effects in two banks:
+Every synth slot and drum kit has one effect, on the T3 page. There are 8 effects (for drums, in two banks: the four marked ⇧T3 are bank B):
 
 | Effect | Sound | Knobs |
 |---|---|---|
@@ -195,11 +195,14 @@ Every synth slot and drum kit has one effect, chosen on the T3 page. There are 8
 | **CUBE** (⇧T3) | Box-shaped room reverb; SHAPE goes from natural to metallic | SIZE · SHAPE · FEEDBK · MIX |
 | **RADIO** (⇧T3) | Old radio or phone: narrow band, lower sample rate, crackle and dropouts | BAND · CRUSH · STATIC · MIX |
 
-- **T3** opens the effect page. Press T3 again to step through ECHO, ROOM, CRUSH and SWIRL.
-- **Shift + T3** (Shift + M) switches to bank B; the T3 light turns red. Press Shift + T3 again to step through BOUNCE, COIL, CUBE and RADIO.
-- Opening the effect page with T3 from another page keeps the sound's current effect, whichever bank it is in.
+On a synth:
+
+- **T3** opens the effect page. It changes nothing: the sound keeps its effect, on or off.
+- **T3 again** turns the effect off, and once more back on. While it is off, a card says **FX OFF** over the effect page (with the effect's name above it); turn it back on and a card says **FX ON**, then fades. Presets, and sounds saved before, have their effect on.
+- **Shift + T3** (Shift + M) opens the **SYNTH FX MENU** (the T3 light turns red): the eight effects in two columns, the one in use boxed in blue, with a green dot while it is on. Turn the blue knob to pick one; it loads as you turn and the keys still play, so you can listen. The green knob (or T3) turns it off or on. Shift + T3 again, or any other T key, closes the menu.
 - Every effect screen shows its picture on the left and its two main values as big numbers on the right, in the colours of their knobs.
-- Switching banks moves to the effect in the same position: ECHO ↔ BOUNCE, ROOM ↔ COIL, CRUSH ↔ CUBE, SWIRL ↔ RADIO.
+
+On a drum kit, T3 works as before: **T3 again** steps through ECHO, ROOM, CRUSH and SWIRL, and **Shift + T3** switches to bank B (BOUNCE, COIL, CUBE and RADIO; the T3 light turns red). Switching banks moves to the effect in the same position: ECHO ↔ BOUNCE, ROOM ↔ COIL, CRUSH ↔ CUBE, SWIRL ↔ RADIO.
 
 **Vintage character.** Each effect is modelled on old gear of its kind. Some changes are clear and some are subtle; the knobs stay the same.
 
@@ -670,12 +673,12 @@ SPEED works like real tape: record at one speed and play back at another, and th
 
 **The tape screen** comes in two views; pick one in **SYSTEM → DISPLAY → TAPE VIEW**:
 
-- **TAPE FOCUS** (the default): two big reels that turn as the tape moves, with the tape pack growing on the right as it plays, and the tape running over two rollers and the head. Between the reels: the time, the bar and beat, and the section you are in (from SECTIONS). On the left, the selected track's number in its colour, the **FX** box (red while any master effect is on), the **LOOP** box (filled green while the tape loops) with the loop's length in bars under it, and any recording settings that are on; a red light beside the track number while it records; on the right, two tall gauges with no numbers: **REC LVL** in white, with a thin meter beside it showing the level going onto the tape as you play (red when it clips), and the tape SPEED in red. Under the tape, each track is one thin line in its colour where it has audio, with bar ticks, the loop, the section markers and the red head.
+- **TAPE FOCUS** (the default): two big reels that turn as the tape moves, with the tape pack growing on the right as it plays, and the tape running over two rollers and the head. The reels also turn when you wind the tape with the blue JOG knob, forwards or backwards with it. Between the reels: the time, the bar and beat, and an icon for what the tape is doing: play, reverse (Shift + PLAY) or pause, with a green loop icon under it while the tape loops. In the top left corner, the selected track's number in a square, in its colour; under it the **FX** box (red while any master effect is on), a red light while it records, and any recording settings that are on. On the right, two gauges with no numbers, as tall as the reels: **REC LVL** in yellow like its knob, with a thin meter beside it showing the level going onto the tape as you play (red when it clips), and the tape SPEED in red. Under the tape, each track is one thin line in its colour where it has audio, with bar ticks, the loop, the section markers and the red head.
 - **TRACK FOCUS**: small reels and the time on top, the section you are in and what comes next ("NEXT OUTRO IN 6 BARS"), the play state, the **LOOP** box with its length in bars (filled green while the tape loops), and FX, and under the section a white bar for the record level with the live level going onto the tape under it. Under them, a strip of the whole tape with the sections in their colours, the loop and the head, then four tall lanes: each shows its number, MUTE, SOLO or REC, its mixer level, and its audio around the head with bar lines.
 
-In both, holding Shift shows the four edits (T1–T4) and outlines the bar they will use, and a tape trick shows its name while you hold it. While you record, the tape turns red in both views: the time, the reels, the tape with its rollers and the head; it turns back to white when you stop.
+Holding Shift adds nothing to either view: the name of a tape edit flashes when you use one, and a tape trick shows its name while you hold it. While you record, the tape turns red in both views: the time, the reels, the tape with its rollers and the head; it turns back to white when you stop.
 
-The tape screen has no row of knob values along the bottom, so both views use the whole screen. The four knobs still work as usual (JOG, LOOP, REC LVL, SPEED); the time, the LOOP box and the two gauges show where they are.
+The tape screen has no row of knob values along the bottom, so both views use the whole screen. The four knobs still work as usual (JOG, LOOP, REC LVL, SPEED); the time, the reels and the two gauges show where they are, and TRACK FOCUS shows the loop's length in its LOOP box.
 
 ### Advanced REC: Shift + REC
 
@@ -688,7 +691,7 @@ Hold **Shift** and press **REC** (Shift + R) to open **ADVANCED REC**. The REC l
 | **Yellow: START** | KEY starts as soon as you press REC · ON SOUND rolls the tape and starts recording when the input passes the threshold · NEXT BAR rolls the tape and starts on the next bar line | **PUNCH** | LOOP AREA records only between the loop markers, even with LOOP off |
 | **Red: AUTO STOP** | OFF, or stop recording after 1, 2, 4 or 8 bars; the tape keeps playing | **INPUT** | **MIC** or **LINE IN**: which input SOURCE records from. On the KESSA-ONE hardware, LINE IN is the IN jack; on a computer it picks your audio interface, or else the second input. The sampler's **record sample** uses it too, and the REC panel shows a jack instead of a microphone |
 
-Press **REC** again while it waits to cancel, or **STOP**. The settings are saved, and any that are not the usual ones are listed in small text on the left of the tape screen, under the LOOP box, for example REPLACE, MIC or STOP 2 BAR. The microphone and line in need your permission and work on `localhost` or HTTPS. The count-in is on the tempo screen (green knob).
+Press **REC** again while it waits to cancel, or **STOP**. The settings are saved, and any that are not the usual ones are listed in small text on the left of the tape screen, under the FX box, for example REPLACE, MIC or STOP 2 BAR. The microphone and line in need your permission and work on `localhost` or HTTPS. The count-in is on the tempo screen (green knob).
 
 ### Erasing the whole tape: Shift + TAPE
 
@@ -696,7 +699,7 @@ Hold **Shift** and press **TAPE** (Shift + C) to open **ERASE TAPE?**. The TAPE 
 
 ### System menu: Shift + 8
 
-In tape mode, hold **Shift** and press **8** (labelled **MENU**) to open the system menu. Key 8 lights red. It is laid out like the synths & presets menu: a picture of the section on the left, the sections in blue, the items and their values in green.
+In tape mode, hold **Shift** and press **8** (labelled **MENU**) to open the system menu. Key 8 lights red. It is laid out like the synths & presets menu: a picture of the section on the left, the sections in blue, the items and their values in green. A card says **MENU** when it opens (none for each section inside it), and its messages, such as **TIME RESET** after USE DEVICE TIME, come as cards too.
 
 | Knob | Job |
 |---|---|
@@ -727,7 +730,7 @@ The settings are saved. In the browser, battery and storage show what the browse
 - **Shift + LIFT** erases the whole track.
 - **Shift + DROP** (Shift + ]) is **UNDO**: it puts back the track as it was before the last tape change (and undoes any other change too, see [Undo](#undo-shift--drop)). **Shift + STOP** is **REDO**.
 
-**More edits: Shift + T1–T4** work on the selected track, over the loop if LOOP is on, otherwise over the bar at the tape head. While you hold Shift, the tape screen shows the four edits and outlines the bar they will use.
+**More edits: Shift + T1–T4** work on the selected track, over the loop if LOOP is on, otherwise over the bar at the tape head. The name of the edit flashes on the screen when you use it.
 
 Thin vertical lines on the tracks mark every bar (every fourth bar is brighter), with fainter lines for the beats, so you can see where to cut and loop.
 
@@ -824,7 +827,7 @@ Press **MIXER** (V). Each T page gives the four knobs a different job, and holdi
 | **T4 MASTER** | OUT · COMP · INSTR (live-playing level) · LIMIT | CEILING · LIM REL (limiter release) · COMP SPD · WIDTH (0–200%) |
 
 - **T1** shows four channel strips: a fader in a slot with a scale, a level meter for each track, and its pan underneath between L and R.
-- **T2** splits the sound into three bands. The screen shows each band's level, its threshold line and how much it is being turned down (in red). With LOW, MID and HIGH at 0 the compressor is off and the sound passes untouched.
+- **T2** splits the sound into three bands. The screen shows each band's level, its threshold line and how much it is being turned down (in red), with no words: the bands are in the colours of their knobs. With LOW, MID and HIGH at 0 the compressor is off and the sound passes untouched; a card says **MULTIBAND COMP · OFF** while you are on the page.
 - **T3** draws the real EQ curve over a ±12 dB scale; each coloured dot is a band, and holding Shift shows rings around the dots while you slide them.
 - **Mute and solo:** in mixer mode, keys **1–4 mute** tracks 1–4 (their lights turn red) and keys **5–8 solo** them (their lights come on). A muted track, or one left out of a solo, is dimmed on the mixer and on the tape screen, and the mixer marks it **M** or **S**. Mute and solo also apply when you export the tape.
 - **T4**: LIMIT pushes the mix into a limiter that never goes above the CEILING, so the mix gets louder without clipping. At 0 it is off. WIDTH narrows the stereo image (0% is mono) or widens it (up to 200%). The screen shows the output meter with the ceiling, and how much the compressor and limiter are turning the sound down.
@@ -979,6 +982,7 @@ Press **TEMPO** (**`**) for the tempo screen.
 | Red | Metronome CLICK level | METRONOME on/off |
 
 - **Metronome:** hold Shift and turn the red knob right to switch it on, left to switch it off (or push the knob). The TEMPO key blinks on every beat while it is on, and the beat dots on the tempo screen light up.
+- **The screen:** a metronome on the left, its arm and weight swinging to the ends on each beat, a column of beat dots, and the tempo as one big number that fills most of the picture. The knob row names the values; there is no other text.
 - **Count-in:** pressing REC from stop clicks you in: a card in the middle of the screen counts the beats down, and the tape starts on the downbeat. Press STOP or REC to cancel.
 - **Quantize:** notes from the keys or MIDI snap to the grid, which follows the tape's bars. Notes that are only slightly late play straight away. Sequencers also start on the grid.
 - **Snap:** loop, lift and drop line up with bars and beats.
@@ -1034,12 +1038,12 @@ All three settings are remembered, and **reset all** does not change them.
 
 Every picture is drawn to fill the screen, from the top edge down to the four values. They share one line look: every word in one thin line type in capitals, lines with round ends in the four knob colours and white, helper lines and frames in dim violet, small labels in lavender, and any extra amount drawn as a labelled bar on a dark track, such as SUB, TONE, OCTAVE, SWELL, BRIGHT or DIVE. Round things stay round: reels, meters, knobs, the CUBE and the pictures of SPIRAL, CHAOS and BOWL grow evenly with the screen.
 
-**Cards:** a light-grey card in the middle of the screen, with the key's icon on the left, names what just changed: the sound (a new engine, slot or preset), the page, the mode, or a menu you open. It fades in, stays about a second and fades out. The same card with a red edge warns you: **MOTION · RECORDING**, **MOTION · SAVED** and a low battery (below 15%). Messages such as **UNDO · CUTOFF** use it too. Two cards stay as long as they last: the count-in, with the beats left before the take starts, and a live FX while you hold its key.
+**Cards:** a light-grey card in the middle of the screen, with the key's icon on the left, names what just changed: the sound (a new engine, slot or preset), the page, the mode, or a menu you open. A section gets one card when you come in, not one for each page or setting inside it: **MENU** (Shift + 8 in tape mode), **FX RACK A** and **FX RACK B**, the **FX MENU**, **MIXER** and **MIXER B**, and the tape (when you come back to tape mode, not when you change tracks). Closing a menu or the help, back to the screen you were on, shows no card. A card fades in, stays about a second and fades out. The same card with a red edge warns you: **MOTION · RECORDING**, **MOTION · SAVED**, a low battery (below 15%) and a message that something went wrong. Messages use it too: **UNDO · CUTOFF**, and every message of the menu, the projects and the save screen, such as **TIME RESET**, **SAVED** or **COPYING…** (one that is still working stays up until it is done). Some cards stay as long as they last: the count-in, with the beats left before the take starts, a live FX while you hold its key, **FX OFF** while a synth's effect is off on its FX page, and **MULTIBAND COMP · OFF** while the compressor is off on its page.
 
 **Two kinds of synth screen:** SYSTEM → DISPLAY → **SYNTH SCREEN** picks **PICTURE** (the animated pictures below, the default) or **PANEL**. With PANEL, every synth, all 39 engines, shows a vintage front panel instead: the engine laid out in labelled sections like the front of an old synth (oscillators, filter, envelope, ensemble…), with small knobs, sliders and switches in the four knob colours that follow the four encoders, lights for the voices and the notes you hold, and live drawings that move with the sound, such as filter curves, envelopes, waves and meters. The four values along the bottom stay the same. Like the other system settings, it applies to every project.
 
 - **Bank A (A1–A8):** CLUSTER (a cluster of blue sound waves that SPREAD pulls apart, green rings for the SUB, the yellow filter curve and a red light on its peak that flashes faster and brighter as RESO rises), FM (the modulator circling the carrier on a dashed orbit, beside the decay curve), PULSE (four cycles of the wave with its width in %, the chorus copy sliding behind it, the PWM rate in Hz and the SUB level), ORGAN (four tall drawbars in slots), FOLD (the folded wave with OCTAVE and TONE bars) and STORM each draw their sound large across the screen.
-- **STRINGS (A3):** red string lines rising into a pyramid on a square blue grid, inside a cube with a green back wall, a yellow side wall, red, green and yellow axes and floating dots. TONE makes the strings wavy, PHASER keeps changing the shape, CELLO makes the lines thicker and VIBRATO makes them tremble between each other.
+- **STRINGS (A3):** red string lines rising into a pyramid on a square blue grid, inside a cube with a green back wall, a yellow side wall, red, green and yellow axes and floating dots. TONE (blue) stretches the cube into a long box across the screen, and back to a cube as you turn it down, and makes the strings wavy; PHASER keeps changing the shape, CELLO makes the lines thicker and VIBRATO makes them tremble between each other.
 - **PLUCK:** six strings over a round sound hole. Every note that sounds shakes the string nearest its pitch, so chords shake several strings; a note you let go of stops shaking quickly. The rings round the hole follow BODY, and a red mark shows where the strings are plucked.
 - **TINE:** the tines and tone bars of an electric piano, one per key. A held note's tine rings and its hammer lights; two lights at the top swing from left to right with the tremolo.
 - **BOOM:** a subwoofer that pushes out with each note, with the pitch drop drawn beside it and a dot that follows the last note.
@@ -1075,7 +1079,7 @@ Every picture is drawn to fill the screen, from the top edge down to the four va
 - **Sampler and pad sample editor:** both use the same screen: the waveform with flagged START (blue) and END (green) markers, the part that plays lightly shaded, shaded fade ramps, a green bracket for the loop, the play mode, and a red playhead for each note or hit that is still sounding. Slices are numbered tabs in the four colours; the record page has a REC button, a bar that fills as it records with a tick on each beat, and the tape-piece page labels the tracks T1–T4.
 - **Effects (T3):** each effect draws its picture across the whole screen, with its values in the knob row (ROOM puts its four in the corners). CUBE is always a cube: SIZE makes it bigger or smaller, and SHAPE changes the path the reflection traces inside it.
 - **Envelope (T2):** the four stages in their colours: the blue attack rises from the left end of the ground line, the green decay falls to the yellow sustain line, and the red release comes down to the ground line's right end. Each stage is lightly filled in its colour, and dots mark the corners the knobs move.
-- **Tape:** two views, picked in SYSTEM → DISPLAY → TAPE VIEW, both using the whole screen with no knob values. **TAPE FOCUS** has two big turning reels with the tape running over rollers and the head, the time, bar and section between them, the track number large in its colour with a hollow FX box that turns red while effects are on, a LOOP box that fills green while the tape loops, the record level (with a live meter) and speed gauges on the right edge, and one thin coloured line per track along the bottom. **TRACK FOCUS** has small reels and the time on top, a strip of the whole tape with its sections, and four tall lanes with each track's audio, level and MUTE, SOLO or REC, plus the LOOP box and the record level along the top. In both, hold Shift to see the four edits (COPY · CROP · DOUBLE · ERASE) and an outline around the part they will change; the name of the edit you just used flashes on screen.
+- **Tape:** two views, picked in SYSTEM → DISPLAY → TAPE VIEW, both using the whole screen with no knob values. **TAPE FOCUS** has two big reels that turn with the tape (and with the JOG knob), the tape running over rollers and the head, the time, bar and beat between them over a play, reverse or pause icon (with a green loop icon under it while the tape loops), the track number in a square in the top left corner with a hollow FX box under it that turns red while effects are on, the record level (yellow, with a live meter) and speed (red) gauges on the right edge, as tall as the reels, and one thin coloured line per track along the bottom. **TRACK FOCUS** has small reels and the time on top, a strip of the whole tape with its sections, and four tall lanes with each track's audio, level and MUTE, SOLO or REC, plus the LOOP box and the record level along the top. Holding Shift adds nothing to either view; the name of the edit you just used flashes on screen.
 - **Mixer:** channel strips with faders on a scale, meters and L–R pans (T1), three compressor bands (T2), the real EQ curve with dB labels and four dots (T3), and output and gain-reduction meters with a scale (T4). Bank B shows the send bars, the filled sidechain dip, the bounce and the export choice.
 - **Key & chords:** the key large in blue, the last chord in red, a keyboard showing the notes that sound, and the chord on each step of the scale.
 - **Menus:** the synths & presets menu shows the slot number large on the left with two scrolling lists (the slot list swaps to the numbered list of all 39 engines while you turn the yellow knob); the CHAIN sequencer shows only its step count, large in the middle.
@@ -1100,7 +1104,7 @@ A project is one whole song: its tape, every sound and kit setting, the sequence
 
 | Knob | Job |
 |---|---|
-| **Blue: PROJECT** | Picks a project. The open one has a ▸ |
+| **Blue: PROJECT** | Picks a project. The open one has a ▸. The screen is two big lists, the projects and the actions |
 | **Green: ACTION** | Picks what to do |
 | **Yellow: DO IT** | Turn it all the way to YES, or push it, to do it. DELETE takes two pushes |
 | **Red: START** | With NEW: **EMPTY**, or a starter: **LO-FI BEAT**, **HOUSE LOOP** or **TRAP SKETCH** |
@@ -1126,7 +1130,7 @@ Hold **Shift** and press **DROP** (Shift + ]) to undo the last change, wherever 
 - **Sounds and settings:** a knob turn, a preset or engine change, a step or pattern edit, a mixer or FX move, the tempo, a scene. Each knob turn or edit is one step; touching another knob starts a new one.
 - **The tape:** a recording (so a take in REPLACE mode can be taken back), LIFT, DROP, Shift + LIFT, CROP, DOUBLE or ERASE.
 
-Press it again to go further back, up to 64 steps. **Shift + STOP** (Shift + Enter) is **REDO**: it steps forward again. A card says what changed, for example **UNDO · CUTOFF** or **REDO · TAPE**. While you hold Shift in tape mode, the top right of the tape screen shows **DROP ▸ UNDO** and what it will undo.
+Press it again to go further back, up to 64 steps. **Shift + STOP** (Shift + Enter) is **REDO**: it steps forward again. A card says what changed, for example **UNDO · CUTOFF** or **REDO · TAPE**.
 
 The tape keeps only its last change, so an older tape edit can't be undone once you make a new one. Erasing the whole tape (Shift + TAPE) can't be undone. Switching slot, kit, octave or mode, the system settings and your saved presets aren't part of undo.
 
