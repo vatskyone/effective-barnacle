@@ -52,7 +52,7 @@ function gallery(){const s=ENGINES.map((n,i)=>[('eng-'+String(i).padStart(2,'0')
 
 // the screen, explained
 function anatomy(){if(!has('synth-t1.png'))return'';return'<figure class="anat"><div class="an"><img src="img/synth-t1.png" alt="The synth screen">'+
-  '<span class="lab l-top">① title bar: where you are · the page</span><span class="lab l-mid">② the picture of the sound</span><span class="lab l-bot">③ the knob bar: four names, four values in the knobs\' colours</span></div>'+
+  '<span class="lab l-top">① the picture of the sound, from the top edge down</span><span class="lab l-bot">② the knob row: four names, four values in the knobs\' colours</span></div>'+
   '<figcaption>Every screen works the same way: the four values along the bottom belong to the four knobs of the same colour.</figcaption></figure>'}
 
 const FIG={
@@ -63,7 +63,7 @@ const FIG={
   'lfo-1-and-lfo-2-t4':()=>screens([['synth-t4','T4 · two LFOs']],1),
   'synths--presets-menu-shift--synth':()=>screens([['menu-t1','T1 · by slot: synth, preset, engine'],['menu-t2','T2 · by type: every sound, with previews']]),
   'saving-your-own-presets-shift--t1':()=>screens([['save-preset','Shift + T1 · save a preset']],1),
-  'key--chords-shift--tempo':()=>screens([['key-t1','T1 · KEY: key, scale and chords'],['synth-chords','Shift + LOOP in synth mode: chords on every key (the title bar says TRIAD)']]),
+  'key--chords-shift--tempo':()=>screens([['key-t1','T1 · KEY: key, scale and chords'],['synth-chords','Shift + LOOP in synth mode: chords on every key (a card says CHORDS · A MINOR · TRIAD)']]),
   't2-progression':()=>screens([['key-t2','T2 · PROGRESSION, written into the CHAIN sequencer']],1),
   't3-follow-bass':()=>screens([['key-t3','T3 · FOLLOW BASS']],1),
   't4-melody':()=>screens([['key-t4','T4 · MELODY: a HOOK over two bars']],1),
@@ -117,7 +117,7 @@ const firstStart=()=>`
 </div>
 
 <h3 id="charge-it">1 · Charge it</h3>
-<p>Plug a USB-C charger into the port in the back. The charge light next to it is on while the battery charges. Once KS-1 is on, the title bar shows the charge, with ⚡ while it charges.</p>
+<p>Plug a USB-C charger into the port in the back. The charge light next to it is on while the battery charges. Once KS-1 is on, SYSTEM → BATTERY shows the charge and whether it is charging, and below 15% a card with a red edge warns you.</p>
 
 <h3 id="switch-it-on">2 · Switch it on</h3>
 <p>Slide the switch in the right side to <b>ON</b>. KS-1 starts with the sound ready. The very first time, it makes a <b>demo song</b> with its own sounds on the four tape tracks, in a project called DEMO SONG: drums on track 1, bass on 2, pads on 3 and a lead on 4, in A minor at 108 BPM. The tape screen shows it, and the tour starts at the bottom of the screen. Every time after that, KS-1 opens straight into the project you were in.</p>

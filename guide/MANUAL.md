@@ -35,7 +35,7 @@ KS-1 is 345 × 129 × 21 mm and weighs about 1.1 kg. Everything you play is on t
 - **Speaker** (top left, the round grille of dots): KS-1's own speaker.
 - **Volume knob** (the small white knob beside the speaker): the output level, for the speaker and the OUT socket.
 - **HELP key (?)** (under the volume knob): shows what every key does on the screen you are on. Shift + HELP opens the controls card.
-- **Screen** (4.3", always black, exactly as wide as T1–T4 below it): shows the current mode and an animated picture of the sound. The title runs along the top edge (where you are in grey, the page you are on in white, for example SYNTH A1 · CLUSTER), the picture sits in the middle, and the knob bar along the bottom edge shows the four knobs: each knob's name small, with its value large underneath in the knob's colour. The tape screen leaves out both the title and the knob bar to make room for the tape.
+- **Screen** (4.3", always black, exactly as wide as T1–T4 below it): shows the current mode and an animated picture of the sound. There is no title bar: the picture uses the whole height, and the knob row along the bottom edge shows the four knobs, each knob's name small (with its unit, for example DECAY · MS) over its value, large, in the knob's colour. When you change the sound, the page, the mode or a preset, or open a menu, a light-grey card in the middle of the screen names it for about a second (where you are on its top line, the name below it, for example SYNTH A1 over CLUSTER). The tape screen leaves out the knob row to make room for the tape.
 - **Four coloured knobs** (blue, green, yellow, red): each changes the value of the same colour on the screen. They click as they turn, one click per step, and you can press them: pressing a knob **pushes** it. See [Knob clicks and pushes](#knob-clicks-and-pushes).
 - **FX key** (beside the volume knob): the master effects. Its four dots show which effects are on, in either bank; it lights red while FX bank B or the FX menu is on screen.
 - **TEMPO key** (beside HELP, under FX): opens the tempo screen, and blinks on every beat while the metronome is on. Shift + TEMPO opens KEY & CHORDS.
@@ -67,9 +67,9 @@ KS-1 is 345 × 129 × 21 mm and weighs about 1.1 kg. Everything you play is on t
 
 - **Switching on:** slide the switch to **ON**. KS-1 opens where you left off, with the sound ready.
 - **Switching off:** choose SYSTEM → BATTERY → **POWER OFF** (Shift + 8 in tape mode) and push the yellow knob twice: KS-1 saves everything, shows SAVED, and shuts down. Then slide the switch to OFF. The switch on its own cuts the power at once, so use POWER OFF first.
-- **Battery:** about 6 hours of playing from a full charge. The title bar shows the charge, with ⚡ while charging. SYSTEM → BATTERY shows the level, the charging state and the cell voltage.
+- **Battery:** about 6 hours of playing from a full charge. When the charge drops below 15%, a card with a red edge warns you. SYSTEM → BATTERY shows the level, the charging state and the cell voltage.
 - **Charging:** plug a USB-C charger into the back. The charge light is on while it charges, and you can keep playing.
-- **Clock and timezone:** TIME and TIMEZONE in the system menu set KS-1's own clock, used for the dates of your projects and the clock in the title bar.
+- **Clock and timezone:** TIME and TIMEZONE in the system menu set KS-1's own clock, used for the dates of your projects.
 - **Updates:** SYSTEM → ABOUT → CHECK FOR UPDATE, then INSTALL UPDATE (two pushes, needs Wi-Fi). KS-1 restarts with the new version and keeps your work.
 - **The CPU section** of the system menu shows how hard KS-1 is working, and the AUTO voice limit keeps the sound clean when it is busy.
 
@@ -206,7 +206,7 @@ Every synth slot and drum kit has one effect, chosen on the T3 page. There are 8
 - Every effect screen shows its picture on the left and its two main values as big numbers on the right, in the colours of their knobs.
 - Switching banks moves to the effect in the same position: ECHO ↔ BOUNCE, ROOM ↔ COIL, CRUSH ↔ CUBE, SWIRL ↔ RADIO.
 
-**Vintage character.** Each effect is modelled on old gear of its kind. The title bar on the effect page names the model. Some changes are clear and some are subtle; the knobs stay the same.
+**Vintage character.** Each effect is modelled on old gear of its kind. Some changes are clear and some are subtle; the knobs stay the same.
 
 | Effect | Modelled on | What changes |
 |---|---|---|
@@ -219,7 +219,7 @@ Every synth slot and drum kit has one effect, chosen on the T3 page. There are 8
 | **CUBE** | Rack reverb | Slowly moving delay lines (no metallic ring) and a band-limited top |
 | **RADIO** | Valve radio | The signal fades slowly in and out a little |
 
-SYSTEM → SOUND → **FX CHARACTER** switches every effect, here and in the FX rack, between **VINTAGE** (the default) and **CLEAN**, the plain effects as they were before. The title bar then shows CLEAN.
+SYSTEM → SOUND → **FX CHARACTER** switches every effect, here and in the FX rack, between **VINTAGE** (the default) and **CLEAN**, the plain effects as they were before.
 
 ### Bank A: keys 1–8
 
@@ -296,8 +296,6 @@ The other 31 engines got the same treatment, each in the way of its own era. Eve
   - BELLOWS: a microphone recorded to tape.
   - FELT, PLUCK, MALLET, BOW, REED, BOWL, SPIRAL and CHAOS: tape, with its warmth and a touch of wow.
 
-On the synth screen, the title bar names the stage a synth plays through, for example **12-BIT DAC**, **ROTARY** (blinking at the horn's speed), **TAPE**, **AMP** or **VOCODER**.
-
 | Engine | New presets |
 |---|---|
 | **CLUSTER** | WARM POLY · BRASS STAB · DRIFT PAD · ROOT BASS |
@@ -341,7 +339,7 @@ Hold **Shift** and press **SYNTH** to open a menu of every synth with its preset
 - Each synth has INIT plus 8 presets, for example E.PIANO, BELL, SLAP BASS, METAL, TINE PIANO, WOOD BASS, CRYSTAL and DIGI BRASS on FM.
 - A preset sets the synth's four knobs, its envelope and its effect. You can tweak any of them afterwards; your changes are saved as usual.
 - **Yellow knob: ENGINE.** Picks the engine that plays in the slot you are on, from the whole engine library (see below). The slot starts from that engine's own sound, and the list on the green knob shows that engine's presets. The left of the screen shows ENGINE 30/38, for example. While you turn it, the list swaps from your 16 slots to the numbered list of all 39 engines, so you can see where you are in the library; it switches back a couple of seconds after you stop.
-- **Red knob: RANDOM.** Each step you turn it makes a new random sound for the slot, kept within musical limits (a gentle envelope, a light effect, now and then a little LFO). The title shows RANDOM #3, for example. Save one you like with Shift + T1.
+- **Red knob: RANDOM.** Each step you turn it makes a new random sound for the slot, kept within musical limits (a gentle envelope, a light effect, now and then a little LFO). The card names it RANDOM #3, for example. Save one you like with Shift + T1.
 - Your own presets appear at the end of each synth's list, marked with a dot. A preset you save belongs to the engine it was made with, so it is there in any slot that plays that engine.
 - **T4** opens the [engine creator](#the-engine-creator-tape-mode-shift--6-or-t4-in-the-menu) on the slot you are on. Press **Shift + SYNTH** again, or T3, to close the menu.
 
@@ -373,7 +371,7 @@ Press **Shift + T1** again to close the screen without saving. If the current so
 
 ### Key & chords: Shift + TEMPO
 
-**No wrong notes, in one press:** in synth mode, **Shift + LOOP** steps through **SCALE LOCK** (every key snaps to the project's key and scale) → **CHORDS** (each key also plays the chord that fits it in the key) → **FREE PLAY** (both off). It remembers the scale and chord type you used last, and the title bar shows what is on (A MIN · TRIAD, for example). KEY & CHORDS below sets everything in detail.
+**No wrong notes, in one press:** in synth mode, **Shift + LOOP** steps through **SCALE LOCK** (every key snaps to the project's key and scale) → **CHORDS** (each key also plays the chord that fits it in the key) → **FREE PLAY** (both off). It remembers the scale and chord type you used last. KEY & CHORDS below sets everything in detail.
 
 Hold **Shift** and press **TEMPO** to open **KEY & CHORDS**. The TEMPO key lights red. Pick a key and a scale and every note you play stays in it; turn on a chord type and every key plays a whole chord that fits. It works on all the synths, from the computer keyboard, the on-screen keys and MIDI, and in the sequencers. Drum mode is not affected.
 
@@ -386,7 +384,7 @@ Hold **Shift** and press **TEMPO** to open **KEY & CHORDS**. The TEMPO key light
 
 With SCALE set to OFF, the chord types still follow the key's major scale, and the keys play every note.
 
-**The screen:** the key is shown large in blue, with the scale, the key mode and the chord type under it. On the right are the chord you played last, in big red letters, and its notes, and a two-octave keyboard where the notes that sound light up in blue and the scale notes have a dot (red on the root). Along the bottom is the chord on every step of the scale (I to VII), so you can see the chords that belong to the key; the one you just played is boxed. While a scale or chord type is on, the title bar of every screen shows it, for example **A MIN · 7TH**.
+**The screen:** the key is shown large in blue, with the scale, the key mode and the chord type under it. On the right are the chord you played last, in big red letters, and its notes, and a two-octave keyboard where the notes that sound light up in blue and the scale notes have a dot (red on the root). Along the bottom is the chord on every step of the scale (I to VII), so you can see the chords that belong to the key; the one you just played is boxed.
 
 **With the sequencers:** with ARP, holding one key arpeggiates its chord. In CHAIN, Shift + a key adds the whole chord as one step. ENDLESS and CHAIN take the scale note when you transpose them, and PATTERN toggles the whole chord on a step.
 
@@ -416,7 +414,7 @@ Another synth slot plays a bass line under whatever you play: your chords on the
 | **Yellow: OCTAVE** | −2, −1 or 0 octaves from the keyboard's low C |
 | **Red: LEVEL** | How loud the bass plays |
 
-The title bar shows **BASS B1**, for example, while it is on. The bass plays through the current sound's effect, and it records onto the tape together with what you play. Make a progression on T2, pick a bass slot on T3, tap the low C, and you have chords and a bass line from one key.
+The bass plays through the current sound's effect, and it records onto the tape together with what you play. Make a progression on T2, pick a bass slot on T3, tap the low C, and you have chords and a bass line from one key.
 
 #### T4: MELODY
 
@@ -500,7 +498,7 @@ On the ENVELOPE page (T2) of a synth, hold **Shift** and turn the knobs. The set
 | **Yellow: DRIFT** | A slow random pitch wander for each voice, so chords breathe like an old analog synth. On the vintage engines it also turns up the analog layer (drift and part tolerance), to 4× at the top (see [The vintage engines](#the-vintage-engines)) |
 | **Red: VELOCITY** | How much your touch (MIDI or the sequencers' velocity) changes the level. At 0 every note is equally loud |
 
-The envelope screen shows the settings while Shift is held, and the title bar shows the play mode when it isn't POLY. CHIP's arpeggio keeps its own pitch steps, so with CHIP, LEGATO plays like MONO.
+While Shift is held, the knob row shows these four settings. CHIP's arpeggio keeps its own pitch steps, so with CHIP, LEGATO plays like MONO.
 
 Bank B is reached from synth mode only: press **SYNTH** first, then Shift + 1–8. In drum mode Shift + 4 opens the pad sample editor instead, and in the other modes Shift + 1–8 does nothing.
 
@@ -530,11 +528,11 @@ On the T1 page, hold **Shift** and turn the knobs:
   - **EARLY DIGITAL:** an early sampling drum machine: tight, bright sounds stored as companded 8-bit samples, so they have that grainy edge. Its hits stay identical, like the original samples.
 - **Green: CHOKE** (on by default): the closed hat cuts off a ringing open hat, like on a real kit.
 
-The title shows the model when it isn't CLASSIC, for example **DRUM 1 · BOX · ANALOG**.
+When it isn't CLASSIC, the model is written at the top right of the drum screen, and the card that names the kit shows it on its top line, for example **DRUM 1 · ANALOG** over **BOX**.
 
 #### Vintage drums
 
-The drums are modelled on the old drum machines; the title bar shows **VINTAGE**:
+The drums are modelled on the old drum machines:
 - **Struck circuits:** the kick, toms, snare and rim ring from a struck resonant filter, as in the analog machines, not a plain sine sweep. The cowbell drops fast, then rings.
 - **No two hits alike:** every hit is a little different in pitch, decay and level.
 - **Accent:** louder hits drive a soft curve harder, so they thicken as well as get louder.
@@ -542,7 +540,7 @@ The drums are modelled on the old drum machines; the title bar shows **VINTAGE**
 
 These apply to every model except EARLY DIGITAL, whose samples never change. CLASSIC gets the full treatment. PUNCH stays tight and modern with the variation, accent and bus.
 
-SYSTEM → SOUND → **DRUM CHARACTER** switches between **VINTAGE** (the default) and **CLEAN**: the plain drum sounds as they were before, with the title bar showing CLEAN. The new RHYTHM BOX and EARLY DIGITAL models are in both. Kits saved before there were six models keep their model.
+SYSTEM → SOUND → **DRUM CHARACTER** switches between **VINTAGE** (the default) and **CLEAN**: the plain drum sounds as they were before. The new RHYTHM BOX and EARLY DIGITAL models are in both. Kits saved before there were six models keep their model.
 
 ### Note repeat: hold Shift + pads
 
@@ -557,7 +555,7 @@ Hold **Shift** and hold one or more pads: each one plays again and again on the 
 | **Yellow: RAMP** | **EVEN** in the middle. Turn right for **UP**: the repeats start soft and grow louder over a bar, for a build. Turn left for **DOWN**: they die away over a bar |
 | **Red: MODE** | **OFF** · **HOLD SHIFT** (the default: pads repeat only while you hold Shift) · **ON** (every pad you hold repeats, no Shift needed) |
 
-With MODE on ON, the title bar shows **RPT** and the rate in grey; while pads are repeating it lights red. Note repeat also works in the drum machine on the VOICE and FILTER pages, with its pads. The settings are saved with the project.
+Note repeat also works in the drum machine on the VOICE and FILTER pages, with its pads. The settings are saved with the project.
 
 ### Pad samples
 
@@ -596,7 +594,7 @@ Press **Shift + DRUM** to open the drum machine. The DRUM light turns red. It ha
 | **T4 STEPS** | PAD · LENGTH (1–16 steps, for this pattern) · PAD LEN (the selected pad's own length) · RUN: **OFF**, **TAPE** (the drums play only while the tape rolls forwards: PLAY or REC start them, on the right step for where the tape is, and STOP stops them; after a count-in the first hit lands on the first beat of the take; the screen says ON PLAY while they wait) or **ON** (they play all the time) | A 16-step grid for all 12 pads, with the playhead, and the 8 patterns on the left |
 
 - On **STEPS**, the first 16 keys switch steps on and off for the selected pad. Hold Shift and press a key to pick a different pad.
-- **Edit a step:** hold its key and turn the knobs. The title shows the step, and the knobs become **VELOCITY** (how loud), **CHANCE** (how often it plays, from never to always), **ROLL** (1 to 4 quick hits in the step, for hat rolls) and **NUDGE** (a little early or late). Letting go of a step you turned on and didn't change keeps it; tapping a step that was on turns it off.
+- **Edit a step:** hold its key and turn the knobs. The knobs become **VELOCITY** (how loud), **CHANCE** (how often it plays, from never to always), **ROLL** (1 to 4 quick hits in the step, for hat rolls) and **NUDGE** (a little early or late). Letting go of a step you turned on and didn't change keeps it; tapping a step that was on turns it off.
 - On the grid, a quiet step is dimmer, a step with less than 100% chance is drawn hollow and filled as far as its chance, a roll shows as thin lines inside the step, and a nudged step sits a little left or right.
 - **Patterns:** hold **Shift** on STEPS and the knobs become **PATTERN** (1–8, the one you edit), **CHAIN**, **HITS** and **ROTATE**. Each pattern has its own steps and length. The boxes on the left show the 8 patterns: the one playing is red, the one you edit is outlined, and the ones with steps are grey. Choosing another pattern while it runs switches at the end of the current one.
 - **CHAIN:** OFF, or 2 to 8 to play patterns 1 to that number in turn (a green line under them), for an intro, a verse and a fill.
@@ -681,7 +679,7 @@ SPEED works like real tape: record at one speed and play back at another, and th
 
 In both, holding Shift shows the four edits (T1–T4) and outlines the bar they will use, and a tape trick shows its name while you hold it. While you record, the tape turns red in both views: the time, the reels, the tape with its rollers and the head; it turns back to white when you stop.
 
-The tape screen has no title bar along the top and no row of knob values along the bottom, so both views use the whole screen. The four knobs still work as usual (JOG, LOOP, REC LVL, SPEED); the time, the LOOP box and the two gauges show where they are.
+The tape screen has no row of knob values along the bottom, so both views use the whole screen. The four knobs still work as usual (JOG, LOOP, REC LVL, SPEED); the time, the LOOP box and the two gauges show where they are.
 
 ### Advanced REC: Shift + REC
 
@@ -694,7 +692,7 @@ Hold **Shift** and press **REC** to open **ADVANCED REC**. The REC light turns r
 | **Yellow: START** | KEY starts as soon as you press REC · ON SOUND rolls the tape and starts recording when the input passes the threshold · NEXT BAR rolls the tape and starts on the next bar line | **PUNCH** | LOOP AREA records only between the loop markers, even with LOOP off |
 | **Red: AUTO STOP** | OFF, or stop recording after 1, 2, 4 or 8 bars; the tape keeps playing | **INPUT** | **MIC** or **LINE IN**: which input SOURCE records from. LINE IN is the IN socket on the left side. The sampler's RECORD page uses it too, and the REC panel shows a jack instead of a microphone |
 
-Press **REC** again while it waits to cancel, or **STOP**. The settings are saved, and any that are not the usual ones are listed in small text at the top right of the tape screen, for example REPLACE, MIC or STOP 2 BAR. The microphone and line in need your permission and work on `localhost` or HTTPS. The count-in is on the tempo screen (green knob).
+Press **REC** again while it waits to cancel, or **STOP**. The settings are saved, and any that are not the usual ones are listed in small text on the left of the tape screen, under the LOOP box, for example REPLACE, MIC or STOP 2 BAR. The microphone and line in need your permission and work on `localhost` or HTTPS. The count-in is on the tempo screen (green knob).
 
 ### Erasing the whole tape: Shift + TAPE
 
@@ -716,9 +714,9 @@ In tape mode, hold **Shift** and press **8** (labelled **MENU**) to open the sys
 | **TIME** | Hour, minute, 12 or 24 hour clock and date: KS-1's own clock |
 | **TIMEZONE** | AUTO, or a city from UTC−10 to UTC+12, with the local time. Summer time follows each city's own rules |
 | **STORAGE** | Projects, space used, number of samples and user presets, ERASE SAMPLES, ERASE PRESETS, ERASE TAPE (opens the erase prompt) and ERASE EVERYTHING, and the USB stick: its name and free space, LOAD SAMPLE FROM USB (into the synth slot you were on), BACKUP TO USB (every project in one .web1 file) and EJECT USB |
-| **DISPLAY** | Brightness (20–100%), screen sleep after 1, 5, 10 or 30 minutes (any key or knob wakes it), a clock in the title bar, SYNTH SCREEN (PICTURE: each synth's animated picture, or PANEL: a vintage front panel; see [The screens](#the-screens)), TAPE VIEW (TAPE FOCUS or TRACK FOCUS), and TIPS (on or off; turning them on again shows them all again) |
+| **DISPLAY** | Brightness (20–100%), screen sleep after 1, 5, 10 or 30 minutes (any key or knob wakes it), SYNTH SCREEN (PICTURE: each synth's animated picture, or PANEL: a vintage front panel; see [The screens](#the-screens)), TAPE VIEW (TAPE FOCUS or TRACK FOCUS), and TIPS (on or off; turning them on again shows them all again) |
 | **MIDI** | CONNECT (finds USB MIDI gear), CLOCK OUT, CLOCK IN, NOTES OUT and CHANNEL (see MIDI below) |
-| **CPU** | AUDIO LOAD (how busy the sound engine is, with its peak), SCREEN (frames per second), VOICES (notes sounding, out of the limit), VOICE LIMIT and DROPOUTS (audio that came too late). With VOICE LIMIT on AUTO, KS-1 plays fewer notes at once when the device struggles, and gives them back when it recovers; the title bar shows CPU while it holds back. Or pick a fixed limit from 4 to 16 voices |
+| **CPU** | AUDIO LOAD (how busy the sound engine is, with its peak), SCREEN (frames per second), VOICES (notes sounding, out of the limit), VOICE LIMIT and DROPOUTS (audio that came too late). With VOICE LIMIT on AUTO, KS-1 plays fewer notes at once when the device struggles, and gives them back when it recovers. Or pick a fixed limit from 4 to 16 voices |
 | **SOUND** | FX CHARACTER: **VINTAGE** (the default) or **CLEAN**. VINTAGE models every effect, the sound's own and the FX rack's, on old gear of its kind; CLEAN gives the plain effects. See [Effects](#effects) and [FX rack](#9-fx-rack). DRUM CHARACTER: **VINTAGE** (the default) or **CLEAN**, the same for the drum kits and the drum machine; see [Vintage drums](#vintage-drums) |
 | **ABOUT** | Device, version, design, engines, GUIDED TOUR (starts the tour), DEMO SONG (makes the demo in a new project), tape size and MIDI status, CHECK FOR UPDATE, and INSTALL UPDATE, which fetches the new version and restarts KS-1 |
 
@@ -791,10 +789,10 @@ MOTION records your knob moves along the tape and plays them back on every pass,
 
 **Recording a move (T1: LANES)**
 
-1. Turn the **blue** knob to **REC** (or push it) to arm MOTION. The title bar shows **● MOTION** in red.
+1. Turn the **blue** knob to **REC** (or push it) to arm MOTION. A card with a red edge says **MOTION · RECORDING**.
 2. Press **PLAY** or **REC** so the tape rolls forward.
 3. Close MOTION if you like, and turn any knob: an FX rack knob, an effect's ON switch, a mixer level, pan, EQ or send, or a synth or kit sound knob. Live FX you hold on 1–8 (FX screen open) are recorded too. Each knob gets its own **lane**, and **● MOTION** blinks while it writes.
-4. Turn blue back to **OFF** when you are done. From then on the lanes play back whenever the tape plays, and the title bar shows **MOTION** in grey.
+4. Turn blue back to **OFF** when you are done. A card says **MOTION · SAVED**, and from then on the lanes play back whenever the tape plays.
 
 Moving a knob that already has a lane, while armed, records over that part of the lane. With MOTION not armed, touching a knob that has a lane takes it over while you hold it, and the lane picks up again half a second after you let go.
 
@@ -820,7 +818,7 @@ The screen draws the curves it will write, one per lane. RISE, SWEEP UP and BREA
 
 ## 7. Mixer mode
 
-Press **MIXER**. Each T page gives the four knobs a different job, and holding **Shift** while you turn a knob reaches a second set of settings on every page. The title bar shows what Shift does on the page.
+Press **MIXER**. Each T page gives the four knobs a different job, and holding **Shift** while you turn a knob reaches a second set of settings on every page. While you hold Shift, the knob row shows the second set.
 
 | Page | Knobs | Shift + knobs |
 |---|---|---|
@@ -832,12 +830,12 @@ Press **MIXER**. Each T page gives the four knobs a different job, and holding *
 - **T1** shows four channel strips: a fader in a slot with a scale, a level meter for each track, and its pan underneath between L and R.
 - **T2** splits the sound into three bands. The screen shows each band's level, its threshold line and how much it is being turned down (in red). With LOW, MID and HIGH at 0 the compressor is off and the sound passes untouched.
 - **T3** draws the real EQ curve over a ±12 dB scale; each coloured dot is a band, and holding Shift shows rings around the dots while you slide them.
-- **Mute and solo:** in mixer mode, keys **1–4 mute** tracks 1–4 (their lights turn red) and keys **5–8 solo** them (their lights come on). A muted track, or one left out of a solo, is dimmed on the mixer and on the tape screen, and the title bar shows **MUTE** or **SOLO**. Mute and solo also apply when you export the tape.
+- **Mute and solo:** in mixer mode, keys **1–4 mute** tracks 1–4 (their lights turn red) and keys **5–8 solo** them (their lights come on). A muted track, or one left out of a solo, is dimmed on the mixer and on the tape screen, and the mixer marks it **M** or **S**. Mute and solo also apply when you export the tape.
 - **T4**: LIMIT pushes the mix into a limiter that never goes above the CEILING, so the mix gets louder without clipping. At 0 it is off. WIDTH narrows the stereo image (0% is mono) or widens it (up to 200%). The screen shows the output meter with the ceiling, and how much the compressor and limiter are turning the sound down.
 
 ### Scenes: Shift + 1–8 in mixer mode
 
-A scene remembers the whole mix and the master FX: levels, pans, mutes and solos, sends, sidechain, EQ, compressors, master settings and the FX rack. In mixer mode, hold **Shift** and press **5–8** to store the mix in scene 1–4, and **Shift + 1–4** to bring a scene back. Mutes, solos and the FX on/off switches change at once, the knobs glide to their new places over one beat so the change sounds smooth, and the FX settings land at the end. The title bar flashes SCENE 2 or SCENE 2 STORED. Scenes are saved with the project.
+A scene remembers the whole mix and the master FX: levels, pans, mutes and solos, sends, sidechain, EQ, compressors, master settings and the FX rack. In mixer mode, hold **Shift** and press **5–8** to store the mix in scene 1–4, and **Shift + 1–4** to bring a scene back. Mutes, solos and the FX on/off switches change at once, the knobs glide to their new places over one beat so the change sounds smooth, and the FX settings land at the end. A card says SCENE 2 or SCENE 2 STORED. Scenes are saved with the project.
 
 ### Scene morph: Shift + LOOP in mixer mode
 
@@ -870,7 +868,7 @@ Hold **Shift** and press **MIXER** for a second set of pages. The MIXER key ligh
 - **Sends:** the reverb and delay come back into the master, before the FX rack. Each track's two bars show its sends; Shift switches the knobs between reverb and delay.
 - **Sidechain:** pick a **SOURCE**, either a tape track (for example the drums on track 1) or **LIVE KICK** (the kick of the kits and the drum machine as you play), and every other tape track dips each time the source hits, then comes back: the classic pumping sound. **DEPTH** is how far they dip, **RELEASE** how fast they come back, **THRESHOLD** how loud the source has to be. The screen draws the shape of one dip, filled in, over a time scale, and shows each track dipping live; the source track is marked KEY. Live playing isn't ducked.
 - **Bounce:** press keys **1–4** to choose the tracks to mix (they light up), pick the track to mix them **ONTO** and the **LEVEL**, then push **BOUNCE** (or turn it all the way to YES). The chosen tracks are mixed with their levels onto that track, added to what it already holds, so you can free tracks for more recording: clear the old ones afterwards with Shift + LIFT. **Shift + DROP** undoes a bounce.
-- **Export:** **TAPE MIX** saves the whole tape as one stereo WAV with levels, pans, mutes, sends, a track sidechain and the master. **STEMS** saves each track that has audio as its own WAV, dry and all the same length, to finish the song on a computer. The files go into the KS-1 folder (a stick that already has a WEB-1 folder from before the rename keeps using it) on the USB stick. **LIVE MIXDOWN** records exactly what you hear, playing and knob moves included, until you turn GO again (up to 10 minutes); the title bar shows **●MIX** while it records.
+- **Export:** **TAPE MIX** saves the whole tape as one stereo WAV with levels, pans, mutes, sends, a track sidechain and the master. **STEMS** saves each track that has audio as its own WAV, dry and all the same length, to finish the song on a computer. The files go into the KS-1 folder (a stick that already has a WEB-1 folder from before the rename keeps using it) on the USB stick. **LIVE MIXDOWN** records exactly what you hear, playing and knob moves included, until you turn GO again (up to 10 minutes); the EXPORT page shows a red dot and the time while it records.
 
 ## 8. Sequencers
 
@@ -898,7 +896,7 @@ Press **=** to open the sequencer screen, then choose a type with T1, T2, T3 or 
   - **Rest:** **Shift + →** adds an empty step.
   - **Undo:** **Shift + ←** removes the last step.
   - **Play:** press any key and the chain plays transposed to it; the low C on the keyboard plays it as written. With HOLD on it keeps playing after you let go.
-  - The screen shows the number of steps, the rate and gate, and the chain itself: chord notes stacked in each step, long steps wider (underlined in green) and rests dashed.
+  - The screen shows the number of steps, large in the middle; the knob row shows the rate, gate, octave and hold.
   - Knobs: RATE · GATE · OCTAVE (±2) · HOLD.
 
 Sequencers follow the tempo, and they record onto the tape like anything else you play.
@@ -913,7 +911,7 @@ Press **I** for the master rack: eight effect slots in a chain, on everything yo
 
 - **FX** opens bank A. Press **FX** again for bank B (the FX key lights red), and once more to close the rack.
 - T1–T4 select a slot. Press the same T again to switch its effect on or off. Effects in both banks can be on at the same time.
-- The knobs are the effect's four main values. Hold **Shift** for up to four more (the title shows ▸ MORE; the knob row shows them). Push a knob to set it back to the preset's value.
+- The knobs are the effect's four main values. Hold **Shift** for up to four more (the knob row shows them). Push a knob to set it back to the preset's value.
 - The four lights on the FX key show which effects are on, in either bank.
 
 ### The FX menu: Shift + FX
@@ -952,7 +950,7 @@ Press **FX** to go to that slot on the FX screen and tweak it, or **Shift + FX**
 
 Delay, reverb and shimmer tails ring out when you switch them off. An effect that is in a slot but off costs a little of the device's power; PHASER, PITCH and SHIMMER cost the most.
 
-**Vintage character.** With FX CHARACTER on VINTAGE (SYSTEM → SOUND, the default), the rack sounds like old gear; the title bar shows VINTAGE or CLEAN.
+**Vintage character.** With FX CHARACTER on VINTAGE (SYSTEM → SOUND, the default), the rack sounds like old gear.
 - **PHASER:** its stages are driven softly, in the feedback too, with a rounder top, like a transistor phaser. **TREMOLO:** the curve leans like a valve amp's bias tremolo. **COMP:** a softer knee, a slower attack and a gently saturating output. **EQ:** the soft saturation and rounder top of a console. **PITCH:** the darker output of an early digital pitch shifter. **RING:** a diode ring, the carrier leaking through a little, softly clipped. **SHIMMER:** darker, as the early digital units were. VINYL is vintage either way.
 - **DRIVE:** TAPE gets the low-frequency head bump of a tape machine before the curve, and TUBE a little of it.
 - **CHORUS** and **FLANGER:** bucket-brigade style; the delayed sound is darker and softly saturated (in the flanger's feedback too).
@@ -971,7 +969,7 @@ With the FX screen open, hold the number keys for performance effects on everyth
 | **7** | **SWEEP UP**: a high-pass rises over two beats, for build-ups |
 | **8** | **TAPE STOP**: everything slows down to a stop |
 
-You can hold several at once, such as a sweep with a repeat. Of the repeats, FREEZE and TAPE STOP, the last one you pressed wins. The bottom of the screen shows the eight effects with the ones you hold lit, and the effect's name appears big while you hold it. Live FX are for performing: they are in LIVE MIXDOWN and in resampling (sampler RECORD, MASTER), but they are not recorded on the tape.
+You can hold several at once, such as a sweep with a repeat. Of the repeats, FREEZE and TAPE STOP, the last one you pressed wins. The bottom of the screen shows the eight effects with the ones you hold lit, and a card in the middle names the effect while you hold it. Live FX are for performing: they are in LIVE MIXDOWN and in resampling (sampler RECORD, MASTER), but they are not recorded on the tape.
 
 ## 10. Tempo, count-in, quantize and feel
 
@@ -985,7 +983,7 @@ Press **TEMPO** for the tempo screen.
 | Red | Metronome CLICK level | METRONOME on/off |
 
 - **Metronome:** hold Shift and turn the red knob right to switch it on, left to switch it off (or push the knob). The TEMPO key blinks on every beat while it is on, and the beat dots on the tempo screen light up.
-- **Count-in:** pressing REC from stop clicks you in, and the tape starts on the downbeat. Press STOP or REC to cancel.
+- **Count-in:** pressing REC from stop clicks you in: a card in the middle of the screen counts the beats down, and the tape starts on the downbeat. Press STOP or REC to cancel.
 - **Quantize:** notes from the keys or MIDI snap to the grid, which follows the tape's bars. Notes that are only slightly late play straight away. Sequencers also start on the grid.
 - **Snap:** loop, lift and drop line up with bars and beats.
 
@@ -1028,11 +1026,13 @@ These settings are shared by every project. Use MIDI clock to play in time with 
 
 ## 12. The screen
 
-The screen is always black, with the four knob colours on it. Set its **BRIGHTNESS** (20–100%), **SCREEN SLEEP** (after 1, 5, 10 or 30 minutes; any key or knob wakes it) and a **clock** in the title bar in SYSTEM → DISPLAY (Shift + 8 in tape mode).
+The screen is always black, with the four knob colours on it. Set its **BRIGHTNESS** (20–100%) and **SCREEN SLEEP** (after 1, 5, 10 or 30 minutes; any key or knob wakes it) in SYSTEM → DISPLAY (Shift + 8 in tape mode).
 
 ### The screens
 
-Every picture is drawn to fill the screen, from edge to edge between the title and the four values. They share one style: thin lines with square corners, small labels in spaced capitals (VOICES, FILTER, DECAY, RESONANCE…), and any extra amount drawn as a labelled bar on a dark track, such as SUB, TONE, OCTAVE, SWELL, BRIGHT or DIVE.
+Every picture is drawn to fill the screen, from the top edge down to the four values. They share one line look: every word in one thin line type in capitals, lines with round ends in the four knob colours and white, helper lines and frames in dim violet, small labels in lavender, and any extra amount drawn as a labelled bar on a dark track, such as SUB, TONE, OCTAVE, SWELL, BRIGHT or DIVE. Round things stay round: reels, meters, knobs, the CUBE and the pictures of SPIRAL, CHAOS and BOWL grow evenly with the screen.
+
+**Cards:** a light-grey card in the middle of the screen, with the key's icon on the left, names what just changed: the sound (a new engine, slot or preset), the page, the mode, or a menu you open. It fades in, stays about a second and fades out. The same card with a red edge warns you: **MOTION · RECORDING**, **MOTION · SAVED** and a low battery (below 15%). Messages such as **UNDO · CUTOFF** use it too. Two cards stay as long as they last: the count-in, with the beats left before the take starts, and a live FX while you hold its key.
 
 **Two kinds of synth screen:** SYSTEM → DISPLAY → **SYNTH SCREEN** picks **PICTURE** (the animated pictures below, the default) or **PANEL**. With PANEL, every synth, all 39 engines, shows a vintage front panel instead: the engine laid out in labelled sections like the front of an old synth (oscillators, filter, envelope, ensemble…), with small knobs, sliders and switches in the four knob colours that follow the four encoders, lights for the voices and the notes you hold, and live drawings that move with the sound, such as filter curves, envelopes, waves and meters. The four values along the bottom stay the same. Like the other system settings, it applies to every project.
 
@@ -1060,7 +1060,7 @@ Every picture is drawn to fill the screen, from edge to edge between the title a
 - **RING:** a ring whose edge carries the two waves multiplied, turning at the FINE offset. On the right, the spectrum: the triangle's harmonics in green and the ring's new tones either side of them in blue, which fade as DECAY runs out. TONE or BELL says whether the ratio is a harmonic one.
 - **FUZZ:** a guitar's strings (a held note's string shakes) with the blue pickup where PICKUP puts it, and a cable to an amp. The amp's four knobs follow the encoders, its little screen shows the wave squared off by FUZZ, the speaker pumps with the level, and with FEEDBACK up, rings travel from the speaker back to the strings while a note is held.
 - **BELLOWS:** an accordion. The keyboard end lights up with the notes you hold, the bellows open and close with the air (BELLOWS swells them, SHAKE pulses them, with red marks), and the round switch on the right shows the register's reeds as dots: 16' low, 8' in the middle with MUSETTE's green dots beside it, 4' high. The HARMONICA register draws a harmonica instead, its holes lighting with the notes.
-- **HERO (A7):** an arcade space shooter. A pixel ship follows your pitch and glides with GLIDE, every note fires a laser, and aliens burst into pixels with a running score. A second exhaust flame pulls away with DETUNE, and a curve at the top shows the high-pass and low-pass pair that BRIGHT moves.
+- **HERO (A7):** an arcade space shooter. A pixel ship follows your pitch and glides with GLIDE, every note fires a laser, and aliens burst into pixels with a running score. A second exhaust flame pulls away with DETUNE.
 - **VELVET (B4):** a retro android in thin flat lines. Its LED visor lights up like an equaliser for your chord, its ear discs and the two speaker stacks pump with the level.
 - **BRASS (B5):** a vintage polysynth in isometric line art. Its keys go down in red as you play, its four panel knobs follow the four encoders, and a raised display traces the filter envelope (it rises over SWELL, then settles), with a needle VU meter, lights for the voices playing and A·D·S·R faders beside it.
 - **NEON (B1):** a synthwave sunset in flat colour bands: a striped sun over a perspective grid that scrolls faster as you play.
@@ -1071,11 +1071,12 @@ Every picture is drawn to fill the screen, from edge to edge between the title a
 - **ACID (B7):** the resonant peak, with its Q.
 - **Drum machine:** the 24 pads in their colours, with the chosen pad ringed and its name lit; pads with a sample show a small square, and the kit's model (and CHOKE) sits top right. The MIX page has four faders in slots with a scale, and the STEPS page shows the 16-step grid with the beats marked, the chosen row outlined, the playing step in red, and the 8 patterns and chain on the left.
 - **Sampler and pad sample editor:** both use the same screen: the waveform with flagged START (blue) and END (green) markers, the part that plays lightly shaded, shaded fade ramps, a green bracket for the loop, the play mode, and a red playhead for each note or hit that is still sounding. Slices are numbered tabs in the four colours; the record page has a REC button, a bar that fills as it records with a tick on each beat, and the tape-piece page labels the tracks T1–T4.
-- **Effects (T3):** all eight effects draw their picture on the left with two big numbers on the right.
-- **Tape:** two views, picked in SYSTEM → DISPLAY → TAPE VIEW, both using the whole screen with no title bar and no knob values. **TAPE FOCUS** has two big turning reels with the tape running over rollers and the head, the time, bar and section between them, the track number large in its colour with a hollow FX box that turns red while effects are on, a LOOP box that fills green while the tape loops, the record level (with a live meter) and speed gauges on the right edge, and one thin coloured line per track along the bottom. **TRACK FOCUS** has small reels and the time on top, a strip of the whole tape with its sections, and four tall lanes with each track's audio, level and MUTE, SOLO or REC, plus the LOOP box and the record level along the top. In both, hold Shift to see the four edits (COPY · CROP · DOUBLE · ERASE) and an outline around the part they will change; the name of the edit you just used flashes on screen.
-- **Mixer:** channel strips with faders on a scale, meters and L–R pans (T1), three compressor bands (T2), the real EQ curve with dB labels and four dots (T3), and output and gain-reduction meters with a scale (T4). Bank B shows the send bars, the filled sidechain dip, the bounce and the export choice. Any title that ends with a Shift hint shows the hint in grey, so the page name stays bright.
+- **Effects (T3):** each effect draws its picture across the whole screen, with its values in the knob row (ROOM puts its four in the corners). CUBE is always a cube: SIZE makes it bigger or smaller, and SHAPE changes the path the reflection traces inside it.
+- **Envelope (T2):** the four stages in their colours: the blue attack rises from the left end of the ground line, the green decay falls to the yellow sustain line, and the red release comes down to the ground line's right end. Each stage is lightly filled in its colour, and dots mark the corners the knobs move.
+- **Tape:** two views, picked in SYSTEM → DISPLAY → TAPE VIEW, both using the whole screen with no knob values. **TAPE FOCUS** has two big turning reels with the tape running over rollers and the head, the time, bar and section between them, the track number large in its colour with a hollow FX box that turns red while effects are on, a LOOP box that fills green while the tape loops, the record level (with a live meter) and speed gauges on the right edge, and one thin coloured line per track along the bottom. **TRACK FOCUS** has small reels and the time on top, a strip of the whole tape with its sections, and four tall lanes with each track's audio, level and MUTE, SOLO or REC, plus the LOOP box and the record level along the top. In both, hold Shift to see the four edits (COPY · CROP · DOUBLE · ERASE) and an outline around the part they will change; the name of the edit you just used flashes on screen.
+- **Mixer:** channel strips with faders on a scale, meters and L–R pans (T1), three compressor bands (T2), the real EQ curve with dB labels and four dots (T3), and output and gain-reduction meters with a scale (T4). Bank B shows the send bars, the filled sidechain dip, the bounce and the export choice.
 - **Key & chords:** the key large in blue, the last chord in red, a keyboard showing the notes that sound, and the chord on each step of the scale.
-- **Menus:** the synths & presets menu shows the slot number large on the left with two scrolling lists (the slot list swaps to the numbered list of all 39 engines while you turn the yellow knob); the CHAIN sequencer shows its step count large above the chain of steps.
+- **Menus:** the synths & presets menu shows the slot number large on the left with two scrolling lists (the slot list swaps to the numbered list of all 39 engines while you turn the yellow knob); the CHAIN sequencer shows only its step count, large in the middle.
 - The NEON, AURORA, VELVET and BRASS screens use only the four knob colours, as flat lines and fills.
 
 ## 13. Saving and exporting
@@ -1091,7 +1092,7 @@ Keep a **.web1** backup on a USB stick of anything you want to keep, and export 
 
 ### Projects: Shift + 7
 
-A project is one whole song: its tape, every sound and kit setting, the sequences, the drum machine, the mixer and FX, the key and chords, and the samples. In tape mode, hold **Shift** and press **7** (labelled **PROJECT**) to open **PROJECTS**. Key 7 lights red. The tape screen's title shows the name of the open project.
+A project is one whole song: its tape, every sound and kit setting, the sequences, the drum machine, the mixer and FX, the key and chords, and the samples. In tape mode, hold **Shift** and press **7** (labelled **PROJECT**) to open **PROJECTS**. Key 7 lights red. The card that shows when you press TAPE names the open project.
 
 | Knob | Job |
 |---|---|
@@ -1121,13 +1122,13 @@ Hold **Shift** and press **DROP** to undo the last change, wherever you made it:
 - **Sounds and settings:** a knob turn, a preset or engine change, a step or pattern edit, a mixer or FX move, the tempo, a scene. Each knob turn or edit is one step; touching another knob starts a new one.
 - **The tape:** a recording (so a take in REPLACE mode can be taken back), LIFT, DROP, Shift + LIFT, CROP, DOUBLE or ERASE.
 
-Press it again to go further back, up to 64 steps. **Shift + STOP** is **REDO**: it steps forward again. A small label at the top of the screen says what changed, for example **UNDO · CUTOFF** or **REDO · TAPE**. While you hold Shift in tape mode, the top right of the tape screen shows **DROP ▸ UNDO** and what it will undo.
+Press it again to go further back, up to 64 steps. **Shift + STOP** is **REDO**: it steps forward again. A card says what changed, for example **UNDO · CUTOFF** or **REDO · TAPE**. While you hold Shift in tape mode, the top right of the tape screen shows **DROP ▸ UNDO** and what it will undo.
 
 The tape keeps only its last change, so an older tape edit can't be undone once you make a new one. Erasing the whole tape (Shift + TAPE) can't be undone. Switching slot, kit, octave or mode, the system settings and your saved presets aren't part of undo.
 
 ## 14. Your first song in 10 steps
 
-**Before you start:** if you are in the DEMO SONG project (the title bar of the tape screen shows the project's name), start a new one so you record on an empty tape: in tape mode press **Shift + 7**, turn the green knob to **NEW** and push the yellow knob. The demo stays in its own project. Turn the red knob to a starter (LO-FI BEAT, HOUSE LOOP or TRAP SKETCH) if you want drums, bass and chords ready to play over; the steps below start from an empty tape.
+**Before you start:** if you are in the DEMO SONG project (the card that shows when you press TAPE names the project), start a new one so you record on an empty tape: in tape mode press **Shift + 7**, turn the green knob to **NEW** and push the yellow knob. The demo stays in its own project. Turn the red knob to a starter (LO-FI BEAT, HOUSE LOOP or TRAP SKETCH) if you want drums, bass and chords ready to play over; the steps below start from an empty tape.
 
 1. Press **TEMPO** and set the BPM with the blue knob. Turn the green knob to **1 BAR** count-in, then press TEMPO again to close the screen.
 2. Press **DRUM** and pick a kit with **1**. Press **TAPE**, then **T1** to select track 1.
@@ -1148,7 +1149,7 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 
 | Problem | Fix |
 |---|---|
-| A track is silent on playback | It may be muted (key 1–4 lit red in mixer mode) or left out of a solo (keys 5–8). The title bar shows MUTE or SOLO. |
+| A track is silent on playback | It may be muted (key 1–4 lit red in mixer mode) or left out of a solo (keys 5–8). The mixer marks it M or S. |
 | The song stops by itself | SONG ON is set and the song's last part has ended (the screen says SONG END). Add parts on SECTIONS → SONG, or press T3 there for SONG OFF. |
 | The tape is too short for my song | PROJECTS → TAPE LENGTH: 2, 4 or 6 minutes. |
 | My hand-set markers changed | With SONG ON, the song's parts are written as the section markers. Switch SONG OFF to set them by hand. |
@@ -1157,7 +1158,7 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 | The PATTERN sequencer or the drum machine is off the beat when I record | Set its **RUN** knob to **TAPE** (PATTERN: red knob; drum machine: red knob on T4 STEPS) and record with a count-in (press TEMPO, green knob: COUNT-IN): it starts with the tape, on the first beat of the take. With RUN ON it keeps playing in time with the bars too. |
 | The synths menu only lists 16 synths | That list is your 16 slots. Turn the **yellow knob** (ENGINE) and the list shows all 39 engines; the one you stop on plays in the slot you are on. If the screen never says ENGINE …/39, check for an update: SYSTEM → ABOUT → CHECK FOR UPDATE. |
 | I want my work on another KS-1 | Put a USB stick in, open PROJECTS (Shift + 7 in tape mode) and choose **BACKUP ALL**. On the other KS-1, PROJECTS → **LOAD FILE**. |
-| A key plays a different note, or a whole chord | KEY & CHORDS is on (the title bar shows it, for example A MIN · TRIAD). Open it with Shift + TEMPO and set SCALE and CHORD to OFF. |
+| A key plays a different note, or a whole chord | KEY & CHORDS is on. Open it with Shift + TEMPO and set SCALE and CHORD to OFF. |
 | No sound | Turn up the volume knob, and check the MIXER levels. With headphones or a cable in the OUT socket, listen there. |
 | TALK makes no sound | TALK only plays while its SOURCE makes sound. With MIC, speak close to the microphone holes on the right edge; with TRACK 1–4, play the tape where that track has audio. The screen says which it is waiting for. |
 | A BOW or REED note jumps up an octave | At extreme settings (a very light bow right by the bridge, or BREATH at OVER) the note can jump to its octave, as a real string or flute does. Move PRESSURE, POSITION or BREATH back a little. |
@@ -1169,8 +1170,8 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 | Recording stops by itself | AUTO STOP is on in ADVANCED REC. Set it to OFF. |
 | MIDI gear isn't found | Connect it to the USB-C port, then SYSTEM → MIDI → CONNECT. |
 | Crackles | Very big chords on NEON or HOOVER use the most CPU. The system menu's CPU section shows the audio load and dropouts. |
-| Fewer notes sound than I play, and the title bar shows CPU | The device is busy, so the AUTO voice limit is holding back. Set VOICE LIMIT in the system menu (CPU). |
-| A bass plays along by itself | FOLLOW BASS is on (the title bar shows BASS A1, for example). Open KEY & CHORDS, press T3 and set SLOT to OFF. |
+| Fewer notes sound than I play | The device is busy, so the AUTO voice limit is holding back. Set VOICE LIMIT in the system menu (CPU). |
+| A bass plays along by itself | FOLLOW BASS is on. Open KEY & CHORDS, press T3 and set SLOT to OFF. |
 | Pressing T1 opened the sampler | Pressing T1 on the T1 page opens the SAMPLER. Press T1 on its EDIT page to go back. |
 | Some steps only play now and then | They have a CHANCE below 100% or a condition (1 OF 2, FILL…). Hold the step, turn CHANCE up, or hold Shift and set COND to ALWAYS. |
 | ← and → don't bend the pitch | The PATTERN sequencer is on screen: there the arrows pick the step. Close the sequencer screen to bend. |

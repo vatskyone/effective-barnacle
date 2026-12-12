@@ -25,6 +25,7 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
     return p};
   const done=[];
   const shot=async(p,id,kind,cap)=>{if(only&&!only.test(id))return;await p.waitForTimeout(kind==='dev'?500:350);
+    await p.evaluate(()=>{if(typeof CARD!=='undefined')CARD.on=0});await p.waitForTimeout(60);   // the name card that shows on each change would cover the picture
     await (await p.$('#scr')).screenshot({path:path.join(OUT,id+'.png')});
     done.push(id);process.stdout.write(id+' ')};
   const k=async(p,combo,hold)=>{for(const c of combo.split(' ')){if(!c)continue;await p.keyboard.press(c.replace(/^Shift\+(.)$/,(m,x)=>'Shift+'+x));await p.waitForTimeout(hold||220)}};

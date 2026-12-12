@@ -315,7 +315,7 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Shift + 5</td><td>In tape mode: MOTION (key 5 lights red). It records your knob moves along the tape and plays them back. LANES (T1): blue ARM, then PLAY or REC and turn any FX, mixer or sound knob; live FX you hold are recorded too · green picks a lane · yellow PLAY turns playback on or off · red CLEAR removes this lane or ALL (push twice). Touch a knob that has a lane to take it over while the tape plays. BUILD (T2): writes a RISE, SWEEP UP, BREAKDOWN or FADE IN over 2–16 bars from the tape head, or over the loop, using the FILTER, REVERB, GATE and DELAY in the rack (FADE IN uses the track levels); push red twice. Shift + DROP undoes it. Lanes are saved with the project.</td></tr>
 <tr><td>Shift + 6</td><td>In tape mode (or T4 in the synths &amp; presets menu): ENGINE CREATOR, on the synth slot you are on (key 6 lights red). If the slot plays another engine, push any knob to put your own engine, CUSTOM, on it. T1 SOURCE: wave A · wave B (sine, tri, saw, square, pulse, noise) · tune B · mix, Shift: detune · sub · noise · stack. T2 SHAPE: FM · ring · drive · fold, Shift: pitch env · pitch time · vibrato · octave. T3 FILTER: low 12, low 24, high or band · cutoff · reso · filter env, Shift: env decay · key track · age · level. T4 KNOBS: which setting each of the slot's four knobs turns (● marks them), Shift: start from a design · load it · random · save as a preset. The keys play it while you build.</td></tr>
 <tr><td>Shift + LOOP</td><td>In mixer mode: SCENE MORPH (LOOP lights red). FROM and TO pick two stored scenes (Shift + 5–8 stores them, also here); MORPH moves the whole mix between them: levels, pans, sends, EQ, compressors, master and the effects' knobs glide, mutes, solos and effects switched on or off change at 50%. GLIDE: JUMP or 1, 2, 4, 8 bars; push it to travel to the other scene in time. MOTION records the MORPH knob. 1–8 still mute and solo.</td></tr>
-<tr><td>Shift + 8</td><td>In tape mode: SYSTEM menu (key 8 is labelled MENU). Blue picks a section, green an item, yellow changes it: BATTERY (on the hardware: POWER OFF saves first) · TIME (hour, minute, 12/24 h, date) · TIMEZONE · STORAGE (space used; erase samples, presets, the tape or everything; on the hardware the USB stick: load a sample, back up all projects, eject) · DISPLAY (brightness, screen sleep, clock in the title bar, SYNTH SCREEN: each synth's picture or a vintage panel, TAPE VIEW: tape focus or track focus, tips) · MIDI (connect, CLOCK OUT, CLOCK IN to follow another device, NOTES OUT from the sequencers or everything, CHANNEL) · CPU (audio load, screen speed, voices, and the VOICE LIMIT, which AUTO lowers when the device struggles) · ABOUT (on the hardware: check for and install updates). To confirm, turn yellow all the way to YES or push it; erasing takes two pushes.</td></tr>
+<tr><td>Shift + 8</td><td>In tape mode: SYSTEM menu (key 8 is labelled MENU). Blue picks a section, green an item, yellow changes it: BATTERY (on the hardware: POWER OFF saves first) · TIME (hour, minute, 12/24 h, date) · TIMEZONE · STORAGE (space used; erase samples, presets, the tape or everything; on the hardware the USB stick: load a sample, back up all projects, eject) · DISPLAY (brightness, screen sleep, SYNTH SCREEN: each synth's picture or a vintage panel, TAPE VIEW: tape focus or track focus, tips) · MIDI (connect, CLOCK OUT, CLOCK IN to follow another device, NOTES OUT from the sequencers or everything, CHANNEL) · CPU (audio load, screen speed, voices, and the VOICE LIMIT, which AUTO lowers when the device struggles) · ABOUT (on the hardware: check for and install updates). To confirm, turn yellow all the way to YES or push it; erasing takes two pushes.</td></tr>
 <tr><td>Input · Album</td><td>INPUT / SAMPLE (top right) opens the sampler on RECORD, to sample the input. ALBUM / USB (under it) opens your projects; Shift + ALBUM opens the USB stick (on the KS-1 device). Press again to close.</td></tr>
 <tr><td>Shift + T1–T4</td><td>In tape mode, SHIFT + T1–T4 edit the selected track over the loop (or the bar at the tape head): T1 COPY (then DROP pastes it) · T2 CROP (keep only that part) · T3 DOUBLE (repeat it right after) · T4 ERASE (clear only that part).</td></tr>
 <tr><td>SEQ</td><td>Sequencers. With the screen open, T1–T4 pick the type. ENDLESS: hold SHIFT and tap notes to add steps, then hold any key to play them transposed. PATTERN: blue knob picks a step, tap keys to toggle notes on it, red knob starts/stops; SHIFT + knobs set the step's VELOCITY (past 100%: ACCENT) · CHANCE · ROLL (below 1×: SLIDE) · COND (1 OF 2 … FILL), and T2 again opens LOCKS: the engine's knobs just for that step (← → pick the step). ARP: hold a chord. SHIFT + SEQ clears.</td></tr>
@@ -340,9 +340,9 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>1 – 8</td><td>Sound slot: 8 synth engines, or 8 drum kits in drum mode. The screen names them A1–A8 (bank B is B1–B8). A3 is STRINGS, a string machine with phaser and cello; A4 is PULSE, an 80s chorus poly; A7 is HERO, a gritty mono lead with glide.</td></tr>
 <tr><td>Mixer</td><td>T1 LEVEL &amp; PAN: knobs set track levels, SHIFT + knobs pan them. T2 MULTIBAND COMP: LOW · MID · HIGH amount · MAKEUP; SHIFT: LOW X · HIGH X crossovers · ATTACK · RELEASE. T3 EQ: 4 bands, knobs set the gain, SHIFT + knobs slide the frequency. T4 MASTER: OUT · COMP · INSTR · LIMIT; SHIFT: CEILING · LIM REL · COMP SPD · WIDTH.</td></tr>
 <tr><td>Play modes</td><td>In synth mode, hold SHIFT on the T2 page: PLAY (POLY · MONO · LEGATO, one voice that glides between held notes · UNISON, three detuned voices) · GLIDE · DRIFT (a slow random pitch wander, for a vintage feel; on the vintage engines it also turns up their analog drift and part tolerance) · VELOCITY (how much touch changes the level).</td></tr>
-<tr><td>Vintage character</td><td>Every engine sounds like gear of its era. The analog engines have drifting, free-running oscillators and period filters. The digital ones play through a low-bit output converter, and the keys and acoustic engines through period gear: a rotary speaker on ORGAN, an old amp on TINE, a dark cabinet on FUZZ, a vocoder amp on TALK, and tape on the rest. The title bar names it: 12-BIT DAC, ROTARY, TAPE, AMP or VOCODER. Every engine has INIT plus 8 presets.</td></tr>
-<tr><td>FX character</td><td>The effects are modelled on old gear: tape echo, early digital room, early sampler crush, analog phaser, spring tank, rack reverb, bucket-brigade chorus and flanger, and a driven ladder filter. The title bar on the effect page names the model. SYSTEM → SOUND → FX CHARACTER switches between VINTAGE and CLEAN.</td></tr><tr><td>Drum character</td><td>The drums are modelled on old drum machines: the kick, toms, snare and rim ring from a struck circuit, every hit varies a little, loud hits drive harder and all the drums saturate softly together. The drum machine varies and drives the same way. The title bar on the drum page shows VINTAGE or CLEAN. SYSTEM → SOUND → DRUM CHARACTER switches between them.</td></tr>
-<tr><td>Mute · solo</td><td>In mixer mode, keys 1–4 mute tracks 1–4 (red light) and keys 5–8 solo them. SHIFT + 5–8 store the mix and FX as scene 1–4, SHIFT + 1–4 bring a scene back (the knobs glide there over one beat). A muted or unsoloed track is dimmed on the mixer and tape screens, and the title bar shows MUTE or SOLO.</td></tr>
+<tr><td>Vintage character</td><td>Every engine sounds like gear of its era. The analog engines have drifting, free-running oscillators and period filters. The digital ones play through a low-bit output converter, and the keys and acoustic engines through period gear: a rotary speaker on ORGAN, an old amp on TINE, a dark cabinet on FUZZ, a vocoder amp on TALK, and tape on the rest. Every engine has INIT plus 8 presets.</td></tr>
+<tr><td>FX character</td><td>The effects are modelled on old gear: tape echo, early digital room, early sampler crush, analog phaser, spring tank, rack reverb, bucket-brigade chorus and flanger, and a driven ladder filter. SYSTEM → SOUND → FX CHARACTER switches between VINTAGE and CLEAN.</td></tr><tr><td>Drum character</td><td>The drums are modelled on old drum machines: the kick, toms, snare and rim ring from a struck circuit, every hit varies a little, loud hits drive harder and all the drums saturate softly together. The drum machine varies and drives the same way. SYSTEM → SOUND → DRUM CHARACTER switches between them.</td></tr>
+<tr><td>Mute · solo</td><td>In mixer mode, keys 1–4 mute tracks 1–4 (red light) and keys 5–8 solo them. SHIFT + 5–8 store the mix and FX as scene 1–4, SHIFT + 1–4 bring a scene back (the knobs glide there over one beat). A muted or unsoloed track is dimmed on the mixer and tape screens, and the mixer marks it M or S.</td></tr>
 <tr><td>Shift + MIXER</td><td>MIXER B (red light on MIXER). T1 SENDS: knobs send tracks 1–4 to a reverb, SHIFT + knobs to a delay in time with the tempo. T2 SIDECHAIN: SOURCE (a track, or the live kick) makes the other tracks dip and pump · DEPTH · RELEASE · THRESHOLD. T3 BOUNCE: keys 1–4 pick tracks, ONTO picks the track to mix them onto, LEVEL, turn BOUNCE to YES (Shift + DROP undoes it). T4 EXPORT: TAPE MIX (one stereo WAV) · STEMS (one WAV per track) · LIVE MIXDOWN (records what you hear until you stop it). Shift + MIXER again goes back to bank A.</td></tr>
 <tr><td>Shift + SYNTH</td><td>SYNTHS &amp; PRESETS menu (Shift + Z): every synth in one list (blue knob) and its presets (green knob); both load as you turn, and the keys still play so you can try them. The yellow knob picks the ENGINE for the slot you are on, from all 38: the 16 above plus PLUCK (plucked string), TINE (electric piano), BOOM (deep sub bass that glides), MALLET (marimba, vibes, glass), GRAIN (granular clouds from the slot's sample or a built-in texture), VOWEL (choir and talking pads), CHIP (8-bit with a built-in arpeggio), FELT (soft piano), BOW (a bowed string), REED (flute and clarinet), PRISM (32 partials: bells, glass and shimmering pads), BYTE (glitchy 8-bit formula loops in time with the tempo), SPIRAL (an endless rising or falling glissando), CHAOS (a chaotic oscillator, from a clean tone to noise), TALK (a vocoder: the mic or a tape track shapes the synth), BOWL (rubbed singing bowls and gongs), TABLE (wavetables that morph), SYNC (hard-sync leads that tear), KINK (phase distortion: digital keys and resonant basses), RING (a ring modulator: bells, clangs and robots), FUZZ (an electric guitar with fuzz and feedback) and BELLOWS (accordion and harmonica). Each engine has its own presets, and a preset you save belongs to its engine. The red knob makes a RANDOM sound each step you turn it. Shift + SYNTH again or T3 closes it; T4 opens the ENGINE CREATOR (CUSTOM, the 39th engine, is the one you build).</td></tr>
 <tr><td>Shift + T1</td><td>In synth mode (or from the SYNTHS &amp; PRESETS menu): SAVE PRESET for the current synth (red light on T1). Blue knob picks a letter, green moves along the name, turn yellow all the way right to save, red all the way right to delete the user preset with that name. On a computer you can also type the name; Enter saves, Esc closes. User presets show with a dot at the end of the synth's list in the menu.</td></tr>
@@ -368,7 +368,7 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Shift + 5</td><td>In tape mode: MOTION (key 5 lights red). It records your knob moves along the tape and plays them back. LANES (T1): blue ARM, then PLAY or REC and turn any FX, mixer or sound knob; live FX you hold are recorded too · green picks a lane · yellow PLAY turns playback on or off · red CLEAR removes this lane or ALL (push twice). Touch a knob that has a lane to take it over while the tape plays. BUILD (T2): writes a RISE, SWEEP UP, BREAKDOWN or FADE IN over 2–16 bars from the tape head, or over the loop, using the FILTER, REVERB, GATE and DELAY in the rack (FADE IN uses the track levels); push red twice. Shift + DROP undoes it. Lanes are saved with the project.</td></tr>
 <tr><td>Shift + 6</td><td>In tape mode (or T4 in the synths &amp; presets menu): ENGINE CREATOR, on the synth slot you are on (key 6 lights red). If the slot plays another engine, push any knob to put your own engine, CUSTOM, on it. T1 SOURCE: wave A · wave B (sine, tri, saw, square, pulse, noise) · tune B · mix, Shift: detune · sub · noise · stack. T2 SHAPE: FM · ring · drive · fold, Shift: pitch env · pitch time · vibrato · octave. T3 FILTER: low 12, low 24, high or band · cutoff · reso · filter env, Shift: env decay · key track · age · level. T4 KNOBS: which setting each of the slot's four knobs turns (● marks them), Shift: start from a design · load it · random · save as a preset. The keys play it while you build.</td></tr>
 <tr><td>Shift + LOOP</td><td>In mixer mode: SCENE MORPH (LOOP lights red). FROM and TO pick two stored scenes (Shift + 5–8 stores them, also here); MORPH moves the whole mix between them: levels, pans, sends, EQ, compressors, master and the effects' knobs glide, mutes, solos and effects switched on or off change at 50%. GLIDE: JUMP or 1, 2, 4, 8 bars; push it to travel to the other scene in time. MOTION records the MORPH knob. 1–8 still mute and solo.</td></tr>
-<tr><td>Shift + 8</td><td>In tape mode: SYSTEM menu (key 8 is labelled MENU). Blue picks a section, green an item, yellow changes it: BATTERY (on the hardware: POWER OFF saves first) · TIME (hour, minute, 12/24 h, date) · TIMEZONE · STORAGE (space used; erase samples, presets, the tape or everything; on the hardware the USB stick: load a sample, back up all projects, eject) · DISPLAY (brightness, screen sleep, clock in the title bar, SYNTH SCREEN: each synth's picture or a vintage panel, TAPE VIEW: tape focus or track focus, tips) · MIDI (connect, CLOCK OUT, CLOCK IN to follow another device, NOTES OUT from the sequencers or everything, CHANNEL) · CPU (audio load, screen speed, voices, and the VOICE LIMIT, which AUTO lowers when the device struggles) · ABOUT (on the hardware: check for and install updates). To confirm, turn yellow all the way to YES or push it; erasing takes two pushes.</td></tr>
+<tr><td>Shift + 8</td><td>In tape mode: SYSTEM menu (key 8 is labelled MENU). Blue picks a section, green an item, yellow changes it: BATTERY (on the hardware: POWER OFF saves first) · TIME (hour, minute, 12/24 h, date) · TIMEZONE · STORAGE (space used; erase samples, presets, the tape or everything; on the hardware the USB stick: load a sample, back up all projects, eject) · DISPLAY (brightness, screen sleep, SYNTH SCREEN: each synth's picture or a vintage panel, TAPE VIEW: tape focus or track focus, tips) · MIDI (connect, CLOCK OUT, CLOCK IN to follow another device, NOTES OUT from the sequencers or everything, CHANNEL) · CPU (audio load, screen speed, voices, and the VOICE LIMIT, which AUTO lowers when the device struggles) · ABOUT (on the hardware: check for and install updates). To confirm, turn yellow all the way to YES or push it; erasing takes two pushes.</td></tr>
 <tr><td>Shift + T1–T4</td><td>In tape mode, SHIFT + T1–T4 edit the selected track over the loop (or the bar at the tape head): T1 COPY (then DROP pastes it) · T2 CROP (keep only that part) · T3 DOUBLE (repeat it right after) · T4 ERASE (clear only that part).</td></tr>
 <tr><td>Sounds by type</td><td>In the synths &amp; presets menu (Shift + SYNTH), T2 lists every sound by type: BASS · KEYS · PAD · LEAD · PLUCK · PERC · FX · FAVOURITES. Green scrolls and plays a preview; yellow stars a favourite; red picks the slot.</td></tr><tr><td>Shift + LOOP</td><td>In synth mode: no wrong notes. SCALE LOCK → CHORDS → FREE PLAY.</td></tr><tr><td>Starters</td><td>PROJECTS → NEW: the red knob picks EMPTY, LO-FI BEAT, HOUSE LOOP or TRAP SKETCH (drums running, chords on the low C, follow bass).</td></tr><tr><td>Fit to tempo</td><td>Sampler SLICE page + Shift: BARS · FIT · KEEP PITCH fits the loop to whole bars at the tempo.</td></tr><tr><td>Shift + 5</td><td>In drum mode: RESAMPLE what you hear onto the selected pad.</td></tr><tr><td>Song mode</td><td>Tape mode, Shift + LOOP, then T2: a song of parts (bars · drum pattern · mixer scene · chords). T3 switches SONG ON; PLAY runs it, REC records it.</td></tr><tr><td>Sampler</td><td>“load sample” / “record sample” (or drop an audio file on the page) puts a sound into the current synth slot and plays it across the keys. The knobs are START · END · TUNE · REVERSE; hold SHIFT for PLAY (ONE SHOT plays the whole sample from one tap, GATE plays while the key is held, LOOP loops while it is held) · FADE IN · FADE OUT · LEVEL, the same as the drum pad editor. A red line runs through the waveform as each note plays. “clear sample” brings the engine back. T1 again opens the SAMPLER: T1 EDIT · T2 SLICE (across the pads, evenly or at each hit) · T3 RECORD (resample what you hear, or the input) · T4 FROM TAPE (the lifted piece, the loop or a bar).</td></tr>
 <tr><td>MIDI</td><td>“connect midi” enables any attached keyboard: velocity, pitch bend, mod wheel (LFO amount), sustain pedal. SYSTEM → MIDI: clock out (with song position) and in, notes out on a channel, drums out as GM drum notes on channel 10, knobs out as CC 70–73.</td></tr>
@@ -707,8 +707,7 @@ function kdefault(p){const a=p.arr,i=p.i,f=(c,d,depth)=>{if(c===a)return d&&type
   for(let sl=0;sl<synthP.length;sl++){const r=f(synthP[sl],presetBase(sl),0);if(r!==undefined)return r}
   let r=f(drumP,DEF.D,0);if(r!==undefined)return r;r=f(DM.pads,DEF.DM.pads,0);if(r!==undefined)return r;r=f(S,DEF.S,0);return r===undefined?null:r}
 const TOAST={s:'',at:0},toast=m=>{TOAST.s=m;TOAST.at=performance.now()};
-function drawToast(){const e=performance.now()-TOAST.at;if(!TOAST.s||e>1300)return;g.globalAlpha=Math.min(1,(1300-e)/250);g.font=`6px ${FONT}`;g.letterSpacing='.5px';const w=g.measureText(TOAST.s).width+14;
-  g.fillStyle='#1c1f25';g.beginPath();g.rect(CX-w/2,17,w,10,5);g.fill();txt(TOAST.s,CX,24.2,COL.w,6,'center');g.letterSpacing='0px';g.globalAlpha=1}
+function drawToast(){}
 const saveTimer=setInterval(()=>{const s=snapshot();if(s!==lastSnap){lastSnap=s;try{localStorage.setItem(LSK,s)}catch(_){}}
   if(tapeDirty&&tape&&!(S.rec&&S.playing)){tapeDirty=false;saveTape()}},1500);
 const idb=(()=>{let dbp;const open=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('web1',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
@@ -778,7 +777,7 @@ const ENSM=new WeakMap();function ensOf(dest,kd){let m=ENSM.get(dest);if(!m)ENSM
    · tape: soft saturation, a softer top and bottom, and a little wow and flutter
    · amp: a small valve amp and its speaker: a low cut, soft drive and a rolled-off top with a little bump
    · rot: a rotary speaker: a horn and a drum spinning at their own slow speeds, each moving its pitch, level and place */
-// the title bar names the period stage a synth plays through: the bit depth of its output converter, ROTARY (blinking at the horn's speed), TAPE, AMP or VOCODER
+// the period stage a synth plays through: the bit depth of its output converter, ROTARY (blinking at the horn's speed), TAPE, AMP or VOCODER
 const gearTag=(k,G)=>G.k==='grit'?G.b+'-BIT DAC':G.k==='rot'?'ROTARY':k==='voc'?'VOCODER':G.k==='amp'?'AMP':'TAPE';
 const INS={dusty:{k:'grit',b:12,h:3,lp:7500},rbox:{k:'tape',d:1.3,hp:45,lp:7000,w:0,fl:0},fm:{k:'grit',b:12,h:1,lp:15000},kink:{k:'grit',b:10,h:2,lp:9000},table:{k:'grit',b:10,h:2,lp:10000},prism:{k:'grit',b:12,h:1,lp:13000},
   chip:{k:'grit',b:8,h:2,lp:12000},byte:{k:'grit',b:8,h:2,lp:11000},grain:{k:'grit',b:12,h:2,lp:11000},
@@ -2001,7 +2000,7 @@ function applyFx(){if(!AC)return;fxChar();const P=cur(),ty=P.fxType,p=P.fx[ty],n
     n.cbD.forEach((d,i)=>{const dt=b*r[i%4]*(i<4?1:1.071);d.delayTime.setTargetAtTime(dt,now,.1);n.cbLp[i].frequency.value=9000-p[2]*4500;n.cbFb[i].gain.setTargetAtTime(Math.pow(.001,dt/rt),now,.05)})}
   if(ty===7){const fc=350*2**(p[0]*3.6);n.rdHp.frequency.value=fc/2;n.rdLp.frequency.value=fc*2;if(n.rdLofi){const q=n.rdLofi.parameters;q.get('hold').value=1+Math.round(p[1]*p[1]*24);q.get('bits').value=16-p[1]*12;q.get('noise').value=p[2]}}}
 const WETK=[1,1.6,1,1,1,1,.5,1];
-// the title bar on the FX page names what each effect is modelled on (or CLEAN, see SYSTEM › SOUND)
+// what each effect is modelled on (or CLEAN, see SYSTEM › SOUND)
 const FXV=['TAPE ECHO','EARLY DIGITAL','SAMPLER','ANALOG','TAPE','SPRING TANK','RACK REVERB','VALVE RADIO'];
 // LFO 1 (T4) and LFO 2 (Shift + knobs on T4): PITCH AMP PAN TONE FX MIX run all the time; KNOB 1–4 move the engine's knobs as each note starts
 function applyLfo(){if(!AC||!N.lfx)return;const P=cur(),now=AC.currentTime;let amp=0,tone=0;
@@ -2653,7 +2652,7 @@ function sysItems(){const y=S.sys,b=SYS.bat;switch(SYS.s){
     {n:'ERASE PRESETS',v:()=>nUp()?TW():'EMPTY',act:()=>{if(!nUp())return;S.up.forEach(u=>u.length=0);S.pre.forEach((k,sl)=>{if(k>PRESETS[slE(sl)].length)S.pre[sl]=0});sysMsg('PRESETS ERASED')}},
     {n:'ERASE TAPE',v:()=>'OPEN',go:eraseOpen},{n:'ERASE EVERYTHING',v:()=>TW(),act:()=>{sysMsg('ERASING…');setTimeout(wipeAll,400)}}];
   case 4:return[{n:'BRIGHTNESS',v:()=>Math.round(y.bri*100)+'%',adj:k=>y.bri=clamp(Math.round((y.bri+k*.1)*10)/10,.2,1)},
-    {n:'SCREEN SLEEP',v:()=>y.sleep?y.sleep+' MIN':'OFF',adj:k=>y.sleep=SLEEPS[clamp(SLEEPS.indexOf(y.sleep)+k,0,SLEEPS.length-1)]},{n:'CLOCK IN TITLE',v:()=>y.clk?'ON':'OFF',adj:()=>y.clk=y.clk?0:1},{n:'SYNTH SCREEN',v:()=>y.sv?'PANEL':'PICTURE',adj:()=>y.sv=y.sv?0:1},{n:'TAPE VIEW',v:()=>y.tv?'TRACK FOCUS':'TAPE FOCUS',adj:()=>y.tv=y.tv?0:1},{n:'TIPS',v:()=>y.tips?'ON':'OFF',adj:()=>{y.tips=y.tips?0:1;if(y.tips){TIPN={};try{localStorage.removeItem('web1.tips')}catch(_){}}}}];
+    {n:'SCREEN SLEEP',v:()=>y.sleep?y.sleep+' MIN':'OFF',adj:k=>y.sleep=SLEEPS[clamp(SLEEPS.indexOf(y.sleep)+k,0,SLEEPS.length-1)]},{n:'SYNTH SCREEN',v:()=>y.sv?'PANEL':'PICTURE',adj:()=>y.sv=y.sv?0:1},{n:'TAPE VIEW',v:()=>y.tv?'TRACK FOCUS':'TAPE FOCUS',adj:()=>y.tv=y.tv?0:1},{n:'TIPS',v:()=>y.tips?'ON':'OFF',adj:()=>{y.tips=y.tips?0:1;if(y.tips){TIPN={};try{localStorage.removeItem('web1.tips')}catch(_){}}}}];
   case 5:return[{n:'CONNECT',v:()=>midiOK?MIDI.ins+' IN · '+MIDI.out.length+' OUT':TW(),go:initMidi},{n:'CLOCK OUT',v:()=>S.midi[0]?'ON':'OFF',adj:()=>S.midi[0]=S.midi[0]?0:1},
     {n:'CLOCK IN',v:()=>S.midi[1]?'FOLLOW':'OFF',adj:()=>S.midi[1]=S.midi[1]?0:1},{n:'NOTES OUT',v:()=>['OFF','SEQUENCERS','EVERYTHING'][S.midi[2]],adj:k=>S.midi[2]=clamp(S.midi[2]+k,0,2)},
     {n:'CHANNEL',v:()=>''+(S.midi[3]+1),adj:k=>S.midi[3]=clamp(S.midi[3]+k,0,15)},{n:'DRUMS OUT',v:()=>S.midi[4]?'GM DRUMS':'OFF',adj:()=>S.midi[4]=S.midi[4]?0:1},
@@ -2675,6 +2674,7 @@ function sysParams(){const it=sysItems(),cur=it[clamp(SYS.i,0,it.length-1)];retu
   :cur.go?{n:'OPEN',val:()=>HW.ok?'PUSH ▸':'TURN ▸',step(k){if(k>0){cur.go();leds()}},push(){cur.go();leds()},turn(d){SYS.acc+=d;if(SYS.acc>.15){SYS.acc=0;cur.go();leds()}}}:null,null]}
 function drawSys(t){const it=sysItems(),sel=clamp(SYS.i,0,it.length-1),cur=it[sel],L=48,y0=20,now=performance.now();
   // left: a picture of the section
+  const q=Math.min(1.4,ZH/86);g.save();g.translate(L,ZC);g.scale(q,q);g.translate(-L,-58);LOOK.s=q;
   g.strokeStyle=COL.w;g.lineWidth=1;
   if(SYS.s===0){const hp=HW.ok&&HW.power&&HW.power.ok?HW.power:null,b=hp?{level:hp.soc/100,charging:hp.charging}:SYS.bat,lv=b?b.level:0;g.strokeRect(L-24.5,40.5,46,24);g.fillStyle=COL.w;g.fillRect(L+22,47,3,10);g.fillStyle=lv<.2?COL.red:COL.g;if(b)g.fillRect(L-22,43,41*lv,19);
     bigN(b?Math.round(lv*100)+'%':'—',L,84,COL.w,14,'center');if(b&&b.charging)txt('CHARGING',L,92,COL.o,5.5,'center')}
@@ -2691,14 +2691,16 @@ function drawSys(t){const it=sysItems(),sel=clamp(SYS.i,0,it.length-1),cur=it[se
     txt(midiOK?(MIDI.ins+' IN · '+MIDI.out.length+' OUT'):'NOT CONNECTED',L,80,midiOK?COL.g:COL.dim,6,'center');txt(S.midi[0]?'CLOCK OUT':S.midi[1]?'FOLLOWS CLOCK':'',L,90,COL.o,5.5,'center')}
   else if(SYS.s===7){const it7=sysItems()[clamp(SYS.i,0,1)],V=it7.v()==='VINTAGE';[-11,11].forEach((dx,k)=>{circ(L+dx,46,9,V?COL.w:COL.dim);for(let j=0;j<3;j++){const a=j*2.094+(V?t*1.4:0);ln(L+dx,46,L+dx+Math.cos(a)*7,46+Math.sin(a)*7,V?COL.o:COL.dim,1)}});
     ln(L-11,55,L+11,55,COL.dim,.8);txt(V?'VINTAGE':'CLEAN',L,74,V?COL.o:COL.w,8,'center');txt(it7.n,L,84,COL.dim,5.5,'center')}
-  else{bigN(NAME,L,58,COL.w,18,'center');txt('SYSTEM',L,72,COL.dim,6,'center')}
+  else{bigN(NAME,L,58,COL.w,11,'center');txt('SYSTEM',L,72,COL.dim,6,'center')}
+  LOOK.s=1;g.restore();
   // middle: sections · right: items with their values
-  const list=(x0,w,rows,sel,c,val)=>{const n=rows.length,st=clamp(sel-2,0,Math.max(0,n-6));for(let r=0;r<6&&st+r<n;r++){const i=st+r,y=y0+2+r*12;
-      if(i===sel){g.fillStyle=c;g.fillRect(x0,y-1,w,11)}txt(rows[i],x0+4,y+7.5,i===sel?'#07080a':c,7.5);if(val){const v=val(i);txt(v,x0+w-4,y+7.5,i===sel?'#07080a':COL.w,6.5,'right')}}
-    if(n>6){const h=72*6/n;ln(x0+w+4,21,x0+w+4,93,'#1c1e22',1.5);ln(x0+w+4,21+72*st/n,x0+w+4,21+72*st/n+h,c,1.5)}};
+  const top=ZT+9,rh=Math.min(17,(ZH-18)/6),fs=Math.min(6,rh*.4);
+  const list=(x0,w,rows,sel,c,val)=>{const n=rows.length,st=clamp(sel-2,0,Math.max(0,n-6));for(let r=0;r<6&&st+r<n;r++){const i=st+r,y=top+r*rh,by=y+rh/2-1+fs/2;
+      if(i===sel)pf(x0,y,w,rh-2,c);pT(rows[i],x0+5,by,fs,i===sel?LC.bg:c,'left',{ls:.4});if(val){const v=val(i);pT(v,x0+w-5,by,fs*.86,i===sel?LC.bg:COL.w,'right',{ls:.3})}}
+    if(n>6){const H6=rh*6-2,hh=H6*6/n;pl(x0+w+4,top,x0+w+4,top+H6,LC.dv2,PW.s);pl(x0+w+4,top+H6*st/n,x0+w+4,top+H6*st/n+hh,c,PW.s)}};
   list(98,62,SYSN,SYS.s,COL.b);list(170,156,it.map(x=>x.n),sel,COL.g,i=>{const v=it[i].v();return v.length>18?v.slice(0,18):v});
-  if(cur.act&&SYS.arm>.02){g.fillStyle='rgba(7,8,10,.9)';g.fillRect(170,74,156,20);g.strokeStyle=COL.w;g.strokeRect(172.5,84.5,150,7);g.fillStyle=COL.w;g.fillRect(174,86,147*SYS.arm,4);txt(cur.n+'?',174,81,COL.red,6)}
-  if(SYS.msg&&now-SYS.at<1500){g.fillStyle='rgba(7,8,10,.9)';g.fillRect(98,40,228,26);bigN(SYS.msg,212,59,COL.g,13,'center')}}
+  if(cur.act&&SYS.arm>.02){const ay=ZB-30;g.fillStyle='rgba(7,8,10,.9)';g.fillRect(170,ay,156,26);prr(172.5,ay+14.5,150,8,COL.w,PW.s);pf(174.5,ay+16.5,147*SYS.arm,4,COL.w);pT(cur.n+'?',174,ay+10,4.6,COL.red,'left',{ls:.6})}
+  if(SYS.msg&&now-SYS.at<1500){g.fillStyle='rgba(7,8,10,.9)';g.fillRect(98,ZC-15,228,30);pT(SYS.msg,212,ZC+5,10,COL.g,'center')}}
 /* ── SECTIONS (Shift + LOOP in tape mode): up to 6 song markers. In it, 1–6 set a marker at the tape head, or jump to it
    on the next bar line while the tape plays (at once when stopped); with LOOP on, the loop moves to that section ── */
 const MKN=['INTRO','VERSE','CHORUS','BRIDGE','BREAK','OUTRO','BUILD','DROP','HOOK','SOLO','A','B','C','D'],MK={sel:0,pend:null,go:0,pg:0};
@@ -3438,12 +3440,159 @@ setInterval(()=>{if(!AC)return;const now=AC.currentTime,beat=60/S.bpm;let bn=bea
 const cv=$('#scr'),vg=cv.getContext('2d'),oc=document.createElement('canvas'),g=oc.getContext('2d'),W=334,H=130,CX=W/2,CY=57;oc.width=W*3;oc.height=H*3;g.scale(3,3);cv.width=W*3;cv.height=H*3;
 /* the screen tile can be taller than 334:130. Everything is drawn at 334x130 off-screen, then copied so the header stays at the top,
    the footer sits on the bottom edge and the middle is centred: the screen fills its tile without stretching */
-let VH=H;function scrSize(){const t=cv.parentNode,w=t.offsetWidth,h=t.offsetHeight;if(!w)return;const v=Math.max(H,Math.round(W*h/w));if(v!==VH){VH=v;cv.height=VH*3}}
+let VH=H;function scrSize(){const t=cv.parentNode,w=t.offsetWidth,h=t.offsetHeight;if(!w)return;const v=Math.max(H,Math.round(W*h/w));if(v!==VH){VH=v;cv.height=VH*3;oc.height=VH*3}}
 let FULL=false;
-function blit(){const e=(VH-H)*3,X=oc.width;if(!e){vg.drawImage(oc,0,0);return}vg.fillStyle='#07080a';vg.fillRect(0,0,X,cv.height);
+function blit(){const e=(VH-H)*3,X=oc.width;if(!e||LOOK.full){vg.drawImage(oc,0,0);return}vg.fillStyle='#07080a';vg.fillRect(0,0,X,cv.height);
   if(FULL){vg.drawImage(oc,0,Math.round(e/2));return}vg.drawImage(oc,0,0,X,42,0,0,X,42);vg.drawImage(oc,0,42,X,258,0,42+Math.round(e/2),X,258);vg.drawImage(oc,0,300,X,90,0,300+e,X,90)}
 addEventListener('resize',scrSize);scrSize();
 const FONT='"Helvetica Neue",Helvetica,Arial,sans-serif';
+/* ── KS-1 line look: every screen text drawn with a monoline pen type, lines with a heavier pen, grey helper lines in dim violet,
+   no header bar, pictures on the screen's whole height, and one two-line card for names, alerts and messages ── */
+const LOOK={col:true,pen:true,txt:true,full:false,s:1};
+let SH=H,ZT=0,ZB=H,ZC=H/2,ZH=H;const RH=39;   // screen height; the picture zone (top, bottom, centre, height); the knob row's height
+const PW={m:1.9,s:1.5,h:.85,t:1.15};            // the pen: main lines, second lines, helper lines, thin details
+const LC={dv:'#3B3452',dv2:'#2C2640',dv3:'#4A4166',lb:'#8E8AA6',bg:'#07080A',card:'#D6D6D2',ink:'#07080A',ink2:'#5B5A63'};
+// the pen type: cap height 1, y down. M/L points, A cx cy rx ry a0 a1 (degrees, 0 = right, 90 = down), O whole ellipse, Z closes, | new stroke
+const SF=(()=>{const SRC={
+'0':[.5,'M0 .25 A.25 .25 .25 .25 180 360 L.5 .75 A.25 .75 .25 .25 0 180 Z'],'1':[.3,'M0 .17 L.3 0 L.3 1'],'2':[.5,'A.25 .25 .25 .25 180 382 L0 1 L.5 1'],
+'3':[.52,'M.03 0 L.48 0 L.2 .37 A.25 .685 .27 .315 266 512'],'4':[.54,'M.4 1 L.4 0 L0 .7 L.54 .7'],
+'5':[.5,'M.46 0 L.04 0 L.02 .44 L.25 .44 A.25 .69 .25 .25 270 360 L.5 .76 A.26 .76 .24 .24 0 90 L.02 1'],'6':[.5,'M.41 0 L.04 .62|O.25 .74 .25 .26'],
+'7':[.48,'M0 0 L.48 0 L.12 1'],'8':[.5,'O.25 .235 .21 .235|O.25 .725 .25 .275'],'9':[.5,'O.25 .26 .25 .26|M.46 .38 L.09 1'],
+'A':[.5,'M0 1 L.25 0 L.5 1|M.08 .68 L.42 .68'],'B':[.5,'M0 1 L0 0 L.25 0 A.25 .25 .22 .25 -90 90 L0 .5|M.25 .5 A.26 .75 .24 .25 -90 90 L0 1'],
+'C':[.5,'A.25 .25 .25 .25 -25 -180 L0 .75 A.25 .75 .25 .25 180 25'],'D':[.5,'M0 0 L.22 0 A.22 .28 .28 .28 -90 0 L.5 .72 A.22 .72 .28 .28 0 90 L0 1 Z'],
+'E':[.44,'M.44 0 L0 0 L0 1 L.44 1|M0 .5 L.38 .5'],'F':[.44,'M.44 0 L0 0 L0 1|M0 .5 L.38 .5'],
+'G':[.5,'A.25 .25 .25 .25 -25 -180 L0 .75 A.25 .75 .25 .25 180 0 L.5 .56 L.28 .56'],'H':[.48,'M0 0 L0 1|M.48 0 L.48 1|M0 .5 L.48 .5'],'I':[0,'M0 0 L0 1'],
+'J':[.4,'M.4 0 L.4 .8 A.2 .8 .2 .2 0 180'],'K':[.48,'M0 0 L0 1|M.46 0 L0 .62|M.15 .45 L.48 1'],'L':[.42,'M0 0 L0 1 L.42 1'],'M':[.62,'M0 1 L0 0 L.31 .64 L.62 0 L.62 1'],
+'N':[.5,'M0 1 L0 0 L.5 1 L.5 0'],'O':[.52,'M0 .26 A.26 .26 .26 .26 180 360 L.52 .74 A.26 .74 .26 .26 0 180 Z'],'P':[.48,'M0 1 L0 0 L.22 0 A.22 .26 .26 .26 -90 90 L0 .52'],
+'Q':[.52,'M0 .26 A.26 .26 .26 .26 180 360 L.52 .74 A.26 .74 .26 .26 0 180 Z|M.3 .76 L.55 1.04'],'R':[.48,'M0 1 L0 0 L.22 0 A.22 .26 .26 .26 -90 90 L0 .52|M.22 .52 L.48 1'],
+'S':[.5,'A.25 .245 .24 .245 -20 -270 A.25 .745 .25 .255 -90 160'],'T':[.5,'M0 0 L.5 0|M.25 0 L.25 1'],'U':[.5,'M0 0 L0 .75 A.25 .75 .25 .25 180 0 L.5 0'],
+'V':[.5,'M0 0 L.25 1 L.5 0'],'W':[.7,'M0 0 L.17 1 L.35 .3 L.53 1 L.7 0'],'X':[.5,'M0 0 L.5 1|M.5 0 L0 1'],'Y':[.5,'M0 0 L.25 .52 L.5 0|M.25 .52 L.25 1'],
+'Z':[.48,'M0 0 L.48 0 L0 1 L.48 1'],' ':[.26,''],'.':[.1,'M.05 1 L.05 1'],',':[.06,'M.06 .9 L0 1.12'],':':[.1,'M.05 .4 L.05 .4|M.05 1 L.05 1'],';':[.06,'M.06 .4 L.06 .4|M.06 .9 L0 1.12'],
+'-':[.3,'M0 .56 L.3 .56'],'−':[.36,'M0 .56 L.36 .56'],'–':[.4,'M0 .56 L.4 .56'],'—':[.6,'M0 .56 L.6 .56'],'+':[.4,'M0 .56 L.4 .56|M.2 .36 L.2 .76'],
+'×':[.34,'M0 .42 L.34 .78|M.34 .42 L0 .78'],'/':[.34,'M0 1 L.34 0'],'\\':[.34,'M0 0 L.34 1'],'%':[.5,'M.04 1 L.46 0|O.1 .15 .1 .15|O.4 .85 .1 .15'],"'":[0,'M0 0 L0 .26'],
+'"':[.14,'M0 0 L0 .26|M.14 0 L.14 .26'],'(':[.18,'A.32 .5 .32 .58 240 120'],')':[.18,'A-.14 .5 .32 .58 -60 60'],'[':[.2,'M.2 -.04 L0 -.04 L0 1.04 L.2 1.04'],
+']':[.2,'M0 -.04 L.2 -.04 L.2 1.04 L0 1.04'],'!':[0,'M0 0 L0 .7|M0 1 L0 1'],'=':[.4,'M0 .45 L.4 .45|M0 .68 L.4 .68'],'<':[.3,'M.3 .36 L0 .58 L.3 .8'],
+'>':[.3,'M0 .36 L.3 .58 L0 .8'],'°':[.2,'O.1 .12 .1 .12'],'·':[0,'M0 .56 L0 .56'],'•':[.16,'O.08 .56 .08 .08|M.08 .56 L.08 .56'],
+'#':[.5,'M.17 .2 L.11 .96|M.39 .2 L.33 .96|M0 .42 L.5 .42|M0 .72 L.5 .72'],'?':[.44,'A.22 .22 .22 .22 180 405 L.22 .62 L.22 .72|M.22 1 L.22 1'],
+'↑':[.36,'M.18 1 L.18 0|M0 .2 L.18 0 L.36 .2'],'↓':[.36,'M.18 0 L.18 1|M0 .8 L.18 1 L.36 .8'],'→':[.6,'M0 .56 L.6 .56|M.42 .38 L.6 .56 L.42 .74'],
+'←':[.6,'M.6 .56 L0 .56|M.18 .38 L0 .56 L.18 .74'],'↔':[.7,'M0 .56 L.7 .56|M.16 .4 L0 .56 L.16 .72|M.54 .4 L.7 .56 L.54 .72'],
+'~':[.44,'A.11 .56 .11 .08 180 360 A.33 .56 .11 .08 180 0'],'_':[.5,'M0 1.08 L.5 1.08'],'*':[.4,'M.2 .2 L.2 .64|M0 .31 L.4 .53|M.4 .31 L0 .53'],
+'&':[.56,'M.54 1 L.13 .45 A.22 .21 .13 .21 158 382 L.07 .7 A.23 .77 .16 .23 180 35 L.5 .56'],'▸':[.32,'M0 .3 L.32 .56 L0 .82 Z'],'▶':[.4,'M0 .22 L.4 .56 L0 .9 Z'],
+'◀':[.4,'M.4 .22 L0 .56 L.4 .9 Z'],'●':[.4,'O.2 .56 .2 .2|O.2 .56 .1 .1|M.2 .56 L.2 .56'],'○':[.4,'O.2 .56 .2 .2'],
+'■':[.4,'M0 .36 L.4 .36 L.4 .76 L0 .76 Z|M.1 .46 L.3 .46 L.3 .66 L.1 .66 Z|M.2 .56 L.2 .56'],'□':[.4,'M0 .36 L.4 .36 L.4 .76 L0 .76 Z'],
+'♩':[.34,'O.12 .86 .12 .1|M.24 .86 L.24 .08'],'⚡':[.36,'M.26 0 L.02 .56 L.32 .5 L.08 1'],'✓':[.44,'M0 .56 L.16 .8 L.44 .3'],'✕':[.4,'M0 .36 L.4 .76|M.4 .36 L0 .76'],
+'½':[.6,'M0 .17 L.12 .1 L.12 .5|M.08 1 L.5 0|M.34 .64 A.46 .63 .12 .12 180 382 L.32 1 L.58 1']};
+  const G={};for(const ch in SRC){const [w,src]=SRC[ch],st=[];
+    for(const part of src.split('|')){if(!part.trim())continue;const tk=part.trim().match(/[MLAOZ]|-?\d*\.?\d+/g);let i=0,pts=[],cmd='';const num=()=>parseFloat(tk[i++]);
+      while(i<tk.length){const x=tk[i];if(/[MLAOZ]/.test(x)){cmd=x;i++}
+        if(cmd==='M'){if(pts.length)st.push(pts);pts=[[num(),num()]]}else if(cmd==='L')pts.push([num(),num()]);
+        else if(cmd==='A'||cmd==='O'){const cx=num(),cy=num(),rx=num(),ry=num();let a0=0,a1=360;if(cmd==='A'){a0=num();a1=num()}
+          const n=Math.max(6,Math.ceil(Math.abs(a1-a0)/7));for(let j=0;j<=n;j++){const a=(a0+(a1-a0)*j/n)*Math.PI/180;pts.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)])}}
+        else if(cmd==='Z'){if(pts.length)pts.push(pts[0].slice())}}
+      if(pts.length)st.push(pts)}
+    G[ch]={w,s:st}}
+  return G})();
+const sfNorm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+const sfLs=s=>/^[\d.,:%×+−\-–/ ]+$/.test(s)?.16:.2;
+function sfWidth(s,h,lsPx){let w=0;const ls=sfLs(s)*h+(lsPx||0);for(const ch of s){const gl=SF[ch];w+=(gl?gl.w*h:.55*h)+ls}return Math.max(0,w-ls)}
+const sfPen=(h,wt)=>(h<6?Math.max(.62,.7+(h-4)*.095):Math.min(1.55,.62+h*.045))*(wt>=600?1.3:wt<=300?.92:1);
+// the screen's own canvas: text, line widths and colours go through the line look
+const PR=CanvasRenderingContext2D.prototype,D_LW=Object.getOwnPropertyDescriptor(PR,'lineWidth'),D_SS=Object.getOwnPropertyDescriptor(PR,'strokeStyle'),D_FS=Object.getOwnPropertyDescriptor(PR,'fillStyle');
+const _fillText=PR.fillText,_strokeText=PR.strokeText,_measure=PR.measureText;
+const FI={};function fontInfo(f){let r=FI[f];if(r)return r;const m=/(\d*\.?\d+)px/.exec(f),w=/\bbold\b/.test(f)?700:(+((/(^|\s)([1-9]00)(\s|$)/.exec(f)||[])[2]||400));
+  r=FI[f]={size:m?+m[1]:10,wt:w};return r}
+const lsOf=()=>{const v=g.letterSpacing;return v?parseFloat(v)||0:0};
+const SFMIN=3.9;   // the smallest cap height on the screen
+// draw s with the pen type at x, y in colour c; returns its width
+function sfText(s,x,y,c,h,al,o){o=o||{};s=sfNorm(s);const ls=o.ls==null?0:o.ls,w=sfWidth(s,h,ls),lw=o.lw||sfPen(h,o.wt||400);
+  let cx=x-(al==='center'||al==='c'?w/2:al==='right'||al==='end'||al==='r'?w:0);const top=y-h,adv=sfLs(s)*h+ls;
+  g.save();D_SS.set.call(g,c);D_LW.set.call(g,lw/(o.sc||1));g.lineCap='round';g.lineJoin='round';g.setLineDash([]);g.beginPath();const miss=[],dots=[];
+  for(const ch of s){const gl=SF[ch];if(!gl){miss.push([ch,cx]);cx+=.55*h+adv;continue}
+    for(const st of gl.s){if(st.length===1||st.length===2&&st[0][0]===st[1][0]&&st[0][1]===st[1][1]){dots.push([cx+st[0][0]*h,top+st[0][1]*h]);continue}g.moveTo(cx+st[0][0]*h,top+st[0][1]*h);
+      for(let i=1;i<st.length;i++)g.lineTo(cx+st[i][0]*h,top+st[i][1]*h)}
+    cx+=gl.w*h+adv}
+  g.stroke();if(dots.length){D_FS.set.call(g,c);const r=Math.max(lw/(o.sc||1)/2,h*.062);g.beginPath();dots.forEach(([dx,dy])=>{g.moveTo(dx+r,dy-r*.35);g.arc(dx,dy-r*.35,r,0,6.2832)});g.fill()}
+  if(miss.length){D_FS.set.call(g,c);g.font=(h*1.4)+'px "Helvetica Neue",Helvetica,Arial,sans-serif';g.textAlign='left';g.textBaseline='alphabetic';g.letterSpacing='0px';miss.forEach(([ch,mx])=>_fillText.call(g,ch,mx,y))}
+  g.restore();return w}
+function sfCanvasText(s,x,y,c,maxW,k,cl){const f=fontInfo(g.font),h=Math.max(SFMIN,f.size*.714)*(k||1),ls=lsOf()*(k||1);let w=sfWidth(sfNorm(s),h,ls);const al=g.textAlign,bl=g.textBaseline;
+  if(cl){const ww=maxW!=null&&w>maxW?maxW:w;if(al==='center')x=Math.max(cl[0]+ww/2,Math.min(cl[1]-ww/2,x));else if(al==='right'||al==='end')x=Math.max(cl[0]+ww,Math.min(cl[1],x));else x=Math.max(cl[0],Math.min(cl[1]-ww,x))}
+  let yy=bl==='middle'?y+h/2:bl==='top'||bl==='hanging'?y+h:y;if(cl&&cl.length>2)yy=Math.max(cl[2]+h,Math.min(cl[3],yy));
+  if(maxW!=null&&w>maxW&&w>0){g.save();const ox=al==='center'?x:al==='right'||al==='end'?x:x;g.translate(ox,0);g.scale(maxW/w,1);sfText(s,0,yy,c,h,al,{ls,wt:f.wt,sc:LOOK.s});g.restore();return}
+  sfText(s,x,yy,c,h,al,{ls,wt:f.wt,sc:LOOK.s})}
+g.fillText=function(s,x,y,m){if(!LOOK.txt)return _fillText.call(g,s,x,y,...(m==null?[]:[m]));if(MAP.cut){s=MAP.cut(s);if(!s)return}const c=txtC(g.__fs,g.__fsm,D_FS.get.call(g));if(MAP.on){MP(x,y);const X=_X,Y=_Y;MAP.on=false;try{sfCanvasText(s,X,Y,c,m==null?m:m*MAP.ax,tsOf(),MAP.cl)}finally{MAP.on=true}}else sfCanvasText(s,x,y,c,m)};
+g.strokeText=function(s,x,y,m){if(!LOOK.txt)return _strokeText.call(g,s,x,y,...(m==null?[]:[m]));if(MAP.cut){s=MAP.cut(s);if(!s)return}const c=txtC(g.__ss,g.__ssm,D_SS.get.call(g));if(MAP.on){MP(x,y);const X=_X,Y=_Y;MAP.on=false;try{sfCanvasText(s,X,Y,c,m==null?m:m*MAP.ax,tsOf(),MAP.cl)}finally{MAP.on=true}}else sfCanvasText(s,x,y,c,m)};
+g.measureText=function(s){if(!LOOK.txt)return _measure.call(g,s);const f=fontInfo(g.font),h=Math.max(SFMIN,f.size*.714),w=sfWidth(sfNorm(s),h,lsOf()),al=g.textAlign;
+  const L=al==='center'?w/2:al==='right'||al==='end'?w:0;return{width:w,actualBoundingBoxLeft:L,actualBoundingBoxRight:w-L,actualBoundingBoxAscent:h,actualBoundingBoxDescent:0,fontBoundingBoxAscent:h*1.2,fontBoundingBoxDescent:h*.3}};
+// the pen: thin lines drawn a little heavier, hairlines kept as helper lines
+const penW=v=>v<.75?Math.max(.8,v*1.15):v<=4?.9+.8*v:v;
+// grey helpers and grey text become dim violet and lavender, same lightness; colours, whites and near-black stay
+const CM=new Map();
+function colMap(v,f){if(typeof v!=='string')return v;const ck=(f||'')+v;let r=CM.get(ck);if(r!==undefined)return r;r=v;
+  let m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v),R,G,B,A=1;
+  if(m){let hx=m[1];if(hx.length===3)hx=hx.split('').map(x=>x+x).join('');R=parseInt(hx.slice(0,2),16);G=parseInt(hx.slice(2,4),16);B=parseInt(hx.slice(4,6),16)}
+  else if((m=/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/i.exec(v))){R=+m[1];G=+m[2];B=+m[3];A=m[4]==null?1:+m[4]}
+  if(R!=null){const mx=Math.max(R,G,B),mn=Math.min(R,G,B);
+    if(mx-mn<=14&&mx<=205&&mx>=19){const L=(mx+mn)/510;let hsl;
+      if(f==='t'&&L>=.33)hsl='hsl(248,13%,60%)';
+      else{const nl=f==='f'?Math.min(.7,L*1.04+.01):Math.min(.74,L*1.13+.025),sa=f==='f'?.13+.08*(1-L/.8):.17+.12*(1-L/.8);hsl=`hsl(252,${Math.round(sa*100)}%,${Math.round(nl*100)}%)`}
+      r=A<1?hsl.replace('hsl','hsla').replace(')',`,${A})`):hsl}}
+  if(CM.size>4000)CM.clear();CM.set(ck,r);return r}
+Object.defineProperty(g,'lineWidth',{configurable:true,get(){return D_LW.get.call(this)},set(v){D_LW.set.call(this,LOOK.pen?penW(+v)/LOOK.s:v)}});
+Object.defineProperty(g,'strokeStyle',{configurable:true,get(){return D_SS.get.call(this)},set(v){this.__ss=v;D_SS.set.call(this,LOOK.col?colMap(v):v);this.__ssm=D_SS.get.call(this)}});
+Object.defineProperty(g,'fillStyle',{configurable:true,get(){return D_FS.get.call(this)},set(v){this.__fs=v;D_FS.set.call(this,LOOK.col?colMap(v,'f'):v);this.__fsm=D_FS.get.call(this)}});
+// the colour a text is drawn in: grey text becomes lavender (only while the colour last set through the look is still the one in use)
+const txtC=(raw,mapped,now)=>LOOK.col&&raw!=null&&now===mapped?colMap(raw,'t'):now;
+function lookOff(){LOOK.col=LOOK.pen=LOOK.txt=false}function lookOn(){LOOK.col=LOOK.pen=LOOK.txt=true}
+// a screen drawn for the line look sets its own exact pen: run f with the automatic pen off
+function penOff(f){const p=LOOK.pen;LOOK.pen=false;try{return f()}finally{LOOK.pen=p}}
+// drawing tools with the exact pen
+const pl=(x1,y1,x2,y2,c,w)=>{D_SS.set.call(g,c);D_LW.set.call(g,w||PW.m);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+const pc=(x,y,r,c,w)=>{if(r<=.1)return;D_SS.set.call(g,c);D_LW.set.call(g,w||PW.m);g.beginPath();g.arc(x,y,r,0,6.2832);g.stroke()};
+const pd=(x,y,r,c)=>{D_FS.set.call(g,c);g.beginPath();g.arc(x,y,Math.max(.1,r),0,6.2832);g.fill()};
+const pp=(fn,x0,x1,c,w,n)=>{n=n||160;D_SS.set.call(g,c);D_LW.set.call(g,w||PW.m);g.beginPath();for(let i=0;i<=n;i++){const u=i/n,x=x0+(x1-x0)*u,y=fn(u);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()};
+const prr=(x,y,w,h,c,lw,r)=>{D_SS.set.call(g,c);D_LW.set.call(g,lw||PW.m);g.beginPath();if(r)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.stroke()};
+const pf=(x,y,w,h,c,r)=>{D_FS.set.call(g,c);g.beginPath();if(r)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill()};
+const pT=(s,x,y,h,c,al,o)=>sfText(s,x,y,c,h,al||'left',o);   // text by cap height
+const pTW=(s,h,ls)=>sfWidth(sfNorm(s),h,ls||0);
+const pL=(s,x,y,c,al,h)=>sfText(s,x,y,c,h||4.2,al||'left',{ls:1});  // a small tracked label
+
+/* ── the fit: a drawing not redrawn for the new screen is mapped into the picture zone point by point.
+   x' = ax·x + bx, y' = ay·y + by; circles and ellipses keep their shape (radius × rs); text keeps its size (× ts when the fit scales evenly) ── */
+const MAP={on:false,ax:1,bx:0,ay:1,by:0,rs:1,ts:1,big:1,warn:0,rg:null,cl:null,
+  cut:s=>{s=String(s);const i=s.indexOf('SHIFT ▸');return i<0?s:s.slice(0,i).replace(/[\s·]+$/,'')}};   // key hints ('SHIFT ▸ …') leave the screen
+const MX=x=>MAP.ax*x+MAP.bx,MY=y=>MAP.ay*y+MAP.by;
+// rigid regions (MAP.rg): a part of the drawing scaled evenly about its own centre, so round or square things keep their shape.
+// each region: [x0,y0,x1,y1, X,Y (where its centre goes), cx,cy (its centre), k]
+let _X=0,_Y=0,_K=1;
+const MR=(x,y)=>{const R=MAP.rg;if(R)for(let i=0;i<R.length;i++){const r=R[i];if(x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])return r}return null};
+function MP(x,y){const r=MAP.rg?MR(x,y):null;if(r){_X=r[4]+(x-r[6])*r[8];_Y=r[5]+(y-r[7])*r[8];_K=r[8]}else{_X=MAP.ax*x+MAP.bx;_Y=MAP.ay*y+MAP.by;_K=MAP.rs}}
+function tsOf(){const f=fontInfo(g.font);return f.size>=9?MAP.big:MAP.ts}
+{const P0={};['moveTo','lineTo','quadraticCurveTo','bezierCurveTo','arc','arcTo','ellipse','rect','roundRect','fillRect','strokeRect','clearRect','drawImage','createLinearGradient','createRadialGradient','translate','rotate','scale','transform']
+  .forEach(n=>P0[n]=PR[n]);
+  g.moveTo=function(x,y){if(!MAP.on)return P0.moveTo.call(this,x,y);MP(x,y);return P0.moveTo.call(this,_X,_Y)};
+  g.lineTo=function(x,y){if(!MAP.on)return P0.lineTo.call(this,x,y);MP(x,y);return P0.lineTo.call(this,_X,_Y)};
+  g.quadraticCurveTo=function(a,b,x,y){if(!MAP.on)return P0.quadraticCurveTo.call(this,a,b,x,y);MP(a,b);const A=_X,B=_Y;MP(x,y);return P0.quadraticCurveTo.call(this,A,B,_X,_Y)};
+  g.bezierCurveTo=function(a,b,c,d,x,y){if(!MAP.on)return P0.bezierCurveTo.call(this,a,b,c,d,x,y);MP(a,b);const A=_X,B=_Y;MP(c,d);const C=_X,D=_Y;MP(x,y);return P0.bezierCurveTo.call(this,A,B,C,D,_X,_Y)};
+  g.arc=function(x,y,r,a0,a1,cc){if(!MAP.on)return P0.arc.call(this,x,y,r,a0,a1,cc);MP(x,y);return P0.arc.call(this,_X,_Y,Math.max(0,r*_K),a0,a1,cc)};
+  g.arcTo=function(a,b,c,d,r){if(!MAP.on)return P0.arcTo.call(this,a,b,c,d,r);MP(a,b);const A=_X,B=_Y;MP(c,d);return P0.arcTo.call(this,A,B,_X,_Y,r*_K)};
+  g.ellipse=function(x,y,rx,ry,ro,a0,a1,cc){if(!MAP.on)return P0.ellipse.call(this,x,y,rx,ry,ro,a0,a1,cc);MP(x,y);return P0.ellipse.call(this,_X,_Y,Math.max(0,rx*_K),Math.max(0,ry*_K),ro,a0,a1,cc)};
+  // a box follows the region its centre is in
+  const box=(f,x,y,w,h,...rr)=>{const r=MAP.rg?MR(x+w/2,y+h/2):null;let x0,y0,x1,y1;
+    if(r){const k=r[8];x0=r[4]+(x-r[6])*k;y0=r[5]+(y-r[7])*k;x1=x0+w*k;y1=y0+h*k}else{x0=MX(x);y0=MY(y);x1=MX(x+w);y1=MY(y+h)}
+    return f.call(g,x0,y0,x1-x0,y1-y0,...rr)};
+  g.rect=function(x,y,w,h){return MAP.on?box(P0.rect,x,y,w,h):P0.rect.call(this,x,y,w,h)};
+  g.roundRect=function(x,y,w,h,r){return MAP.on?box(P0.roundRect,x,y,w,h,r):P0.roundRect.call(this,x,y,w,h,r)};
+  g.fillRect=function(x,y,w,h){return MAP.on?box(P0.fillRect,x,y,w,h):P0.fillRect.call(this,x,y,w,h)};
+  g.strokeRect=function(x,y,w,h){return MAP.on?box(P0.strokeRect,x,y,w,h):P0.strokeRect.call(this,x,y,w,h)};
+  g.clearRect=function(x,y,w,h){return MAP.on?box(P0.clearRect,x,y,w,h):P0.clearRect.call(this,x,y,w,h)};
+  g.drawImage=function(im,...a){if(!MAP.on)return P0.drawImage.call(this,im,...a);
+    if(a.length===2)return box((x,y,w,h)=>P0.drawImage.call(g,im,x,y,w,h),a[0],a[1],im.width||0,im.height||0);
+    if(a.length===4)return box((x,y,w,h)=>P0.drawImage.call(g,im,x,y,w,h),a[0],a[1],a[2],a[3]);
+    const [sx,sy,sw,sh,dx,dy,dw,dh]=a;return box((x,y,w,h)=>P0.drawImage.call(g,im,sx,sy,sw,sh,x,y,w,h),dx,dy,dw,dh)};
+  g.createLinearGradient=function(a,b,c,d){if(!MAP.on)return P0.createLinearGradient.call(this,a,b,c,d);MP(a,b);const A=_X,B=_Y;MP(c,d);return P0.createLinearGradient.call(this,A,B,_X,_Y)};
+  g.createRadialGradient=function(a,b,r0,c,d,r1){if(!MAP.on)return P0.createRadialGradient.call(this,a,b,r0,c,d,r1);MP(a,b);const A=_X,B=_Y,K=_K;MP(c,d);return P0.createRadialGradient.call(this,A,B,r0*K,_X,_Y,r1*_K)};
+  ['translate','rotate','scale','transform'].forEach(n=>{g[n]=function(...a){if(MAP.on)MAP.warn++;return P0[n].apply(this,a)}})}
+
 function txt(s,x,y,c,size=8,al='left'){g.fillStyle=c;g.font=`${size}px ${FONT}`;g.textAlign=al;g.fillText(s,x,y)}
 // text centred in a box by its drawn letters (not the font's line box), so a label sits in the exact middle of its outline
 function boxTxt(s,cx,cy,c,font){g.font=font;g.textAlign='left';g.textBaseline='alphabetic';const m=g.measureText(s);g.fillStyle=c;g.fillText(s,cx-(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2+m.actualBoundingBoxLeft,cy+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2)}
@@ -3547,11 +3696,7 @@ const ENGDRAW=[
    g.textAlign='left';g.fillStyle=COL.o;g.fillText('1UP',8,25);for(let k=0;k<3;k++)spr(SHIP,28+k*14,20.5,.7,{b:COL.b,w:COL.w,o:COL.o});
    {const H=HERO,yy=H.y;
     // a second exhaust flame for the second oscillator, pulled apart by DETUNE
-    if(p[0]>.05){const fl=2+l*9+Math.random()*2,dy=2.2+p[0]*2.5;g.fillStyle=COL.b;g.fillRect(30-fl,yy+dy-.7,fl,1.4)}
-    // the HUD shows the screaming filter pair: a high-pass and a low-pass, both resonant, BRIGHT moving them up
-    const x0=118,x1=216,yb=29,kt=(lastOn.f/262)**.5,fh=Math.min(2000,110*(1+p[1]*2)*kt),fl2=Math.min(15000,900*2**(p[1]*3.5)*kt),q=2+p[1]*6;
-    g.beginPath();for(let i=0;i<=100;i++){const u=i/100,fr=40*500**u,s1=fh/fr,r=1/Math.sqrt((1-s1*s1)**2+(s1/(1.2+p[1]*3))**2)*lpResp(fr,fl2,q),db=20*Math.log10(r),x=x0+(x1-x0)*u,y=clamp(yb-db*.28,15.5,yb+3);i?g.lineTo(x,y):g.moveTo(x,y)}g.strokeStyle=COL.g;g.lineWidth=1.1;g.stroke();
-    lab('HP',x0-3,yb+2,COL.dim,'right',4.4);lab('LP',x1+3,yb+2,COL.dim,'left',4.4)}},
+    if(p[0]>.05){const fl=2+l*9+Math.random()*2,dy=2.2+p[0]*2.5;g.fillStyle=COL.b;g.fillRect(30-fl,yy+dy-.7,fl,1.4)}}},
  (t,p,l)=>{const n=20+p[1]*120;for(let k=0;k<n;k++){const a=hash(k)*6.283+t*(.2+hash(k+3)),r=(hash(k+7)*60+t*30*(.3+p[3]))%80*(.5+l),x=CX+Math.cos(a)*r*1.9,y=CY+Math.sin(a)*r*.5;if(y>18&&y<96)circ(x,y,.9,k%5?COL.w:COL.b,true)}
    circ(CX,CY,10+p[0]*30,COL.o);circ(CX,CY,4+p[2]*12,COL.g,true)},
  // NEON: synthwave sunset over a scrolling grid, in the four flat knob colours
@@ -3966,14 +4111,14 @@ let CHPK=-1,CHPP=null,CHPT=-1e9,CHIM=null,CHIK=-1;function chaosPath(c){const k=
   const sc=Math.min(136/(x1-x0),56/(y1-y0)),xm=(x0+x1)/2,ym=(y0+y1)/2;for(let i=0;i<n;i++){xy[2*i]=81+(xy[2*i]-xm)*sc;xy[2*i+1]=48-(xy[2*i+1]-ym)*sc}
   CHPK=k;CHPT=now;return CHPP={xy,n}}
 // stroking those 3000 crossing segments costs several milliseconds, so the orbit is drawn once into its own canvas and copied each frame until it changes
-function chaosImg(){if(CHIK===CHPK&&CHIM)return CHIM;if(!CHIM){CHIM=document.createElement('canvas');CHIM.width=450;CHIM.height=237}const q=CHIM.getContext('2d'),{xy,n}=CHPP;
-  q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,450,237);q.setTransform(3,0,0,3,-18,-57);q.strokeStyle='#4a4d54';q.lineWidth=.6;q.beginPath();q.moveTo(xy[0],xy[1]);for(let i=1;i<n;i++)q.lineTo(xy[2*i],xy[2*i+1]);q.stroke();CHIK=CHPK;return CHIM}
+function chaosImg(){if(CHIK===CHPK&&CHIM)return CHIM;if(!CHIM){CHIM=document.createElement('canvas');CHIM.width=750;CHIM.height=395}const q=CHIM.getContext('2d'),{xy,n}=CHPP;
+  q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,750,395);q.setTransform(5,0,0,5,-30,-95);q.strokeStyle='#4a4d54';q.lineWidth=.6;q.beginPath();q.moveTo(xy[0],xy[1]);for(let i=1;i<n;i++)q.lineTo(xy[2*i],xy[2*i+1]);q.stroke();CHIK=CHPK;return CHIM}
 const ENGPANEL=[
  // CLUSTER: five saws fanned out by SPREAD and a sine an octave down, into a resonant 12 dB low-pass
  (t,p,l)=>{const on=actV().length>0,dc=p[0]*35;sect(6,19,112,79,'FIVE SAWS · SUB');ln(14,52,110,52,'#2a2d34',.7);
    for(let k=-2;k<=2;k++){const x=62+k*(3+p[0]*19)+drf(k+20,t,1.2)*.8,h=on?22:15;ln(x,52,x,52-h,k?COL.w:COL.b,1.4)}
    txt('−'+Math.round(2*dc)+'¢',14,59,'#8d9199',4.2);txt('+'+Math.round(2*dc)+'¢',110,59,'#8d9199',4.2,'right');
-   wav(SIN,42,82,69,1+p[1]*5,COL.g,2,1);lab('−1 OCT',110,71,COL.g,'right',4);pknob(20,87,5,p[0],COL.b,'');lab('SPREAD',29,89,COL.b,'left',4.2);pknob(74,87,5,p[1],COL.g,'');lab('SUB',83,89,COL.g,'left',4.2);
+   wav(SIN,42,82,69,1+p[1]*5,COL.g,2,1);lab('−1 OCT',110,71,COL.g,'right',4);pknob(20,87,5,p[0],COL.b,'');lab('SPREAD',30.5,89,COL.b,'left',4.2);pknob(74,87,5,p[1],COL.g,'');lab('SUB',84.5,89,COL.g,'left',4.2);
    const fc=80*2**(p[2]*7.8),q=.5+p[3]*14;sect(124,19,126,79,'FILTER · 12 DB');miniResp(130,244,26,62,fc,q,COL.w,0,.7,true,true);
    txt(fc<1000?Math.round(fc)+' HZ':(fc/1000).toFixed(1)+' KHZ',244,69,COL.w,4.6,'right');pknob(160,80,6.5,p[2],COL.y,'CUTOFF');pknob(214,80,6.5,p[3],COL.o,'RESO');
    sect(256,19,72,79,'VOICES');vleds(264,28);lab('OUT',264,62,COL.dim,'left',4.4);outM(264,66,l,8,7);kbd(262,80,60,13,48,14)},
@@ -3993,11 +4138,11 @@ const ENGPANEL=[
  (t,p,l)=>{const act=actV(),sn=since();
    sect(6,19,74,79,'REGISTERS');[['STRINGS',1,"8'"],['CELLO',p[2],"16'"]].forEach(([n,v,f],i)=>{const x=14+i*31,y=27,w=24,h=36;g.strokeStyle=i?COL.w:'#8d9199';g.lineWidth=.8;g.strokeRect(x+.5,y+.5,w,h);
      g.fillStyle=i?'rgba(242,242,236,.16)':'rgba(242,242,236,.08)';g.fillRect(x+1,y+1+h*(1-v),w-1,h*v);txt(f,x+w/2,y+21,i?COL.w:'#8d9199',7,'center');lab(n,x+w/2,y+h+7,i?COL.w:'#8d9199','center',4.2)});
-   pknob(57,87,5,p[2],COL.y,'');lab('CELLO',47,89.5,COL.w,'right',4.4);
+   pknob(57,87,5,p[2],COL.y,'');lab('CELLO',45.5,89.5,COL.w,'right',4.4);
    sect(86,19,140,79,'ENSEMBLE');['I','II','III'].forEach((n,k)=>{const y=33+k*11;lab(n,92,y+2,COL.dim,'left',4.4);
      plot(u=>y-(Math.sin(u*6.2832*1.5-t*.62*6.2832+k*2.094)*3.2+Math.sin(u*6.2832*9-t*6.1*6.2832+k*2.094)*.7)*(act.length?1:.35),102,220,COL.w,1,160)});
    const ph=.5+.5*Math.sin(t*(.1+p[1]*.45)*6.2832);ln(102,72,220,72,'#2a2d34',1.4);if(p[1]>.02){const x=102+ph*118;ln(x-10,72,x+10,72,COL.g,1.4);circ(x,72,1.8,COL.g,true)}
-   lab('PHASER',102,79,COL.dim,'left',4.4);pknob(163,87,5,p[1],COL.g,'');lab('PHASER',173,89.5,COL.g,'left',4.4);
+   lab('PHASER',102,79,COL.dim,'left',4.4);pknob(163,87,5,p[1],COL.g,'');lab('PHASER',174.5,89.5,COL.g,'left',4.4);
    sect(232,19,96,79,'TONE · VIBRATO');pknob(256,40,6.5,p[0],COL.b,'TONE');pknob(304,40,6.5,p[3],COL.o,'VIBRATO');
    const d0=.35/1.6,vy=76;ln(238,vy,322,vy,'#2a2d34',.6);plot(u=>{const tt=u*1.6,dep=tt<.35?0:Math.min(1,(tt-.35)/.75)*p[3];return vy-Math.sin(u*6.2832*8)*5*dep},238,322,COL.o,1,200);
    ln(238+d0*84,vy-8,238+d0*84,vy+3,COL.dim,.6);lab('DELAY',238,90,COL.dim,'left',4.2);if(act.length){const u=Math.min(1,sn/1.6),tt=u*1.6,dep=tt<.35?0:Math.min(1,(tt-.35)/.75)*p[3];circ(238+u*84,vy-Math.sin(u*6.2832*8)*5*dep,1.6,COL.w,true)}},
@@ -4032,11 +4177,11 @@ const ENGPANEL=[
  // HERO: the gritty mono lead
  (t,p,l)=>{const sn=since(),kt=(lastOn.f/262)**.5;
    sect(6,19,72,79,'VCO 1 + 2');const ph=t*(.2+p[0]*1.6)+drf(3,t)*.4;plot(u=>34-(1-2*((u*2.5)%1))*6,12,72,'#8d9199',1,240);plot(u=>52-(1-2*(((u*2.5+ph)%1+1)%1))*6,12,72,COL.b,1.1,240);
-   pknob(42,82,6,p[0],COL.b,'');lab('DETUNE',54,84,COL.b,'left',4.6);
+   pknob(42,82,6,p[0],COL.b,'');lab('DETUNE',55.5,84,COL.b,'left',4.6);
    sect(84,19,128,79,'HP · LP FILTERS');const fh=110*(1+p[1]*2)*kt,fl2=900*2**(p[1]*3.5)*kt,q=2+p[1]*6,x0=90,x1=206,yb=46;
    g.beginPath();for(let i=0;i<=140;i++){const u=i/140,fr=40*500**u,s1=fh/fr,r=1/Math.sqrt((1-s1*s1)**2+(s1/(1.2+p[1]*3))**2)*lpResp(fr,fl2,q),db=20*Math.log10(r),x=x0+(x1-x0)*u,y=clamp(yb-db*.55,25,66);i?g.lineTo(x,y):g.moveTo(x,y)}
    g.strokeStyle=COL.g;g.lineWidth=1.3;g.stroke();g.lineTo(x1,66);g.lineTo(x0,66);g.closePath();g.fillStyle='rgba(98,208,99,.1)';g.fill();ln(x0,66,x1,66,'#2a2d34',.6);
-   lab('HP '+Math.round(fh)+' HZ',x0,72.5,COL.dim,'left',4.2);lab('LP '+Math.round(fl2)+' HZ',x1,72.5,COL.dim,'right',4.2);pknob(148,84,6,p[1],COL.g,'');lab('BRIGHT',160,86,COL.g,'left',4.6);
+   lab('HP '+Math.round(fh)+' HZ',x0,72.5,COL.dim,'left',4.2);lab('LP '+Math.round(fl2)+' HZ',x1,72.5,COL.dim,'right',4.2);pknob(148,84,6,p[1],COL.g,'');lab('BRIGHT',161.5,86,COL.g,'left',4.6);
    sect(218,19,52,79,'GLIDE');const gt=p[2]*p[2]*.5;plot(u=>{const k=gt>.003?Math.min(1,u*.5/gt):1;return 50-(1-Math.exp(-k*4))*16},223,265,COL.w,1.2,60);pknob(244,80,6.5,p[2],COL.y,'GLIDE');
    sect(276,19,52,79,'VIBRATO');plot(u=>{const tt=u*1.4,dep=tt<.25?0:Math.min(1,(tt-.25)/.5)*p[3];return 42-Math.sin(u*6.2832*7)*7*dep},281,323,COL.o,1.1,120);pknob(302,80,6.5,p[3],COL.o,'VIBRATO');
    if(actV().length){const u=Math.min(1,sn/1.4);circ(281+u*42,42,1.4,COL.w,true)}},
@@ -4050,7 +4195,7 @@ const ENGPANEL=[
  (t,p,l)=>{const on=actV().length>0,dt=2+Math.pow(p[0],1.6)*90;sect(6,19,150,79,'SEVEN SAWS');ln(14,52,148,52,'#2a2d34',.6);lab('L',14,30,COL.dim,'left',4.2);lab('R',148,30,COL.dim,'right',4.2);
    neonD.forEach((k,i)=>{const side=i!==3,a=side?.12+p[1]*.2:.45-p[1]*.2,x=81+(side?k*p[2]:0)*60+drf(i+30,t)*1.2,h=(10+a*60)*(on?1:.7);ln(x,52,x,52-h,side?COL.w:COL.b,1.3);
      txt((k*dt>0?'+':k*dt<0?'−':'')+Math.round(Math.abs(k*dt)),27+i*18,61,i===3?COL.b:'#5d6066',3.6,'center')});lab('CENTS',81,68,COL.dim,'center',3.8);
-   pknob(36,85,5.5,p[0],COL.b,'');lab('DETUNE',36,97,COL.b,'center',4.2);pknob(81,85,5.5,p[1],COL.g,'');lab('MIX',81,97,COL.g,'center',4.2);pknob(126,85,5.5,p[2],COL.y,'');lab('WIDTH',126,97,COL.w,'center',4.2);
+   pknob(36,85,5.5,p[0],COL.b,'');lab('DETUNE',36,98.5,COL.b,'center',4.2);pknob(81,85,5.5,p[1],COL.g,'');lab('MIX',81,98.5,COL.g,'center',4.2);pknob(126,85,5.5,p[2],COL.y,'');lab('WIDTH',126,98.5,COL.w,'center',4.2);
    sect(162,19,100,79,'FILTER · 24 DB');const fc=200*2**(p[3]*6.6);miniResp(168,256,26,62,fc,.6,COL.o,lastOn.f*.7,.5,true,false);txt(fc<1000?Math.round(fc)+' HZ':(fc/1000).toFixed(1)+' KHZ',256,69,COL.o,4.6,'right');pknob(212,80,6.5,p[3],COL.o,'CUTOFF');
    sect(268,19,60,79,'VOICES');vleds(276,28);outM(276,62,l,8,5.6);kbd(274,78,48,14,48,14)},
  // LADDER: the three-oscillator mono
@@ -4073,20 +4218,20 @@ const ENGPANEL=[
    sect(6,19,128,79,'SWELL');for(let k=0;k<14;k++)g.fillStyle='rgba(242,242,236,.2)',g.fillRect(12+hash(k+40)*116,25+hash(k+60)*34,.8,.8);
    const ex=u=>12+u*116,ey=v=>60-v*30;ln(12,60,128,60,'#2a2d34',.6);for(let k=0;k<=4;k++){const x=ex(k/4);ln(x,60,x,62,'#2a2d34',.6)}
    plot(u=>ey(e(u*T)),12,128,COL.b,1.3,160);txt('0',12,67.5,COL.dim,4.2);txt(fsec(T)+'S',128,67.5,COL.dim,4.2,'right');
-   if(act.length){const u=Math.min(1,sn/T);circ(ex(u),ey(e(u*T)),2,COL.o,true)}pknob(36,82,6,p[0],COL.b,'');lab('SWELL',48,80,COL.b,'left',4.6);txt(fsec(sw)+' S',48,88,'#8d9199',4.6);
+   if(act.length){const u=Math.min(1,sn/T);circ(ex(u),ey(e(u*T)),2,COL.o,true)}pknob(36,82,6,p[0],COL.b,'');lab('SWELL',49.5,80,COL.b,'left',4.6);txt(fsec(sw)+' S',48,88,'#8d9199',4.6);
    sect(140,19,74,79,'OSC L · R');const sp=4+p[2]*18,cx=177;ln(cx-24,44,cx+24,44,'#2a2d34',.7);lab('L',cx-28,46,COL.dim,'right',4.4);lab('R',cx+28,46,COL.dim,'left',4.4);
    [-1,1].forEach((d,k)=>{const x=cx+d*sp+drf(k+5,t,1.4)*4;ln(x,38,x,50,COL.w,1);circ(x,44,2.2,COL.w,true)});
-   plot(u=>30-Math.sin(u*6.2832*3+t*1.5)*3,147,207,'#8d9199',.9,90);plot(u=>58-Math.sin(u*6.2832*3+t*1.5+drf(2,t)*3)*3,147,207,'#8d9199',.9,90);pknob(177,82,6,p[2],COL.y,'');lab('DETUNE',177,94.5,COL.w,'center',4.6);
+   plot(u=>30-Math.sin(u*6.2832*3+t*1.5)*3,147,207,'#8d9199',.9,90);plot(u=>58-Math.sin(u*6.2832*3+t*1.5+drf(2,t)*3)*3,147,207,'#8d9199',.9,90);pknob(177,82,6,p[2],COL.y,'');lab('DETUNE',177,96,COL.w,'center',4.6);
    sect(220,19,108,79,'FILTER');const hz=20*2**(p[3]*5.3),fc=Math.min(16000,300*(1+(act.length?e(sn):0)*(1+p[1]*p[1]*24)));
-   miniResp(225,323,26,60,fc,1.4,COL.g,hz,.8);pknob(248,82,6,p[1],COL.g,'');lab('BITE',258,84,COL.g,'left',4.6);
-   pknob(292,82,6,p[3],COL.o,'');lab('HPF',302,84,COL.o,'left',4.6)},
+   miniResp(225,323,26,60,fc,1.4,COL.g,hz,.8);pknob(248,82,6,p[1],COL.g,'');lab('BITE',259.5,84,COL.g,'left',4.6);
+   pknob(292,82,6,p[3],COL.o,'');lab('HPF',303.5,84,COL.o,'left',4.6)},
  // VELVET: two drifting saws spread left and right and a sub saw, through a soft filter that swells open
  (t,p,l)=>{const on=actV().length>0,dt=3+p[1]*16,base=120*2**(p[0]*6),sw=.15+p[2]*p[2]*2.6,T=sw*2.2,cut=tt=>tt<sw?base*(.5+2.5*tt/sw):base*1.8+base*1.2*Math.exp(-(tt-sw)/(sw*.6));
    sect(6,19,96,79,'OSC L · R · SUB');const cx=54,sp=p[3]*30;ln(14,40,94,40,'#2a2d34',.6);lab('L',14,47,COL.dim,'left',4.2);lab('R',94,47,COL.dim,'right',4.2);
    [-1,1].forEach((d,k)=>{const x=cx+d*sp+d*drf(k+40,t,.9)*(dt/19)*3;ln(x,32,x,48,COL.g,1.1);circ(x,40,2,COL.g,true)});lab(Math.round(2*dt)+'¢ APART',cx,30,COL.dim,'center',4);
-   wav(SAW,14,94,62,4,'#8d9199',4,.9);lab('SUB −1 OCT',14,72,'#8d9199','left',4);pknob(32,87,5,p[1],COL.g,'');lab('DETUNE',41,89,COL.g,'left',4);pknob(74,87,5,p[3],COL.o,'');lab('SPREAD',83,89,COL.o,'left',4);
+   wav(SAW,14,94,62,4,'#8d9199',4,.9);lab('SUB −1 OCT',14,72,'#8d9199','left',4);pknob(32,87,5,p[1],COL.g,'');lab('DETUNE',42.5,89,COL.g,'left',4);pknob(74,87,5,p[3],COL.o,'');lab('SPREAD',84.5,89,COL.o,'left',4);
    sect(108,19,128,79,'FILTER SWELL · 24 DB');const ey=v=>64-clamp(Math.log2(v/base*2)/3.5,0,1)*36;ln(114,64,230,64,'#2a2d34',.6);plot(u=>ey(cut(u*T)),114,230,COL.w,1.3,120);
-   if(on){const u=Math.min(1,since()/T);circ(114+u*116,ey(cut(u*T)),2,COL.o,true)}txt(fsec(T)+'S',230,71,COL.dim,4.2,'right');pknob(142,86,5.5,p[0],COL.b,'');lab('WARMTH',152,88,COL.b,'left',4.2);pknob(196,86,5.5,p[2],COL.y,'');lab('SWELL',206,88,COL.w,'left',4.2);
+   if(on){const u=Math.min(1,since()/T);circ(114+u*116,ey(cut(u*T)),2,COL.o,true)}txt(fsec(T)+'S',230,71,COL.dim,4.2,'right');pknob(142,86,5.5,p[0],COL.b,'');lab('WARMTH',153.5,88,COL.b,'left',4.2);pknob(196,86,5.5,p[2],COL.y,'');lab('SWELL',207.5,88,COL.w,'left',4.2);
    sect(242,19,86,79,'VOICES');vleds(250,28,13,12);lab('OUT',250,62,COL.dim,'left',4.2);outM(250,66,l,8,7.5);kbd(248,79,74,14,48,14)},
  // BRASS: the big classic poly
  (t,p,l)=>{const act=actV(),sn=since(),at=.02+p[1]*p[1]*1.5,env=tt=>tt<at?tt/at:.55+.45*Math.exp(-(tt-at)/.35),e=act.length?env(sn):0,T=Math.max(1.4,at*1.8);
@@ -4102,9 +4247,9 @@ const ENGPANEL=[
    lab('OUT',276,67,COL.dim,'left',4.4);outM(276,72,l,8,5.6);kbd(274,82,48,12,48,14)},
  // AURORA: drifting space
  (t,p,l)=>{const brR=.04*2**(p[3]*3);
-   sect(6,19,114,79,'DRIFT');[0,1].forEach(k=>{const cx=34+k*58,cy=62,r=24,d=drf(k+4,t,.8)*p[0]*1.6,a=-Math.PI/2+clamp(d,-1,1)*.9,ct=clamp(d,-1,1)*(4+p[0]*6);txt((ct>=0?'+':'−')+Math.abs(ct).toFixed(1)+'¢',cx,cy+21,'#8d9199',4.4,'center');g.strokeStyle='#8d9199';g.lineWidth=.8;g.beginPath();g.arc(cx,cy,r,-Math.PI/2-.95,-Math.PI/2+.95);g.stroke();
+   sect(6,19,114,79,'DRIFT');[0,1].forEach(k=>{const cx=34+k*58,cy=62,r=24,d=drf(k+4,t,.8)*p[0]*1.6,a=-Math.PI/2+clamp(d,-1,1)*.9,ct=clamp(d,-1,1)*(4+p[0]*6);rigidAt(cx,cy,1.12,()=>{txt((ct>=0?'+':'−')+Math.abs(ct).toFixed(1)+'¢',cx,cy+21,'#8d9199',4.4,'center');g.strokeStyle='#8d9199';g.lineWidth=.8;g.beginPath();g.arc(cx,cy,r,-Math.PI/2-.95,-Math.PI/2+.95);g.stroke();
      for(let j=-4;j<=4;j++){const aa=-Math.PI/2+j/4*.9,r0=j%2?r-2.5:r-4;ln(cx+Math.cos(aa)*r0,cy+Math.sin(aa)*r0,cx+Math.cos(aa)*r,cy+Math.sin(aa)*r,j?'#8d9199':COL.w,.7)}
-     ln(cx,cy,cx+Math.cos(a)*(r-1),cy+Math.sin(a)*(r-1),COL.b,1.2);circ(cx,cy,1.8,COL.w,true);txt('−',cx-r+2,cy+4,COL.dim,5,'center');txt('+',cx+r-2,cy+4,COL.dim,5,'center');lab('OSC '+(k+1),cx,cy+12,COL.dim,'center',4.4)});
+     ln(cx,cy,cx+Math.cos(a)*(r-1),cy+Math.sin(a)*(r-1),COL.b,1.2);circ(cx,cy,1.8,COL.w,true);txt('−',cx-r+2,cy+4,COL.dim,5,'center');txt('+',cx+r-2,cy+4,COL.dim,5,'center');lab('OSC '+(k+1),cx,cy+12,COL.dim,'center',4.4)},-4)});
    sect(126,19,108,79,'BREATH');for(let k=0;k<24;k++){g.fillStyle='rgba(242,242,236,.3)';g.fillRect(131+hash(k+20)*98,25+hash(k+30)*40,.8,.8)}
    const T=1/brR*1.25;plot(u=>58-(.5+.5*Math.sin((u*T)*brR*6.2832-1.2))*26*(.35+p[2]*.65),131,229,COL.w,1.2,120);const u0=((t*brR)%1.25)/1.25;circ(131+u0*98,58-(.5+.5*Math.sin(u0*T*brR*6.2832-1.2))*26*(.35+p[2]*.65),2,COL.o,true);
    for(let k=0;k<40;k++){const x=131+hash(k+50)*98,y=72+((t*6*(.3+hash(k+3))+hash(k+5)*12)%12);g.fillStyle='rgba(242,242,236,.45)';g.fillRect(x,y,.8,.8)}
@@ -4115,7 +4260,7 @@ const ENGPANEL=[
    sect(6,19,60,79,'VCO');wav(SAW,12,60,44,10,COL.w,3,1.1);ln(12,44,60,44,'#1a1c20',.6);const sl=actV().length>1;led(12,66,sl,COL.o,4);lab('SLIDE',19,69.5,sl?COL.o:COL.dim,'left',4.2);led(12,76,u>=0&&since()<.12,COL.g,4);lab('TRIG',19,79.5,COL.dim,'left',4.2);
    sect(72,19,126,79,'FILTER · 24 DB');miniResp(78,192,26,62,fc,2+p[1]*p[1]*24,COL.b);txt(Math.round(fc)+' HZ',192,69,COL.b,4.6,'right');pknob(108,80,6.5,p[0],COL.b,'CUTOFF');pknob(162,80,6.5,p[1],COL.g,'RESO');
    sect(204,19,72,79,'ENVELOPE');const T=Math.max(.3,dec*2.5),ey=v=>58-v*28;plot(v=>ey(Math.exp(-v*T*3/dec)*(.3+p[2]*.7)),210,270,COL.w,1.2,70);ln(210,58,270,58,'#2a2d34',.6);
-   if(u>=0){const v=Math.min(1,since()/T);circ(210+v*60,ey(Math.exp(-v*T*3/dec)*(.3+p[2]*.7)),1.8,COL.o,true)}pknob(222,82,5.5,p[2],COL.y,'');lab('ENV MOD',222,95,COL.w,'center',4.2);pknob(256,82,5.5,p[3],COL.o,'');lab('DECAY',256,95,COL.o,'center',4.2);
+   if(u>=0){const v=Math.min(1,since()/T);circ(210+v*60,ey(Math.exp(-v*T*3/dec)*(.3+p[2]*.7)),1.8,COL.o,true)}pknob(222,82,5.5,p[2],COL.y,'');lab('ENV MOD',222,96.5,COL.w,'center',4.2);pknob(256,82,5.5,p[3],COL.o,'');lab('DECAY',256,96.5,COL.o,'center',4.2);
    sect(282,19,46,79,'DRIVE');plot(v=>{const x=v*2-1;return 44-Math.tanh(x*4)*12},288,322,COL.o,1.1,50);ln(288,44,322,44,'#1a1c20',.6);for(let k=0;k<6;k++)led(290+k*5.5,70,k<l*8,k>3?COL.o:COL.w,4)},
  // HOOVER: five oscillators that dive up into the note, a thick chorus, and a dive down on release
  (t,p,l)=>{const dv=p[0]*p[0]*1.6,dt=10+p[1]*40,rt=.06+p[0]*.25,u=heldU(rt*3);
@@ -4129,7 +4274,7 @@ const ENGPANEL=[
  (t,p,l)=>{const dec=.35+p[1]*p[1]*3.65,u=heldU(dec),a=u<0?0:Math.exp(-since()*3/dec),pp=.05+p[3]*.42;
    sect(6,19,146,79,'STRING');const x0=16,x1=142,yc=48;ln(x0,yc-8,x0,yc+8,COL.w,1.4);ln(x1,yc-8,x1,yc+8,COL.w,1.4);
    plot(v=>{let y=0;for(let h=1;h<=1+Math.round(p[0]*6);h++)y+=Math.sin(h*Math.PI*pp)/h*Math.sin(h*Math.PI*v)*Math.cos(t*(14+h*9)+h);return yc-y*a*12},x0,x1,COL.w,1.2,160);
-   const px=x0+(x1-x0)*pp;ln(px,yc+10,px,yc+15,COL.o,1.2);pknob(30,86,5,p[0],COL.b,'');lab('BRIGHT',39,88,COL.b,'left',4);pknob(104,86,5,p[3],COL.o,'');lab('PICK',113,88,COL.o,'left',4);
+   const px=x0+(x1-x0)*pp;ln(px,yc+10,px,yc+15,COL.o,1.2);pknob(30,86,5,p[0],COL.b,'');lab('BRIGHT',40.5,88,COL.b,'left',4);pknob(104,86,5,p[3],COL.o,'');lab('PICK',114.5,88,COL.o,'left',4);
    sect(158,19,96,79,'BODY');respPlot(164,248,26,60,fr=>pkResp(fr,105,1.4,7*p[2])*pkResp(fr,215,1.2,5*p[2])*pkResp(fr,2600,.9,3*p[2])*lpResp(fr,2500+p[0]*12000,.5),COL.w);pknob(206,80,6.5,p[2],COL.y,'BODY');
    sect(260,19,68,79,'DECAY');const ey=v=>58-v*28;plot(v=>ey(Math.exp(-v*3)),266,322,COL.g,1.2,60);ln(266,58,322,58,'#2a2d34',.6);if(u>=0)circ(266+Math.min(1,since()/dec)*56,ey(a),1.8,COL.o,true);
    txt(fsec(dec)+'S',322,66,COL.dim,4.2,'right');pknob(294,80.5,6,p[1],COL.g,'DECAY')},
@@ -4145,8 +4290,8 @@ const ENGPANEL=[
  // BOOM: a sub sine that drops into its pitch (PUNCH) or glides, driven for small speakers, then a low-pass
  (t,p,l)=>{const pt=.015+p[0]*.07,u=heldU(.4);
    sect(6,19,110,79,'PITCH');const T=.4,ey=v=>64-v*34,cur=tt=>tt<pt?p[0]*2.4*(1-tt/pt):0;ln(12,64,110,64,'#2a2d34',.6);plot(v=>ey(cur(v*T)/2.4),12,110,COL.b,1.3,80);
-   if(u>=0){const v=Math.min(1,since()/T);circ(12+v*98,ey(cur(v*T)/2.4),1.8,COL.o,true)}lab(p[0]<.005?'NO DROP':'+'+(p[0]*2.4).toFixed(1)+' OCT',12,30,COL.b,'left',4.4);pknob(36,86,5.5,p[0],COL.b,'');lab('PUNCH',46,88,COL.b,'left',4.2);
-   pknob(82,86,5.5,p[2],COL.y,'');lab('GLIDE',91,88,COL.w,'left',4.2);
+   if(u>=0){const v=Math.min(1,since()/T);circ(12+v*98,ey(cur(v*T)/2.4),1.8,COL.o,true)}lab(p[0]<.005?'NO DROP':'+'+(p[0]*2.4).toFixed(1)+' OCT',12,30,COL.b,'left',4.4);pknob(36,86,5.5,p[0],COL.b,'');lab('PUNCH',47.5,88,COL.b,'left',4.2);
+   pknob(82,86,5.5,p[2],COL.y,'');lab('GLIDE',92.5,88,COL.w,'left',4.2);
    sect(122,19,88,79,'DRIVE');const k=1+p[1]*p[1]*8;plot(v=>{const x=v*2-1;return 48-Math.tanh(x*k*1.2)/Math.tanh(k*1.2)*16},130,202,COL.g,1.2,60);ln(130,48,202,48,'#1a1c20',.6);pknob(166,80.5,6,p[1],COL.g,'DRIVE');
    sect(216,19,112,79,'SUB');const k2=1+p[1]*p[1]*8;wav(x=>Math.tanh(Math.sin(x*6.2832)*k2)/Math.tanh(k2),222,322,46,14,COL.o,2,1.5);ln(222,46,322,46,'#1a1c20',.6);
    const fc=140*2**(p[3]*6.2);txt(Math.round(Math.min(12000,fc))+' HZ',322,30,COL.dim,4.2,'right');led(222,82,true,COL.o,4);lab('MONO',229,85.5,COL.dim,'left',4.2);pknob(290,80.5,6,p[3],COL.o,'TONE')},
@@ -4158,31 +4303,31 @@ const ENGPANEL=[
    pknob(36,80.5,6,p[0],COL.b,'MATERIAL');pknob(92,80.5,6,p[1],COL.g,'HARDNESS');
    sect(128,19,110,79,'PARTIALS');ln(134,70,232,70,'#2a2d34',.6);for(let i=0;i<4;i++){const r=A[0][i]+(B[0][i]-A[0][i])*uu,am=(A[1][i]+(B[1][i]-A[1][i])*uu)*(i?.4+p[1]*1.2:1);if(am<.005||!r)continue;
      const x=134+Math.log2(r)/Math.log2(17)*94,e=u<0?.35:Math.exp(-el*3*(1+i*1.6)/dec);ln(x,70,x,70-Math.min(1,am)*38,'#2a2d34',1.6);ln(x,70,x,70-Math.min(1,am)*38*e,TC[i],1.6);txt('×'+r.toFixed(r<10?2:1),x,78,'#5d6066',3.6,'center')}
-   pknob(184,88,5,p[2],COL.y,'');lab('DECAY',193,90,COL.w,'left',4.2);
+   pknob(184,88,5,p[2],COL.y,'');lab('DECAY',194.5,90,COL.w,'left',4.2);
    sect(244,19,84,79,'MOTOR');const rot=t*5.5*6.2832*(p[3]>.02?1:0);circ(286,48,14,'#4a4d54');ln(286,48,286+Math.cos(rot)*13,48+Math.sin(rot)*13,COL.o,1.4);ln(286,48,286-Math.cos(rot)*13,48-Math.sin(rot)*13,COL.o,1.4);circ(286,48,2,COL.w,true);
-   lab(p[3]>.02?'5.5 HZ':'OFF',286,70,COL.dim,'center',4.2);pknob(286,86,5.5,p[3],COL.o,'');lab('TREMOLO',296,88,COL.o,'left',4)},
+   lab(p[3]>.02?'5.5 HZ':'OFF',286,70,COL.dim,'center',4.2);pknob(286,86,5.5,p[3],COL.o,'');lab('TREMOLO',297.5,88,COL.o,'left',4)},
  // GRAIN: tiny pieces of a sound (this slot's sample, or a built-in texture) sprayed around a point and played over each other; the dots are the grains playing now
  (t,p,l)=>{const pk=grainPk(),size=.02+p[1]*p[1]*.42,rate=4+p[2]*p[2]*56,now=performance.now(),live=GRV.filter(q=>now>=q.at&&now<=q.at+q.d);
-   sect(6,19,160,79,slotSmp[S.slot]?'SOURCE · SAMPLE':'SOURCE · TEXTURE');const x0=12,x1=160,yc=46;for(let i=0;i<160;i++){const x=x0+i/160*(x1-x0),h=pk[i]*16;ln(x,yc-h,x,yc+h,'#4a4d54',.8)}
+   sect(6,19,160,79,slotSmp[S.slot]?'SOURCE · SAMPLE':'SOURCE · TEXTURE');const x0=12,x1=160,yc=46;penOff(()=>{for(let i=0;i<160;i+=2){const x=x0+i/160*(x1-x0),h=Math.max(.4,pk[i]*16);ln(x,yc-h,x,yc+h,LC.dv3,.75)}})
    const px=x0+p[0]*(x1-x0),sw=p[3]*.175*(x1-x0),a0=Math.max(x0,px-sw),a1=Math.min(x1,px+sw);g.fillStyle='rgba(98,208,99,.12)';g.fillRect(a0,26,Math.max(.8,a1-a0),40);ln(px,24,px,68,COL.b,1.2);
    live.forEach(q=>{const a=(now-q.at)/q.d;g.globalAlpha=Math.sin(a*Math.PI);g.fillStyle=COL.w;g.fillRect(x0+q.u*(x1-x0)-.8,yc-14+a*28,1.6,1.6)});g.globalAlpha=1;
-   pknob(30,87,5,p[0],COL.b,'');lab('POSITION',39,89,COL.b,'left',4);pknob(108,87,5,p[3],COL.o,'');lab('SPRAY',117,89,COL.o,'left',4);
+   pknob(30,87,5,p[0],COL.b,'');lab('POSITION',40.5,89,COL.b,'left',4);pknob(108,87,5,p[3],COL.o,'');lab('SPRAY',118.5,89,COL.o,'left',4);
    sect(172,19,156,79,'GRAINS');const gw=Math.min(60,10+size*120),n=Math.min(9,Math.round(1+p[2]*8)),on=live.length>0;for(let k=0;k<n;k++){const x=180+k*(140-gw)/Math.max(1,n-1),y=62;plot(v=>y-(1-Math.abs(v*2-1))*(on?24:14),x,x+gw,k%2?COL.w:COL.g,1,20)}
    ln(178,62,322,62,'#2a2d34',.6);txt(Math.round(size*1000)+' MS',178,72,COL.dim,4.2);txt(Math.round(rate)+' /S',322,72,COL.dim,4.2,'right');txt(live.length+' NOW',250,72,on?COL.o:COL.dim,4.2,'center');
-   pknob(220,87,5,p[1],COL.g,'');lab('SIZE',229,89,COL.g,'left',4.2);pknob(276,87,5,p[2],COL.y,'');lab('DENSITY',285,89,COL.w,'left',4.2)},
+   pknob(220,87,5,p[1],COL.g,'');lab('SIZE',230.5,89,COL.g,'left',4.2);pknob(276,87,5,p[2],COL.y,'');lab('DENSITY',286.5,89,COL.w,'left',4.2)},
  // VOWEL: a small choir of saws and breath through three formants that move from A to E, I, O and U
  (t,p,l)=>{const F=[[800,1150,2900],[350,2000,2800],[270,2140,2950],[450,800,2830],[325,700,2530]],G=[[1,.5,.25],[1,.35,.2],[1,.25,.2],[1,.4,.15],[1,.25,.1]],x=p[0]*4,i0=Math.min(3,Math.floor(x)),u=x-i0,sz=2**((.5-p[1])*.8),
      fm=k=>(F[i0][k]+(F[i0+1][k]-F[i0][k])*u)*sz,gm=k=>G[i0][k]+(G[i0+1][k]-G[i0][k])*u;
    sect(6,19,104,79,'VOWEL');'AEIOU'.split('').forEach((c,i)=>{const cx=18+i*20,d=Math.abs(x-i),on=d<.5;g.strokeStyle=on?COL.b:'#4a4d54';g.lineWidth=.8;g.strokeRect(cx-7.5,31.5,15,15);if(on){g.fillStyle='rgba(77,166,242,.2)';g.fillRect(cx-7,32,14,14)}
      txt(c,cx,43,on?COL.b:'#8d9199',8,'center')});const xp=18+x*20;ln(xp,52,xp,58,COL.b,1.4);ln(14,55,102,55,'#2a2d34',.6);pknob(58,80,6.5,p[0],COL.b,'VOWEL');
    sect(116,19,130,79,'FORMANTS');respPlot(122,240,26,64,fr=>.05+[0,1,2].reduce((a,k)=>a+gm(k)*bpResp(fr,Math.min(12000,fm(k)),Math.min(12000,fm(k))/(70+k*45)),0),COL.g);
-   {let lx=-9;[0,1,2].forEach(k=>{const x=122+Math.log(fm(k)/20)/Math.log(1000)*118;if(x-lx>9){txt('F'+(k+1),x,72,'#5d6066',3.8,'center');lx=x}})}pknob(180,86,5.5,p[1],COL.g,'');lab('SIZE',190,88,COL.g,'left',4.2);
+   {let lx=-9;[0,1,2].forEach(k=>{const x=122+Math.log(fm(k)/20)/Math.log(1000)*118;if(x-lx>9){txt('F'+(k+1),x,72,'#5d6066',3.8,'center');lx=x}})}pknob(180,86,5.5,p[1],COL.g,'');lab('SIZE',191.5,88,COL.g,'left',4.2);
    sect(252,19,76,79,'BREATH · VIB');pknob(270,44,6,p[2],COL.y,'BREATH');pknob(310,44,6,p[3],COL.o,'VIBRATO');for(let k=0;k<20;k++){g.fillStyle='rgba(242,242,236,.4)';g.fillRect(258+hash(k+Math.floor(t*20))*64,74+hash(k*5+Math.floor(t*20))*14*p[2],.8,.8)}},
  // CHIP: an 8-bit voice: three pulse widths, a stepped triangle or noise, a fast arpeggio from one key, and a bend into each note
  (t,p,l)=>{const w=idx(p[0],5),A=[null,[0,12],[0,4,7,12],[0,3,7,12]][idx(p[1],4)],st=1/(8+p[2]*52),u=heldU(.3);
    sect(6,19,116,79,'WAVE');['12','25','50','TRI','NOISE'].forEach((n,i)=>{const x=12+i*21.6;led(x,26,i===w,COL.b,5);lab(n,x+2.5,37,i===w?COL.b:COL.dim,'center',3.8)});
    const fn=w<3?(x=>x<[.125,.25,.5][w]?1:-1):w===3?(x=>Math.round(TRI(x)*7.5)/7.5):(x=>hash(Math.floor(x*64)+Math.floor(t*12)*64)*2-1);g.save();g.beginPath();g.rect(12,42,104,34);g.clip();
-   g.strokeStyle=COL.w;g.lineWidth=1.1;g.beginPath();for(let i=0;i<=104;i++){const v=fn(((i/104)*3)%1),y=59-v*11;i?g.lineTo(12+i,Math.round(y)):g.moveTo(12,Math.round(y))}g.stroke();g.restore();pknob(64,87,5,p[0],COL.b,'');lab('WAVE',73,89,COL.b,'left',4.2);
+   g.strokeStyle=COL.w;g.lineWidth=1.1;g.beginPath();for(let i=0;i<=104;i++){const v=fn(((i/104)*3)%1),y=59-v*11;i?g.lineTo(12+i,Math.round(y)):g.moveTo(12,Math.round(y))}g.stroke();g.restore();pknob(64,87,5,p[0],COL.b,'');lab('WAVE',74.5,89,COL.b,'left',4.2);
    sect(128,19,122,79,'ARPEGGIO');const steps=A||[0],cur=u<0?-1:Math.floor(since()/st)%steps.length;steps.forEach((s,i)=>{const x=138+i*26;led(x,30,i===cur,COL.g,7);txt(s?'+'+s:'0',x+3.5,46,i===cur?COL.g:'#5d6066',4.6,'center')});
    lab(A?Math.round(1/st)+' STEPS/S':'OFF',138,58,COL.dim,'left',4.2);pknob(160,80.5,6,p[1],COL.g,'ARP');pknob(214,80.5,6,p[2],COL.y,'SPEED');
    sect(256,19,72,79,'SWEEP');const T=.3,sw=.03+p[3]*.18,ey=v=>58-v*26;plot(v=>{const tt=v*T;return ey(p[3]<=.02?0:tt<sw?(1-tt/sw)*p[3]:0)},262,322,COL.o,1.2,60);ln(262,58,322,58,'#2a2d34',.6);
@@ -4190,10 +4335,10 @@ const ENGPANEL=[
  // FELT: a soft piano: a felt hammer on strings, partials fading at their own rates, and a tape wobble for lo-fi keys
  (t,p,l)=>{const dec=.5+p[1]*p[1]*7,u=heldU(dec),el=u<0?0:since();
    sect(6,19,104,79,'HAMMER');const hy=u>=0&&el<.08?44:36;g.fillStyle='#4a4d54';g.fillRect(40,hy-14,4,14);g.fillStyle=COL.w;g.fillRect(34,hy,16,6);g.fillStyle=COL.w;g.globalAlpha=.25+p[2]*.6;g.fillRect(33,hy+5,18,2+p[2]*4);g.globalAlpha=1;
-   [52,55,58].forEach(y=>ln(14,y,104,y,'#8d9199',.7));lab('FELT',58,hy+8,COL.w,'left',4);pknob(30,85,5.5,p[0],COL.b,'');lab('TONE',39,87,COL.b,'left',4.2);pknob(76,85,5.5,p[2],COL.y,'');lab('FELT',85,87,COL.w,'left',4.2);
+   [52,55,58].forEach(y=>ln(14,y,104,y,'#8d9199',.7));lab('FELT',58,hy+8,COL.w,'left',4);pknob(30,85,5.5,p[0],COL.b,'');lab('TONE',40.5,87,COL.b,'left',4.2);pknob(76,85,5.5,p[2],COL.y,'');lab('FELT',86.5,87,COL.w,'left',4.2);
    sect(116,19,116,79,'PARTIALS');ln(122,68,226,68,'#2a2d34',.6);for(let h=1;h<=8;h++){const x=122+(h-1)*14.5,tau=dec/(1+h*.55)*(1-p[2]*.35),e=u<0?.5:Math.exp(-el/tau),a=(1/h**(1.7-p[0]*.9))*(h>1?1-p[2]*.55:1);
      ln(x,68,x,68-a*38,'#2a2d34',1.5);ln(x,68,x,68-a*38*e,h===1?COL.g:COL.w,1.5);txt(''+h,x,76,'#5d6066',3.6,'center')}
-   pknob(174,87,5,p[1],COL.g,'');lab('DECAY',183,89,COL.g,'left',4.2);
+   pknob(174,87,5,p[1],COL.g,'');lab('DECAY',184.5,89,COL.g,'left',4.2);
    sect(238,19,90,79,'TAPE');const ws=p[3]>.02?Math.sin(t*.7*6.2832)*p[3]:0;[262,304].forEach((x,i)=>{circ(x,42,11,'#4a4d54');const a=t*2.4*(1+ws*.3)+i;for(let k=0;k<3;k++){const aa=a+k*2.094;ln(x,42,x+Math.cos(aa)*10,42+Math.sin(aa)*10,'#8d9199',.8)}circ(x,42,2,COL.w,true)});
    ln(262,53,304,53,'#8d9199',.8);lab(p[3]>.02?(ws>=0?'+':'−')+Math.abs(ws*14).toFixed(1)+'¢':'STEADY',283,66,p[3]>.02?COL.o:COL.dim,'center',4.2);pknob(283,80.5,6,p[3],COL.o,'WOBBLE')},
  // BOW: a bowed string (stick and slip), where the bow sits and how hard it presses, a wooden body, delayed vibrato
@@ -4201,7 +4346,7 @@ const ENGPANEL=[
    sect(6,19,150,79,'STRING · BOW');const x0=14,x1=148,yc=40,bp=x1-(x1-x0)*(.27-p[1]*.23);ln(x0,yc,x1,yc,COL.w,1);ln(x0,yc-6,x0,yc+6,'#8d9199',2);ln(x1,yc-6,x1,yc+6,'#8d9199',2);
    g.fillStyle=COL.b;g.globalAlpha=.4+p[0]*.6;g.fillRect(bp-1-p[0]*2,yc-14,2+p[0]*4,28);g.globalAlpha=1;lab('BOW',bp,yc-16,COL.b,'center',4);
    plot(v=>{const x=(v*3+t*.5)%1;return 66-(on?(x<.8?x/.8:1-(x-.8)/.2)*2-1:0)*6},20,140,COL.g,1,120);lab('STICK · SLIP',20,78,COL.dim,'left',4);
-   pknob(60,86,5,p[0],COL.b,'');lab('PRESSURE',69,88,COL.b,'left',4);pknob(116,86,5,p[1],COL.g,'');lab('POSITION',125,88,COL.g,'left',4);
+   pknob(60,86,5,p[0],COL.b,'');lab('PRESSURE',70.5,88,COL.b,'left',4);pknob(116,86,5,p[1],COL.g,'');lab('POSITION',126.5,88,COL.g,'left',4);
    sect(162,19,96,79,'BODY');respPlot(168,252,26,60,fr=>pkResp(fr,275,1.4,7*p[2])*pkResp(fr,460,1.3,4*p[2])*pkResp(fr,1150,1.1,-3*p[2])*pkResp(fr,2700,.9,5*p[2])*lpResp(fr,9000-p[2]*3500,.5),COL.w);pknob(210,80,6.5,p[2],COL.y,'BODY');
    sect(264,19,64,79,'VIBRATO');plot(v=>{const tt=v*1.6,d=tt<.3?0:Math.min(1,(tt-.3)/.6)*p[3];return 46-Math.sin(v*6.2832*8)*6*d},270,322,COL.o,1.1,120);pknob(296,80,6.5,p[3],COL.o,'VIBRATO')},
  // REED: a flute (open pipe) that becomes a clarinet (closed at one end), with breath, noise and vibrato
@@ -4211,7 +4356,7 @@ const ENGPANEL=[
    pknob(76,80.5,6,p[1],COL.g,'PIPE');
    sect(158,19,100,79,'BREATH');const cx=208,cy=60,r=24,a=-Math.PI+.25+clamp(p[0]*(on?1+.04*Math.sin(t*9):1))*(Math.PI-.5);g.strokeStyle='#8d9199';g.lineWidth=.8;g.beginPath();g.arc(cx,cy,r,-Math.PI+.25,-.25);g.stroke();
    g.strokeStyle=COL.o;g.beginPath();g.arc(cx,cy,r+2,-Math.PI+.25+.9*(Math.PI-.5),-.25);g.stroke();lab('OVER',cx+20,cy-24,COL.o,'center',3.8);ln(cx,cy,cx+Math.cos(a)*(r-2),cy+Math.sin(a)*(r-2),COL.b,1.3);circ(cx,cy,2,COL.w,true);
-   pknob(184,86,5,p[0],COL.b,'');lab('BREATH',193,88,COL.b,'left',4);pknob(232,86,5,p[2],COL.y,'');lab('NOISE',241,88,COL.w,'left',4);
+   pknob(184,86,5,p[0],COL.b,'');lab('BREATH',194.5,88,COL.b,'left',4);pknob(232,86,5,p[2],COL.y,'');lab('NOISE',242.5,88,COL.w,'left',4);
    sect(264,19,64,79,'VIBRATO');plot(v=>46-Math.sin(v*6.2832*6+t*4)*6*p[3],270,322,COL.o,1.1,90);pknob(296,80,6.5,p[3],COL.o,'VIBRATO')},
  // PRISM: thirty-two partials, tilted, stretched off the harmonic series, odd or even, each shimmering on its own slow cycle
  (t,p,l)=>{const on=actV().length>0,st=Math.abs(p[1]-.5)<.04?0:(p[1]-.5)*.44,tilt=2.6-2.3*p[0],oe=p[2],xs=r=>12+Math.log2(r)/6.2*200;
@@ -4223,23 +4368,23 @@ const ENGPANEL=[
  (t,p,l)=>{const fi=idx(p[0],8),bits=8-idx(p[1],8),sh=idx(p[2],8),stps=[4,8,16,32][idx(p[3],4)],sl=60/S.bpm*4/stps,s=Math.floor(t/sl),F=BYTEF[fi];
    sect(6,19,164,79,'FORMULA · '+BYTEN[fi]);const q=v=>Math.floor(v/2**(8-bits))*2**(8-bits);g.strokeStyle=COL.b;g.lineWidth=1;g.beginPath();
    for(let i=0;i<=150;i++){const ph=Math.floor(i/150*512)%256,v=q(F(ph+(i>75?256:0),s,sh,128)&255),y=70-v/255*42;i?g.lineTo(12+i,y):g.moveTo(12,y)}g.stroke();ln(12,71,162,71,'#2a2d34',.6);
-   pknob(40,86,5,p[0],COL.b,'');lab('FORMULA',49,88,COL.b,'left',4);pknob(116,86,5,p[2],COL.y,'');lab('SHIFT '+sh,125,88,COL.w,'left',4);
+   pknob(40,86,5,p[0],COL.b,'');lab('FORMULA',50.5,88,COL.b,'left',4);pknob(116,86,5,p[2],COL.y,'');lab('SHIFT '+sh,126.5,88,COL.w,'left',4);
    sect(176,19,82,79,'BITS');for(let b=0;b<8;b++)led(184+b*8.5,32,b<bits,COL.g,6);lab(bits+' BIT',217,48,COL.g,'center',4.6);pknob(217,80,6.5,p[1],COL.g,'BITS');
    sect(264,19,64,79,'RATE');for(let k=0;k<4;k++)led(272+k*12,32,k===s%4,COL.o,6);lab(['1/4','1/8','1/16','1/32'][idx(p[3],4)],296,50,COL.o,'center',4.6);pknob(296,80,6.5,p[3],COL.o,'RATE')},
  // SPIRAL: an endless glissando: eight layers an octave apart glide together under a bell, so the sound keeps rising (or falling) and never arrives
  (t,p,l)=>{const spo=16*2**(-p[0]*5),d=(p[1]-.5)*2,dir=Math.abs(d)<.08?0:Math.sign(d)*(Math.abs(d)-.08)/.92,ph=((t*dir/spo)%1+1)%1,wp=1+(1-p[2])*5,cx=76,cy=52;
-   sect(6,19,140,79,'SPIRAL');for(let k=0;k<160;k++){const a=k/160*6.2832*3-ph*6.2832,r=4+k/160*26;circ(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.62,.6,k%20<2?COL.b:'#4a4d54',true)}
+   sect(6,19,140,79,'SPIRAL');rigidAt(cx,cy,1.45,()=>{for(let k=0;k<160;k++){const a=k/160*6.2832*3-ph*6.2832,r=4+k/160*26;circ(cx+Math.cos(a)*r,cy+Math.sin(a)*r*.62,.6,k%20<2?COL.b:'#4a4d54',true)}},4)
    lab(fsec(spo)+'S / OCT',12,30,COL.dim,'left',4.2);lab(dir>0?'UP':dir<0?'DOWN':'STILL',140,30,COL.g,'right',4.6);
-   pknob(24,87,5,p[0],COL.b,'');lab('RATE',33,89,COL.b,'left',4);pknob(128,87,5,p[1],COL.g,'');lab('DIRECTION',119,89,COL.g,'right',4);
+   pknob(24,87,5,p[0],COL.b,'');lab('RATE',34.5,89,COL.b,'left',4);pknob(128,87,5,p[1],COL.g,'');lab('DIRECTION',117.5,89,COL.g,'right',4);
    sect(152,19,112,79,'OCTAVE LAYERS');const bx=v=>158+v/8*100,bh=v=>Math.sin(Math.PI*v/8)**wp*40;plot(u=>72-bh(u*8),158,258,'#4a4d54',.8,80);ln(158,72,258,72,'#2a2d34',.6);
-   for(let i=0;i<8;i++){const v=i+ph;if(v>8)continue;ln(bx(v),72,bx(v),72-bh(v),COL.w,1.3)}pknob(208,87,5,p[2],COL.y,'');lab('WIDTH',217,89,COL.w,'left',4);
+   for(let i=0;i<8;i++){const v=i+ph;if(v>8)continue;ln(bx(v),72,bx(v),72-bh(v),COL.w,1.3)}pknob(208,87,5,p[2],COL.y,'');lab('WIDTH',218.5,89,COL.w,'left',4);
    sect(270,19,58,79,'TONE');wav(x=>(Math.sin(x*6.2832)+p[3]*.5*Math.sin(x*12.566)+p[3]*p[3]*.35*Math.sin(x*18.85))/(1+p[3]*.5),276,322,42,9,COL.o,2,1.1);
    const fc=3000+p[3]*9000;txt((fc/1000).toFixed(1)+' KHZ',299,60,COL.dim,4.4,'center');pknob(299,80,6,p[3],COL.o,'TONE')},
  // CHAOS: a chaotic oscillator: its orbit drawn whole (one clean loop, then two, four, and finally never the same twice) with the sound running round it
  (t,p,l)=>{const on=actV().length>0,{xy,n}=chaosPath(2.4+p[0]*3.6);
-   sect(6,19,150,79,'ATTRACTOR');g.drawImage(chaosImg(),6,19,150,79);
-   if(on){const k=Math.floor(t*240)%n;for(let j=0;j<30;j++){const i=(k-j+n)%n;g.globalAlpha=1-j/30;circ(xy[2*i],xy[2*i+1],1.1,COL.b,true)}g.globalAlpha=1}
-   pknob(24,87,5,p[0],COL.b,'');lab('CHAOS',33,89,COL.b,'left',4);pknob(110,87,5,p[1],COL.g,'');lab('SHAPE',119,89,COL.g,'left',4);
+   sect(6,19,150,79,'ATTRACTOR');g.save();g.beginPath();g.rect(7,20,148,60);g.clip();rigidAt(81,48,1.4,()=>{g.drawImage(chaosImg(),6,19,150,79);
+   if(on){const k=Math.floor(t*240)%n;for(let j=0;j<30;j++){const i=(k-j+n)%n;g.globalAlpha=1-j/30;circ(xy[2*i],xy[2*i+1],1.1,COL.b,true)}g.globalAlpha=1}},6);g.restore()
+   pknob(24,87,5,p[0],COL.b,'');lab('CHAOS',34.5,89,COL.b,'left',4);pknob(110,87,5,p[1],COL.g,'');lab('SHAPE',120.5,89,COL.g,'left',4);
    sect(162,19,166,79,'TONE · SPREAD');const fc=Math.min(16000,600*2**(p[2]*5));miniResp(168,250,26,62,fc,.6,COL.w,0,.7,true,true);txt(fc<1000?Math.round(fc)+' HZ':(fc/1000).toFixed(1)+' KHZ',250,69,COL.w,4.4,'right');pknob(209,80.5,6,p[2],COL.y,'TONE');
    const sp=p[3]*26;ln(262,44,322,44,'#2a2d34',.7);lab('L',258,46,COL.dim,'right',4.2);lab('R',326,46,COL.dim,'left',4.2);[-1,1].forEach((d,i)=>circ(292+d*sp*(on?1+.1*drf(i+60,t,3):1),44,2.2,COL.o,true));pknob(292,80.5,6,p[3],COL.o,'SPREAD')},
  // TALK: a vocoder: the mic or a tape track shapes a buzzing carrier at the note's pitch, band by band (the bands are the real levels)
@@ -4248,17 +4393,17 @@ const ENGPANEL=[
    sect(6,19,80,79,'MODULATOR');txt(src?'TRACK '+src:'MIC',46,42,COL.b,8,'center');outM(16,54,mx*.7,8,7);pknob(46,80,6,p[0],COL.b,'SOURCE');
    sect(92,19,150,79,'BANDS');for(let k=0;k<16;k++){const x=100+k*8.6,v=Math.max(.03,S2[k]);g.fillStyle=TC[k>>2];g.fillRect(x,70-v*40,5.6,v*40)}ln(98,71,236,71,'#2a2d34',.6);
    if(mx<.03)lab(src?'PLAY TRACK '+src+' ON THE TAPE':'SPEAK INTO THE MIC',167,46,COL.dim,'center',4.4);
-   pknob(126,87,5,p[2],COL.y,'');lab('FORMANT '+(sh?(sh>0?'+':'−')+Math.round(Math.abs(sh)*100):'0'),135,89,COL.w,'left',4);pknob(196,87,5,p[3],COL.o,'');lab('SMOOTH',205,89,COL.o,'left',4);
+   pknob(126,87,5,p[2],COL.y,'');lab('FORMANT '+(sh?(sh>0?'+':'−')+Math.round(Math.abs(sh)*100):'0'),135,89,COL.w,'left',4);pknob(196,87,5,p[3],COL.o,'');lab('SMOOTH',206.5,89,COL.o,'left',4);
    sect(248,19,80,79,'CARRIER');wav(SAW,254,322,40,8,COL.g,4,1);for(let k=0;k<30;k++){g.fillStyle='rgba(242,242,236,.45)';g.fillRect(254+hash(k+Math.floor(t*25))*68,52+hash(k*3+Math.floor(t*25))*10*p[1],.8,.8)}pknob(288,80,6,p[1],COL.g,'NOISE')},
  // BOWL: a singing bowl struck and rubbed, six modes each a pair that beats slowly, turning into a gong as GONG rises
  (t,p,l)=>{const on=actV().length>0,G=p[3],R0=[1,2.71,5.15,8.17,11.6,15.7],R1=[1,1.52,2.07,2.68,3.36,4.1],A0=[1,.6,.4,.25,.15,.1],A1=[1,.8,.7,.55,.45,.35],bt=.25+p[2]*p[2]*3;
-   sect(6,19,116,79,'BOWL');g.strokeStyle='#8d9199';g.lineWidth=1;g.beginPath();g.ellipse(64,42,40,8,0,0,6.2832);g.stroke();g.beginPath();g.ellipse(64,42,40,26,0,0,Math.PI);g.stroke();
-   if(on&&p[1]>.02){const a=t*2.2;circ(64+Math.cos(a)*40,42+Math.sin(a)*8,2.2,COL.g,true)}const sh=on?Math.exp(-since()*2)*3:0;ln(14,34-sh,24,38,COL.b,1.4);
-   pknob(30,87,5,p[0],COL.b,'');lab('STRIKE',39,89,COL.b,'left',4);pknob(80,87,5,p[1],COL.g,'');lab('RUB',89,89,COL.g,'left',4);
+   sect(6,19,116,79,'BOWL');rigidAt(59,50,1.2,()=>{g.strokeStyle='#8d9199';g.lineWidth=1;g.beginPath();g.ellipse(64,42,40,8,0,0,6.2832);g.stroke();g.beginPath();g.ellipse(64,42,40,26,0,0,Math.PI);g.stroke();
+   if(on&&p[1]>.02){const a=t*2.2;circ(64+Math.cos(a)*40,42+Math.sin(a)*8,2.2,COL.g,true)}const sh=on?Math.exp(-since()*2)*3:0;ln(14,34-sh,24,38,COL.b,1.4)},2,5);
+   pknob(30,87,5,p[0],COL.b,'');lab('STRIKE',40.5,89,COL.b,'left',4);pknob(80,87,5,p[1],COL.g,'');lab('RUB',90.5,89,COL.g,'left',4);
    sect(128,19,110,79,'MODES');ln(134,70,232,70,'#2a2d34',.6);txt(bt.toFixed(2)+' HZ',232,30,COL.dim,4.2,'right');
    for(let i=0;i<6;i++){const r=R0[i]+(R1[i]-R0[i])*G,a=A0[i]+(A1[i]-A0[i])*G,x=134+Math.log2(r)/4*94,b=.5+.5*Math.cos(t*bt*(1+i*.4)*6.2832);
      [-1.2,1.2].forEach((d,j)=>ln(x+d,70,x+d,70-a*36*(on?.4+.6*(j?b:1-b):.3),COL.w,1))}
-   pknob(184,87,5,p[2],COL.y,'');lab('BEAT',193,89,COL.w,'left',4);
+   pknob(184,87,5,p[2],COL.y,'');lab('BEAT',194.5,89,COL.w,'left',4);
    sect(244,19,84,79,'GONG');g.globalAlpha=.06+.4*G;circ(286,44,21,COL.o,true);g.globalAlpha=1;for(let k=0;k<4;k++){g.globalAlpha=k===3?.3+.7*G:1;circ(286,44,6+k*5,k===3?COL.o:'#4a4d54');g.globalAlpha=1}pknob(286,80.5,6,G,COL.o,'GONG')},
  // TABLE: a set of eight waves; POSITION picks between them, MOTION sweeps through them (an envelope or a slow LFO), WARP bends each one
  (t,p,l)=>{const s=idx(p[0],8),fr=tblView(s),m=(p[2]-.5)*2,mu=(Math.abs(m)-.04)/.96,a=since();let pos=p[1];
@@ -4270,13 +4415,13 @@ const ENGPANEL=[
  // SYNC: a slave saw restarted by the master every cycle, its pitch swept down at each note, a second pair detuned to the right, a low-pass
  (t,p,l)=>{const u=heldU(1),sw=p[1]*p[1]*36,r=2**(p[0]*3)*2**(u<0?0:sw*Math.exp(-since()/(.06+p[1]*.45))/12),rd=Math.min(r,14),dc=1200*Math.log2(1+p[2]*p[2]*.0058);
    sect(6,19,160,79,'MASTER · SLAVE');ln(12,36,160,36,'#1a1c20',.6);wav(SAW,12,160,36,8,'#5d6066',3,.8);plot(v=>62-SAW((v*3%1)*rd%1)*12,12,160,COL.b,1.2,420);ln(12,62,160,62,'#1a1c20',.6);
-   txt('×'+r.toFixed(1),160,30,COL.b,4.6,'right');pknob(30,88,5,p[0],COL.b,'');lab('SYNC',39,90,COL.b,'left',4);pknob(106,88,5,p[1],COL.g,'');lab('SWEEP',115,90,COL.g,'left',4);
+   txt('×'+r.toFixed(1),160,30,COL.b,4.6,'right');pknob(30,88,5,p[0],COL.b,'');lab('SYNC',40.5,90,COL.b,'left',4);pknob(106,88,5,p[1],COL.g,'');lab('SWEEP',116.5,90,COL.g,'left',4);
    sect(172,19,72,79,'DETUNE');[-1,1].forEach(s=>{const x=208+s*(4+p[2]*16);ln(x,34,x,58,COL.w,1);circ(x,46,2,COL.w,true)});lab('L',178,48,COL.dim,'left',4);lab('R',238,48,COL.dim,'right',4);txt('±'+dc.toFixed(1)+'¢',208,66,COL.dim,4.2,'center');pknob(208,80.5,6,p[2],COL.y,'DETUNE');
    sect(250,19,78,79,'TONE');const fc=Math.min(16000,900*2**(p[3]*4.2)*(lastOn.f/220)**.35);miniResp(256,322,26,58,fc,.8,COL.o,0,.7,true,true);txt(fc<1000?Math.round(fc)+' HZ':(fc/1000).toFixed(1)+' KHZ',322,65,COL.o,4.4,'right');pknob(289,80.5,6,p[3],COL.o,'TONE')},
  // KINK: phase distortion: a cosine read through a bent phase (the SHAPE, as far as DEPTH), the bend relaxing with DECAY, RESO a peak the bend sweeps
  (t,p,l)=>{const sh=idx(p[0],4),u=heldU(2),dc=.03*2**(p[2]*8),a=p[1]*(u<0||p[2]>.97?1:Math.exp(-since()/dc)),ph=x=>KINKQ(sh,a,x,.01),R=1+a*15;
    sect(6,19,104,79,'PHASE · '+KINKN[sh]);ln(14,70,102,70,'#2a2d34',.6);ln(14,70,14,26,'#2a2d34',.6);ln(14,70,102,26,'#3a3d44',.5);plot(v=>70-ph(v)*44,14,102,COL.b,1.3,200);
-   pknob(30,87,5,p[0],COL.b,'');lab('SHAPE',39,89,COL.b,'left',4);pknob(74,87,5,p[1],COL.g,'');lab('DEPTH',83,89,COL.g,'left',4);
+   pknob(30,87,5,p[0],COL.b,'');lab('SHAPE',40.5,89,COL.b,'left',4);pknob(74,87,5,p[1],COL.g,'');lab('DEPTH',84.5,89,COL.g,'left',4);
    sect(116,19,118,79,'WAVE');wav(x=>{let v=-Math.cos(6.2832*ph(x));if(p[3]>0)v=v*(1-p[3])+p[3]*(2.6*(1-x)*(1-Math.cos(6.2832*x*R))*.5-.65);return v},122,228,46,15,COL.g,2,1.3);ln(122,46,228,46,'#1a1c20',.6);
    pknob(166,87,5.5,p[2],COL.y,'');lab(p[2]>.97?'HOLD':'DECAY '+fsec(dc)+'S',176,89,COL.w,'left',4);
    sect(240,19,88,79,'RESO');plot(v=>60-(1-v)*(1-Math.cos(6.2832*v*R))*.5*26*Math.max(.12,p[3]),246,322,COL.o,1.1,200);ln(246,60,322,60,'#1a1c20',.6);pknob(284,80.5,6,p[3],COL.o,'RESO')},
@@ -4287,22 +4432,22 @@ const ENGPANEL=[
    pknob(22,88,5,p[0],COL.b,'');lab('RATIO '+(ri?'×'+R:'FIXED'),31,90,COL.b,'left',4);pknob(104,88,5,p[2],COL.y,'');lab('FINE '+(h?(h>0?'+':'−')+(Math.abs(h)<10?Math.abs(h).toFixed(1):Math.round(Math.abs(h)))+' HZ':'0'),113,90,COL.w,'left',4);
    sect(192,19,136,79,'MIX · DECAY');const x0=200,x1=320,T=p[3]>.97?1:Math.max(.3,dc*1.2);ln(x0,38,x1,38,'#2a2d34',1.4);g.fillStyle=COL.g;g.fillRect(x0+(x1-x0)*rm-3,34,6,8);lab('PLAIN',x0,30,COL.dim,'left',4);lab('RING',x1,30,COL.dim,'right',4);
    plot(v=>72-(p[3]>.97?1:Math.exp(-v*T*6.9/dc))*20*p[1],x0,x1,COL.o,1.1,60);ln(x0,72,x1,72,'#2a2d34',.6);if(u>=0&&p[3]<=.97){const v=Math.min(1,since()/T);circ(x0+v*(x1-x0),72-dk*20*p[1],1.8,COL.w,true)}
-   pknob(222,88,5,p[1],COL.g,'');lab('MIX',231,90,COL.g,'left',4);pknob(272,88,5,p[3],COL.o,'');lab(p[3]>.97?'HOLD':'DECAY '+fsec(dc)+'S',281,90,COL.o,'left',4)},
+   pknob(222,88,5,p[1],COL.g,'');lab('MIX',232.5,90,COL.g,'left',4);pknob(272,88,5,p[3],COL.o,'');lab(p[3]>.97?'HOLD':'DECAY '+fsec(dc)+'S',281,90,COL.o,'left',4)},
  // FUZZ: an electric guitar (where the pickup sits), the fuzz and its feedback, then a speaker cabinet that TONE opens
  (t,p,l)=>{const on=actV().length>0,u=heldU(1);
    sect(6,19,116,79,'GUITAR');for(let k=0;k<6;k++)ln(14,30+k*5,114,30+k*5+(on?Math.sin(t*60+k)*.4:0),k<3?'#8d9199':COL.w,.6+k*.15);const px=24+p[0]*80;g.fillStyle='#4a4d54';g.fillRect(px-3,27,6,30);
-   lab(p[0]<.06?'NECK':p[0]>.94?'BRIDGE':'',px,64,COL.b,'center',4);pknob(54,86,5.5,p[0],COL.b,'');lab('PICKUP',64,88,COL.b,'left',4);
+   lab(p[0]<.06?'NECK':p[0]>.94?'BRIDGE':'',px,64,COL.b,'center',4);pknob(54,86,5.5,p[0],COL.b,'');lab('PICKUP',65.5,88,COL.b,'left',4);
    sect(128,19,98,79,'FUZZ');const k=1+p[1]*12;plot(v=>{const x=v*2-1;return 44-Math.tanh(x*k)/Math.tanh(k)*14},136,186,COL.g,1.2,60);ln(136,44,186,44,'#1a1c20',.6);
-   if(p[2]>.02)plot(v=>44-Math.sin(v*6.2832*3+t*3)*6*p[2]*(on?1:.4),192,220,COL.w,1,40);pknob(158,86,5,p[1],COL.g,'');lab('FUZZ',167,88,COL.g,'left',4);pknob(206,81,5,p[2],COL.y,'FEEDBACK');
+   if(p[2]>.02)plot(v=>44-Math.sin(v*6.2832*3+t*3)*6*p[2]*(on?1:.4),192,220,COL.w,1,40);pknob(158,86,5,p[1],COL.g,'');lab('FUZZ',168.5,88,COL.g,'left',4);pknob(206,81,5,p[2],COL.y,'FEEDBACK');
    sect(232,19,96,79,'CABINET');[14,9,4].forEach((r,i)=>circ(258,46,r,i?'#4a4d54':'#8d9199'));circ(258,46,2,COL.w,true);const fc=1500*2**(p[3]*2.3);respPlot(280,322,28,60,fr=>lpResp(fr,fc,.9)*lpResp(fr,9000,.5)*(fr<80?fr/80:1),COL.o);
-   pknob(300,86,5.5,p[3],COL.o,'');lab('TONE',290,88,COL.o,'right',4)},
+   pknob(300,86,5.5,p[3],COL.o,'');lab('TONE',288.5,88,COL.o,'right',4)},
  // BELLOWS: free reeds in the register's ranks, MUSETTE's two reeds beating either side, the bellows pushing the air, SHAKE pulsing it
  (t,p,l)=>{const ri=idx(p[0],6),rk=BELR[ri],on=actV().length>0,bt=p[1]*7,pr=on?1-p[3]*.35+Math.sin(t*6.2832*(5.2+p[3]*2.6))*p[3]*.35:.4;
    sect(6,19,104,79,'REGISTER · '+BELN[ri]);["16'","8'","4'"].forEach((n,i)=>{const x=24+i*30;circ(x,42,7,rk[i]?COL.b:'#4a4d54',!!rk[i]);if(rk[i]){circ(x,42,2.5,'#07080a',true)}lab(n,x,58,rk[i]?COL.b:COL.dim,'center',4.2)});pknob(58,80.5,6,p[0],COL.b,'REGISTER');
    sect(116,19,96,79,'MUSETTE');[-1,0,1].forEach((d,i)=>{const b=p[1]<.03||!d?1:.5+.5*Math.cos(t*bt*6.2832*(d>0?1:1.07));g.globalAlpha=on?.25+.75*b:.3;led(144+i*14,34,!d||p[1]>=.03,i===1?COL.w:COL.g,7);g.globalAlpha=1});
    lab(p[1]<.03?'DRY':bt.toFixed(1)+' HZ',164,58,COL.g,'center',4.6);pknob(164,80.5,6,p[1],COL.g,'MUSETTE');
    sect(218,19,110,79,'BELLOWS');const n=7,w=60*(.55+.45*clamp(pr));g.strokeStyle=COL.w;g.lineWidth=1;g.beginPath();for(let k=0;k<=n;k++){const x=273-w/2+k*w/n,y=k%2?32:60;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
-   pknob(250,84,5.5,p[2],COL.y,'');lab('BELLOWS',259,86,COL.w,'left',4);pknob(298,84,5.5,p[3],COL.o,'');lab('SHAKE',307,86,COL.o,'left',4)}
+   pknob(250,84,5.5,p[2],COL.y,'');lab('BELLOWS',260.5,86,COL.w,'left',4);pknob(298,84,5.5,p[3],COL.o,'');lab('SHAKE',308.5,86,COL.o,'left',4)}
 ];
 function drawEnv(p){const [a,d,s,r]=p,x0=30,w=W-60,y0=92,y1=24,xa=x0+a*w*.25,xd=xa+d*w*.25,xs=xd+w*.25,xr=xs+r*w*.25,ys=y0-(y0-y1)*s;
   g.lineWidth=1.6;const seg=(c,f)=>{g.strokeStyle=c;g.beginPath();f();g.stroke()};
@@ -4334,7 +4479,7 @@ const FXDRAW_A=[
  (t,p)=>{const x0=24,x1=232,L=S.lvl;ln(x0,CY,x1,CY,'#1a1c20',.6);for(let k=0;k<4;k++){const f=u=>CY+Math.sin(u*6.283*(1+k*.5)+t*(.3+p[0]*6)+k*(1+p[2]*2))*(8+p[1]*22+L*4)*(1-k*.15);plot(f,x0,x1,TC[k],1.3);circ(x1,f(1),2.2,TC[k],true)}
   fxSide(['RATE',p[0],COL.b],['DEPTH',p[1],COL.g])}];
 const bigN=(s,x,y,c,size,al='left')=>{g.fillStyle=c;g.font=`200 ${size}px ${FONT}`;g.textAlign=al;g.fillText(s,x,y)};
-const fxSide=(a,b)=>{ln(252,22,252,92,'#1a1c20',.6);[a,b].forEach(([n,v,c],k)=>{const y=k?60:17;lab(n,326,y+9,c,'right',6);bigN(''+Math.round(v*100),326,y+35,c,28,'right')})};
+const fxSide=(a,b)=>{};
 const FXDRAW=[
  // BOUNCE: a ball bouncing between the left and right walls, losing height with each repeat
  (t,p)=>{const x0=26,x1=228,gy=92,L=S.lvl,fb=Math.max(.05,p[2]*.88),n=7,T=.025+Math.pow(p[0],1.6)*.75,wob=p[1],H=k=>60*Math.pow(fb,k*.6);
@@ -4355,10 +4500,10 @@ const FXDRAW=[
  // CUBE: a turning wireframe room, with a reflection tracing a trail inside it
  (t,p)=>{const L=S.lvl,cx=122,cy=CY+2,a=17+p[0]*15,ry=t*.35,rx=.45,
   P3=(x,y,z)=>{const c=Math.cos(ry),s=Math.sin(ry),X=x*c+z*s,Z=-x*s+z*c,cc=Math.cos(rx),ss=Math.sin(rx),Y=y*cc-Z*ss,Z2=y*ss+Z*cc,f=170/(170+Z2);return[cx+X*f,cy+Y*f]};
-  const A=a*(1+p[1]*.75)*(1+L*.12),B=a*(1-p[1]*.35)*(1+L*.12),C=a*(1-p[1]*.1)*(1+L*.12),V=[];for(let i=0;i<8;i++)V.push(P3(i&1?A:-A,i&2?B:-B,i&4?C:-C));
+  const A=a*(1+L*.12),B=A,C=A,V=[];for(let i=0;i<8;i++)V.push(P3(i&1?A:-A,i&2?B:-B,i&4?C:-C));
   g.globalAlpha=.12;g.fillStyle=COL.b;g.beginPath();g.ellipse(cx,CY+35,a*1.5,2.6,0,0,6.283);g.fill();g.globalAlpha=1;
   [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>ln(V[i][0],V[i][1],V[j][0],V[j][1],COL.b,1));V.forEach(([x,y])=>circ(x,y,1.1,COL.b,true));
-  const tri=v=>{v=((v%2)+2)%2;return v<1?v*2-1:3-v*2},sp=1.6/(.5+p[0]),pos=u=>P3(A*.92*tri(u*.9),B*.92*tri(u*1.3+.4),C*.92*tri(u*1.1+.9)),M=Math.round(8+p[2]*40);
+  const tri=v=>{v=((v%2)+2)%2;return v<1?v*2-1:3-v*2},sp=1.6/(.5+p[0]),pos=u=>P3(A*.92*tri(u*.9),B*.92*tri(u*(1.3+p[1]*.9)+.4),C*.92*tri(u*(1.1+p[1]*1.4)+.9)),M=Math.round(8+p[2]*40);
   for(let k=M;k>0;k--){const[x1,y1]=pos(t*sp-k*.03),[x2,y2]=pos(t*sp-(k-1)*.03);g.globalAlpha=clamp(1-k/M);ln(x1,y1,x2,y2,COL.g,1.2)}g.globalAlpha=1;
   const[hx,hy]=pos(t*sp);circ(hx,hy,2+L*3,COL.w,true);
   fxSide(['SIZE',p[0],COL.b],['FEEDBK',p[2],COL.y])},
@@ -4660,7 +4805,7 @@ function drawUe(t){const sl=S.slot;
   // the four knobs of the slot
   const KC=[COL.b,COL.g,COL.y,COL.o];g.fillStyle='#0f1013';g.fillRect(8,89,W-16,10);hi(pg===3,COL.o);g.strokeRect(8.5,89.5,W-17,9);
   U.k.forEach((j,i)=>fitT((i+1)+' '+UEP[j][0],14+i*(W-24)/4,96.5,KC[i],5.2,(W-24)/4-6));
-  if(pg<3)txt(S.shift?'SHIFT':'SHIFT ▸ MORE',W-10,17,S.shift?COL.o:COL.dim,4.6,'right')}
+  }
 ENGDRAW.push((t,p,l)=>{const U=ueOf(synthP[S.slot]),V=j=>{const i=U.k.indexOf(j);return clamp(i>=0?p[i]:U.v[j])},WF=[SIN,TRI,SAW,SQR,x=>x<.25?1:-1,x=>Math.sin(x*91.7)*Math.sin(x*37.3+1.7)];
   lab('YOUR ENGINE',16,24,COL.dim);const wa=idx(V(0),6),wb=idx(V(1),6),mx=V(3);wav(WF[wa],16,CX-14,CY-12,(6+l*14)*(.4+.6*(1-mx)),COL.b,2,1.4);wav(WF[wb],16,CX-14,CY+16,(6+l*14)*(.4+.6*mx),COL.g,2*2**(ueSt(V(2))/12),1.4);
   lab(UEW[wa],16,CY-24,COL.b,'left',4.6);lab(UEW[wb]+(ueSt(V(2))?' '+ueSg(ueSt(V(2))):''),16,CY+5,COL.g,'left',4.6);
@@ -4668,7 +4813,7 @@ ENGDRAW.push((t,p,l)=>{const U=ueOf(synthP[S.slot]),V=j=>{const i=U.k.indexOf(j)
   for(let i=0;i<=90;i++){const u=i/90,r=2**((u-cc)*7),lp=1/Math.sqrt((1-r*r)**2+(r/Q)**2),m=ft===0?lp:ft===1?Math.min(lp*lp,4):ft===2?r*r*lp:(r/Q)*lp,y=CY+30-clamp(m,0,3)*(14+l*6);i?g.lineTo(x0+u*(x1-x0),y):g.moveTo(x0+u*(x1-x0),y)}g.stroke();
   ln(x0+cc*(x1-x0),CY-22,x0+cc*(x1-x0),CY+32,COL.o,.8)});
 ENGPANEL.push((t,p,l)=>{const U=ueOf(synthP[S.slot]),V=j=>{const i=U.k.indexOf(j);return clamp(i>=0?p[i]:U.v[j])},KC=[COL.b,COL.g,COL.y,COL.o];
-  sect(6,19,96,79,'OSCILLATORS');pknob(24,40,7,V(0),COL.b,'');lab('A '+UEW[idx(V(0),6)],36,42,COL.b,'left',4.2);pknob(24,62,7,V(1),COL.g,'');lab('B '+UEW[idx(V(1),6)],36,64,COL.g,'left',4.2);pknob(24,84,6,V(3),COL.w,'');lab('MIX',36,86,COL.w,'left',4.2);
+  sect(6,19,96,79,'OSCILLATORS');pknob(24,40,7,V(0),COL.b,'');lab('A '+UEW[idx(V(0),6)],36,42,COL.b,'left',4.2);pknob(24,62,7,V(1),COL.g,'');lab('B '+UEW[idx(V(1),6)],36,64,COL.g,'left',4.2);pknob(24,84,6,V(3),COL.w,'');lab('MIX',37.5,86,COL.w,'left',4.2);
   sect(108,19,96,79,'SHAPE');[[8,'FM'],[9,'RING'],[10,'DRIVE'],[11,'FOLD']].forEach(([j,n],k)=>{const x=126+(k%2)*44,y=44+Math.floor(k/2)*30;pknob(x,y,7,V(j),'#c9c9c2','');lab(n,x,y+14,COL.dim,'center',4.2)});
   sect(210,19,118,79,'FILTER · '+UEFT[idx(V(16),4)]);[[17,'CUTOFF'],[18,'RESO'],[19,'ENV'],[20,'DECAY']].forEach(([j,n],k)=>{const x=230+k*27,y=50;pknob(x,y,8,V(j),k?'#c9c9c2':COL.o,'');lab(n,x,y+16,COL.dim,'center',4)});
   U.k.forEach((j,i)=>lab((i+1)+' '+UEP[j][0],216+(i%2)*56,82+Math.floor(i/2)*8,KC[i],'left',4.2))});
@@ -5128,12 +5273,12 @@ const BOOT=(()=>{const PAL=['#4DA6F2','#62D063','#FFCF45','#FF4F3E'],N=8,P=46,F=
     g.globalCompositeOperation='source-over';g.drawImage(V,0,0);g.restore();const r=R.getContext('2d');r.globalCompositeOperation='copy';r.drawImage(oc,0,0)}})();
 function boot(t){BOOT(t)}
 function draw(ts){requestAnimationFrame(draw);const t=ts/1000;PERF.n++;if(ts-PERF.t0>1000){PERF.fps=PERF.n*1000/(ts-PERF.t0);PERF.n=0;PERF.t0=ts;perfTick()}
-  if(HW.off){g.setTransform(3,0,0,3,0,0);g.fillStyle='#07080a';g.fillRect(0,0,W,H);txt('SAVED',CX,58,COL.g,16,'center');txt('KS-1 IS TURNING OFF',CX,76,COL.w,7,'center');return}g.setTransform(3,0,0,3,0,0);g.fillStyle='#07080a';g.fillRect(0,0,W,H);
-  if(!AC){boot(t);return}
-  if(S.sys.sleep&&performance.now()-lastIn>S.sys.sleep*60000){g.fillStyle='#000';g.fillRect(0,0,W,H);return}
-  readScope();g.lineCap='butt';g.lineJoin='miter';const P=cur();let title;
-  FULL=S.mode==='tape'&&!S.overlay&&!S.count&&!HW.off;  // the tape screen has no knob bar: its pictures use the whole height
-  g.save();g.beginPath();if(FULL)g.rect(0,0,W,H);else g.rect(0,14,W,86);g.clip();
+  SH=VH;LOOK.full=true;if(HW.off){g.setTransform(3,0,0,3,0,0);g.fillStyle='#07080a';g.fillRect(0,0,W,SH);txt('SAVED',CX,SH/2-7,COL.g,16,'center');txt('KS-1 IS TURNING OFF',CX,SH/2+11,COL.w,7,'center');return}g.setTransform(3,0,0,3,0,0);g.fillStyle='#07080a';g.fillRect(0,0,W,SH);
+  if(!AC){LOOK.full=false;lookOff();try{boot(t)}finally{lookOn()}return}
+  if(S.sys.sleep&&performance.now()-lastIn>S.sys.sleep*60000){g.fillStyle='#000';g.fillRect(0,0,W,SH);return}
+  readScope();g.lineCap='round';g.lineJoin='round';const P=cur();let title;
+  FULL=S.mode==='tape'&&!S.overlay&&!HW.off;const ROW=!FULL&&!fScreen();ZT=0;ZB=ROW?SH-RH:SH;ZC=(ZT+ZB)/2;ZH=ZB-ZT;const NL=newLayout();  // the tape screen has no knob bar: its pictures use the whole height
+  g.save();g.beginPath();g.rect(0,ZT,W,ZH);g.clip();if(!NL)fitOn();
   if(S.overlay==='dm'){const H=DM.hold;title=H&&H.pg<3?'DRUM MACHINE · STEP '+(H.st+1)+' LOCKS · '+['VOICE 1','VOICE 2','FILTER'][H.pg]:'DRUM MACHINE · '+['VOICE 1','VOICE 2','FILTER','STEPS','DICE & FILL'][DM.page]+(DM.page>=3?' · PATTERN '+(DM.pe+1)+(DM.page===3&&dmChain()>1?' · CHAIN 1–'+dmChain():'')+(H?' · STEP '+(H.st+1):''):'');drawDM(t)}
   else if(S.overlay==='pse'){title='SAMPLER · '+smpTarget()+' · '+['EDIT','SLICE','RECORD','FROM TAPE'][SMPX.pg];drawSampler(t)}
   else if(S.overlay==='key'){title='KEY & CHORDS · '+['KEY','PROGRESSION','FOLLOW BASS','MELODY'][KC.pg];if(KC.pg===3)drawMel(t);else if(KC.pg===1)drawProg(t);else if(KC.pg===2)drawBass(t);else drawKey(t)}
@@ -5160,22 +5305,18 @@ function draw(ts){requestAnimationFrame(draw);const t=ts/1000;PERF.n++;if(ts-PER
     if(S.page===0){title=nm;if(S.inst==='drum'){drawDrum();drawPadInfo()}else if(slotSmp[S.slot]&&engOf()===SMP){drawSmp(P.smp)}else if(S.shift){title=nm+' · MACRO';drawMacro(t,P)}else{const en=slE(S.slot);if(S.sys.sv)ENGPANEL[en](t,P.eng,S.lvl);else{ENGDRAW[en](t,P.eng,S.lvl);if(!NOSCOPE.has(en))scope(20,W-20,92,6,'rgba(255,255,255,.28)')}}}
     else if(S.page===1){title=nm+(S.inst==='drum'?' · MIX':' · ENVELOPE');if(S.inst==='drum'){P.env.forEach((v,i)=>{const x=W/8+i*W/4;g.strokeStyle='#3a3d44';g.lineWidth=.8;g.beginPath();g.rect(x-11,21,22,72,3);g.stroke();for(let k=1;k<8;k++){const y=21+k*9;ln(x+14,y,x+16,y,'#2a2d34',.6)}
       g.fillStyle=TC[i];g.beginPath();g.rect(x-8,90-v*66,16,v*66,2);g.fill();g.fillStyle='#08090b';g.beginPath();g.rect(x-5,90-v*66+3,10,2.4,1.2);g.fill()})}else{drawEnv(P.env);const pm=P.pm||[0,.25,0,.8];
-      txt(S.shift?PMN[pmOf(P)]+' · GLIDE '+(glideT(P)<.003?'OFF':Math.round(glideT(P)*1000)+' MS')+' · DRIFT '+pct(pm[2])+' · VELOCITY '+pct(pm[3]):'SHIFT ▸ PLAY MODE · GLIDE · DRIFT · VELOCITY',W-8,24,S.shift?COL.o:'#4a4d54',5.5,'right')}}
+      }}
     else if(S.page===2){title='FX · '+FXN[P.fxType];drawFx(t,P)}
     else{title='LFO '+(S.shift?'2':'1')+' · '+(S.inst==='synth'?slotNm(S.slot):'DRUM '+(S.kit+1));drawLfo(t,P)}}
-  if(S.count){const left=Math.max(1,Math.ceil(S.count.b0-beatNow().b-1e-6));g.fillStyle='rgba(5,5,7,.86)';g.fillRect(0,14,W,86);
-    txt(''+left,CX,80,COL.red,48,'center');txt('COUNT-IN · TRACK '+(S.track+1),CX,28,COL.dim,7,'center');title='REC'}
+  fitOff();g.restore();g.save();g.beginPath();g.rect(0,0,W,SH);g.clip();
+  if(S.help){D_FS.set.call(g,LC.bg);g.fillRect(0,ZT,W,ZH)}g.save();g.translate(0,Math.round(ZC-57));
   tipTick();if(TOUR.on){tourTick();drawTour()}else drawTip();
   drawToast();if(UB.pv&&S.overlay!=='usb')ubStop();
-  if(S.help){drawHelp();title='HELP · '+(S.overlay?String(title).split(' · ')[0]:S.mode.toUpperCase())}
-  if(DEMO.busy){g.fillStyle='rgba(7,8,10,.92)';g.fillRect(0,14,W,86);txt('MAKING THE DEMO SONG…',CX,54,COL.w,10,'center');txt('KESSA-ONE PLAYS IT WITH ITS OWN SOUNDS, ONTO THE FOUR TRACKS',CX,68,COL.dim,6,'center')}
+  g.restore();if(S.help){fitAll();drawHelp();fitOff();title='HELP · '+(S.overlay?String(title).split(' · ')[0]:S.mode.toUpperCase())}
+  if(DEMO.busy){g.fillStyle='rgba(7,8,10,.92)';g.fillRect(0,ZT,W,ZH);txt('MAKING THE DEMO SONG…',CX,ZC-3,COL.w,10,'center');txt('KESSA-ONE PLAYS IT WITH ITS OWN SOUNDS, ONTO THE FOUR TRACKS',CX,ZC+11,COL.dim,6,'center')}
   g.restore();
-  if(!FULL){const pt=String(title).split(' · ').map(x=>x.trim()).filter(Boolean),hint=pt.length>1&&/^SHIFT ▸/.test(pt[pt.length-1])?pt.pop():null,last=pt.pop();let x=6;g.letterSpacing='.25px';if(pt.length){const a=pt.join(' · ')+' · ';txt(a,x,10,'#8d9199',7);x+=g.measureText(a).width}txt(last,x,10,COL.w,7);if(hint){x+=g.measureText(last).width;txt('  ·  '+hint,x,10,'#5d6066',7)}g.letterSpacing='0px'}
-  if(!FULL){let hx=W-6;const hd=(s,c)=>{txt(s,hx,10,c,7,'right');hx-=g.measureText(s).width+8};
-  hd('♩'+S.bpm,COL.dim);if(MOT.arm)hd('● MOTION',motFwd()&&Math.floor(t*3)%2?COL.dim:COL.red);else if(S.mot.on&&S.mot.lanes.length&&motFwd())hd('MOTION','#6f737b');if(!S.help&&(S.overlay==='dm'||!S.overlay&&S.mode!=='tape'&&S.mode!=='mixer'&&S.inst==='drum'&&S.page===0))hd(S.sys.drc?'CLEAN':'VINTAGE','#6f737b');if((S.inst==='drum'||S.overlay==='dm')&&(RP.act||rpMode()===2))hd('RPT '+RPN[idx(S.rp[0],8)],RP.act?COL.o:COL.dim);if(!S.help&&(S.overlay==='fx'||!S.overlay&&S.mode!=='tape'&&S.mode!=='mixer'&&S.page===2))hd(S.sys.fxc?'CLEAN':S.overlay==='fx'?'VINTAGE':FXV[cur().fxType],'#6f737b');if(S.inst==='synth'&&S.page===0&&!S.overlay&&!S.help&&!S.shift){const gk=ENG[slE(S.slot)].ins,G=gk&&INS[gk];if(G)hd(gearTag(gk,G),G.k==='rot'&&Math.sin(t*.85*6.2832)>0?COL.w:'#6f737b')}if(HW.power&&HW.power.ok)hd((HW.power.charging?'⚡':'')+Math.round(HW.power.soc)+'%',HW.power.soc<15?COL.red:COL.dim);if(!S.sys.vl&&PERF.vmax<10)hd('CPU',COL.o);if(S.inst==='synth'&&synthP[S.slot].pm&&pmOf(synthP[S.slot]))hd(PMN[pmOf(synthP[S.slot])],COL.b);if(kOn())hd(kTag(),COL.g);if(S.sys.clk)hd(clockStr(),COL.w);if(S.oct)hd('OCT'+(S.oct>0?'+':'')+S.oct,COL.g);if(seq.on)hd('SEQ',COL.g);if((S.bs[0]|0)&&S.inst==='synth')hd('BASS '+slotNm((S.bs[0]|0)-1),COL.b);if(S.rkOn.some(x=>x)||S.rkOn2.some(x=>x))hd('FX',COL.o);if(qStep())hd('Q'+QZN[idx(S.tq[1],5)],COL.w);if(S.loop)hd('LOOP',COL.b);if(S.playing)hd(S.rec?'●REC':'▶',S.rec?COL.red:COL.w);if(MIX.rec)hd('●MIX',COL.red);if(SCENE.msg&&performance.now()-SCENE.at<1600)hd(SCENE.msg,COL.o);if(S.solo.some(Boolean)||S.mute.some(Boolean))hd(S.solo.some(Boolean)?'SOLO':'MUTE',S.solo.some(Boolean)?COL.g:COL.o);if(S.shift)hd('SHIFT',COL.o);
-  ln(0,14,W,14,'#1c1e22',.6);ln(0,100,W,100,'#1c1e22',.6)}
-  if(!FULL)params().forEach((p,i)=>{if(!p)return;const x=i*W/4+W/8;g.letterSpacing='.7px';txt(p.n,x+.35,109.2,'#6f737b',5.2,'center');g.letterSpacing='0px';fitT(p.val(),x,124.25,TC[i],14,W/4-10,'center')});  // equal gaps: line → label → value → bottom edge, all values on one baseline
-  if(S.sys.bri<1){g.fillStyle=`rgba(0,0,0,${(1-S.sys.bri)*.8})`;g.fillRect(0,0,W,H)}}
+  if(ROW)knobRow();else if(!FULL)cornerVals();cardTick(title);
+  if(S.sys.bri<1){g.fillStyle=`rgba(0,0,0,${(1-S.sys.bri)*.8})`;g.fillRect(0,0,W,SH)}}
 /* project starters: NEW with START = LO-FI BEAT, HOUSE LOOP or TRAP SKETCH sets the tempo, the key (scale lock on), a keys sound on A1 and a bass on A2,
    a drum machine beat (running), a chord progression in CHAIN (tap the low C) and FOLLOW BASS on A2 */
 const TPL={1:{bpm:82,sw:.35,key:2,scl:2,keys:[23,3],bass:[18,1],prog:[5,0,1],bst:0,ct:2,
@@ -5192,6 +5333,282 @@ function tplApply(id){const T=TPL[id];if(!T)return;S.bpm=T.bpm;S.tm[0]=(T.bpm-40
   S.kp=[T.prog[0],T.prog[1],T.prog[2]];progMake();S.kc[3]=.5/CHD.length;  // chords in the progression; single notes on the keys
   S.bs=[2,T.bst,1,.8];applyRack&&applyRack();toast(TPLN[id]+' · TAP THE LOW C FOR THE CHORDS');status(TPLN[id]+': the beat is running; tap the low C to play the chords, and play over them on the keys (scale lock is on)')}
 {const id=+(localStorage.getItem('web1.tpl')||0);localStorage.removeItem('web1.tpl');if(id)setTimeout(()=>tplApply(id),300)}
+/* ── line look: which screens are laid out for the new picture zone, the knob row, values in the corners, and the name card ── */
+// a short id for the screen on show (the same screen keeps its id while its knobs move)
+function scrId(){const o=S.overlay;if(o)return 'ov:'+o+(o==='menu'?':'+MENU.pg:o==='sys'?':'+SYS.s:o==='dm'?':'+(DM.hold&&DM.hold.pg<3?DM.hold.pg:DM.page):o==='tempo'?':'+HZ.pg:o==='key'?':'+KC.pg:o==='pse'?':'+SMPX.pg:o==='mot'?':'+MOT.pg:o==='ue'?':'+UE.pg:o==='mk'?':'+MK.pg:o==='seq'?':'+seq.type:'');
+  if(S.mode==='tape')return 'tape:'+(S.sys.tv?1:0);if(S.mode==='mixer')return (S.mxB?'mixb:':'mix:')+S.page;
+  if(S.page===0){if(S.inst==='drum')return 'drum:0';if(slotSmp[S.slot]&&engOf()===SMP)return 'smp';if(S.shift)return 'macro';return (S.sys.sv?'panel:':'eng:')+slE(S.slot)}
+  if(S.page===1)return S.inst==='drum'?'drum:1':'env';if(S.page===2)return S.inst==='drum'?'dfx:'+cur().fxType:'fx:'+cur().fxType;return 'lfo'}
+const NEWL=new Set(['eng:0','eng:22','fx:1','dfx:1','ov:fx','drum:0','tape:0','mix:0','ov:menu:0','env','ov:erase','mixb:0','mixb:2','ov:seq:3']);
+const newLayout=()=>{const id=scrId();return NEWL.has(id)||id.startsWith('ov:sys')};
+// screens that show the four values in the picture's corners instead of the knob row
+const FSCR=new Set(['fx:1','dfx:1','ov:erase']);const fScreen=()=>FSCR.has(scrId());
+// a unit after a number goes up into the knob's name: DECAY · MS over 324
+const UNIT=/^([-+−]?(?:\d+(?:[.,]\d+)?|[.,]\d+))\s*(%|KHZ|HZ|MS|S|BARS?|BPM|ST|OCT|DB)$/;
+function unitSplit(n,v){v=String(v);const m=UNIT.exec(sfNorm(v).trim());return m?[n+' · '+m[2],m[1]]:[n,v]}
+// the knob row: a small name over a big number in the knob's colour
+function knobRow(){const y=SH-RH;pl(0,y,W,y,LC.dv2,.8);params().forEach((p,i)=>{if(!p)return;const x=i*W/4+W/8,[n,v]=unitSplit(p.n,p.val());pT(n,x,y+10.5,4.2,LC.lb,'center',{ls:1});
+  const h=17,mw=W/4-10,w=pTW(v,h);pT(v,x,SH-7,w>mw?h*mw/w:h,TC[i],'center')})}
+// values in the corners: 1 top left, 2 bottom left, 3 top right, 4 bottom right
+function cornerVals(){const P=params(),pos=[[10,30,'left'],[10,SH-8,'left'],[W-10,30,'right'],[W-10,SH-8,'right']];
+  P.forEach((p,i)=>{if(!p||i>3)return;const [x,y,al]=pos[i],[n,v]=unitSplit(p.n,p.val());pT(n,x,y-20,4.2,TC[i],al,{ls:1});pT(v,x,y,15,TC[i],al)})}
+/* the card: a light-grey box in the middle over a dimmed picture, the key's icon on the left, a small line over the big name.
+   It shows when the engine, slot, page, mode, preset or overlay changes; alerts (MOTION, low battery) get a red edge; messages use it too */
+const CARD={on:0,t0:0,top:'',name:'',ic:'',al:0,key:undefined,pk:undefined,mot:undefined,toast:0,bat:undefined,scn:0};
+function cardShow(top,name,ic,al){CARD.on=1;CARD.t0=performance.now();CARD.top=top;CARD.name=name;CARD.ic=ic;CARD.al=al?1:0}
+const cardParts=title=>String(title||'').split(' · ').map(s=>s.trim()).filter(Boolean).filter(s=>!/^(SHIFT|FX|T\d|T1–T4)\s*▸/.test(s)).map(s=>s.replace(/\s*▸.*$/,'').trim()).filter(Boolean);
+function cardIcon(){if(S.help)return 'help';const o=S.overlay;
+  if(o)return {dm:'drum',pse:'inp',key:'keys',recm:'rec',erase:'erase',sys:'gear',save:'disk',usb:'usb',proj:'folder',menu:'list',tempo:'tempo',mot:'motion',morph:'morph',ue:'wrench',rpt:'repeat',seq:'seq',fx:'fx',fxm:'fx',mk:'flag'}[o]||'list';
+  if(S.mode==='tape')return 'tape';if(S.mode==='mixer')return 'mixer';if(S.page===2&&S.inst==='synth')return 'fx';return S.inst==='drum'?'drum':'synth'}
+function cardKeyOf(parts){const o=S.overlay;if(o==='menu')return 'menu|'+MENU.pg;if(o==='fxm')return 'fxm|'+FXM.sl;if(o==='proj')return 'proj';if(o==='morph')return 'morph';if(o==='ue')return 'ue|'+S.slot+'|'+UE.pg;
+  return parts.filter(s=>s!=='MACRO'&&s!=='MORE'&&!/^STEP \d+/.test(s)&&!/^CHAIN /.test(s)&&s!=='LOCKS').map(s=>s.replace(/^LFO [12]$/,'LFO').replace(/^\d+ MARKERS?$/,'MARKERS')).join('|')}
+function cardTick(title){const now=performance.now(),quiet=S.count||DEMO.busy||(typeof TOUR!=='undefined'&&TOUR.on);
+  const parts=cardParts(title),key=cardKeyOf(parts);
+  if(key!==CARD.key){if(!quiet&&parts.length){const dk=!S.overlay&&!S.help&&parts.length===3&&/^DRUM \d+$/.test(parts[0])&&KMODEL.includes(parts[2]);   // a drum kit: its name big, the kit model on the top line
+      if(dk)cardShow(parts[0]+' · '+parts[2],parts[1],cardIcon(),0);else cardShow(parts.length>1?parts.slice(0,-1).join(' · '):'',parts[parts.length-1],cardIcon(),0)}CARD.key=key}
+  const pk=S.inst==='synth'?S.slot+'|'+slE(S.slot)+'|'+S.pre[S.slot]+'|'+(synthP[S.slot].rnd||0):null;
+  if(pk!==CARD.pk){const was=CARD.pk;CARD.pk=pk;if(was&&pk&&was.split('|').slice(0,2).join()===pk.split('|').slice(0,2).join()&&!quiet&&!['menu','ue','save'].includes(S.overlay)){
+    const P=synthP[S.slot],nm=P.rnd?'RANDOM #'+P.rnd:(presetsSl(S.slot)[S.pre[S.slot]]||['PRESET'])[0];cardShow('SYNTH '+slotNm(S.slot)+' · '+engOf().name,nm,'synth',0)}}
+  const ma=!!MOT.arm;if(CARD.mot!==undefined&&ma!==CARD.mot)cardShow('MOTION',ma?'RECORDING':(S.mot.lanes.length?'SAVED':'OFF'),'rec',1);CARD.mot=ma;
+  const hp=HW.power&&HW.power.ok?HW.power:null,lo=!!(hp&&hp.soc<15&&!hp.charging);if(CARD.bat!==undefined&&lo&&!CARD.bat)cardShow('BATTERY',Math.round(hp.soc)+'%','bat',1);CARD.bat=lo;
+  if(SCENE.at&&SCENE.at!==CARD.scn){CARD.scn=SCENE.at;if(now-SCENE.at<400&&SCENE.msg)cardShow('MIXER',SCENE.msg,'mixer',0)}   // a scene stored or recalled
+  if(TOAST.s&&TOAST.at!==CARD.toast){CARD.toast=TOAST.at;if(now-TOAST.at<400){const tp=String(TOAST.s).split(' · ');cardShow(tp.length>1?tp[0]:(parts[0]||''),tp.length>1?tp.slice(1).join(' · '):TOAST.s,cardIcon(),0)}}
+  if(S.count){const left=Math.max(1,Math.ceil(S.count.b0-beatNow().b-1e-6));cardBox('COUNT-IN · TRACK '+(S.track+1),''+left,'rec',1,1,20);return}   // the count-in: the beats left, held till the take starts
+  if(S.overlay==='fx'&&LV.held.length){const H2=LV.held,k=H2[H2.length-1],o=H2.filter(i=>i!==k).map(i=>LVS[i]);cardBox(o.length?'LIVE FX · + '+o.join(' + '):'LIVE FX',LVN[k],'fx',0,1);return}   // a live FX: held as long as its key
+  drawCard(now)}
+const CIC={synth:'M2 12c3-9 6-9 9 0s6 9 9 0',drum:'M19 12a7 7 0 1 1-14 0a7 7 0 1 1 14 0M14 12a2 2 0 1 1-4 0a2 2 0 1 1 4 0',
+ tape:'M11 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0M21 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0M7 16h10',mixer:'M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 7h4',
+ seq:'M3 18h4v-4h4v-4h4V6h6',tempo:'M8 20l3-16h2l3 16zM12 16l4-6',inp:'M20 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M2 12h8M7 9l3 3-3 3',
+ gear:'M12 8.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1',
+ folder:'M3 6.5h6l2 2.5h10v10.5H3z',disk:'M4.5 4h12l3 3v13h-15zM8 4v5h7V4M8 20v-6h8v6',usb:'M8 3h8v6H8zM10.5 5.5h.01M13.5 5.5h.01M6 9h12v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z',
+ help:'M12 3a9 9 0 1 1 0 18a9 9 0 1 1 0-18M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1 1-1.1 1.8v.5M12 17.2v.3',list:'M4 6h16M4 12h16M4 18h11',
+ keys:'M3 5h18v14H3zM8 5v14M13 5v14M18 5v14',motion:'M3 17c3 0 4-10 8-10s5 7 10 7M3 20.5h18',
+ morph:'M9 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0M23 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0M10 12h4',wrench:'M2 13c2.5-7 5-7 7.5 0s5 7 7.5 0M19.5 3v6M16.5 6h6',
+ repeat:'M4 11a7 7 0 0 1 12-4.5l2 2M18 3v5.5h-5.5M20 13a7 7 0 0 1-12 4.5l-2-2M6 21v-5.5h5.5',erase:'M6 6l12 12M18 6L6 18',flag:'M6 21V3.5M6 4h11l-3 4 3 4H6',
+ rec:'M12 5.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13',bat:'M3 8h15v8H3zM18 10.5h2.5v3H18',alb:'M4 4h16v16H4zM16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0'};
+const CIP={};
+function cardIco(k,cx,cy,s){if(k==='fx'){sfText('FX',cx,cy+s*.3,LC.ink,s*.6,'center',{lw:1.6});return}const p=CIP[k]||(CIP[k]=new Path2D(CIC[k]||CIC.list));
+  g.save();g.translate(cx-s/2,cy-s/2);g.scale(s/24,s/24);D_SS.set.call(g,LC.ink);D_LW.set.call(g,1.6*24/s);g.lineCap='round';g.lineJoin='round';g.stroke(p);if(k==='rec'){D_FS.set.call(g,LC.ink);g.fill(p)}g.restore()}
+function drawCard(now){if(!CARD.on)return;const e=now-CARD.t0,FI=120,HO=1000,FO=300;if(e>FI+HO+FO){CARD.on=0;return}const a=e<FI?e/FI:e<FI+HO?1:1-(e-FI-HO)/FO;
+  cardBox(CARD.top,CARD.name,CARD.ic,CARD.al,a)}
+// the card itself, in the middle of the whole screen (its physical top and bottom edges), over the dimmed picture; big: a bigger name (the count-in's number)
+function cardBox(top0,name0,ic,al,a,big){g.save();const lk=[LOOK.col,LOOK.pen,LOOK.txt];lookOff();g.setLineDash([]);g.globalAlpha=a*.55;D_FS.set.call(g,LC.bg);g.fillRect(0,0,W,SH);g.globalAlpha=a;
+  const hT=4.6,hN=big||13,top=sfNorm(top0),nm=sfNorm(name0),maxT=W-70;let nh=hN,wN=sfWidth(nm,nh,0);if(wN>maxT){nh=hN*maxT/wN;wN=maxT}
+  let th=hT,wT=sfWidth(top,th,.9);if(wT>maxT){th=hT*maxT/wT;wT=maxT}
+  const tw=Math.max(wN,wT),bw=Math.round(tw+52),bh=top?28+hN:31,bx=Math.round(CX-bw/2),by=Math.round(SH/2-bh/2);
+  D_FS.set.call(g,LC.card);g.beginPath();g.roundRect(bx,by,bw,bh,2.5);g.fill();
+  if(al){D_SS.set.call(g,'#FF4F3E');D_LW.set.call(g,1.6);g.beginPath();g.roundRect(bx-1.4,by-1.4,bw+2.8,bh+2.8,3.4);g.stroke()}
+  cardIco(ic,bx+19,by+bh/2,17);const tx=bx+38;
+  if(top){sfText(top,tx,by+14.5,LC.ink2,th,'left',{ls:.9,lw:1.05});sfText(nm,tx,by+bh-8.5,LC.ink,nh,'left',{lw:nh>15?1.8:1.5})}else sfText(nm,tx,by+bh/2+nh/2,LC.ink,nh,'left',{lw:1.5});
+  LOOK.col=lk[0];LOOK.pen=lk[1];LOOK.txt=lk[2];g.restore()}
+/* the fit: most drawings are made for a 334 x 86 picture (y 14 to 100; the tape screens 334 x 130).
+   Each point, box, circle and label moves into the picture zone and the lines keep the new pen weights.
+   'v' spreads the drawing over the zone's height (circles keep their size);
+   'u' scales it evenly about a centre (for scenes with round parts that must stay round) */
+const FITD={ts:1.15,big:1.1};   // the default text growth in the spread pictures
+// per screen: 'u' scales the whole drawing evenly (bb: its extent in the 334 x 86 picture, or s with a centre cx, cy);
+// rg: rigid regions [x0,y0,x1,y1,k] whose contents grow evenly in place (k, default 1.4) while the rest spreads over the height
+const FIT={'eng:2':{m:'u',bb:[128,18,205,97]},                                   // STRINGS: the cube
+  'eng:11':{rg:[[9,15,43,100],[85,13,249,96],[291,15,325,100]]},                  // VELVET: the speaker columns and the amp
+  'eng:12':{rg:[[4,21,77,95,1.08],[93,13,234,100,1.25],[271,24,324,98,1.35]]},    // BRASS: the meter, the keyboard, the sliders
+  'eng:18':{rg:[[46,14,131,100,1.3]]},                                            // BOOM: the speaker
+  'eng:21':{rg:[[72,36,129,96,1.2],[136,36,194,96,1.2],[204,37,261,96,1.2]]},     // VOWEL: the three singers
+  'eng:28':{rg:[[172,16,274,100,1.55]]},                                          // SPIRAL: the spiral
+  'eng:29':{m:'u',s:1.4,cx:167,cy:59},                                            // CHAOS: the attractor
+  'eng:31':{m:'u',bb:[102,30,232,96]},                                            // BOWL: the bowl
+  'eng:35':{rg:[[18,14,118,100]]},                                                // RING: the ring
+  'eng:37':{m:'u',bb:[17,21,246,94]},                                             // BELLOWS: the bellows
+  'macro':{rg:[[16,21,79,95]]},                                                   // MACRO: the dial
+  'ov:tempo:0':{rg:[[58,20,123,98]]},                                             // TEMPO: the metronome
+  'ov:dm:0':{rg:[[93,46,139,94],[214,46,260,94]]},'ov:dm:1':{rg:[[93,46,139,94],[214,46,260,94]]},   // drum machine voices: the knobs
+  'ov:dm:2':{rg:[[95,13,186,100,1.25]]}};                                         // drum machine filter: the mode dial
+// SOUND FX: the two values on the right left the screen (the knob row shows them), so each picture grows evenly over the whole width
+[[0,[24,14,234,95]],[2,[22,16,234,90]],[3,[22,20,236,94]],[4,[24,18,230,95]],[5,[24,14,242,86]],[6,[70,14,174,98]],[7,[20,14,240,98]]].forEach(([n,bb])=>{FIT['fx:'+n]=FIT['dfx:'+n]={m:'u',bb}});
+function fitOn(){const id=scrId(),f=FIT[id]||{},y0=FULL?0:14,h0=FULL?130:86,c0=y0+h0/2;MAP.warn=0;MAP.on=true;MAP.cl=null;MAP.rg=null;
+  if(f.m==='u'){const b=f.bb,s=b?Math.min(f.max||1.6,(ZH-6)/(b[3]-b[1]),(W-12)/(b[2]-b[0])):f.s?Math.min(f.s,ZH/h0*1.3):Math.min(ZH/h0,1.6),cx=f.cx!=null?f.cx:b?(b[0]+b[2])/2:CX,cy=f.cy!=null?f.cy:b?(b[1]+b[3])/2:c0;
+    MAP.ax=MAP.ay=MAP.rs=s;MAP.bx=CX-s*cx;MAP.by=ZC-s*cy;MAP.ts=MAP.big=f.ts||Math.min(s,1.25);MAP.cl=[3,W-3,ZT+2,ZB-2]}   // labels pushed off the screen by the scale come back to its edge
+  else{const ay=(f.ay||1)*ZH/h0;MAP.ax=f.ax||1;MAP.bx=CX-MAP.ax*CX;MAP.ay=ay;MAP.by=ZC-ay*c0;MAP.rs=f.rs||1;MAP.ts=f.ts||FITD.ts;MAP.big=f.big||FITD.big}
+  // rigid regions: [x0,y0,x1,y1,k] in the drawing's own coordinates; the region's centre moves with the fit, its contents scale evenly by k
+  if(f.rg)MAP.rg=f.rg.map(r=>{const cx=(r[0]+r[2])/2,cy=(r[1]+r[3])/2,k=r[4]||Math.min(MAP.ay,1.4);return [r[0],r[1],r[2],r[3],MX(cx),MY(cy),cx,cy,k]})}
+function fitOff(){MAP.on=false;MAP.rg=null;MAP.cl=null}
+// the plain spread over the zone, whatever the screen (the help)
+function fitAll(){const ay=ZH/86;MAP.on=true;MAP.ax=1;MAP.bx=0;MAP.ay=ay;MAP.by=ZC-57*ay;MAP.rs=1;MAP.ts=FITD.ts;MAP.big=FITD.big;MAP.rg=null;MAP.cl=null}
+// a small widget drawn rigid: its anchor moves with the fit, its own shape keeps its proportions (knobs stay round, pointers stay inside)
+function rigid(fn,ix,iy,k){return function(...a){if(!MAP.on)return fn.apply(this,a);const x=a[ix],y=a[iy],q={ax:MAP.ax,ay:MAP.ay,bx:MAP.bx,by:MAP.by,rs:MAP.rs,rg:MAP.rg};MP(x,y);const s=k?k():_K,X=_X,Y=_Y;
+  MAP.ax=MAP.ay=MAP.rs=s;MAP.bx=X-s*x;MAP.by=Y-s*y;MAP.rg=null;try{return fn.apply(this,a)}finally{Object.assign(MAP,q)}}}
+// a round knob in the line look: a thin dim track, the value arc and the pointer in the knob's colour; light enough that names beside it stay clear
+pknob=function(x,y,r,v,c,lb){const a0=Math.PI*.75,a1=Math.PI*2.25,a=a0+(a1-a0)*clamp(v),R=r+2;
+  penOff(()=>{g.lineCap='round';g.strokeStyle=LC.dv;g.lineWidth=1;g.beginPath();g.arc(x,y,R,a0,a1);g.stroke();g.strokeStyle=c;g.lineWidth=1.25;g.beginPath();g.arc(x,y,R,a0,a);g.stroke();
+    g.fillStyle=LC.bg;g.beginPath();g.arc(x,y,r,0,6.2832);g.fill();g.strokeStyle=LC.dv3;g.lineWidth=.8;g.stroke();
+    g.strokeStyle=c;g.lineWidth=1.3;g.beginPath();g.moveTo(x+Math.cos(a)*r*.2,y+Math.sin(a)*r*.2);g.lineTo(x+Math.cos(a)*r*.85,y+Math.sin(a)*r*.85);g.stroke()});
+  if(lb)lab(lb,x,y+r+9,c,'center',4.6)};
+pknob=rigid(pknob,0,1);
+// part of a drawing scaled evenly by k about (x, y), which itself moves with the fit
+function rigidAt(x,y,k,fn,dy,dx){if(!MAP.on)return fn();const q={ax:MAP.ax,ay:MAP.ay,bx:MAP.bx,by:MAP.by,rs:MAP.rs,rg:MAP.rg};MP(x,y);const X=_X+(dx||0),Y=_Y+(dy||0);
+  MAP.ax=MAP.ay=MAP.rs=k;MAP.bx=X-k*x;MAP.by=Y-k*y;MAP.rg=null;try{return fn()}finally{Object.assign(MAP,q)}}
+// FM: the operators' orbit stays round and grows with the picture
+ENGDRAW[1]=(t,p,l)=>{const r=FMR[idx(p[0],8)],R=18+p[1]*18,a=t*(1+r*.6),ox=CX-92,mx=ox+Math.cos(a)*R,my=CY+Math.sin(a)*R;
+  rigidAt(ox,CY,Math.min(MAP.ay,1.45),()=>{circ(ox,CY,10+l*6,COL.w);g.globalAlpha=.3;circ(ox,CY,13+l*6,COL.w);g.globalAlpha=1;g.strokeStyle=COL.dim;g.lineWidth=.8;g.setLineDash([2,2.5]);g.beginPath();g.arc(ox,CY,R,0,6.283);g.stroke();g.setLineDash([]);
+    ln(ox,CY,mx,my,COL.b,.8);circ(mx,my,5,COL.b,true);circ(mx+Math.cos(a*3)*(5+p[2]*7),my+Math.sin(a*3)*(5+p[2]*7),2.5,COL.g,true)});
+  lab('OPERATORS',16,24,COL.dim);ln(CX-6,24,CX-6,92,'#1a1c20',.6);lab('DECAY',CX+4,24,COL.dim);ln(CX+4,CY+36,W-14,CY+36,'#2a2d34',.6);
+  plot(u=>CY+36-Math.exp(-u*(5-p[3]*4.9))*62,CX+4,W-14,COL.o,1.4);g.lineTo(W-14,CY+36);g.lineTo(CX+4,CY+36);g.closePath();g.fillStyle='rgba(255,79,62,.08)';g.fill();scope(CX+4,W-14,CY-6,30,COL.w)};
+
+/* ── screens drawn for the picture zone with the line pen ── */
+// CLUSTER: the cluster of blue sound waves, the green SUB rings, the yellow filter curve and its red light, bigger
+ENGDRAW[0]=(t,p,l)=>{const s=Math.min(1.6,ZH/86),cy=ZC,lx=88,w=PW.m;
+  const ns=1+Math.round(p[1]*6);for(let i=ns-1;i>=0;i--){g.globalAlpha=1-i/(ns+1)*.85;pc(lx,cy,(9+i*5)*s,COL.g,w)}g.globalAlpha=1;
+  for(let k=0;k<7;k++){const c=k-3,off=c*(1+p[0]*5)*s,fr=2.6+c*p[0]*.32,ph=t*(2.2+c*p[0]*.9),a=(5+l*11)*s;g.globalAlpha=c?.8:1;pp(u=>cy+off+a*Math.sin(u*fr*6.2832+ph)*Math.sin(u*3.1416),10,166,COL.b,c?w*.8:w*1.2,150)}g.globalAlpha=1;
+  const x0=186,x1=W-10,y=cy-7*s,yb=cy+39*s,xc=x0+22*s+p[2]*(x1-x0-56*s),bh=(6+p[3]*22)*s;
+  const yAt=x=>x<=xc?y-bh*Math.exp(-(((x-xc)/(9*s))**2)):y+(yb-y)*Math.min(1,(x-xc)/(26*s))**1.25-bh*Math.exp(-(((x-xc)/(5*s))**2));
+  pl(x0,yb,x1,yb,LC.dv3,PW.h);for(let k=0;k<3;k++)pl(x0,y+k*15*s,x1,y+k*15*s,LC.dv,PW.h);
+  pp(u=>yAt(x0+u*(x1-x0)),x0,x1,COL.y,w*1.1,220);
+  const fl=.5+.5*Math.sin(t*(2.5+p[3]*16)),al=.12+p[3]*.88*fl,ry=yAt(xc);
+  g.globalAlpha=al*.35;pc(xc,ry,(5+p[3]*5*fl)*s,COL.o,w*.8);g.globalAlpha=al*.7;pc(xc,ry,(4+p[3]*3)*s,COL.o,w*.8);g.globalAlpha=Math.max(.35,al);pd(xc,ry,(2.2+p[3]*1.3)*s,COL.o);g.globalAlpha=1};
+// CHIP: the wave in big pixels and the pixel piano roll of the arpeggio, bigger blocks
+ENGDRAW[22]=(t,p,l)=>{const w=idx(p[0],5),s=Math.min(1.6,ZH/86),px=s>1.1?5:4,cols=Math.floor(160/px),cyc=cols/4,x0=12,cy=Math.round(ZC-px/2),
+    A=[null,[0,12],[0,4,7,12],[0,3,7,12]][idx(p[1],4)],st=1/(8+p[2]*52),s2=since(),held=voices.filter(v=>!v.off).map(v=>v.note).sort((a,b)=>a-b);
+  for(let i=0;i<cols;i++){const u=(i/cyc+t*2)%1;let v;if(w<3)v=u<[.125,.25,.5][w]?1:-1;else if(w===3)v=Math.round((1-4*Math.abs(u-.5))*3)/3;else v=hash(Math.floor(i+t*30))*2-1;
+    const y=cy-Math.round(v*5)*px;g.globalAlpha=.35;pf(x0+i*px,Math.min(cy,y),px-1,Math.abs(y-cy)+px-1,COL.g);g.globalAlpha=1;pf(x0+i*px,y,px-1,px-1,i%Math.round(cyc)===0?COL.w:COL.g)}
+  pL(['PULSE 12.5%','PULSE 25%','PULSE 50%','TRIANGLE','NOISE'][w],x0,ZT+12,COL.b,'left',4.4);pL(A?['','OCTAVE','MAJOR','MINOR'][idx(p[1],4)]+' ARP':'NO ARP',x0,ZB-6,COL.g,'left',4.4);
+  const rows=13,px2=Math.max(6,Math.min(7,Math.floor((ZH-12)/rows))),gc=Math.floor(140/px2),gx=W-12-gc*px2,gy=Math.round(ZC-rows*px2/2),pt=performance.now(),dur=(A?st:.15)*1000;
+  if(!CHIPR.at||pt-CHIPR.at>=dur){const steps=Math.min(gc,CHIPR.at?Math.floor((pt-CHIPR.at)/dur):1);
+    for(let q=0;q<steps;q++){const k=A?Math.floor((s2-(steps-1-q)*st)/st):0;CHIPR.c.push(held.length?{iv:A?A[((k%A.length)+A.length)%A.length]:0}:null)}while(CHIPR.c.length>gc)CHIPR.c.shift();CHIPR.at=pt}
+  for(let c2=0;c2<gc;c2++)for(let r2=0;r2<rows;r2++)if((c2+r2)%2===0)pf(gx+c2*px2+px2/2-1.2,gy+r2*px2+px2/2-1.2,2.4,2.4,LC.dv2);
+  const IC={0:COL.b,3:COL.g,4:COL.g,7:COL.w,12:COL.o};CHIPR.c.forEach((b,c2)=>{if(!b)return;const x=gx+(gc-CHIPR.c.length+c2)*px2,y=gy+(rows-1-Math.min(12,b.iv))*px2,nw=c2===CHIPR.c.length-1;
+    g.globalAlpha=nw?1:.35+.6*c2/CHIPR.c.length;pf(x,y,px2-1,px2-1,IC[b.iv]||COL.g);g.globalAlpha=1;
+    if(nw&&Math.floor(pt/90)%2)[[-3,2],[px2+1,2],[2,-3],[2,px2+1]].forEach(([dx,dy])=>pf(x+dx,y+dy,2,2,COL.w))});
+  if(!held.length&&!CHIPR.c.some(Boolean))for(let k=0;k<6;k++){if(Math.sin(t*3+k*2.1)>.6)pf(gx+Math.floor(hash(k)*gc)*px2+1,gy+Math.floor(hash(k+9)*rows)*px2+1,px2-2,px2-2,TC[k%4])}};
+// ROOM: the room seen from above with its reflections; the four values sit in the corners
+FXDRAW_A[1]=(t,p)=>{const L=S.lvl,s=Math.min(1.7,ZH/86),w=Math.min(206,(70+p[0]*136)*1.1),h=Math.min(ZH-34,(40+p[0]*30)*s),rx=CX-w/2,ry=ZC-h/2+4,sx=rx+14*s+p[2]*30*s,sy=ry+h/2;
+  prr(rx,ry,w,h,COL.w,PW.m,2.5);pL('ROOM',rx,ry-6,LC.lb);
+  g.save();g.beginPath();g.rect(rx+1,ry+1,w-2,h-2);g.clip();
+  for(let k=0;k<8;k++){const r=((t*28*s+k*18*s)%(18*8*s)),a=clamp(1-r/(18*8*s))*(1-p[1]*.6)*(.3+p[3]*.7+L*.5);g.globalAlpha=clamp(a);pc(sx,sy,r,k%2?COL.b:COL.g,PW.s)}
+  g.restore();g.globalAlpha=1;g.setLineDash([2,3]);pl(rx+2,sy,sx-7*s,sy,COL.w,PW.h);g.setLineDash([]);if(p[2]>.05)pL('PRE',rx+6,sy-5,COL.w,'left',3.8);
+  g.globalAlpha=.35;pc(sx,sy,(6+L*3)*s,COL.o,PW.s);g.globalAlpha=1;pd(sx,sy,(3+L*3)*s,COL.o)};
+// FX RACK: the four slots on top, the effect's picture in the middle, the live FX along the bottom
+let RKS=1;
+drawRack0=function(t){const b0=S.rkB?4:0,sel=S.rkSel,on=rkO(),i0=b0+sel,p=rkArr(i0),c=TC[sel],E=FXL[rkTy(i0)],y=ZT+8,bh=20,bw=67;
+  for(let i=0;i<4;i++){const x=15+i*79;
+    if(i)pl(x-12,y+bh/2,x-1,y+bh/2,on[i-1]&&on[i]?COL.w:LC.dv3,PW.s);
+    if(on[i]){g.globalAlpha=.16;pf(x,y,bw,bh,TC[i]);g.globalAlpha=1}
+    prr(x,y,bw,bh,on[i]||i===sel?TC[i]:LC.dv3,i===sel?PW.m:PW.h);pd(x+9,y+bh/2,2.6,on[i]?TC[i]:LC.dv3);
+    const nm=FXL[rkTy(b0+i)].n,hh=5.4,mw=bw-24,tw=pTW(nm,hh,.6);pT(nm,x+bw/2+4,y+bh/2+hh/2,tw>mw?hh*mw/tw:hh,on[i]?TC[i]:i===sel?COL.w:LC.lb,'center',{ls:.6});
+    if(i===sel){D_FS.set.call(g,TC[i]);g.beginPath();g.moveTo(x+bw/2-5,y+bh+4);g.lineTo(x+bw/2+5,y+bh+4);g.lineTo(x+bw/2,y+bh+9);g.fill()}}
+  const top=y+bh+12,bot=ZB-20,vy=(top+bot)/2;RKS=Math.min(1.7,(bot-top)/52);
+  g.save();g.beginPath();g.rect(0,top,W,bot-top);g.clip();g.globalAlpha=on[sel]?1:.35;E.dr(t,p,c,vy,N.rack&&N.rack.u[i0]);g.restore();g.globalAlpha=1;RKS=1;
+  pT(on[sel]?'ON':'OFF',W-10,ZB-6,5,on[sel]?c:LC.lb,'right',{ls:.6});
+  if(!S.shift)pT('T'+(sel+1)+' AGAIN = ON/OFF',10,ZB-6,4.2,LC.lb,'left',{ls:.6})};
+drawLive=function(t){const H2=LV.held,x0=84,w=26,y=ZB-15;for(let i=0;i<8;i++){const on=H2.includes(i),x=x0+i*w;if(on)pf(x,y,w-2,11,COL.o);pT((i+1)+' '+LVS[i],x+(w-2)/2,y+7.8,4,on?LC.bg:LC.lb,'center',{ls:.3})}
+  if(H2.length){const k=H2[H2.length-1],nm=H2.filter(i=>i!==k).map(i=>LVS[i]);g.globalAlpha=.9;pf(CX-76,ZC-18,152,34,LC.bg);g.globalAlpha=1;pT(LVN[k],CX,ZC+2,8,COL.o,'center');pT(nm.length?'+ '+nm.join(' + '):'LIVE FX',CX,ZC+11,4,LC.lb,'center',{ls:.6})}};
+{const E=FXL.find(e=>e.n==='DRIVE');E.dr=function(t,p,c,vy){const ty=idx(p[1],3),k=rkPre(p),A=RKS;
+  pp(u=>vy-Math.sin(u*6.283*2+t*2)*18*A,24,W-24,'rgba(242,242,236,.22)',PW.s);pp(u=>vy-satF(ty,Math.sin(u*6.283*2+t*2)*.3*k)*Math.min(1,.6+.4/Math.sqrt(k))*20*A,24,W-24,c,PW.m,300)}}
+// DRUM: the 24 pads in two rows, a little bigger, with more room between the rows
+drawDrum=function(){const now=performance.now(),sel=S.pad|0,km=drumP[S.kit].km;
+  {const ps=padSmp[S.kit][sel],mt=KMODEL[idx(km[0],KMN)]+(km[1]>.5?' · CHOKE':''),w=pL(mt,W-8,ZT+12,LC.lb,'right');if(ps)pL('SAMPLE',W-8-w-8,ZT+12,COL.o,'right')}
+  const s=Math.min(1.3,ZH/86),r0=s>1.1?10:9,yA=ZT+ZH*.34,yB=ZT+ZH*.69;
+  for(let k=0;k<24;k++){const c=k%12,r=k<12?1:0,x=22+c*26.4,y=r?yB:yA,f=clamp(1-(now-S.flash[k])/220),col=TC[DG[c]],on=k===sel,ps=padSmp[S.kit][k];
+    if(on){g.globalAlpha=.14;pd(x,y,r0+3.5,COL.w);g.globalAlpha=1}g.globalAlpha=ps||f>0?1:.45;if(f>0)pd(x,y,r0+f*3,col);else pc(x,y,r0,col,PW.s);g.globalAlpha=1;
+    if(f<=0){if(ps)pf(x-3.2,y-3.2,6.4,6.4,col,1.2);else pd(x,y,2.3,col)}if(on)pc(x,y,r0+3.6,COL.w,PW.s);if(r)pL(DN[c],x,yB+r0+12,c===sel%12?COL.w:LC.lb,'center',4)}};
+drawPadInfo=function(){const k=S.pad|0,ps=padSmp[S.kit][k];pL(padNm(k)+(ps?' · '+ps.name.slice(0,22):' · BUILT-IN'),8,ZT+12,ps?COL.w:LC.lb)};
+// TAPE: the same picture on the screen's whole height, bigger reels
+tapeReel=function(x,y,R,f,rot){const TW=tapeCol(),rc=TW!==COL.w,r0=R*.3,pk=r0+f*R*.6;pd(x,y,R,'#0D0C13');pd(x,y,pk,rc?'#1E1012':'#17141F');
+  g.globalAlpha=.7;for(let r=r0+2.5;r<pk-1;r+=3)pc(x,y,r,rc?'#3A1A1A':'#25203A',.6);g.globalAlpha=1;pc(x,y,pk,rc?'#5a2622':LC.dv3,PW.h);
+  const k0=r0+3.2,k1=R-8;for(let k=0;k<3;k++){const a=rot+k*2.094,c=Math.cos(a),s=Math.sin(a);pl(x+c*k0,y+s*k0,x+c*k1,y+s*k1,TW,PW.s)}
+  pc(x,y,R,TW,PW.m);pc(x,y,R-3.2,LC.dv2,PW.h);pd(x,y,r0,LC.bg);pc(x,y,r0,TW,PW.s);pd(x,y,r0*.35,TW);
+  for(let k=0;k<3;k++){const a=rot+k*2.094+1.047;pd(x+Math.cos(a)*r0*.68,y+Math.sin(a)*r0*.68,1.1,TW)}};
+drawTapeReels=function(){const I=tapeInfo(),pos=I.pos,u=pos/TAPE_SECS,sv=SH/130,Y=y=>Math.round(y*sv*10)/10,R=Math.min(50,45*sv),ry=Y(50),dx=80;
+  pT(''+(S.track+1),5,Y(28),19,TC[S.track],'left');fxBox(4,Y(34),20,12,8);loopBox(4,Y(50),20,12,6,'LOOP');pT(loopLen()+' BAR',14,Y(70),3.4,S.loop?COL.g:LC.lb,'center',{ls:.4});
+  if(S.rec&&S.playing)pd(28,Y(12),3,COL.red);else if(RM.wait&&Math.sin(performance.now()/90)>0)pc(28,Y(12),3,COL.red,PW.s);
+  tapeTags().slice(0,3).forEach((s,i)=>pT(s,4,Y(80)+i*7,3.2,tagCol(s),'left',{ls:.4}));
+  tapeReel(CX-dx,ry,R,1-u,S.reel);tapeReel(CX+dx,ry,R,u,S.reel);
+  const P=[[CX-dx,ry+R],[CX-50,Y(104)],[CX-9,Y(102)],[CX+9,Y(102)],[CX+50,Y(104)],[CX+dx,ry+R]],TW=tapeCol(),rc=TW!==COL.w;
+  D_SS.set.call(g,rc?'#6b2a25':LC.dv3);D_LW.set.call(g,PW.s);g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
+  D_SS.set.call(g,TW);D_LW.set.call(g,PW.s);g.setLineDash([1.4,5]);g.lineDashOffset=-pos*28;g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.setLineDash([]);
+  [P[1],P[4]].forEach(([x,y])=>{pd(x,y,3.8,LC.bg);pc(x,y,3.8,TW,PW.s);pd(x,y,1.1,TW)});
+  pf(CX-6.5,Y(98),13,Y(104)-Y(98)+1,LC.bg);prr(CX-5.5,Y(98)+.5,11,Y(104)-Y(98)-1,S.rec&&S.playing?COL.red:COL.w,PW.s);
+  pT(I.time,CX,Y(30),13,TW,'center');pT('BAR '+I.bar+' · '+I.beat,CX,Y(40),4.3,LC.lb,'center',{ls:.6});secChip(I,CX,Y(52),'center');tapeHint(CX,Y(63));
+  const sx=W-9,sp=S.tp[3],fy=Y(94),fh=fy-Y(8);pl(sx,fy-fh,sx,fy,LC.dv,PW.m);pl(sx,fy,sx,fy-fh*sp,COL.o,PW.m);pd(sx,fy-fh*sp,2.8,COL.o);
+  {const rx=W-21,rl=S.tp[2],m=recLvl();pl(rx,fy-fh,rx,fy,LC.dv,PW.m);pl(rx,fy,rx,fy-fh*rl,COL.w,PW.m);pd(rx,fy-fh*rl,2.8,COL.w);if(m>.003)pl(rx-5,fy,rx-5,fy-fh*m,m>.98?COL.red:LC.lb,PW.t)}
+  const pps=W/10,ty=Y(112),gp=4*sv,bb=barS()/I.sr/beats(),nb=beats(),k0=Math.max(0,Math.ceil((pos-CX/pps)/bb)),k1=Math.floor((pos+CX/pps)/bb);
+  for(let k=k0;k<=k1;k++){if(k%nb)continue;pf(CX+(k*bb-pos)*pps-.4,ty-2,.8,4*gp+2,k/nb%4===0?LC.dv3:LC.dv2)}
+  for(let i=0;i<4;i++){const y=ty+i*gp,sel=i===S.track,b0=Math.max(0,Math.floor((pos-5)*10)),b1=Math.min(BINS-1,Math.ceil((pos+5)*10));
+    pf(0,y-.35,W,.7,LC.dv2);g.globalAlpha=(sel?1:.8)*(trackOn(i)?1:.25);D_FS.set.call(g,TC[i]);
+    for(let b=b0;b<=b1;b++){const v=ov[i][b];if(v>0)g.fillRect(CX+(b/10-pos)*pps,y-(sel?1.6:1.1),pps/10+.2,sel?3.2:2.2)}g.globalAlpha=1}
+  const xe0=CX-pos*pps,xe1=CX+(TAPE_SECS-pos)*pps,yb=ty+4*gp;g.globalAlpha=.7;if(xe0>0)pf(0,ty-2,xe0,yb-ty+2,LC.bg);if(xe1<W)pf(xe1,ty-2,W-xe1,yb-ty+2,LC.bg);g.globalAlpha=1;
+  if(S.loop){const a=CX+(S.li/I.sr-pos)*pps,b=CX+(S.lo/I.sr-pos)*pps;pf(a,ty-4,b-a,1.2,COL.g);pf(a,ty-4,1.2,3.4,COL.g);pf(b-1.2,ty-4,1.2,3.4,COL.g)}
+  if(S.shift&&!S.loop){const A=snapTo(S.tpos,barS()/beats()),x=CX+(A/I.sr-pos)*pps;prr(x,ty+S.track*gp-2,barS()/I.sr*pps,4,COL.o,PW.h)}
+  S.mk.forEach((m,i)=>{if(m==null)return;const x=CX+(m-pos)*pps;if(x<-2||x>W+2)return;D_FS.set.call(g,TC[i%4]);g.beginPath();g.moveTo(x,ty-2);g.lineTo(x+3.4,ty-5);g.lineTo(x,ty-8);g.fill()});
+  pf(CX-.6,Y(104),1.2,SH-Y(104),COL.red)};
+// MIXER: the four channel strips, taller faders and meters
+{const mix0=drawMixer;drawMixer=function(){if(S.page!==0)return mix0();
+  for(let i=0;i<4;i++){const pk=peak(N.trAn[i]);mPk[i]=Math.max(pk,mPk[i]*.9)}
+  const sh=S.shift,yT=ZT+12,y0=ZB-26,h=y0-(ZT+24);
+  for(let i=0;i<4;i++){const x=W/8+i*W/4,c=TC[i],y=y0-S.lv[i]*h,m=clamp(mPk[i]),on=trackOn(i);
+    if(S.mute[i]){prr(x-28,yT-8,11,10,COL.o,PW.h,1.5);pT('M',x-22.5,yT-.8,4.4,COL.o,'center')}if(S.solo[i]){pf(x-28,yT-8,11,10,COL.g,1.5);pT('S',x-22.5,yT-.8,4.4,LC.bg,'center')}
+    g.globalAlpha=(sh?.35:1)*(on?1:.3);pl(x-12,y0-h,x-12,y0,LC.dv,2.4);for(let k=0;k<=4;k++)pl(x-18.5,y0-h*k/4,x-15.5,y0-h*k/4,LC.dv3,PW.h);pf(x-20,y-2.5,16,5,c,1.5);pf(x-16,y-.4,8,.8,LC.bg);g.globalAlpha=1;
+    prr(x+1,y0-h,18,h,LC.dv3,PW.h,2.5);if(m>.005){g.globalAlpha=.8;pf(x+2.8,y0-m*h+1.2,14.4,m*h-3,m>.95?COL.red:c,1.5);g.globalAlpha=1}
+    const pw=30,px=x+(S.pn[i]-.5)*2*pw,py=ZB-11;g.globalAlpha=(sh?1:.55)*(on?1:.3);pl(x-pw,py,x+pw,py,LC.dv3,PW.s);pl(x,py-3.5,x,py+3.5,LC.lb,PW.h);
+    pL('L',x-pw-5,py+1.6,LC.dv3,'center',3.6);pL('R',x+pw+5,py+1.6,LC.dv3,'center',3.6);pd(px,py,sh?3.8:3,c);g.globalAlpha=1}}}
+// SYNTHS & PRESETS: the same three columns, taller rows and bigger letters
+{const menu0=drawMenu;drawMenu=function(t){if(MENU.pg===1)return menu0(t);const sl=S.slot,pr=presetsSl(sl),k=S.pre[sl];
+  if(idx(MENU.e,16)!==sl)MENU.e=(sl+.5)/16;if(idx(MENU.p,pr.length)!==k)MENU.p=(k+.5)/pr.length;
+  const top=ZT+8,rh=Math.min(17,(ZH-24)/6),fs=Math.min(6.2,rh*.42);
+  pp(u=>top+9-Math.sin(u*6.283*2+t*2)*4.5*(.4+S.lvl),16,64,COL.b,PW.m);pT(slotNm(sl),40,ZC+14,28,COL.w,'center');pL(sl<8?'BANK A':'BANK B',40,ZC+27,LC.lb,'center',4);
+  const list=(x0,w,items,sel,c)=>{const n=items.length,st=clamp(sel-2,0,Math.max(0,n-6));for(let r=0;r<6&&st+r<n;r++){const i=st+r,y=top+r*rh,by=y+rh/2-1+fs/2;
+      if(i===sel){pf(x0,y,w,rh-2,c);pT(items[i],x0+5,by,fs,LC.bg,'left',{ls:.4})}else pT(items[i],x0+5,by,fs,c,'left',{ls:.4})}
+    if(n>6){const H6=rh*6-2,hh=H6*6/n;pl(x0+w+5,top,x0+w+5,top+H6,LC.dv2,PW.s);pl(x0+w+5,top+H6*st/n,x0+w+5,top+H6*st/n+hh,c,PW.s)}};
+  const yl=top+rh*6+7;
+  if(performance.now()-MENU.et<2500){list(76,112,ENG.map((E,i)=>String(i+1).padStart(2,'0')+'  '+E.name),slE(sl),COL.w);pL('ENGINE LIBRARY',80,yl,LC.lb,'left',3.6)}
+  else{list(76,112,synthP.map((P,i)=>slotNm(i)+'  '+(slotSmp[i]?'SAMPLE':ENG[P.e].name)),sl,COL.b);pL('YELLOW ▸ ALL '+NENG+' ENGINES',80,yl,LC.lb,'left',3.6)}
+  pT('ENGINE '+(slE(sl)+1)+'/'+NENG,40,ZC+36,3.8,COL.w,'center',{ls:.6});list(206,108,pr.map(x=>(x[4]?'• ':'')+x[0]),k,COL.g);pL('T2 ▸ BY TYPE',W-8,yl,LC.lb,'right',3.6)}}
+// ENVELOPE: the release ends on the ground line's right end like the attack starts on its left end;
+// blue moves the first dot, green the second, yellow the sustain line, red the third dot. Each segment's area is lightly filled in its colour
+drawEnv=function(p){const [a,d,s2,r]=p,x0=30,x1=W-30,w=x1-x0,y0=ZB-16,y1=ZT+20,xa=x0+a*w*.25,xd=xa+d*w*.25,xs=Math.max(xd,x1-r*w*.3),ys=y0-(y0-y1)*s2;
+  const dk=(x,y)=>[xa+(xd-xa)*.3,ys],rk=[xs+(x1-xs)*.3,y0];
+  const fill=(c,f)=>{g.globalAlpha=.17;D_FS.set.call(g,c);g.beginPath();f();g.closePath();g.fill();g.globalAlpha=1};
+  fill(COL.b,()=>{g.moveTo(x0,y0);g.lineTo(xa,y1);g.lineTo(xa,y0)});
+  fill(COL.g,()=>{g.moveTo(xa,y0);g.lineTo(xa,y1);g.quadraticCurveTo(...dk(),xd,ys);g.lineTo(xd,y0)});
+  fill(COL.y,()=>{g.moveTo(xd,y0);g.lineTo(xd,ys);g.lineTo(xs,ys);g.lineTo(xs,y0)});
+  fill(COL.o,()=>{g.moveTo(xs,y0);g.lineTo(xs,ys);g.quadraticCurveTo(...rk,x1,y0)});
+  [[xa,y1,COL.b],[xd,ys,COL.g],[xs,ys,COL.o]].forEach(([x,y,c])=>{g.globalAlpha=.6;pl(x,y,x,y0,c,PW.h);g.globalAlpha=1});
+  pl(x0,y0,x1,y0,LC.dv3,PW.h);
+  const seg=(c,f)=>{D_SS.set.call(g,c);D_LW.set.call(g,PW.m);g.beginPath();f();g.stroke()};
+  seg(COL.b,()=>{g.moveTo(x0,y0);g.lineTo(xa,y1)});seg(COL.g,()=>{g.moveTo(xa,y1);g.quadraticCurveTo(...dk(),xd,ys)});
+  seg(COL.y,()=>{g.moveTo(xd,ys);g.lineTo(xs,ys)});seg(COL.o,()=>{g.moveTo(xs,ys);g.quadraticCurveTo(...rk,x1,y0)});
+  pd(xa,y1,3.2,COL.b);pd(xd,ys,3.2,COL.g);pd(xs,ys,3.2,COL.o)};
+
+/* ── erase, mixer B sends and bounce, the chain's step count, the live FX strip ── */
+// ERASE TAPE: the warning, the question and the four track keys on the whole screen; the triangle is equilateral and each number sits in the middle of its square
+drawErase=function(t){const now=performance.now(),run=ER.t0&&!ER.done,fin=ER.done&&now-ER.done<900,R=COL.red,top=Math.round(SH/2-50),tx=44,th=38,hw=th/Math.sqrt(3);
+  D_SS.set.call(g,R);D_LW.set.call(g,PW.m);g.lineJoin='round';g.beginPath();g.moveTo(tx,top);g.lineTo(tx+hw,top+th);g.lineTo(tx-hw,top+th);g.closePath();g.stroke();
+  pl(tx,top+13,tx,top+25,R,PW.m);pd(tx,top+31,1.35,R);
+  pT(fin?'TAPE ERASED':run?'ERASING...':'ERASE TAPE?',84,top+th,22,R,'left');
+  const y=top+52,sq=30,gp=7;
+  if(!run&&!fin){for(let i=0;i<4;i++){const x=84+i*(sq+gp),on=ER.k[i];if(on)pf(x,y,sq,sq,TC[i],1.5);else prr(x+.75,y+.75,sq-1.5,sq-1.5,LC.dv3,PW.s,1.5);pT(''+(i+1),x+sq/2,y+sq/2+7,14,on?LC.bg:LC.lb,'center')}
+    const lx=84+4*(sq+gp)+4;pT('HOLD T1 T2 T3 T4 TOGETHER',lx,y+9.5,4.4,COL.w,'left',{ls:.3});pT('TO ERASE ALL FOUR TRACKS',lx,y+18,4.4,COL.w,'left',{ls:.3});pT('THERE IS NO UNDO',lx,y+26.5,4.4,R,'left',{ls:.3});
+    pT('SHIFT + TAPE OR ANY MODE KEY CANCELS',84,top+100,4.4,LC.lb,'left',{ls:.4})}
+  else{const u=fin?1:clamp((now-ER.t0)/1800),x0=24,x1=W-24;prr(x0+.5,y+.5,x1-x0-1,sq-1,LC.dv3,PW.h,1.5);g.save();g.beginPath();g.rect(x0+1.5,y+1.5,(x1-x0-3)*u,sq-3);g.clip();
+    for(let x=x0-24;x<x1;x+=6)pl(x,y+sq,x+18,y,R,PW.s);g.restore();pl(x0+(x1-x0)*u,y-5,x0+(x1-x0)*u,y+sq+5,COL.w,PW.s);
+    pT(fin?'ALL FOUR TRACKS ARE EMPTY':Math.round(u*100)+'%',CX,top+100,6,fin?COL.g:COL.w,'center',{ls:.4})}};
+// MIXER B: the sends (wider bars) and the bounce (square keys with their numbers in the middle), laid out for the picture zone
+{const mixB0=drawMixerB;drawMixerB=function(t){const pg=S.page,sh=S.shift;if(pg!==0&&pg!==2)return mixB0(t);for(let i=0;i<4;i++){const pk=peak(N.trAn[i]);mPk[i]=Math.max(pk,mPk[i]*.9)}
+  if(pg===0){const y0=ZB-16,yT=ZT+20,h=y0-yT,bw=13;
+    for(let i=0;i<4;i++){const x=W/8+i*W/4,c=TC[i];pL('TRK '+(i+1),x,ZT+11,trackOn(i)?c:LC.dv3,'center',4.4);
+      [[S.srv[i],'REV',-bw-3,!sh],[S.sdl[i],'DLY',3,sh]].forEach(([v,nm,dx,act])=>{prr(x+dx+.75,yT+.75,bw-1.5,h-1.5,act?c:LC.dv3,PW.s,2);
+        if(v*h>4){g.globalAlpha=act?.9:.4;pf(x+dx+3,y0-v*h+3,bw-6,v*h-6,c,1.2);g.globalAlpha=1}pL(nm,x+dx+bw/2,y0+9,act?c:LC.lb,'center',4)});
+      const m=clamp(mPk[i]);if(m*h>1){g.globalAlpha=.5;pf(x-bw-10,y0-m*h,3,m*h,c,1.5);g.globalAlpha=1}}
+    return}
+  const sq=36,gp=10,y=Math.round(ZC-sq/2-8),cy=y+sq/2;pL('KEYS 1–4 PICK THE TRACKS',14,y-11,LC.lb,'left',4.2);
+  for(let i=0;i<4;i++){const x=14+i*(sq+gp),on=BN.f[i];if(on)pf(x,y,sq,sq,TC[i],2.5);else prr(x+.75,y+.75,sq-1.5,sq-1.5,LC.dv3,PW.s,2.5);pT(''+(i+1),x+sq/2,cy+8,16,on?LC.bg:LC.lb,'center')}
+  const ax=14+4*(sq+gp),tx=ax+48;pl(ax,cy,tx-8,cy,COL.o,PW.s);D_FS.set.call(g,COL.o);g.beginPath();g.moveTo(tx-9,cy-4.5);g.lineTo(tx-2,cy);g.lineTo(tx-9,cy+4.5);g.closePath();g.fill();
+  prr(tx+.75,y+.75,sq-1.5,sq-1.5,COL.o,PW.m,2.5);pT(''+(BN.to+1),tx+sq/2,cy+8,16,COL.o,'center');pL('TRACK',tx+sq/2,y+sq+10,COL.o,'center',4.2);
+  pT('LEVEL '+pct(BN.lv)+'% · SHIFT + DROP UNDOES IT',14,y+sq+22,4.4,LC.lb,'left',{ls:.4});
+  if(BN.arm>.02){const ay=y+sq+31;prr(14.5,ay+.5,W-29,7,COL.y,PW.h,2.5);pf(16,ay+2,Math.max(2,(W-32)*BN.arm),4,COL.w,1.5)}}}
+// SEQ CHAIN: only the number of steps, big in the middle (the knob row shows rate, gate, octave and hold)
+drawChain=function(){pT(''+seq.ch.length,CX,ZC+22,44,COL.w,'center')};
+// LIVE FX: the strip of the eight keys along the bottom; the one held shows in the card
+drawLive=function(t){const H2=LV.held,x0=84,w=26,y=ZB-15;for(let i=0;i<8;i++){const on=H2.includes(i),x=x0+i*w;if(on)pf(x,y,w-2,11,COL.o);pT((i+1)+' '+LVS[i],x+(w-2)/2,y+7.8,4,on?LC.bg:LC.lb,'center',{ls:.3})}};
+
 requestAnimationFrame(draw);
 {const b=()=>{requestAnimationFrame(b);blit()};requestAnimationFrame(b)}
 hwInit();
