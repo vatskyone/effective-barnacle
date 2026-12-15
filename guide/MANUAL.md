@@ -43,7 +43,7 @@ KS-1 is 345 × 129 × 21 mm and weighs about 1.1 kg. Everything you play is on t
 - **ALBUM / USB key** (under INPUT): opens your projects. Shift + ALBUM opens the USB stick. Press it again to close.
 - **Mode keys:** SYNTH, DRUM, TAPE and MIXER, the first four keys under the speaker. SYNTH lights red while the synths & presets menu is open (Shift + SYNTH), DRUM while the drum machine is open (Shift + DRUM).
 - **T1–T4:** pick the page inside a mode, or the track in tape mode.
-- **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns red. Keys 1–3 are labelled with the tape's loop keys (LOOP IN, LOOP OUT, LOOP), key 4 with SAMPLE, the sampler (Shift + 4), and key 5 with RESAMPLE (Shift + 5 in drum mode; in tape mode Shift + 5 opens MOTION). Keys 7 and 8 are labelled PROJECT and MENU: Shift + 7 and Shift + 8 in tape mode.
+- **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns red. Each key has a small number, in the screens' line font, with its label under it. Keys 1–3 are the tape's loop keys, labelled in green: IN, OUT and a loop icon; key 4 with SAMPLE, the sampler (Shift + 4), and key 5 with RESAMPLE (Shift + 5 in drum mode; in tape mode Shift + 5 opens MOTION). Keys 7 and 8 are labelled PROJECT and MENU: Shift + 7 and Shift + 8 in tape mode.
 - **SEQ** (the green steps, right end of the row): the sequencers.
 - **LIFT, DROP and LOOP** (the red arrows and the loop key, under the mode keys): cut and paste on the tape, and the loop.
 - **Transport:** REC (the red disc; Shift + REC for advanced recording), PLAY and STOP, plus the **← →** keys: pitch bend in synth mode, tape winding in the other modes.
