@@ -107,7 +107,7 @@ Turning a knob all the way to YES still works everywhere. On the hardware, the s
 | **Shift + 1 – 8** | Synth bank B (in synth mode) |
 | **Shift + 4** | In drum mode: the sampler for the selected pad (EDIT · SLICE · RECORD · FROM TAPE on T1–T4). In tape mode: sends the piece you lifted or copied to the sampler |
 | **B** again (T1 on the T1 page) | The sampler: for the synth slot, or for the selected pad in drum mode |
-| **Shift + M** | Shift + T3: on a synth, the SYNTH FX MENU (pick its effect); on drums, effect bank B (BOUNCE · COIL · CUBE · RADIO) |
+| **Shift + M** | Shift + T3: the SYNTH FX MENU on a synth, the DRUM FX MENU on a drum kit (pick the effect, turn it on or off) |
 | **R** | REC |
 | **Shift + R** | Advanced REC (Shift + REC) |
 | **Shift + C** | Erase tape (Shift + TAPE): then hold B N M , together |
@@ -182,7 +182,7 @@ The screen shows the macro dial, named MACRO, and, for each engine knob, a wide 
 
 ### Effects
 
-Every synth slot and drum kit has one effect, on the T3 page. There are 8 effects (for drums, in two banks: the four marked ⇧T3 are bank B):
+Every synth slot and drum kit has one effect, on the T3 page. There are 8 effects:
 
 | Effect | Sound | Knobs |
 |---|---|---|
@@ -190,19 +190,17 @@ Every synth slot and drum kit has one effect, on the T3 page. There are 8 effect
 | **ROOM** | Room reverb | SIZE · DAMP · PRE · MIX |
 | **CRUSH** | Bit crusher and drive | CRUSH · DRIVE · TONE · MIX |
 | **SWIRL** | Phaser | RATE · DEPTH · FEEDBK · MIX |
-| **BOUNCE** (⇧T3) | Ping-pong delay that bounces left and right, with tape-style wobble | TIME · WOBBLE · FEEDBK · MIX |
-| **COIL** (⇧T3) | Spring reverb | TONE · TENSION · DAMP · MIX |
-| **CUBE** (⇧T3) | Box-shaped room reverb; SHAPE goes from natural to metallic | SIZE · SHAPE · FEEDBK · MIX |
-| **RADIO** (⇧T3) | Old radio or phone: narrow band, lower sample rate, crackle and dropouts | BAND · CRUSH · STATIC · MIX |
+| **BOUNCE** | Ping-pong delay that bounces left and right, with tape-style wobble | TIME · WOBBLE · FEEDBK · MIX |
+| **COIL** | Spring reverb | TONE · TENSION · DAMP · MIX |
+| **CUBE** | Box-shaped room reverb; SHAPE goes from natural to metallic | SIZE · SHAPE · FEEDBK · MIX |
+| **RADIO** | Old radio or phone: narrow band, lower sample rate, crackle and dropouts | BAND · CRUSH · STATIC · MIX |
 
-On a synth:
+On a synth or a drum kit:
 
 - **T3** opens the effect page. It changes nothing: the sound keeps its effect, on or off.
-- **T3 again** turns the effect off, and once more back on. While it is off, a card says **FX OFF** over the effect page (with the effect's name above it); turn it back on and a card says **FX ON**, then fades. Presets, and sounds saved before, have their effect on.
-- **Shift + T3** (Shift + M) opens the **SYNTH FX MENU** (the T3 light turns red): the eight effects in two columns, the one in use boxed in blue, with a green dot while it is on. Turn the blue knob to pick one; it loads as you turn and the keys still play, so you can listen. The green knob (or T3) turns it off or on. Shift + T3 again, or any other T key, closes the menu.
-- Every effect screen shows its picture on the left and its two main values as big numbers on the right, in the colours of their knobs.
-
-On a drum kit, T3 works as before: **T3 again** steps through ECHO, ROOM, CRUSH and SWIRL, and **Shift + T3** switches to bank B (BOUNCE, COIL, CUBE and RADIO; the T3 light turns red). Switching banks moves to the effect in the same position: ECHO ↔ BOUNCE, ROOM ↔ COIL, CRUSH ↔ CUBE, SWIRL ↔ RADIO.
+- **T3 again** turns the effect off, and once more back on. While it is off, a card says **FX OFF** over the effect page (with the effect's name above it); turn it back on and a card says **FX ON**, then fades. Presets, kits, and sounds saved before, have their effect on.
+- **Shift + T3** (Shift + M) opens the **SYNTH FX MENU**, or on a drum kit the **DRUM FX MENU** (the T3 light turns red): the eight effects in two columns, the one in use boxed in blue, with a green dot while it is on. Turn the blue knob to pick one; it loads as you turn and the keys still play, so you can listen. The green knob (or T3) turns it off or on. Shift + T3 again, or any other T key, closes the menu.
+- Every effect screen shows a picture of the effect and its four values, in the colours of their knobs.
 
 **Vintage character.** Each effect is modelled on old gear of its kind. Some changes are clear and some are subtle; the knobs stay the same.
 
@@ -510,7 +508,7 @@ Every musical key plays a different drum sound, and the screen flashes the pad y
 |---|---|
 | **T1** | TUNE · DECAY · TONE · DRIVE. Hold Shift for **MODEL** and **CHOKE** (see below). Press T1 again for the **SAMPLER** of the selected pad |
 | **T2 MIX** | KICK · SNARE · HATS · PERC levels |
-| **T3 FX** | The kit's effect (press T3 again to change it, or Shift + T3 for bank B) |
+| **T3 FX** | The kit's effect. Press T3 again to turn it off or on; Shift + T3 opens the DRUM FX MENU to pick one of the eight effects (see [Effects](#effects)). |
 | **T4 LFO** | Same as for synths: LFO 1, and LFO 2 with Shift |
 
 ### Kit models and choke
