@@ -2,9 +2,9 @@
 import bpy, bmesh, math
 from mathutils import Vector
 
-# ── Layout: the desktop app's 1215 × 454 px grid; one key pitch (67 px) = 19.05 mm ──
+# ── Layout: the desktop app's 1215 × 440 px grid; one key pitch (67 px) = 19.05 mm ──
 S = 19.05 / 67
-DW, DH = 1215, 454
+DW, DH = 1215, 440
 W, D = DW * S, DH * S
 def X(px): return (px - DW / 2) * S
 def Y(py): return -(py - DH / 2) * S          # Blender +Y is the back (screen side)
@@ -19,26 +19,28 @@ DISP_TOP, FEET = 7.8, 2.5
 WALL, R_CASE, GAP = 3.0, 16 * S, 0.8                 # 3.0 mm walls
 RING_R, RING_DEPTH = 24 * S, 0.8
 SEAM = 34.0                                   # case halves split here: a gap between two cells, under the green knob pod's left edge
-OPEN = dict(x0=X(18), x1=X(1159), y0=Y(436), y1=Y(18), r=8.5 * S)
+OPEN = dict(x0=X(18), x1=X(1159), y0=Y(422), y1=Y(18), r=8.5 * S)
 PI = math.pi
 
-BLUE, GREEN, WHITE, ORANGE, INK = '#3f7fe8', '#2fb673', '#f4f4ef', '#ff6427', '#3a3b3d'
+BLUE, GREEN, YELLOW, RED, INK = '#4DA6F2', '#62D063', '#FFCF45', '#FF4F3E', '#3a3b3d'
 def tile(x, y, w, h): return dict(x=X(x + w / 2), y=Y(y + h / 2), w=w * S, d=h * S)
+# the grid: 17 columns and 6 rows of 65 px cells with 2 px lines, from (20, 20); cell (col, row) starts at (20 + 67 (col - 1), 20 + 67 (row - 1))
 FKEYS = [
-  ('fx', 1092, 20, 65, 72), ('tempo', 154, 94, 65, 72), ('metro', 1092, 94, 65, 72),
-  ('synth', 20, 168, 65, 65), ('drum', 87, 168, 65, 65), ('tape', 154, 168, 65, 65), ('mixer', 221, 168, 65, 65),
-  ('t0', 288, 168, 65, 65), ('t1', 355, 168, 65, 65), ('t2', 422, 168, 65, 65), ('t3', 489, 168, 65, 65),
-] + [('s%d' % i, 556 + 67 * i, 168, 65, 65) for i in range(8)] + [
-  ('seq', 1092, 168, 65, 65), ('lift', 20, 235, 65, 65), ('drop', 87, 235, 65, 65), ('loop', 154, 235, 65, 65),
-  ('rec', 20, 302, 65, 65), ('play', 87, 302, 65, 65), ('stop', 154, 302, 65, 65),
-  ('left', 20, 369, 65, 65), ('right', 87, 369, 65, 65), ('shift', 154, 369, 65, 65)]
+  ('help', 154, 87, 65, 65), ('fx', 221, 20, 65, 65), ('tempo', 221, 87, 65, 65), ('inp', 1092, 20, 65, 65), ('alb', 1092, 87, 65, 65),
+  ('synth', 20, 154, 65, 65), ('drum', 87, 154, 65, 65), ('tape', 154, 154, 65, 65), ('mixer', 221, 154, 65, 65),
+  ('t0', 288, 154, 65, 65), ('t1', 355, 154, 65, 65), ('t2', 422, 154, 65, 65), ('t3', 489, 154, 65, 65),
+] + [('s%d' % i, 556 + 67 * i, 154, 65, 65) for i in range(8)] + [
+  ('seq', 1092, 154, 65, 65), ('lift', 20, 221, 65, 65), ('drop', 87, 221, 65, 65), ('loop', 154, 221, 65, 65),
+  ('rec', 20, 288, 65, 65), ('play', 87, 288, 65, 65), ('stop', 154, 288, 65, 65),
+  ('left', 20, 355, 65, 65), ('right', 87, 355, 65, 65), ('shift', 154, 355, 65, 65)]
 WHITE_SEMI = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23]
 BLACK_SEMI = [1, 3, 6, 8, 10, 13, 15, 18, 20, 22]
-WKEYS = [(221 + 67 * i, 302, 65, 132, s) for i, s in enumerate(WHITE_SEMI)]
+WKEYS = [(221 + 67 * i, 288, 65, 132, s) for i, s in enumerate(WHITE_SEMI)]
 _bk = [(0, 98.5, 66), (100.5, 98.5, 32.5), (201, 98.5, 66), (301.5, 65, 32.5), (368.5, 98.5, 32.5), (469, 98.5, 66), (569.5, 98.5, 32.5), (670, 98.5, 66), (770.5, 65, 32.5), (837.5, 98.5, 32.5)]
-BKEYS = [(221 + b[0], 235, b[1], 65, 221 + b[0] + b[2], BLACK_SEMI[i]) for i, b in enumerate(_bk)]
-ENCS = [(556, BLUE, 'Blue'), (690, GREEN, 'Green'), (824, WHITE, 'White'), (958, ORANGE, 'Orange')]
-VOL, SCR, SPK = (154, 20, 65, 72), (221, 20, 333, 146), (20, 20, 132, 146)
+BKEYS = [(221 + b[0], 221, b[1], 65, 221 + b[0] + b[2], BLACK_SEMI[i]) for i, b in enumerate(_bk)]
+ENC_H = 132
+ENCS = [(556, BLUE, 'Blue'), (690, GREEN, 'Green'), (824, YELLOW, 'Yellow'), (958, RED, 'Red')]
+VOL, SCR, SPK = (154, 20, 65, 65), (288, 20, 266, 132), (20, 20, 132, 132)
 
 # ── Collections and materials ──
 def coll(name, parent='KS-1'):
@@ -166,14 +168,14 @@ INNER = dict(x0=-W / 2 + WALL, x1=W / 2 - WALL, y0=-D / 2 + WALL, y1=D / 2 - WAL
 
 
 # ── Internal layout (shared by the build steps) ──
-CM5_X, CM5_Y = 113.0, 38.0          # under the knob pods: the only socket-free area large enough
+CM5_X, CM5_Y = 113.0, 36.0          # under the knob pods: the only socket-free area large enough
 DISP_W, DISP_H, DISP_T = 105.42, 67.07, 2.90
 ACT_W, ACT_H, ACT_TOP_BORDER = 95.04, 53.86, 3.0
 SOC_DX, SOC_DY = 31.9875 - 27.5, -(16.975 - 20.0)
 SPREAD_W, SPREAD_D, WIN_W, WIN_D = 56.0, 40.0, 50.0, 34.0
 RP_X, RP_Y = 22.0, -28.8
 FB, FF = D / 2 - 3.4, -(D / 2 - 3.4)
-FRAME_SCREWS = [(-125.0, FB), (-3.0, FB), (39.5, FB), (159.0, FB), (-102.0, FF), (-34.0, FF), (102.0, FF), (163.0, 14.0)]   # front screws sit in the battery gaps
+FRAME_SCREWS = [(-125.0, FB), (6.0, FB), (39.5, FB), (159.0, FB), (-102.0, FF), (-34.0, FF), (102.0, FF), (163.0, 14.0)]   # front screws sit in the battery gaps
 POD_POCKET = POD_TOP - 1.8
 KNOB_BASE = POD_TOP - 1.4
 VOL_LIFT = 0.3
@@ -182,7 +184,7 @@ VOL_LIFT = 0.3
 # → 5.8 W from the cells through the 92 % boost → about 6 h; 4.5 h flat out, 7 h+ with the screen dimmed.
 BAT_T, BAT_W, BAT_D, BAT_TAB = 5.0, 60.0, 50.0, 5.0
 BAT_POCKET = 1.0                    # floor is 1.0 mm thick under each cell (pocket 1.0 deep)
-BAT_Y = -33.5                       # pockets run y -58.9 … -8.1: clear of the front frame bosses (gaps) and of the display carrier
+BAT_Y = -34.25                      # pockets run y -59.65 … -8.85: the front wall is the front stop; the display carrier's ledge is the back stop under the panel
 GAPS = [-102.0, -34.0, 34.0, 102.0] # 7.2 mm between pockets: PCB posts, frame bosses, battery leads and the case seam live here
 # centre x, y, side; the tab end faces -side (md = -side): every tab faces a gap
 BATS = [(-136.0, BAT_Y, -1), (-68.0, BAT_Y, 1), (0.0, BAT_Y, 1), (68.0, BAT_Y, 1), (136.0, BAT_Y, 1)]
@@ -190,7 +192,7 @@ BAT_LEAD = [(-103.5, -1), (-100.5, 1), (-34.0, 0), (34.0, 0), (102.0, 0)]     # 
 # steel ballast (laser-cut S235, tapped M3, screwed from below); the front bar also ties the two shell halves together
 STEEL_T = 4.0
 # the cells now carry the weight up front; one steel plate stays at the back, spanning the seam (screws on both halves)
-STEEL = [dict(name='Steel ballast back (H29)', tag='back', x0=-4.0, x1=78.0, y0=22.0, y1=56.0, screws=[(0.0, 26.0), (0.0, 52.0), (74.0, 26.0), (74.0, 52.0)])]
+STEEL = [dict(name='Steel ballast back (H29)', tag='back', x0=4.0, x1=80.0, y0=22.0, y1=56.0, screws=[(8.0, 26.0), (8.0, 52.0), (76.0, 26.0), (76.0, 52.0)])]
 SEAM_PLATE = (34.0, 4.0, 26.0, 12.0)                     # printed seam joiner (P05) behind the cells: x, y, w, d; one M3 from below on each side
 JACKS = [('OUT', 0.0), ('IN', 12.0)]                    # both on the left wall, between the left cell and the speaker
 SWITCH_Y = 0.0                                          # ON/OFF slide switch on the right wall, behind the battery row
@@ -218,10 +220,9 @@ def layout():
     L['jack'] = (-W / 2 + WALL + 6.1, JACKS[0][1])
     L['jacks'] = [(-W / 2 + WALL + 6.1, y) for (_, y) in JACKS]
     L['switch'] = (W / 2 - WALL - 4.4, SWITCH_Y)
-    L['boot'] = (84.0, 13.0)
     sw = [tile(*k[1:]) for k in FKEYS] + [tile(*k[:4]) for k in WKEYS] + [dict(x=X(k[4]), y=Y(k[1] + k[3] / 2)) for k in BKEYS]
     L['sw'] = [(s['x'], s['y']) for s in sw]
-    L['enc'] = [(tile(e[0], 20, 132, 146)['x'], tile(e[0], 20, 132, 146)['y']) for e in ENCS]
+    L['enc'] = [(tile(e[0], 20, 132, ENC_H)['x'], tile(e[0], 20, 132, ENC_H)['y']) for e in ENCS]
     L['led'] = []
     for i, k in enumerate(FKEYS):
         t = tile(*k[1:]); x, y = L['sw'][i]
@@ -250,7 +251,8 @@ def layout():
     tall = list(R)
     for (x, y, s) in L['bats']: tall.append((x - BAT_W / 2 - 0.6, y - BAT_D / 2 - 1.8, x + BAT_W / 2 + 0.6, y + BAT_D / 2 + 1.8))
     for st in STEEL: tall.append((st['x0'] - 1.5, st['y0'] - 1.5, st['x1'] + 1.5, st['y1'] + 1.5))
-    tall.append((L['boot'][0] - 4, L['boot'][1] - 4, L['boot'][0] + 4, L['boot'][1] + 4))
+    L['boot'] = _find(L, 84.0, 13.0, 4.0, 4.0, tall)                      # nRPIBOOT tact (6 × 6), pressed through a floor hole: clear of cells and steel
+    for Q in (R, tall): Q.append((L['boot'][0] - 4, L['boot'][1] - 4, L['boot'][0] + 4, L['boot'][1] + 4))
     L['codec'] = _find(L, -115.0, 14.0, 6.0, 5.0, R)                     # WM8960 + passives (QFN-32, 5 × 5)
     R.append((L['codec'][0] - 6.5, L['codec'][1] - 5.5, L['codec'][0] + 6.5, L['codec'][1] + 5.5))
     L['pmic'] = _find(L, 40.0, 30.0, 8.0, 6.0, R)                        # BQ25895 + 1 µH inductor + MAX17048 + caps

@@ -58,7 +58,7 @@ p = Part('4.3in DSI display (H05)', cE, [MM['steel']])
 p.prism([rr(0, 0, DISP_W, DISP_H, 0.6)], -DISP_T, DISP_T - 0.7, MM['steel']).prism([rr(0, 0, DISP_W - 0.2, DISP_H - 0.2, 0.4)], -0.7, 0.7, MM['glass'])
 p.box(0, DISP_H / 2 - ACT_TOP_BORDER - ACT_H / 2, 0.0, ACT_W, ACT_H, 0.01, MM['chip'])
 yb = -DISP_H / 2
-p.box(0, yb - 1.2, -1.6, 28, 2.4, 0.12, MM['ffc']).box(0, yb - 2.3, -DISP_T - 1.0, 28, 0.12, 1.6, MM['ffc']).box(0, yb + 13.0, -DISP_T - 0.12, 28, 28, 0.12, MM['ffc'])
+p.box(0, yb - 0.5, -1.6, 28, 1.0, 0.12, MM['ffc']).box(0, yb - 0.95, -DISP_T - 1.0, 28, 0.12, 1.6, MM['ffc']).box(0, yb + 13.0, -DISP_T - 0.12, 28, 28, 0.12, MM['ffc'])
 for (x, y, w, d, h) in [(-8, -5, 7, 7, 0.9), (4, -2, 3, 2, 0.6), (8, 4, 2, 1.2, 0.5), (-2, 6, 1.6, 0.8, 0.5)]: p.box(x, y, -DISP_T - 0.12 - h, w, d, h, MM['chip'])
 p.box(0, yb + 24.0, -DISP_T - 0.12 - 1.2, 19.5, 4.6, 1.2, MM['bp'])
 o_ = p.build(30); o_.location = (dx, dy, DISP_TOP)

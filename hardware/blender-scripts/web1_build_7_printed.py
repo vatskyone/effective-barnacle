@@ -66,8 +66,8 @@ cutR.append(through(L['chg_led'][0], inner_y + WALL / 2, 8.0, 0.95, WALL + 2, 'Y
 socx, socy = L['soc']
 cutR += [tmp([rr(socx, socy, SPREAD_W + 0.3, SPREAD_D + 0.3, 2.1)], -0.1, 1.1), tmp([rr(socx, socy, WIN_W, WIN_D, 2.0)], -0.1, FLOOR + 0.3)]
 # cooling grille: slots in the floor in front of and beside the heat spreader; the 2.5 mm feet leave an air gap under the case
-for k in range(14): cutR.append(tmp([rr(95.0 + k * 3.6, 14.5, 1.6, 7.0, 0.8)], -0.1, FLOOR + 0.2))
-for k in range(6): cutR.append(tmp([rr(157.0, 24.0 + k * 3.6, 14.0, 1.6, 0.8)], -0.1, FLOOR + 0.2))
+for k in range(14): cutR.append(tmp([rr(95.0 + k * 3.6, 12.5, 1.6, 7.0, 0.8)], -0.1, FLOOR + 0.2))
+for k in range(6): cutR.append(tmp([rr(157.0, 22.0 + k * 3.6, 14.0, 1.6, 0.8)], -0.1, FLOOR + 0.2))
 cutR += [tcyl(*L['boot'], -0.1, 1.6, FLOOR + 0.3), tmp([rr(*L['ufl'], 4.0, 4.0, 0.5)], 1.0 - 0.01, FLOOR)]
 dxp, dyp = L['disp']; PEGS = [(dxp + a * (DISP_W / 2 + 1.2), dyp + b * 20) for a in (-1, 1) for b in (-1, 1)]
 for (x, y) in PEGS: (cutL if x < SEAM else cutR).append(tcyl(x, y, FLOOR - 1.0, 1.6, 1.2))
@@ -140,7 +140,9 @@ car = union_all('Display carrier (P21)', [tmp([rr(dxp, dyp, dW + 4.0, dH + 4.0, 
             tmp([rr(dxp, dyp, dW, dH, 0.6), rr(dxp, dyp, dW - 8.0, dH - 8.0, 0.6)], FLOOR, LEDGE - FLOOR)] + [tcyl(x, y, FLOOR - 1.0, 1.45, 1.05) for (x, y) in PEGS], cPI, [MM['pb']])
 boolean(car, merge('_carcut', [tmp([rr(dxp, dyp - DISP_H / 2, 31.0, 12.0, 0.5)], FLOOR - 1.5, DISP_TOP + 2),
           tmp([rr(dxp, inner_y + 5.0, DISP_W + 20, 10.4, 0.1)], FLOOR - 1.5, DISP_TOP + 2),                      # open at the back: the case wall is the back stop
-          tmp([rr(L['car_x1'] - 3.0, L['ffc_y'], 8.0, 13.2, 0.4)], FLOOR + 0.8, (LEDGE + 0.4) - (FLOOR + 0.8))]))   # FFC slot through the right side
+          tmp([rr(L['car_x1'] - 3.0, L['ffc_y'], 8.0, 13.2, 0.4)], FLOOR + 0.8, (LEDGE + 0.4) - (FLOOR + 0.8))]
+          # the cells in front of the panel: the carrier's front wall stops at them, and its ledge under the panel is their back stop
+          + [tmp([rr(bx_, by_, BAT_W + 0.8, BAT_D + 0.8, 0.4)], FLOOR - 1.5, DISP_TOP + 2) for (bx_, by_, sd) in L['bats'] if bx_ + BAT_W / 2 > dxp - dW / 2 - 2.0 and bx_ - BAT_W / 2 < dxp + dW / 2 + 2.0]))
 fr = prism('Display foam ring (H33)', [rr(dxp, dyp, dW - 0.4, dH - 0.4, 0.6), rr(dxp, dyp, dW - 7.6, dH - 7.6, 0.6)], LEDGE, 0.5, 0, [MM['foam']], coll('Foam', 'Internals'), 0)
 boolean(fr, merge('_frcut', [tmp([rr(dxp, dyp - DISP_H / 2, 31.0, 12.0, 0.5)], LEDGE - 1, 2), tmp([rr(dxp, inner_y + 5.0, DISP_W + 20, 10.4, 0.1)], LEDGE - 1, 2),
                             tmp([rr(L['car_x1'] - 3.0, L['ffc_y'], 8.0, 13.2, 0.4)], LEDGE - 1, 2)]))
@@ -148,7 +150,7 @@ boolean(fr, merge('_frcut', [tmp([rr(dxp, dyp - DISP_H / 2, 31.0, 12.0, 0.5)], L
 prism('Speaker gasket (H33)', [circ(sx, sy, 20.0, 72), circ(sx, sy, 18.2, 72)], PCB_BOT - 0.3, 0.3, 0, [MM['foam']], coll('Foam', 'Internals'), 0)
 
 # ── Floor foam (H33): 2 mm PE foam on the floor between the cells, under the key bed (damps the case cavity) ──
-fl = prism('Floor foam 2 mm (H33)', [rr(39.0, 7.0, 86.0, 26.0, 2.0)], FLOOR, 2.0, 0, [MM['foam']], coll('Foam', 'Internals'), 0)     # behind the cells, in front of the back steel
+fl = prism('Floor foam 2 mm (H33)', [rr(44.0, 7.0, 76.0, 26.0, 2.0)], FLOOR, 2.0, 0, [MM['foam']], coll('Foam', 'Internals'), 0)     # behind the cells, in front of the back steel
 fc = [tcyl(x, y, FLOOR - 0.5, 3.6, 3.0) for (x, y) in bpy.context.scene['web1_posts']]
 fc += [tmp([rr(sp_x, sp_y, sp_w + 1.0, sp_d + 1.0, 1.0)], FLOOR - 0.5, 3.0), tmp([rr(*L['boot'], 6.0, 6.0, 1.0)], FLOOR - 0.5, 3.0)]
 for (x, y) in FRAME_SCREWS: fc.append(tcyl(x, y, FLOOR - 0.5, 3.4, 3.0))

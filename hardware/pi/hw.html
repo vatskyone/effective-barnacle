@@ -9,10 +9,10 @@
 #go{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:none;font:16px sans-serif;padding:12px 20px;cursor:default}</style></head>
 <body><iframe id="f" src="index.html?web1&hw"></iframe><canvas id="out" width="800" height="480"></canvas><button id="go">connect controller</button>
 <script>
-// The case window shows a 94.7 x 41.5 mm band of the panel: move it with BAND_TOP.
-var BAND_TOP = 20, BAND_H = 369;
-// LED chain order (must match code.py): 29 key lights, then 5 VU lights (top = red)
-var ACTS = ['fx','help','tempo','synth','drum','tape','mixer','t0','t1','t2','t3','s0','s1','s2','s3','s4','s5','s6','s7','seq','lift','drop','loop','rec','play','stop','left','right','shift'];
+// The case window shows a 75.6 x 37.5 mm band of the panel: move it with BAND_TOP.
+var BAND_TOP = 20, BAND_W = 636, BAND_H = 334;
+// LED chain order (must match code.py): 31 key lights, then 5 VU lights (top = red)
+var ACTS = ['fx','help','tempo','inp','alb','synth','drum','tape','mixer','t0','t1','t2','t3','s0','s1','s2','s3','s4','s5','s6','s7','seq','lift','drop','loop','rec','play','stop','left','right','shift'];
 var f = document.getElementById('f'), out = document.getElementById('out'), g = out.getContext('2d');
 var W = null, writer = null, lastLed = '';
 f.addEventListener('load', function () {
@@ -24,7 +24,7 @@ function draw() {
   var s = f.contentDocument.getElementById('scr');
   g.fillStyle = '#000'; g.fillRect(0, 0, 800, 480);
   if (s && s.width) {
-    var h = Math.min(BAND_H, 800 * s.height / s.width), w = h * s.width / s.height;
+    var h = Math.min(BAND_H, BAND_W * s.height / s.width), w = h * s.width / s.height;
     g.drawImage(s, (800 - w) / 2, BAND_TOP + (BAND_H - h) / 2, w, h);
   }
   requestAnimationFrame(draw);

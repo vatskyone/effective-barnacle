@@ -23,7 +23,7 @@ for side, nm in ((-1, 'Bottom shell L (P01)'), (1, 'Bottom shell R (P02)')):
 sw = [tile(*k[1:]) for k in FKEYS] + [tile(*k[:4]) for k in WKEYS] + [dict(x=X(k[4]), y=Y(k[1] + k[3] / 2)) for k in BKEYS]
 loops = [rr((OPEN['x0'] + OPEN['x1']) / 2, (OPEN['y0'] + OPEN['y1']) / 2, OPEN['x1'] - OPEN['x0'] + 4, OPEN['y1'] - OPEN['y0'] + 4, OPEN['r'] + 2)]
 loops += [rr(s['x'], s['y'], 13.8, 13.8, 0.3, 2) for s in sw]
-loops += [rr(tile(e[0], 20, 132, 146)['x'], tile(e[0], 20, 132, 146)['y'], 15, 15, 1, 3) for e in ENCS]
+loops += [rr(tile(e[0], 20, 132, ENC_H)['x'], tile(e[0], 20, 132, ENC_H)['y'], 15, 15, 1, 3) for e in ENCS]
 v, sc, sp = tile(*VOL), tile(*SCR), tile(*SPK)
 loops += [rr(v['x'], v['y'], 11, 12, 1, 3), rr(sc['x'], sc['y'], sc['w'], sc['d'], 7 * S), circ(sp['x'], sp['y'], 17)]
 prism('Switch plate (H15)', loops, PLATE_TOP - PLATE_T, PLATE_T, 0, [M['plate']], cPlate, 0)
