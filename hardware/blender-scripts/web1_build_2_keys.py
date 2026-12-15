@@ -5,7 +5,7 @@ M = dict(key=mat('WEB1 Key white', '#eeefee', 0.48), black=mat('WEB1 Gloss black
          pill=mat('WEB1 Pointer pill', '#ffffff', 0.3, 0.0, 0.5), collar=mat('WEB1 Volume collar', '#eceded', 0.45),
          edge=mat('WEB1 Volume edge', '#b4b6b7', 0.5), dotm=mat('WEB1 Volume dot', '#2a2b2d', 0.8),
          case=mat('WEB1 Case', '#c9cbcc', 0.62))
-KN = {c: mat('WEB1 Knob ' + n, c, 0.32, 0.0, 0.4) for c, n in ((BLUE, 'blue'), (GREEN, 'green'), (WHITE, 'white'), (ORANGE, 'orange'))}
+KN = {c: mat('WEB1 Knob ' + n, c, 0.32, 0.0, 0.4) for c, n in ((BLUE, 'blue'), (GREEN, 'green'), (YELLOW, 'yellow'), (RED, 'red'))}
 
 SOCK_R, CROSS_A, CROSS_T, SOCK_L = 2.75, 4.1, 1.32, 2.8   # MX-style cross socket for the Choc v2 stem
 def cross(cx, cy, a=CROSS_A, t=CROSS_T):
@@ -47,7 +47,7 @@ for (x, y, w, h, cx, s) in BKEYS:
 
 # Knob pods (P06) with a dish, and the four knobs (P07) with a white pointer pill (P08)
 for i, (x, col, nm) in enumerate(ENCS):
-    t = tile(x, 20, 132, 146)
+    t = tile(x, 20, 132, ENC_H)
     pod = slab('Knob pod %s (P06)' % nm, t['x'], t['y'], t['w'] - GAP, t['d'] - GAP, 8 * S, PLATE_TOP, POD_TOP - PLATE_TOP, 0.5,
                [lambda b, t=t: circ(t['x'], t['y'], 50 * S + b, 64)], [M['key']], cPods)
     dp = lathe('Knob pod %s dish' % nm, [(3.8, PLATE_TOP + 1 - POD_TOP), (50 * S + 0.2, PLATE_TOP + 1 - POD_TOP), (50 * S + 0.2, -0.35), (13.8, -0.8), (12.5, -1.2), (9, -1.45), (3.8, -1.5)], t['x'], t['y'], POD_TOP, [M['key']], cPods, 90)   # overlaps the pod wall by 0.2 mm for a clean union

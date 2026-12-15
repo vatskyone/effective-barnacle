@@ -10,13 +10,13 @@ dx, dy = L['disp']
 J3 = L['j3']; JA, JS, J8 = L['jaud'], L['jsw'], L['jvu']
 cB = coll('Power & ballast', 'Internals')
 
-# PCB-side connectors and mated plugs (side entry; the plug faces -y for JA, JS and the battery headers, +x for J8)
+# PCB-side connectors and mated plugs (side entry; the plug faces +y for JA and JS, in the strip between the cells and the row-3 sockets, +x for J8)
 blk('J3 FPC 22p 0.5 mm (H23)', J3[0], J3[1], PCB_BOT - 2.0, 15.3, 4.3, 2.0, MM['bp'], cP)
-JAH = JA[1] + 1.6; JSH = JS[1] + 1.6
+JAH = JA[1] - 1.6; JSH = JS[1] - 1.6
 blk('J6 JST-SH 10p audio (H25)', JA[0], JAH, PCB_BOT - 2.95, 12.0, 4.25, 2.95, MM['nylon'], cP)
-blk('JST-SH plug J6 (H25)', JA[0], JAH - 3.725, PCB_BOT - 2.85, 11.0, 3.2, 2.75, MM['nylon'], cC)
+blk('JST-SH plug J6 (H25)', JA[0], JAH + 3.725, PCB_BOT - 2.85, 11.0, 3.2, 2.75, MM['nylon'], cC)
 blk('J7 JST-SH 2p power switch (H25)', JS[0], JSH, PCB_BOT - 2.95, 4.0, 4.25, 2.95, MM['nylon'], cP)
-blk('JST-SH plug J7 (H25)', JS[0], JSH - 3.725, PCB_BOT - 2.85, 3.0, 3.2, 2.75, MM['nylon'], cC)
+blk('JST-SH plug J7 (H25)', JS[0], JSH + 3.725, PCB_BOT - 2.85, 3.0, 3.2, 2.75, MM['nylon'], cC)
 blk('J8 JST-SH 5p VU + mic (H25)', J8[0], J8[1], PCB_BOT - 2.95, 7.0, 4.25, 2.95, MM['nylon'], cP, PI / 2)
 blk('JST-SH plug J8 (H25)', J8[0] + 3.725, J8[1], PCB_BOT - 2.85, 6.0, 3.2, 2.75, MM['nylon'], cC, PI / 2)
 for k, (x, y) in enumerate(L['batpads']):                                    # battery solder pads BT1-BT5 (B+ / B-), 2 mm apart along y
@@ -78,18 +78,20 @@ tube('Display FFC 15→22p (H23)', catmull([(dx, zif_y - 2.2, 3.78), (dx, zif_y 
 R26 = 0.55      # 26 AWG silicone battery leads (Ø1.1), crimped into JST-PH
 
 # 2. J6 → stereo jacks (rear solder tabs at y +2.25 … -2.25): OUT (tip, ring, sleeve, switch) on pins 0-3, IN (tip, ring, sleeve) on pins 4-6
-ex = JAH - 5.3; ez = PCB_BOT - 1.45; TABS = (2.25, 0.75, -0.75, -2.25); tz = FLOOR + 2.5
+#    every lead leaves the plug northward, drops below the row-3 sockets and turns at floor level
+ex = JAH + 5.3; ez = PCB_BOT - 1.45; TABS = (2.25, 0.75, -0.75, -2.25); tz = FLOOR + 2.5
 (jox, joy), (jix, jiy) = L['jacks']
-for k, col in enumerate([RED, WHT, BLK, YEL]):                 # OUT: south, then a right turn to the west (nested L-shapes)
+for k, col in enumerate([RED, WHT, BLK, YEL]):                 # OUT: a vertical U-turn under the plug, back south under the header, then a right turn to the west
     px = JA[0] - 4.5 + k; yo = joy + TABS[k]
-    tube('Jack OUT lead %d' % (k + 1), catmull([(px, ex, ez), (px, ex - 1.0, ez - 0.6), (px, yo + 1.6, 5.0), (px - 1.2, yo, 4.6), (jox + 9.0, yo, tz), (jox + 7.25, yo, tz)]), WIRE[col], R30)
-for k, col in enumerate([GRN, BLU, BLK]):                      # IN: a vertical U-turn under the plug, north, then a left turn to the west
+    tube('Jack OUT lead %d' % (k + 1), catmull([(px, ex, ez), (px, ex + 0.9, ez - 0.5), (px, 4.0, 6.4), (px, 4.6, 5.4), (px, 4.0, 4.4), (px, yo + 1.4, 4.4),
+         (px - 1.4, yo, 4.4), (jox + 9.0, yo, tz), (jox + 7.25, yo, tz)]), WIRE[col], R30)
+for k, col in enumerate([GRN, BLU, BLK]):                      # IN: north, below the sockets, then a left turn to the west
     px = JA[0] - 4.5 + 4 + k; yo = jiy + TABS[3 - k]
-    tube('Jack IN lead %d' % (k + 1), catmull([(px, ex, ez), (px, ex - 1.0, ez - 0.5), (px, ex - 1.6, 5.8), (px, ex - 0.9, 4.5), (px, ex + 1.0, 4.4), (px, yo - 1.4, 4.4), (px - 1.4, yo, 4.4),
+    tube('Jack IN lead %d' % (k + 1), catmull([(px, ex, ez), (px, ex + 0.9, ez - 0.5), (px, ex + 2.6, 5.4), (px, ex + 4.0, 4.6), (px, yo - 1.4, 4.4), (px - 1.4, yo, 4.4),
          (jix + 9.0, yo, tz), (jix + 7.25, yo, tz)]), WIRE[col], R30)
-# 3. J6 → speaker: twisted pair (one twist per 8 mm) east past the codec, then up the corridor beside the display carrier
+# 3. J6 → speaker: twisted pair (one twist per 8 mm) north, east past the codec, then up the corridor beside the display carrier
 spx, spy = L['spk']['x'], L['spk']['y']
-path = [(JA[0] + 4.0, ex, ez), (JA[0] + 4.0, ex - 1.5, 6.6), (JA[0] + 7.5, 4.0, 5.0), (-131.0, 3.6, 4.4), (-123.5, 6.0, 4.0), (-121.8, 12.0, 3.6), (-121.8, 30.0, 3.6), (spx + 22.8, spy, 4.4),
+path = [(JA[0] + 4.0, ex, ez), (JA[0] + 4.0, ex + 1.2, 6.6), (JA[0] + 6.0, 3.6, 5.0), (-131.0, 3.6, 4.4), (-123.5, 6.0, 4.0), (-121.8, 12.0, 3.6), (-121.8, 30.0, 3.6), (spx + 22.8, spy, 4.4),
         (spx + 19.2, spy, PCB_BOT - 0.3 - 4.8 + 1.2)]
 c = catmull(path, 0.25); F = frames(c); Ltot = sum((c[j + 1] - c[j]).length for j in range(len(c) - 1))
 for k, col in enumerate([RED, BLK]):
@@ -107,13 +109,13 @@ for k, ((bx_, by_, sd), (lx, py)) in enumerate(zip(L['bats'], L['batpads'])):
         tube('Battery lead B%d %d' % (k + 1, j + 1), catmull([(tx - md * 0.5, by_ + o, tzb), (tx + md * 0.8, by_ + o, tzb), (lx, by_ + o, tzb + 0.4),
              (lx, (by_ + py) / 2 + o, 6.2), (lx, py + o, PCB_BOT - 1.6), (lx, py + o, PCB_BOT - 0.6)], 0.3), WIRE[col], R26)
 # 5. J7 → ON/OFF slide switch: a short run east to the common and ON pins
-swx, swy = L['switch']; SW_Z = 5.6; pin_x = W / 2 - WALL - 4.5 - 3.5
-pts = [(JS[0], JSH - 5.3, ez), (JS[0], JSH - 6.5, 6.8), (JS[0] + 2.0, JSH - 8.0, 6.0), ((JS[0] + pin_x) / 2, swy + 1.0, SW_Z), (pin_x - 2.0, swy + 1.0, SW_Z), (pin_x + 0.3, swy + 1.0, SW_Z)]
-bundle('Power switch lead', pts, [BLK, WHT], 1.05, R30, ends=[((JS[0] - 0.5, JSH - 5.3, ez), (pin_x + 0.3, swy, SW_Z)), ((JS[0] + 0.5, JSH - 5.3, ez), (pin_x + 0.3, swy + 2.0, SW_Z))])
+swx, swy = L['switch']; SW_Z = 5.6; pin_x = W / 2 - WALL - 4.5 - 3.5; sx0 = JSH + 5.3
+pts = [(JS[0], sx0, ez), (JS[0], sx0 + 0.9, 6.9), (JS[0] + 2.0, swy + 1.0, 6.0), ((JS[0] + pin_x) / 2, swy + 1.0, SW_Z), (pin_x - 2.0, swy + 1.0, SW_Z), (pin_x + 0.3, swy + 1.0, SW_Z)]
+bundle('Power switch lead', pts, [WHT, BLK], 1.05, R30, ends=[((JS[0] + 0.5, sx0, ez), (pin_x + 0.3, swy, SW_Z)), ((JS[0] - 0.5, sx0, ez), (pin_x + 0.3, swy + 2.0, SW_Z))])
 # 6. J8 → VU + mic strip (5V, GND, DIN, MIC, MIC GND), out past the PCB and plate edges
 bundle('VU + mic lead', [(J8[0] + 5.3, J8[1], PCB_BOT - 1.45), (J8[0] + 6.3, J8[1], PCB_BOT - 1.4), (vx - 6.6, vy, 11.9), (vx - 5.4, vy, PLATE_TOP + 0.05 - 1.45)], [RED, BLK, BLU, WHT, GRN], 1.0, R30)
 # 7. Wi-Fi coax (Ø1.13 mm) from the CM5 U.FL, round the module's left and back edges, to the antenna on the back wall
 ux, uy = L['ufl']; uz = PCB_BOT - 4.0 - 1.24 - 1.25
 blk('U.FL plug (H04)', ux, uy, uz - 1.05, 2.0, 2.0, 1.05, MM['steel'], cC)
-tube('Wi-Fi coax 1.13 (H04)', catmull([(ux, uy, uz - 0.6), (ux - 1.5, uy + 0.5, 2.8), (84.0, 31.0, 2.7), (84.0, 50.0, 2.7), (85.5, 58.6, 2.7), (92.0, 59.8, 2.9), (99.0, 60.2, 4.0), (100.8, D / 2 - WALL - 0.8, 4.6)], 0.4), MM['coax'], 0.565)
+tube('Wi-Fi coax 1.13 (H04)', catmull([(ux, uy, uz - 0.6), (ux - 1.5, uy + 0.5, 2.8), (84.0, 29.0, 2.7), (84.0, 48.0, 2.7), (85.5, 56.6, 2.7), (92.0, 57.8, 2.9), (99.0, 58.2, 4.0), (100.8, D / 2 - WALL - 0.8, 4.6)], 0.4), MM['coax'], 0.565)
 result_info = dict(J3=J3)

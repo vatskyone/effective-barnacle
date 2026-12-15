@@ -6,7 +6,7 @@ cScene = coll('Lights & camera')
 Wpx, Hpx = 1000, 438
 img = bpy.data.images.get('WEB1 screen') or bpy.data.images.new('WEB1 screen', Wpx, Hpx, alpha=False)
 px = np.zeros((Hpx, Wpx, 4), np.float32); px[..., :3] = 0.012; px[..., 3] = 1
-cols = [(0.25, 0.50, 0.91), (0.18, 0.71, 0.45), (0.96, 0.96, 0.94), (1.0, 0.39, 0.15)]
+cols = [tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)) for h in (BLUE, GREEN, YELLOW, RED)]
 yy = np.arange(Hpx)[:, None]
 for i, c in enumerate(cols):
     xs = np.arange(int(Wpx * 0.19), int(Wpx * 0.81)); u = (xs - xs[0]) / (xs[-1] - xs[0])
@@ -36,7 +36,7 @@ tx.data.materials.append(mat('WEB1 Screen text', '#f4f4ef', 0.5, 0.0, 0.0, 2.0))
 
 # Engraving on the right rail: KS-1 (reading upward)
 rail = mat('WEB1 Engraving', '#7d8081', 0.7)
-for body, size, x, y in (('KS-1', 30 * S * 0.72, X(1181), Y(384)),):
+for body, size, x, y in (('KS-1', 30 * S * 0.72, X(1181), Y(DH - 58)),):
     bpy.ops.object.text_add(location=(x, y, FRAME_TOP - 0.25), rotation=(0, 0, PI / 2))
     t = bpy.context.active_object; t.name = 'Rail text ' + body.split()[0]; t.data.body = body; t.data.size = size
     t.data.align_x = 'CENTER'; t.data.align_y = 'CENTER'; t.data.extrude = 0.15

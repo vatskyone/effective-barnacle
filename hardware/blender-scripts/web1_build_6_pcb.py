@@ -24,7 +24,8 @@ rect(L['jaud'][0], L['jaud'][1] - 1.0, 8.5, 5.0); rect(L['jsw'][0], L['jsw'][1] 
 for (lx, py) in L['batpads']: rect(lx, (BAT_Y + py) / 2, 1.6, abs(BAT_Y - py) / 2 + 2.6)          # battery leads rising to their pads
 R.append((L['car_x1'] - 1.0, L['ffc_y'] - 7.5, L['j3'][0] + 8.5, L['ffc_y'] + 7.5)); rect(*L['j3'], 8.8, 3.5)          # display FFC lane and J3
 rect(SEAM_PLATE[0], SEAM_PLATE[1], SEAM_PLATE[2] / 2 + 0.5, SEAM_PLATE[3] / 2 + 0.5)                     # seam joiner
-rect(84.0, 40.0, 1.5, 22.0); rect(92.0, 60.0, 9.0, 1.8)                                 # Wi-Fi coax lane
+rect(84.0, 38.0, 1.5, 22.0); rect(92.0, 58.0, 9.0, 1.8)                                 # Wi-Fi coax lane
+rect(L['jaud'][0] - 1.5, 6.0, 8.0, 8.5); rect((L['jsw'][0] + W / 2) / 2, 1.0, (W / 2 - L['jsw'][0]) / 2, 2.5)     # jack + speaker lead lane, power-switch lead lane
 for (x, y) in FRAME_SCREWS: rect(x, y, 4.5, 4.5)
 for (x, y) in L['ledpcb']: rect(x, y, 2.4, 2.2)
 for i in L['nosock']:
