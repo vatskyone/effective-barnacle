@@ -61,7 +61,7 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
   await k(p,'z');await t1(p);await k(p,'n');await shiftShot(p,'synth-play');await calm(p);
   await k(p,'z');await k(p,'Shift+Z');await shot(p,'menu-t1');await k(p,'n');await shot(p,'menu-t2');await calm(p);
   await k(p,'z');await t1(p);await k(p,'Shift+B');await shot(p,'save-preset');await calm(p);
-  await k(p,'z');await k(p,'Shift+Q');await shot(p,'synth-chords');await k(p,'Shift+Q');await shot(p,'synth-freeplay');await k(p,'Shift+Q');await shot(p,'synth-scalelock');await calm(p);
+  await k(p,'z');await k(p,'Shift+Comma');await shot(p,'synth-chords');await k(p,'Shift+Comma');await shot(p,'synth-freeplay');await k(p,'Shift+Comma');await shot(p,'synth-scalelock');await calm(p);
   // key & chords
   await k(p,'z');await k(p,'Shift+Backquote');await k(p,'b');await shot(p,'key-t1');
   await k(p,'n');await ev(p,()=>KR[2]());await shot(p,'key-t2');
@@ -82,7 +82,7 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
 
   // drum mode, note repeat, the sampler, the drum machine
   await k(p,'x 1');await t1(p);await shot(p,'drum-t1');await k(p,'n');await shot(p,'drum-t2');await k(p,'m');await shot(p,'drum-t3');await k(p,',');await shot(p,'drum-t4');
-  await t1(p);await k(p,'Shift+Q');await shot(p,'drum-repeat');await calm(p);
+  await t1(p);await k(p,'Shift+Comma');await shot(p,'drum-repeat');await calm(p);
   await k(p,'x');await t1(p);await k(p,'Shift+4');await k(p,'m');await k(p,'Space');await p.waitForTimeout(600);await ev(p,()=>KR[2]());await p.waitForTimeout(3600);await k(p,'Enter');await k(p,'b');await shot(p,'sampler-t1');await k(p,'n');await shot(p,'sampler-t2');await k(p,'m');await shot(p,'sampler-t3');await k(p,',');await shot(p,'sampler-t4');await calm(p);
   await k(p,'x');await k(p,'Shift+X');await k(p,'b');await shot(p,'dm-t1');await k(p,'n');await shot(p,'dm-t2');await k(p,'m');await shot(p,'dm-t3');await k(p,',');await shot(p,'dm-t4');
   await k(p,',');await shot(p,'dm-dice');await calm(p);
@@ -91,7 +91,7 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
   await k(p,'c b');await ev(p,()=>{if(typeof tape!=='undefined'&&tape)tape.port.postMessage({t:'set',v:{pos:AC.sampleRate*20}})});await p.waitForTimeout(500);await shot(p,'tape');
   await k(p,'Shift+R');await shot(p,'tape-advrec');await calm(p);
   await k(p,'c');await k(p,'Shift+C');await shot(p,'tape-erase');await calm(p);
-  await k(p,'c');await k(p,'Shift+Q');await shot(p,'tape-sections');await k(p,'n');await shot(p,'tape-song');await calm(p);
+  await k(p,'c');await k(p,'Shift+Digit3');await shot(p,'tape-sections');await k(p,'n');await shot(p,'tape-song');await calm(p);
   await k(p,'c');await k(p,'Shift+5');await shot(p,'tape-motion');await k(p,'n');await shot(p,'tape-build');await calm(p);
   await k(p,'c');await k(p,'Shift+7');await shot(p,'projects');await calm(p);
   await k(p,'c');await k(p,'Shift+8');await shot(p,'system');await ev(p,()=>params()[0].step(3));await shot(p,'system-storage');await ev(p,()=>params()[0].step(99));await shot(p,'system-about');await calm(p);
@@ -99,7 +99,7 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
   // mixer
   await k(p,'v b');await shot(p,'mixer-t1');await k(p,'n');await ev(p,()=>{window.__mb=S.mb.slice();S.mb[0]=.45;S.mb[1]=.3;S.mb[2]=.2;applyMix()});await p.waitForTimeout(300);await shot(p,'mixer-t2');await ev(p,()=>{S.mb.splice(0,S.mb.length,...__mb);applyMix()});await k(p,'m');await shot(p,'mixer-t3');await k(p,',');await shot(p,'mixer-t4');
   await k(p,'b');await k(p,'Shift+V');await k(p,'b');await shot(p,'mixerb-t1');await k(p,'n');await shot(p,'mixerb-t2');await k(p,'m');await shot(p,'mixerb-t3');await k(p,',');await shot(p,'mixerb-t4');await calm(p);
-  await k(p,'v');await k(p,'Shift+Q');await shot(p,'mixer-morph');await calm(p);
+  await k(p,'v');await k(p,'Shift+Comma');await shot(p,'mixer-morph');await calm(p);
 
   // sequencers
   await k(p,'z Equal b');await shot(p,'seq-t1');await k(p,'n');await shot(p,'seq-t2');await k(p,'m');await shot(p,'seq-t3');await k(p,',');await shot(p,'seq-t4');await calm(p);

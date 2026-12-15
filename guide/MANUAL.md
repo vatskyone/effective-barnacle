@@ -6,7 +6,7 @@ This is the manual for the KS-1 instrument. On the device, press **HELP** (the *
 
 - **The start screen.** While KS-1 waits for its first key press, the screen plays a short start-up in an old-tube look: a cube of eight glass slices in the four knob colours turns, stops side-on, then spreads out so a slice lands between each letter of **KESSA-ONE**, with **KS-1 · THE OPEN-SOURCE SYNTHESIZER** underneath. Press any key to start; it does not hold you up.
 - **Switch it on.** Slide the switch on the right side of KS-1 to **ON**. It starts in your last project, with the sound ready: no setting up. To switch off, see [Power, battery and charging](#power-battery-and-charging).
-- **The demo song.** The very first time you switch KS-1 on, it makes a demo song with its own sounds and puts it on the four tape tracks, in a project called **DEMO SONG**. Press **PLAY** to hear it: drums on track 1, bass on 2, pads on 3 and a lead on 4, in A minor at 108 BPM, with section markers for the INTRO, VERSE, CHORUS and OUTRO. Mute tracks in the mixer, jump between the sections (Shift + LOOP in tape mode), play along on the keys (they are set to A minor), or try the live effects on it. **PROJECTS → DEMO SONG** (Shift + 7 in tape mode), or **SYSTEM → ABOUT → DEMO SONG**, makes it again in a new project. Your other projects are kept.
+- **The demo song.** The very first time you switch KS-1 on, it makes a demo song with its own sounds and puts it on the four tape tracks, in a project called **DEMO SONG**. Press **PLAY** to hear it: drums on track 1, bass on 2, pads on 3 and a lead on 4, in A minor at 108 BPM, with section markers for the INTRO, VERSE, CHORUS and OUTRO. Mute tracks in the mixer, jump between the sections (Shift + 3 in tape mode), play along on the keys (they are set to A minor), or try the live effects on it. **PROJECTS → DEMO SONG** (Shift + 7 in tape mode), or **SYSTEM → ABOUT → DEMO SONG**, makes it again in a new project. Your other projects are kept.
 - **The guided tour.** The first time, a short tour starts too: eight steps at the bottom of the screen. The key to press lights up and blinks red, and the tour moves on once you use it. **Shift + STOP** ends it; **SYSTEM → ABOUT → GUIDED TOUR** (Shift + 8 in tape mode) starts it again.
 
   | Step | What you do | What it shows |
@@ -23,8 +23,8 @@ This is the manual for the KS-1 instrument. On the device, press **HELP** (the *
 - **The HELP key (?).** On any screen, tap **HELP** to see what every key does there, in two columns: **KEYS** and **SHIFT +**, over the whole screen (the knob row too). It stays up until you press another key, which then does its job. Hold HELP instead to peek, and it closes when you let go. **Shift + HELP** opens the controls card.
 - **Start from a starter.** PROJECTS → NEW (Shift + 7 in tape mode) can open a **LO-FI BEAT**, a **HOUSE LOOP** or a **TRAP SKETCH** instead of an empty tape: the beat is already running, tap the low C for the chords, and play over them on the keys. See [Projects](#projects-shift--7).
 - **Find a sound by what it is.** Shift + SYNTH, then **T2**: every BASS, KEYS, PAD, LEAD, PLUCK, PERC or FX sound from all the engines, each playing a short preview as you scroll. Star the ones you like. See [Sounds by type](#sounds-by-type-t2-in-the-menu).
-- **No wrong notes.** In synth mode, **Shift + LOOP** locks the keys to the song's key; press it again and each key plays a whole chord that fits; once more for free play.
-- **Undo anything.** **Shift + DROP** takes back the last change, anywhere (a knob, a pattern, a recording…); **Shift + STOP** brings it back.
+- **No wrong notes.** In synth mode, **Shift + T4** locks the keys to the song's key; press it again and each key plays a whole chord that fits; once more for free play.
+- **Undo anything.** **Shift + STOP** takes back the last change, anywhere (a knob, a pattern, a recording…); hold **STOP** and press **PLAY** to bring it back.
 
 ## 1. The device at a glance
 
@@ -45,7 +45,7 @@ KS-1 is 345 × 129 × 21 mm and weighs about 1.1 kg. Everything you play is on t
 - **T1–T4:** pick the page inside a mode, or the track in tape mode. Their names are drawn large and centred, in the screens' line font.
 - **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns red. Each key has a small number, in the screens' line font, with its label under it. Keys 1–3 are the tape's loop keys, labelled in green: IN, OUT and a loop icon; keys 4–6 have red icons: a tape on key 4 (the sampler, Shift + 4), a reversed R on key 5 (resample: Shift + 5 in drum mode; in tape mode Shift + 5 opens MOTION) and a dot with three small dots on key 6. Keys 7 and 8 are labelled M1 and M2: in tape mode, Shift + 7 opens the projects and Shift + 8 the system menu.
 - **SEQ** (the green steps, right end of the row): the sequencers.
-- **LIFT, DROP and LOOP** (the red arrows and the loop key, under the mode keys): cut and paste on the tape, and the loop.
+- **LIFT, DROP and CUT** (the red arrows and the scissors, under the mode keys): lift takes off the tape, drop them back at the tape head, and cut a track into takes (Shift + CUT joins them).
 - **Transport:** REC (the red disc; Shift + REC for advanced recording), PLAY and STOP, plus the **← →** keys: pitch bend in synth mode, tape winding in the other modes.
 - **SHIFT** (bottom left): hold it for the second job of every key and knob.
 - **Musical keys:** two octaves along the bottom, with white and black keys.
@@ -127,14 +127,14 @@ Most keys have a second job while you hold **Shift**. This table lists them all;
 | **Shift + REC** | Advanced REC |
 | **PLAY** | Play (Shift + PLAY plays in reverse) |
 | **STOP** | Stop (press twice to rewind) |
-| **LOOP** | Loop on/off |
-| **Shift + LOOP** (synth mode) | No wrong notes: SCALE LOCK → CHORDS → FREE PLAY |
-| **Shift + LOOP** (drum mode) | NOTE REPEAT screen: RATE · SWING · RAMP · MODE |
-| **Shift + LOOP** (mixer mode) | SCENE MORPH: FROM · TO · MORPH · GLIDE, one knob between two scenes |
-| **Shift + LOOP** (tape mode) | SECTIONS: song markers. Then 1–6 set a marker or jump to it; T2 is SONG mode, T3 SONG ON |
-| **LIFT · DROP** | Cut and paste on the tape (Shift + LIFT erases the track) |
-| **Shift + DROP** | Undo the last change, anywhere; again to go further back |
-| **Shift + STOP** | Redo |
+| **CUT** | A cut on the selected track at the tape head (Shift + CUT: JOIN) |
+| **Shift + T4** (synth mode) | No wrong notes: SCALE LOCK → CHORDS → FREE PLAY |
+| **Shift + T4** (drum mode) | NOTE REPEAT screen: RATE · SWING · RAMP · MODE |
+| **Shift + T4** (mixer mode) | SCENE MORPH: FROM · TO · MORPH · GLIDE, one knob between two scenes |
+| **Shift + 3** (tape mode) | SECTIONS: song markers. Then 1–6 set a marker or jump to it; T2 is SONG mode, T3 SONG ON |
+| **LIFT · DROP** | Lift a take off the tape, drop it at the tape head (Shift + LIFT lifts tracks 1–4; Shift + DROP drops right at the tape head) |
+| **Shift + STOP** | Undo the last change, anywhere; again to go further back |
+| **STOP held + PLAY** | Redo |
 | **1 – 8** (FX screen open) | Hold for live FX: REPEAT 1/4–1/32 · FREEZE · SWEEP DOWN · SWEEP UP · TAPE STOP |
 | **1 – 8** (drum machine) | Pick the pattern; Shift + 1–8 copies the pattern there |
 | **→** (drum machine) | Hold for a fill |
@@ -372,7 +372,7 @@ Press **Shift + T1** again to close the screen without saving. If the current so
 
 ### Key & chords: Shift + TEMPO
 
-**No wrong notes, in one press:** in synth mode, **Shift + LOOP** steps through **SCALE LOCK** (every key snaps to the project's key and scale) → **CHORDS** (each key also plays the chord that fits it in the key) → **FREE PLAY** (both off). It remembers the scale and chord type you used last. KEY & CHORDS below sets everything in detail.
+**No wrong notes, in one press:** in synth mode, **Shift + T4** steps through **SCALE LOCK** (every key snaps to the project's key and scale) → **CHORDS** (each key also plays the chord that fits it in the key) → **FREE PLAY** (both off). It remembers the scale and chord type you used last. KEY & CHORDS below sets everything in detail.
 
 Hold **Shift** and press **TEMPO** to open **KEY & CHORDS**. The TEMPO key lights red. Pick a key and a scale and every note you play stays in it; turn on a chord type and every key plays a whole chord that fits. It works on all the synths, from the computer keyboard, the on-screen keys and MIDI, and in the sequencers. Drum mode is not affected.
 
@@ -469,7 +469,7 @@ Changing a slot's engine replaces that slot's sound, so save it as a preset firs
 
 Build your own engine and play it like any other. In tape mode hold **Shift** and press **6** (key 6 lights red), or press **T4** in the synths & presets menu. The creator works on the synth slot you are on, and the keys play it while you build.
 
-If the slot plays another engine, the screen says so: **push any knob** to put a new engine of your own on the slot (Shift + DROP undoes it). The slot then plays **CUSTOM**, the last engine in the library.
+If the slot plays another engine, the screen says so: **push any knob** to put a new engine of your own on the slot (Shift + STOP undoes it). The slot then plays **CUSTOM**, the last engine in the library.
 
 The screen shows the path the sound takes: the two oscillators A and B on the left (with SUB, NOISE and STACK under them), the SHAPE curve, the FILTER's response, and the output. Under it are the four settings on the slot's own knobs. **T1–T3** pick a page and light up its part of the path; hold **Shift** for four more settings on each page.
 
@@ -547,7 +547,7 @@ SYSTEM → SOUND → **DRUM CHARACTER** switches between **VINTAGE** (the defaul
 
 Hold **Shift** and hold one or more pads: each one plays again and again on the beat, at 1/16 to start with, for hat runs, snare rolls and build-ups. Let go of the pad, or of Shift, and it stops. The first hit is the press itself; the repeats then fall on the beat grid, so they stay in time with the tape, the drum machine and the sequencers (the tape's bars while it rolls). Hold several pads for a run on each, and they record onto the tape like anything else you play.
 
-**Shift + LOOP** in drum mode opens the **NOTE REPEAT** screen (the LOOP key lights red). It shows the rate, one bar of repeats with each hit as tall as it plays, and the pads you hold. Keys play the pads there too.
+**Shift + T4** in drum mode opens the **NOTE REPEAT** screen (T4 lights while it is open). It shows the rate, one bar of repeats with each hit as tall as it plays, and the pads you hold. Keys play the pads there too.
 
 | Knob | What it does |
 |---|---|
@@ -673,7 +673,7 @@ Press **TAPE**. The tape has **4 tracks**, **1 minute** long in a new project. E
 
 **Knobs:** JOG (move the tape head) · LOOP (loop length in bars) · REC LVL · SPEED.
 
-**REC LVL** sets how loud what you play goes onto the tape, and also how loud you hear it while you play, so you hear what is recorded. Turned down, the synth or drums you play get quieter; at its usual 80% nothing changes.
+**REC LVL** sets how loud what you play goes onto the tape, and also how loud you hear it while you play, so you hear what is recorded. It is the one level for what you play in synth and drum mode: turned down, the synth or drums get quieter. The mixer's MASTER page (T4) has the same REC LVL knob, so you can set it from there too. A track at its usual level plays back exactly as loud as you heard it while recording.
 
 SPEED works like real tape: record at one speed and play back at another, and the pitch changes.
 
@@ -731,20 +731,22 @@ The settings are saved.
 
 - **1** puts the **LOOP IN** at the tape head and **2** the **LOOP OUT**; a card shows the bar and beat of each.
 - **3** turns the loop on or off, between IN and OUT. With no IN and OUT yet, it loops from the bar at the head, for the length set by the green knob.
-- **LOOP** sets a loop starting at the tape head, with the length set by the green knob; IN and OUT move there too.
 - Turning the green LOOP knob moves OUT to that many bars after IN.
 - While the loop is off, IN and OUT stay on the screen, dim.
 
 **Editing:**
 
-- **LIFT** cuts the loop, or the current bar, out of the selected track.
-- **DROP** pastes it at the tape head.
-- **Shift + LIFT** erases the whole track.
-- **Shift + DROP** is **UNDO**: it puts back the track as it was before the last tape change (and undoes any other change too, see [Undo](#undo-shift--drop)). **Shift + STOP** is **REDO**.
+- **CUT** (the scissors key) puts a cut on the selected track at the tape head, on the beat; it shows as a white mark on the track. The cuts split the track's recording into **takes**. A silence of a second or more ends a take too.
+- **Shift + CUT** is **JOIN** (the grey word under the scissors): it takes away the cut nearest the tape head, so the two takes around it become one.
+- **LIFT** lifts the take under the tape head out of the selected track and keeps it in memory. With the loop on, it lifts the loop instead; on a track without cuts, it lifts the bar at the tape head.
+- **DROP** puts what you lifted at the tape head, on the nearest beat, and the tape moves to its end, so you can press DROP again to paste it again. Lift a take, move the tape head and drop it to move the take.
+- **Shift + LIFT** (the grey **1–4** under the key) lifts the same part from all four tracks at once; DROP then puts each back onto its own track at the tape head.
+- **Shift + DROP** (the grey dot under the key) drops right at the tape head, off the beat, for exact placing.
+- **Shift + STOP** is **UNDO**: it puts back the track as it was before the last tape change (and undoes any other change too, see [Undo](#undo-shift--stop)). Hold **STOP** and press **PLAY** to **REDO**.
 
-**More edits: Shift + T1–T4** work on the selected track, over the loop if LOOP is on, otherwise over the bar at the tape head. With the loop on, they work on every track lit while you hold Shift, the ones with a recording inside the loop: COPY copies them all, and DROP then pastes each back onto its own track at the tape head. One Shift + DROP undoes the edit on all of them. The name of the edit flashes on the screen when you use it.
+**More edits: Shift + T1–T4** work on the selected track, over the loop if LOOP is on, otherwise over the bar at the tape head. With the loop on, they work on every track lit while you hold Shift, the ones with a recording inside the loop: COPY copies them all, and DROP then pastes each back onto its own track at the tape head. One Shift + STOP undoes the edit on all of them. The name of the edit flashes on the screen when you use it.
 
-Thin vertical lines on the tracks mark every bar (every fourth bar is brighter), with fainter lines for the beats, so you can see where to cut and loop.
+Thin vertical lines on the tracks mark every bar (every fourth bar is brighter), with fainter lines for the beats, so you can see where to cut and loop. Cuts show as short white marks in a small gap on their track.
 
 | Keys | Edit | What it does |
 |---|---|---|
@@ -753,9 +755,9 @@ Thin vertical lines on the tracks mark every bar (every fourth bar is brighter),
 | **Shift + T3** | DOUBLE | Pastes the part again right after itself, to repeat a bar or a loop. |
 | **Shift + T4** | ERASE | Clears only that part of the track. |
 
-### Sections: Shift + LOOP
+### Sections: Shift + 3
 
-Mark the parts of your song (intro, verse, chorus…) and jump or loop between them while it plays. In tape mode, hold **Shift** and press **LOOP** to open **SECTIONS**.
+Mark the parts of your song (intro, verse, chorus…) and jump or loop between them while it plays. In tape mode, hold **Shift** and press **3**, the key with the loop icon, to open **SECTIONS**.
 
 - Press **1–6** to set a marker at the tape head, on the nearest bar line. Press a number that is already set to **jump** there: while the tape plays, the jump happens on the next bar line so it stays in time; when the tape is stopped, the head goes there at once.
 - With **LOOP** on, pressing a marker's number loops that section, from its marker to the next one.
@@ -830,7 +832,7 @@ Press **MIXER**. Each T page gives the four knobs a different job, and holding *
 | **T1 LEVEL & PAN** | Track 1–4 level | Track 1–4 pan, left or right |
 | **T2 MULTIBAND COMP** | LOW · MID · HIGH compression amount · MAKEUP gain | LOW X and HIGH X crossover frequencies · ATTACK · RELEASE |
 | **T3 EQ** | Gain of the 4 bands: LOW · LO MID · HI MID · HIGH (±12 dB) | Slide each band's frequency |
-| **T4 MASTER** | OUT · COMP · INSTR (live-playing level) · LIMIT | CEILING · LIM REL (limiter release) · COMP SPD · WIDTH (0–200%) |
+| **T4 MASTER** | OUT · COMP · REC LVL (the level of what you play: the same as the tape's REC LVL knob) · LIMIT | CEILING · LIM REL (limiter release) · COMP SPD · WIDTH (0–200%) |
 
 - **T1** shows four channel strips: a fader in a slot with a scale, a level meter for each track, and its pan underneath between L and R.
 - **T2** splits the sound into three bands. The screen shows each band's level, its threshold line and how much it is being turned down (in red), with no words: the bands are in the colours of their knobs. With LOW, MID and HIGH at 0 the compressor is off and the sound passes untouched; a card says **MULTIBAND COMP · OFF** while you are on the page.
@@ -842,9 +844,9 @@ Press **MIXER**. Each T page gives the four knobs a different job, and holding *
 
 A scene remembers the whole mix and the master FX: levels, pans, mutes and solos, sends, sidechain, EQ, compressors, master settings and the FX rack. In mixer mode, hold **Shift** and press **5–8** to store the mix in scene 1–4, and **Shift + 1–4** to bring a scene back. Mutes, solos and the FX on/off switches change at once, the knobs glide to their new places over one beat so the change sounds smooth, and the FX settings land at the end. A card says SCENE 2 or SCENE 2 STORED. Scenes are saved with the project.
 
-### Scene morph: Shift + LOOP in mixer mode
+### Scene morph: Shift + T4 in mixer mode
 
-Morph moves the whole mix from one scene to another with a single knob, so you can turn a verse mix into a chorus mix, or a dry intro into a wide drop, as slowly or as fast as you like. In mixer mode, hold **Shift** and press **LOOP** to open **SCENE MORPH**. The LOOP key lights red.
+Morph moves the whole mix from one scene to another with a single knob, so you can turn a verse mix into a chorus mix, or a dry intro into a wide drop, as slowly or as fast as you like. In mixer mode, hold **Shift** and press **T4** to open **SCENE MORPH**. T4 lights while it is open.
 
 | Knob | Job |
 |---|---|
@@ -1121,14 +1123,14 @@ A project is one whole song: its tape, every sound and kit setting, the sequence
 
 Your saved presets and the system settings (time, display) are shared by every project. A .web1 file keeps the audio at 16 bits and is compressed, so a short song is small; four full tracks of 60 seconds come to at most about 23 MB. Files made on a device with another sample rate are converted when you open them. SYSTEM → STORAGE → ERASE EVERYTHING erases every project.
 
-### Undo: Shift + DROP
+### Undo: Shift + STOP
 
-Hold **Shift** and press **DROP** to undo the last change, wherever you made it:
+Hold **Shift** and press **STOP** to undo the last change, wherever you made it:
 
 - **Sounds and settings:** a knob turn, a preset or engine change, a step or pattern edit, a mixer or FX move, the tempo, a scene. Each knob turn or edit is one step; touching another knob starts a new one.
 - **The tape:** a recording (so a take in REPLACE mode can be taken back), LIFT, DROP, Shift + LIFT, CROP, DOUBLE or ERASE.
 
-Press it again to go further back, up to 64 steps. **Shift + STOP** is **REDO**: it steps forward again. A card says what changed, for example **UNDO · CUTOFF** or **REDO · TAPE**.
+Press it again to go further back, up to 64 steps. Hold **STOP** and press **PLAY** to **REDO**: it steps forward again. A card says what changed, for example **UNDO · CUTOFF** or **REDO · TAPE**.
 
 The tape keeps only its last change, so an older tape edit can't be undone once you make a new one. Erasing the whole tape (Shift + TAPE) can't be undone. Switching slot, kit, octave or mode, the system settings and your saved presets aren't part of undo.
 
@@ -1139,7 +1141,7 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 1. Press **TEMPO** and set the BPM with the blue knob. Turn the green knob to **1 BAR** count-in, then press TEMPO again to close the screen.
 2. Press **DRUM** and pick a kit with **1**. Press **TAPE**, then **T1** to select track 1.
 3. Press **REC**. After the count-in, play a beat on the keys for a few bars, then press **STOP**.
-4. Press **STOP** twice to rewind, then press **LOOP** to loop the first bars.
+4. Press **STOP** twice to rewind, then press **3** in tape mode to loop the first bars.
 5. Press **T2** to select track 2. Press **SYNTH**, then **Shift + 7** for ACID and play a bassline while recording with **REC**. Overlap notes to make them slide.
 6. Press **TAPE** and select track 3 with **T3**. Press **SYNTH**, then **Shift + 6** for AURORA and record some long chords. If you shaped a sound you like, press **Shift + T1** to save it as a preset: pick the letters with the blue knob, move with the green knob, and push the yellow knob to save.
 7. Press **TAPE** and select track 4 with **T4**. Press **SYNTH**, then **Shift + 1** for NEON and record a lead.
@@ -1160,7 +1162,7 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 | The tape is too short for my song | PROJECTS → TAPE LENGTH: 2, 4 or 6 minutes. |
 | My hand-set markers changed | With SONG ON, the song's parts are written as the section markers. Switch SONG OFF to set them by hand. |
 | All my tracks keep dipping | The sidechain is on: Shift + MIXER, T2, set SOURCE to OFF. |
-| I recorded over something by mistake | Press **Shift + DROP** straight away to undo the take. |
+| I recorded over something by mistake | Press **Shift + STOP** straight away to undo the take. |
 | The PATTERN sequencer or the drum machine is off the beat when I record | Set its **RUN** knob to **TAPE** (PATTERN: red knob; drum machine: red knob on T4 STEPS) and record with a count-in (press TEMPO, green knob: COUNT-IN): it starts with the tape, on the first beat of the take. With RUN ON it keeps playing in time with the bars too. |
 | The synths menu only lists 16 synths | That list is your 16 slots. Turn the **yellow knob** (ENGINE) and the list shows all 39 engines; the one you stop on plays in the slot you are on. If the screen never says ENGINE …/39, check for an update: SYSTEM → ABOUT → CHECK FOR UPDATE. |
 | I want my work on another KS-1 | Put a USB stick in, open PROJECTS (Shift + 7 in tape mode) and choose **BACKUP ALL**. On the other KS-1, PROJECTS → **LOAD FILE**. |
@@ -1182,7 +1184,7 @@ The tape keeps only its last change, so an older tape edit can't be undone once 
 | Some steps only play now and then | They have a CHANCE below 100% or a condition (1 OF 2, FILL…). Hold the step, turn CHANCE up, or hold Shift and set COND to ALWAYS. |
 | ← and → don't bend the pitch | The PATTERN sequencer is on screen: there the arrows pick the step. Close the sequencer screen to bend. |
 | My recording plays on top of the demo song | You are in the DEMO SONG project, where all four tracks are already used. Start a new project: Shift + 7 in tape mode, then NEW. |
-| The tour is waiting and won't go on | Each step waits for the key or knob it points at (it blinks red). Use it, or press Shift + STOP to end the tour. |
+| The tour is waiting and won't go on | Each step waits for the key or knob it points at (it blinks red). Use it, or press Shift + STOP to end the tour (during the tour, Shift + STOP ends it rather than undoing). |
 | A tip covers the bottom of the screen | Tips go away after a few seconds, and each one only shows once. SYSTEM → DISPLAY → TIPS turns them off. |
 | I want a fresh start | SYSTEM → STORAGE → **ERASE EVERYTHING** (two pushes). Save a backup to a USB stick first. |
 | KS-1 won't switch on | The battery is empty: plug a USB-C charger into the back, wait a few minutes, and switch on again. |
