@@ -70,7 +70,7 @@ const FIG={
   'the-engine-library-39-engines-for-16-slots':()=>'<p class="note">All the engines, as they look on T1 with their first preset.</p>'+gallery(),
   'the-engine-creator-tape-mode-shift--6-or-t4-in-the-menu':()=>screens([['ue-t1','T1 · SOURCE'],['ue-t2','T2 · SHAPE'],['ue-t3','T3 · FILTER'],['ue-t4','T4 · the four front knobs']]),
   'play-modes-glide-drift-and-velocity-shift--t2':()=>screens([['synth-play','Shift + T2 · play mode, glide, drift, velocity']],1),
-  '4-drum-mode':()=>screens([['drum-t1','T1 · the kit: every pad\'s sound'],['drum-t2','T2 · the mix of the pads'],['drum-t3','T3 · the effect'],['drum-t4','T4 · the LFOs']]),
+  '4-drum-mode':()=>screens([['drum-t1','T1 · the kit: every pad\'s sound'],['drum-t2','T2 · the mix of the pads'],['drum-t3','T3 · the kit\'s effect (T3 again turns it off or on)'],['drum-t4','T4 · the LFOs']]),
   'note-repeat-hold-shift--pads':()=>screens([['drum-repeat','Shift + LOOP in drum mode · NOTE REPEAT']],1),
   'drum-machine':()=>screens([['dm-t1','T1 · VOICE 1'],['dm-t2','T2 · VOICE 2'],['dm-t3','T3 · FILTER'],['dm-t4','T4 · STEPS'],['dm-dice','T4 again · DICE & FILL']]),
   '5-sampler':()=>screens([['sampler-t1','T1 · EDIT'],['sampler-t2','T2 · SLICE'],['sampler-t3','T3 · RECORD'],['sampler-t4','T4 · FROM TAPE']]),
