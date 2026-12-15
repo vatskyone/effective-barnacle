@@ -57,8 +57,8 @@ This is the full manual for KESSA-ONE. In the app itself, press the **HELP** key
 - **INPUT / SAMPLE key** (top right, the **.** key): opens the sampler on RECORD, to sample the input. Press it again to close.
 - **ALBUM / USB key** (under INPUT, the **\\** key): opens your projects. Shift + ALBUM opens the USB stick (on the KS-1 device). Press it again to close.
 - **Mode keys:** SYNTH, DRUM, TAPE and MIXER. SYNTH lights red while the synths & presets menu is open (Shift + SYNTH), DRUM while the drum machine is open (Shift + DRUM).
-- **T1–T4:** pick the page inside a mode.
-- **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns red. Each key has a small number, in the screens' line font, with its label under it. Keys 1–3 are the tape's loop keys, labelled in green: IN, OUT and a loop icon; key 4 is labelled SAMPLE (the sampler, Shift + 4) and key 5 RESAMPLE (Shift + 5 in drum mode; in tape mode Shift + 5 opens MOTION). Keys 7 and 8 are labelled M1 and M2: in tape mode, Shift + 7 opens the projects and Shift + 8 the system menu. All eight numbers sit at the same height in their rings, labelled or not.
+- **T1–T4:** pick the page inside a mode. Their names are drawn large and centred, in the screens' line font.
+- **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns red. Each key has a small number, in the screens' line font, with its label under it. Keys 1–3 are the tape's loop keys, labelled in green: IN, OUT and a loop icon; keys 4–6 have red icons: a tape on key 4 (the sampler, Shift + 4), a reversed R on key 5 (resample: Shift + 5 in drum mode; in tape mode Shift + 5 opens MOTION) and a dot with three small dots on key 6. Keys 7 and 8 are labelled M1 and M2: in tape mode, Shift + 7 opens the projects and Shift + 8 the system menu. All eight numbers sit at the same height in their rings, labelled or not.
 - **Transport:** REC (a red disc inside the key's ring, Shift + REC for advanced recording), PLAY and STOP, plus the ← → arrows: pitch bend in synth mode, tape winding in the other modes.
 - **Musical keys:** the keyboard along the bottom, with white and black keys.
 - **Lights on the right edge:** the output level meter. The red light at the top means you are near the maximum level.
@@ -565,7 +565,7 @@ The kit's TUNE changes its pitch and TONE how bright it is. How long it plays is
 
 #### Editing a pad sample: Shift + 4
 
-Key 4 is labelled **SAMPLE** in red. In drum mode, hold **Shift** and press **4** (or press T1 again on the T1 page) to open the **SAMPLER** for the selected pad. Its T1 EDIT page is the sample editor below; T2–T4 slice, record and take samples from the tape (see section 5). On EDIT it works as you would edit a sample in synth mode. Key 4 lights red while it is open, and the screen shows the sample's waveform with the part that plays in white. While the pad plays, a red line runs through the waveform, one for each hit that is still sounding. The play mode is shown in the top corner, fades are drawn as red ramps, and a green line under the waveform marks a loop.
+Key 4 has a red tape icon. In drum mode, hold **Shift** and press **4** (or press T1 again on the T1 page) to open the **SAMPLER** for the selected pad. Its T1 EDIT page is the sample editor below; T2–T4 slice, record and take samples from the tape (see section 5). On EDIT it works as you would edit a sample in synth mode. Key 4 lights red while it is open, and the screen shows the sample's waveform with the part that plays in white. While the pad plays, a red line runs through the waveform, one for each hit that is still sounding. The play mode is shown in the top corner, fades are drawn as red ramps, and a green line under the waveform marks a loop.
 
 | Knob | What it does | Shift + knob | What it does |
 |---|---|---|---|
@@ -649,7 +649,7 @@ Press **T1** again on the T1 page to open the **SAMPLER**: in synth mode it work
 - **Yellow: KEEP PITCH:** **ON** stretches the time and keeps the pitch; the loop is stretched a 16th note at a time, so every hit on the grid lands on the new grid. **OFF** changes the speed like tape, so the pitch moves too.
 - The screen shows the loop's length, what it will become, and the new bars and beats over the waveform.
 
-**One-press resample:** in drum mode, **Shift + 5** (labelled **RESAMPLE**) records what you hear onto the selected pad, for the LENGTH set on the RECORD page. While the tape, the drum machine or a sequencer plays, it starts on the next bar; otherwise straight away. Press it again to stop early.
+**One-press resample:** in drum mode, **Shift + 5** (the key with the red reversed R) records what you hear onto the selected pad, for the LENGTH set on the RECORD page. While the tape, the drum machine or a sequencer plays, it starts on the next bar; otherwise straight away. Press it again to stop early.
 
 **Straight from the tape:** in tape mode, **Shift + 4** sends the piece you just lifted (LIFT) or copied (Shift + T1) to the sampler: to the synth slot you are on, or to the selected pad when DRUM is the instrument.
 
