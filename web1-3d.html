@@ -947,7 +947,7 @@ function pcbPlanes() {
 }
 
 /* ───────────────────────── The model: exported from Blender ─────────────────────────
-   hardware/web1.glb is the Blender model (hardware/web1.blend) exported as glTF (Draco or quantized; GLTFLoader reads both): the very
+   hardware/web1.glb is the Blender model (hardware/web1.blend) exported as glTF with Draco compression: the very
    same solids, in millimetres, Y up (page z = −Blender y). Each object's (Pxx) / (Hxx) id links it to the parts lists. */
 const MODEL_URL = 'hardware/web1.glb';
 const LAYER_OF = id => {
