@@ -160,6 +160,13 @@ html:not(.os1) .k svg{width:22px;height:22px;stroke-width:1.8}
 html:not(.os1) .k .num{font-size:19px}
 html:not(.os1) .k{font-size:10px}
 html:not(.os1) .k .sub{font-size:6px}
+/* keys 1–8: a smaller number, so the label under it has room; the tape's loop keys 1–3 in green */
+.k.sl .ring{gap:3px}.k.sl .num{font-size:12px;line-height:0}html:not(.os1) .k.sl .num{font-size:14px}
+/* the numbers drawn in the screen's line font, a little bigger than before */
+.k.sl .num svg{height:10px;width:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}html:not(.os1) .k.sl .num svg{height:12px;stroke-width:1.7px}
+.k.sl .sub{font-size:6px;height:12px;display:flex;align-items:center}html:not(.os1) .k.sl .sub{font-size:6.5px;height:14px}
+html .k .sub.g{color:var(--g);font-weight:700;font-size:7.5px;letter-spacing:.1em}html:not(.os1) .k .sub.g{font-size:8.5px}
+html .k .sub.ic{display:flex;line-height:0}html .k .sub.ic svg{width:12px;height:12px;stroke:var(--g);stroke-width:2.2}html:not(.os1) .k .sub.ic svg{width:14px;height:14px}
 html:not(.os1) .pair .k .ring{width:24px;height:24px;border-width:1.2px}
 html:not(.os1) .pair .k svg{width:14px;height:14px}
 html:not(.os1) .enc .base{width:100px;height:100px}
@@ -2943,7 +2950,9 @@ function bindTurn(el,turn,reset){let y=null,tap=0,mv=0;el.addEventListener('poin
   addKey(OS1?0:4,1,'fx','FX<span class="dots">'+TC.map(c=>`<i style="--c:${c}"></i>`).join('')+'</span>',COL.o);if(!OS1)addKey(4,2,'tempo');addKey(17,1,'inp');addKey(17,2,'alb');addKey(17,3,'seq',null,COL.g).style.color='#62D063';
   ['synth','drum','tape','mixer'].forEach((m,i)=>addKey(i+1,3,m,null,TC[i]).style.color=['#4DA6F2','#62D063','#FF4F3E',''][i]);
   for(let i=0;i<4;i++)addKey(5+i,3,'t'+i,'T'+(i+1),TC[i]);
-  const TRK=['loop in','loop out','loop','sample','resample',0,'project','menu'];for(let i=0;i<8;i++)addKey(9+i,3,'s'+i,`<span class="num">${i+1}</span>`+(TRK[i]?`<span class="sub">${TRK[i]}</span>`:'<span class="sub" style="visibility:hidden">·</span>'),'#3a3b3d').classList.add('sl');
+  // keys 1–8: a small number with its label under it; 1–3 are the tape's loop keys, in green: IN, OUT and a loop icon
+  const LOOPI='<svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9.5A3.5 3.5 0 0 1 7.5 6H20M7 21l-3-3 3-3M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H4"/></svg>';
+  const TRK=['<span class="sub g">in</span>','<span class="sub g">out</span>','<span class="sub g ic">'+LOOPI+'</span>','sample','resample',0,'project','menu'];for(let i=0;i<8;i++)addKey(9+i,3,'s'+i,`<span class="num">${i+1}</span>`+(TRK[i]?(TRK[i][0]==='<'?TRK[i]:`<span class="sub">${TRK[i]}</span>`):'<span class="sub" style="visibility:hidden">·</span>'),'#3a3b3d').classList.add('sl');
   [['lift','drop','loop'],['rec','play','stop'],['left','right','shift']].forEach((r,j)=>r.forEach((a,i)=>{const b=addKey(i+1,4+j,a,null,a==='rec'?'#FF4F3E':a==='play'?COL.g:COL.b);if(j===0)b.style.color='#FF4F3E'}));
   const row=document.createElement('div');row.className='bkrow';if(!OS1)dev.appendChild(row);
   const WS=[0,2,4,5,7,9,11];
@@ -3528,6 +3537,9 @@ const SF=(()=>{const SRC={
       if(pts.length)st.push(pts)}
     G[ch]={w,s:st}}
   return G})();
+// keys 1–8: their numbers in the screen's line font
+document.querySelectorAll('.k.sl .num').forEach(e=>{const gl=SF[e.textContent];if(!gl)return;const d=gl.s.map(st=>'M'+st.map(q=>q[0].toFixed(3)+' '+q[1].toFixed(3)).join('L')).join('');
+  e.innerHTML=`<svg viewBox="0 0 ${gl.w} 1" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${d}"/></svg>`;e.setAttribute('aria-label',e.textContent||'')});
 const sfNorm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
 const sfLs=s=>/^[\d.,:%×+−\-–/ ]+$/.test(s)?.16:.2;
 function sfWidth(s,h,lsPx){let w=0;const ls=sfLs(s)*h+(lsPx||0);for(const ch of s){const gl=SF[ch];w+=(gl?gl.w*h:.55*h)+ls}return Math.max(0,w-ls)}
