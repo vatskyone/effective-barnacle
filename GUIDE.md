@@ -58,7 +58,7 @@ This is the full manual for KESSA-ONE. In the app itself, press the **HELP** key
 - **ALBUM / USB key** (under INPUT, the **\\** key): opens your projects. Shift + ALBUM opens the USB stick (on the KS-1 device). Press it again to close.
 - **Mode keys:** SYNTH, DRUM, TAPE and MIXER. SYNTH lights red while the synths & presets menu is open (Shift + SYNTH), DRUM while the drum machine is open (Shift + DRUM).
 - **T1–T4:** pick the page inside a mode.
-- **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns red. Each key has a small number, in the screens' line font, with its label under it. Keys 1–3 are the tape's loop keys, labelled in green: IN, OUT and a loop icon; key 4 with SAMPLE, the sampler (Shift + 4), and key 5 with RESAMPLE (Shift + 5 in drum mode; in tape mode Shift + 5 opens MOTION). All eight numbers sit at the same height in their rings, labelled or not.
+- **1–8:** sound slots. They choose a synth, or a kit in drum mode. With bank B selected, the slot light turns red. Each key has a small number, in the screens' line font, with its label under it. Keys 1–3 are the tape's loop keys, labelled in green: IN, OUT and a loop icon; key 4 is labelled SAMPLE (the sampler, Shift + 4) and key 5 RESAMPLE (Shift + 5 in drum mode; in tape mode Shift + 5 opens MOTION). Keys 7 and 8 are labelled M1 and M2: in tape mode, Shift + 7 opens the projects and Shift + 8 the system menu. All eight numbers sit at the same height in their rings, labelled or not.
 - **Transport:** REC (a red disc inside the key's ring, Shift + REC for advanced recording), PLAY and STOP, plus the ← → arrows: pitch bend in synth mode, tape winding in the other modes.
 - **Musical keys:** the keyboard along the bottom, with white and black keys.
 - **Lights on the right edge:** the output level meter. The red light at the top means you are near the maximum level.
@@ -701,7 +701,7 @@ Hold **Shift** and press **TAPE** (Shift + C) to open **ERASE TAPE?**. The TAPE 
 
 ### System menu: Shift + 8
 
-In tape mode, hold **Shift** and press **8** (labelled **MENU**) to open the system menu. Key 8 lights red. It is laid out like the synths & presets menu: a picture of the section on the left, the sections in blue, the items and their values in green. A card says **MENU** when it opens (none for each section inside it), and its messages, such as **TIME RESET** after USE DEVICE TIME, come as cards too.
+In tape mode, hold **Shift** and press **8** (labelled **M2**) to open the system menu. Key 8 lights red. It is laid out like the synths & presets menu: a picture of the section on the left, the sections in blue, the items and their values in green. A card says **MENU** when it opens (none for each section inside it), and its messages, such as **TIME RESET** after USE DEVICE TIME, come as cards too.
 
 | Knob | Job |
 |---|---|
@@ -1102,7 +1102,7 @@ Your work lives in the browser you made it in. Clearing that site's data, or usi
 
 ### Projects: Shift + 7
 
-A project is one whole song: its tape, every sound and kit setting, the sequences, the drum machine, the mixer and FX, the key and chords, and the samples. In tape mode, hold **Shift** and press **7** (labelled **PROJECT**) to open **PROJECTS**. Key 7 lights red. The card that shows when you press TAPE names the open project.
+A project is one whole song: its tape, every sound and kit setting, the sequences, the drum machine, the mixer and FX, the key and chords, and the samples. In tape mode, hold **Shift** and press **7** (labelled **M1**) to open **PROJECTS**. Key 7 lights red. The card that shows when you press TAPE names the open project.
 
 | Knob | Job |
 |---|---|
