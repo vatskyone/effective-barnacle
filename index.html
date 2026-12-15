@@ -5650,9 +5650,9 @@ drawTapeReels=function(){const I=tapeInfo(),pos=I.pos,u=pos/TAPE_SECS,sv=SH/130,
   for(let k=k0;k<=k1;k++){if(k%nb)continue;pf(CX+(k*bb-pos)*pps-.4,ty-2,.8,4*gp+2,k/nb%4===0?LC.dv3:LC.dv2)}
   for(let i=0;i<4;i++){const y=ty+i*gp,sel=i===S.track,b0=Math.max(0,Math.floor((pos-5)*10)),b1=Math.min(BINS-1,Math.ceil((pos+5)*10));
     pf(0,y-.35,W,.7,LC.dv2);const lit=SEL.includes(i);if(lit){const a=CX+(S.li/I.sr-pos)*pps,b=CX+(S.lo/I.sr-pos)*pps;g.globalAlpha=.3;pf(a,y-gp/2,b-a,gp,TC[i]);g.globalAlpha=1}
-    g.globalAlpha=(SEL.length?(lit?1:.25):1)*(trackOn(i)?1:.25);D_FS.set.call(g,sel||lit?TC[i]:COL.dim);   // only the track you record on (or those Shift picks) in its colour; the others grey
-    
-    for(let b=b0;b<=b1;b++){const v=ov[i][b];if(v>0)g.fillRect(CX+(b/10-pos)*pps,y-(sel||lit?1.6:1.1),pps/10+.2,sel||lit?3.2:2.2)}g.globalAlpha=1;
+    // only the track you record on in its colour, the others grey; holding Shift, only the looped part of the tracks it picks is coloured
+    const oa=trackOn(i)?1:.25,L0=S.li/I.sr*10,L1=S.lo/I.sr*10;
+    for(let b=b0;b<=b1;b++){const v=ov[i][b];if(!(v>0))continue;const hl=SEL.length?lit&&b>=L0&&b<L1:sel;g.globalAlpha=(SEL.length&&!hl?.3:1)*oa;D_FS.set.call(g,hl?TC[i]:COL.dim);g.fillRect(CX+(b/10-pos)*pps,y-(hl?1.6:1.1),pps/10+.2,hl?3.2:2.2)}g.globalAlpha=1;
     S.cuts[i].forEach(c=>{const x=CX+(c-pos)*pps;if(x>-2&&x<W+2){pf(x-1.4,y-gp/2+.3,2.8,gp-.6,LC.bg);pf(x-.45,y-gp/2+.3,.9,gp-.6,COL.w)}})}   // the cuts: a white mark in a small gap
   const xe0=CX-pos*pps,xe1=CX+(TAPE_SECS-pos)*pps,yb=ty+4*gp;g.globalAlpha=.7;if(xe0>0)pf(0,ty-2,xe0,yb-ty+2,LC.bg);if(xe1<W)pf(xe1,ty-2,W-xe1,yb-ty+2,LC.bg);g.globalAlpha=1;
   if(S.lo>S.li){const a=CX+(S.li/I.sr-pos)*pps,b=CX+(S.lo/I.sr-pos)*pps;g.globalAlpha=S.loop?1:.4;pf(a,ty-4,b-a,1.2,COL.g);pf(a,ty-4,1.2,3.4,COL.g);pf(b-1.2,ty-4,1.2,3.4,COL.g);g.globalAlpha=1}   // the loop; with the loop off, its IN and OUT stay, dim
@@ -5679,13 +5679,13 @@ drawTapeTracks=function(){const I=tapeInfo(),pos=I.pos,TW=tapeCol(),sel=S.track,
    pf(X(pos)-.6,y-2.5,1.2,8,COL.red)}
   // four lanes: the number (red dot: recording on it) and its level; the audio around the head, bars, cuts, loop and markers
   const y0=42,gap=2,lh=(SH-y0-3*gap)/4,lx=34,lw=W-lx-4,xc=lx+lw/2,pps=lw/10,bb=barS()/I.sr/beats(),nb=beats(),k0=Math.max(0,Math.ceil((pos-lw/2/pps)/bb)),k1=Math.floor((pos+lw/2/pps)/bb);
-  for(let i=0;i<4;i++){const y=y0+i*(lh+gap),s=i===sel,on=trackOn(i),lit=SEL.includes(i),c=s||lit?TC[i]:COL.dim;   // only the track you record on (or those Shift picks) in its colour; the others grey
+  for(let i=0;i<4;i++){const y=y0+i*(lh+gap),s=i===sel,on=trackOn(i),lit=SEL.includes(i),c=(SEL.length?lit:s)?TC[i]:COL.dim;   // only the track you record on in its colour, the others grey; holding Shift, the tracks it picks (coloured only inside the loop)
     pf(4,y,lx-6,lh,s?'#16141f':'#0c0b11');pf(lx,y,lw,lh,s?'#16141f':'#0c0b11');if(s)pf(4,y,1.5,lh,c);
     pT(''+(i+1),12,y+lh/2+4,9,on?c:LC.dv3,'center');if(s&&S.rec&&S.playing)pd(25,y+5,2,COL.red);else if(S.solo[i])pd(25,y+5,2,COL.g);
     pl(19,y+lh-4.5,lx-6,y+lh-4.5,LC.dv2,PW.s);pl(19,y+lh-4.5,19+(lx-25)*S.lv[i],y+lh-4.5,on?c:LC.dv3,PW.s);
     for(let k=k0;k<=k1;k++){const bar=k%nb===0;if(!bar&&bb*pps<5)continue;pf(xc+(k*bb-pos)*pps-.3,y,.6,lh,bar?(k/nb%4===0?LC.dv3:LC.dv2):'#17151f')}
-    const b0=Math.max(0,Math.floor((pos-5)*10)),b1=Math.min(BINS-1,Math.ceil((pos+5)*10));g.globalAlpha=(SEL.length&&!lit?.5:1)*(on?1:.22);D_FS.set.call(g,c);
-    for(let b=b0;b<=b1;b++){const v=ov[i][b];if(v>0){const h=Math.max(.8,v*(lh-2));g.fillRect(xc+(b/10-pos)*pps,y+lh/2-h/2,pps/10-.3,h)}}g.globalAlpha=1;
+    const b0=Math.max(0,Math.floor((pos-5)*10)),b1=Math.min(BINS-1,Math.ceil((pos+5)*10));const oa=on?1:.22,L0=S.li/I.sr*10,L1=S.lo/I.sr*10;
+    for(let b=b0;b<=b1;b++){const v=ov[i][b];if(v>0){const hl=SEL.length?lit&&b>=L0&&b<L1:s,h=Math.max(.8,v*(lh-2));g.globalAlpha=(SEL.length&&!hl?.4:1)*oa;D_FS.set.call(g,hl?TC[i]:COL.dim);g.fillRect(xc+(b/10-pos)*pps,y+lh/2-h/2,pps/10-.3,h)}}g.globalAlpha=1;
     S.cuts[i].forEach(q=>{const x=xc+(q-pos)*pps;if(x>lx&&x<lx+lw){pf(x-1.2,y,2.4,lh,LC.bg);pf(x-.4,y+1,.8,lh-2,COL.w)}})}
   const yb=y0+4*(lh+gap)-gap,xe0=xc-pos*pps,xe1=xc+(TAPE_SECS-pos)*pps;g.globalAlpha=.72;if(xe0>lx)pf(lx,y0,xe0-lx,yb-y0,LC.bg);if(xe1<lx+lw)pf(xe1,y0,lx+lw-xe1,yb-y0,LC.bg);g.globalAlpha=1;
   if(S.lo>S.li){const a=Math.max(lx,xc+(S.li/I.sr-pos)*pps),b=Math.min(lx+lw,xc+(S.lo/I.sr-pos)*pps);if(b>a){g.globalAlpha=S.loop?1:.4;prr(a,y0-.5,b-a,yb-y0+1,COL.g,PW.h,0);g.globalAlpha=1;
