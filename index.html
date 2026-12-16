@@ -2421,7 +2421,7 @@ function drawMixerB(t){const pg=S.page,sh=S.shift;for(let i=0;i<4;i++){const pk=
     lab('LEVEL '+pct(BN.lv)+'% · SHIFT + STOP UNDOES IT',14,74,'#4a4d54');
     if(BN.arm>.02){g.strokeStyle=COL.y;g.lineWidth=.8;g.beginPath();g.rect(14.5,82.5,W-29,7,2.5);g.stroke();g.fillStyle=COL.w;g.beginPath();g.rect(16,84,Math.max(2,(W-32)*BN.arm),4,1.5);g.fill()}return}
   // export: what to export, and the live mixdown while it records
-  ln(112,22,112,92,'#1a1c20',.6);EXPN.forEach((nm,i)=>{const y=22+i*14,on=i===EXP.w;if(on)selB(10,y-1,96,11,COL.b,2.5);txt(nm,14,y+7.5,on?selTx('#07080a'):COL.b,7)});
+  ln(112,22,112,92,'#1a1c20',.6);EXPN.forEach((nm,i)=>{const y=22+i*14,on=i===EXP.w;if(on){g.fillStyle=COL.b;g.beginPath();g.rect(10,y-1,96,11,2.5);g.fill()}txt(nm,14,y+7.5,on?'#07080a':COL.b,7)});
   const D=['The whole tape mixed with levels, pans, mutes, sends, sidechain and the master, as one stereo WAV','Each track on its own, dry and all the same length, one WAV per track, to finish the song in another app','Records what you hear from now until you stop it: playing, knob moves and all'];
   const words=D[EXP.w].split(' ');let line='',y=28;words.forEach(wd=>{if((line+wd).length>38){txt(line,118,y,COL.w,6);line='';y+=9}line+=wd+' '});txt(line,118,y,COL.w,6);
   if(MIX.rec){const s2=(performance.now()-MIX.t0)/1000;circ(124,80,4,Math.sin(t*8)>0?COL.red:'#5a2020',true);bigN(Math.floor(s2/60)+':'+String(Math.floor(s2%60)).padStart(2,'0'),134,86,COL.red,14);
@@ -2595,7 +2595,7 @@ function drawProj(t){const M=pjm(),L=M.list,sel=clamp(PJ.sel,0,L.length-1),p=L[s
   bigN(''+(sel+1),40,52,open?COL.g:COL.w,30,'center');txt('OF '+L.length,40,63,COL.dim,6,'center');txt(open?'OPEN NOW':'SAVED',40,74,open?COL.g:COL.dim,6,'center');
   if(p&&p.t){const d=new Date(p.t);txt(d.getDate()+' '+['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][d.getMonth()]+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),40,84,'#5d6169',5.5,'center')}
   const list=(x0,w,rows,s3,c)=>{const n=rows.length,st=clamp(s3-2,0,Math.max(0,n-6));for(let r=0;r<6&&st+r<n;r++){const i=st+r,y=22+r*12;
-      if(i===s3)selB(x0,y-1,w,11,c);txt(rows[i],x0+4,y+7.5,i===s3?selTx('#07080a'):c,7.5)}
+      if(i===s3){g.fillStyle=c;g.fillRect(x0,y-1,w,11)}txt(rows[i],x0+4,y+7.5,i===s3?'#07080a':c,7.5)}
     if(n>6){const h=72*6/n;ln(x0+w+4,21,x0+w+4,93,'#1c1e22',1.5);ln(x0+w+4,21+72*st/n,x0+w+4,21+72*st/n+h,c,1.5)}};
   list(84,128,L.map(q=>(q.id===M.cur?'▸ ':'')+q.name),sel,COL.b);list(222,96,PJA,PJ.act,COL.g);
   if(SYS.est)txt(mb(SYS.est.usage||0)+' USED',W-8,98.5,'#4a4d54',5,'right');
@@ -2639,7 +2639,7 @@ function drawUsb(t){const fs=usbFiles(),dr=UB.local&&UB.kind!=='project'?{label:
   if(!dr){txt('NO USB STICK',CX,52,COL.w,10,'center');txt('PLUG ONE IN: FILES GO IN ITS KS-1 FOLDER',CX,66,COL.dim,6,'center');return}
   txt(dr.local?'FOLDER · '+fs.length+' FILES · TURN BLUE TO HEAR EACH ONE':dr.label+' · '+mb(dr.free||0)+' FREE',8,24,COL.dim,6);txt(UB.kind==='project'?'PROJECTS (.web1)':'SAMPLES (WAV · MP3 · AIFF · FLAC)',W-8,24,COL.o,6,'right');
   if(!fs.length){txt('NOTHING TO LOAD HERE YET',CX,56,COL.w,8,'center');txt('PUT FILES IN THE KS-1 FOLDER OF THE STICK',CX,68,COL.dim,6,'center');return}
-  const st=clamp(UB.sel-3,0,Math.max(0,fs.length-7));for(let r=0;r<7&&st+r<fs.length;r++){const i=st+r,f=fs[i],y=30+r*10,on=i===UB.sel;if(on)selB(8,y-1,W-16,9.5,COL.b);
+  const st=clamp(UB.sel-3,0,Math.max(0,fs.length-7));for(let r=0;r<7&&st+r<fs.length;r++){const i=st+r,f=fs[i],y=30+r*10,on=i===UB.sel;if(on){g.fillStyle=COL.b;g.fillRect(8,y-1,W-16,9.5)}
     txt(f.name.slice(0,44),12,y+6.5,on?'#07080a':COL.w,6.5);if(on&&UB.pv&&AC&&AC.currentTime<UB.pv.at+UB.pv.d){const u=(AC.currentTime-UB.pv.at)/UB.pv.d;g.fillStyle='#07080a';g.fillRect(8,y+7.6,(W-16)*u,.9)}txt(mb(f.size),W-12,y+6.5,on?'#07080a':COL.dim,6,'right')}}
 // the IANA names of the timezone list, so summer time is right and the device's clock can follow the choice
 const TZN=[null,'Pacific/Honolulu','America/Los_Angeles','America/Denver','America/Chicago','America/New_York','America/Sao_Paulo','Europe/London','Europe/Paris','Europe/Athens','Europe/Moscow','Asia/Dubai','Asia/Kolkata','Asia/Bangkok','Asia/Singapore','Asia/Tokyo','Australia/Sydney','Pacific/Auckland'];
@@ -2726,7 +2726,7 @@ function drawSys(t){const it=sysItems(),sel=clamp(SYS.i,0,it.length-1),cur=it[se
   // middle: sections · right: items with their values
   const top=ZT+9,rh=Math.min(17,(ZH-18)/6),fs=Math.min(6,rh*.4);
   const list=(x0,w,rows,sel,c,val)=>{const n=rows.length,st=clamp(sel-2,0,Math.max(0,n-6));for(let r=0;r<6&&st+r<n;r++){const i=st+r,y=top+r*rh,by=y+rh/2-1+fs/2;
-      if(i===sel)selB(x0,y,w,rh-2,c);pT(rows[i],x0+5,by,fs,i===sel?selTx():c,'left',{ls:.4});if(val){const v=val(i);pT(v,x0+w-5,by,fs*.86,i===sel?selTx():COL.w,'right',{ls:.3})}}
+      if(i===sel)pf(x0,y,w,rh-2,c);pT(rows[i],x0+5,by,fs,i===sel?LC.bg:c,'left',{ls:.4});if(val){const v=val(i);pT(v,x0+w-5,by,fs*.86,i===sel?LC.bg:COL.w,'right',{ls:.3})}}
     if(n>6){const H6=rh*6-2,hh=H6*6/n;pl(x0+w+4,top,x0+w+4,top+H6,LC.dv2,PW.s);pl(x0+w+4,top+H6*st/n,x0+w+4,top+H6*st/n+hh,c,PW.s)}};
   list(98,62,SYSN,SYS.s,COL.b);list(170,156,it.map(x=>x.n),sel,COL.g,i=>{const v=it[i].v();return v.length>18?v.slice(0,18):v});
   if(cur.act&&SYS.arm>.02){const ay=ZB-30;g.fillStyle='rgba(7,8,10,.9)';g.fillRect(170,ay,156,26);prr(172.5,ay+14.5,150,8,COL.w,PW.s);pf(174.5,ay+16.5,147*SYS.arm,4,COL.w);pT(cur.n+'?',174,ay+10,4.6,COL.red,'left',{ls:.6})}
@@ -3686,11 +3686,6 @@ const pd=(x,y,r,c)=>{D_FS.set.call(g,c);g.beginPath();g.arc(x,y,Math.max(.1,r),0
 const pp=(fn,x0,x1,c,w,n)=>{n=n||160;D_SS.set.call(g,c);D_LW.set.call(g,w||PW.m);g.beginPath();for(let i=0;i<=n;i++){const u=i/n,x=x0+(x1-x0)*u,y=fn(u);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke()};
 const prr=(x,y,w,h,c,lw,r)=>{D_SS.set.call(g,c);D_LW.set.call(g,lw||PW.m);g.beginPath();if(r)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.stroke()};
 const pf=(x,y,w,h,c,r)=>{D_FS.set.call(g,c);g.beginPath();if(r)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);g.fill()};
-/* one drawing language: a selection or a level is an outline with a faint 20% tint inside, never a solid block, and its text stays white;
-   pictures don't repeat the knob row's numbers. ?lang=0 shows the old solid bars to compare */
-const DLANG=!/[?&]lang=0\b/.test(location.search);let ENGPIC=false;
-const selB=(x,y,w,h,c,r)=>{if(!DLANG)return pf(x,y,w,h,c,r);g.save();g.globalAlpha*=.2;pf(x,y,w,h,c,r);g.restore();prr(x+.4,y+.4,w-.8,h-.8,c,PW.h,r||0)};
-const selTx=(old)=>DLANG?COL.w:(old||LC.bg);
 const pT=(s,x,y,h,c,al,o)=>sfText(s,x,y,c,h,al||'left',o);   // text by cap height
 const pTW=(s,h,ls)=>sfWidth(sfNorm(s),h,ls||0);
 const pL=(s,x,y,c,al,h)=>sfText(s,x,y,c,h||4.2,al||'left',{ls:1});  // a small tracked label
@@ -3813,15 +3808,11 @@ function respCurve(fc,q1,q2,top,k,y0,c){g.beginPath();for(let i=0;i<=220;i++){co
   g.strokeStyle=c;g.lineWidth=1.6;g.stroke()}
 let neonS=0;
 // pixel sprites for the game-style screens: one character per pixel, '.' is empty
-const spr=(rows,x,y,px,pal)=>{if(DLANG&&rows===SHIP)return shipL(x,y,px,pal);for(let j=0;j<rows.length;j++){const r=rows[j];for(let i=0;i<r.length;i++){const c=r[i];if(c!=='.'){g.fillStyle=pal[c];g.fillRect(x+i*px,y+j*px,px+.05,px+.05)}}}};
-// the ship in lines: the hull, the cockpit and the flame, on the same 12×7 grid as the old pixel sprite
-const shipL=(x,y,px,pal)=>{const P=(a,b)=>[x+a*px,y+b*px],path=(pts,c,w,close)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();pts.forEach((q,i)=>{const[X,Y]=P(q[0],q[1]);i?g.lineTo(X,Y):g.moveTo(X,Y)});if(close)g.closePath();g.stroke()};
-  const w=px>1?PW.s:PW.h;path([[1,0],[2.5,0],[5,2.4],[9,2.6],[12,3.5],[9,4.4],[5,4.6],[2.5,7],[1,7],[2,4.4],[1,3.5],[2,2.6]],pal.b,w,true);
-  path([[7,3],[9.5,3.5],[7,4]],pal.w,w,false);path([[1,2.8],[-1.2,3.5],[1,4.2]],pal.o,w,false)};
+const spr=(rows,x,y,px,pal)=>{for(let j=0;j<rows.length;j++){const r=rows[j];for(let i=0;i<r.length;i++){const c=r[i];if(c!=='.'){g.fillStyle=pal[c];g.fillRect(x+i*px,y+j*px,px+.05,px+.05)}}}};
 const SHIP=['.bb.........','.bbbb.......','obbbbbbww...','oobbbbbbbbbw','obbbbbbww...','.bbbb.......','.bb.........'];
 // small labels: tracked capitals; meters: a slim track with a round coloured fill (and an optional label on the left)
 const lab=(s,x,y,c,al='left',sz=5.2)=>{g.letterSpacing='.55px';txt(s,x,y,c,sz,al);g.letterSpacing='0px'};
-const meter=(x0,x1,y,v,c,lb)=>{if(DLANG&&ENGPIC)return;if(lb){lab(lb,x0,y+1.9,c);x0+=g.measureText(lb).width+6}ln(x0,y,x1,y,'#1f2227',1.6);if(v>.005)ln(x0,y,x0+(x1-x0)*clamp(v),y,c,1.6)};
+const meter=(x0,x1,y,v,c,lb)=>{if(lb){lab(lb,x0,y+1.9,c);x0+=g.measureText(lb).width+6}ln(x0,y,x1,y,'#1f2227',1.6);if(v>.005)ln(x0,y,x0+(x1-x0)*clamp(v),y,c,1.6)};
 const ALIEN=[['...gg...','.gggggg.','gg.ww.gg','gggggggg','.g.gg.g.','g.g..g.g'],['...gg...','.gggggg.','gg.ww.gg','gggggggg','.g.gg.g.','.g.g.g.g']];
 const HERO={st:[],sh:[],fo:[],pa:[],sc:0,lt:-1,last:0,y:CY};const CHS={x:1,y:1,z:0,tr:[],sx:3};
 // the newest note that has started and is held, or was let go less than rt seconds ago (for the engine screens)
@@ -3875,11 +3866,11 @@ const ENGDRAW=[
    // the chorus copy of the wave, sliding against it (left and right in the stereo chorus)
    g.strokeStyle='rgba(242,242,236,.28)';g.lineWidth=1.2;path(3.5*Math.sin(t*.5*6.2832),1.6);g.stroke();
    g.strokeStyle=COL.b;g.lineWidth=1.8;path(0,0);g.stroke();
-   if(!DLANG)lab('WIDTH '+Math.round(w*100)+'%',x0,24,COL.b);lab('SUB −1 OCT',W/2+30,24,COL.o);if(!DLANG)meter(W/2+78,W-16,22,p[3],COL.o);
+   lab('WIDTH '+Math.round(w*100)+'%',x0,24,COL.b);lab('SUB −1 OCT',W/2+30,24,COL.o);meter(W/2+78,W-16,22,p[3],COL.o);
    lab('CHORUS',W/2-34,24,COL.w);led(W/2-3,19.6,Math.sin(t*.5*6.2832)>0,COL.w,4);
-   lab(DLANG?'PWM':'PWM '+rate.toFixed(rate<1?2:1)+' HZ',x0,96,COL.g);plot(u=>CY+37-Math.sin(u*6.283*2+t*3)*3*p[1],x0+52,W-70,COL.g,1.2);lab('VCF 24 DB',W-16,96,COL.dim,'right')},
+   lab('PWM '+rate.toFixed(rate<1?2:1)+' HZ',x0,96,COL.g);plot(u=>CY+37-Math.sin(u*6.283*2+t*3)*3*p[1],x0+52,W-70,COL.g,1.2);lab('VCF 24 DB',W-16,96,COL.dim,'right')},
  (t,p,l)=>{p.forEach((v,i)=>{const x=W/8+i*W/4,top=19,hh=74,h=8+v*(hh-12);g.strokeStyle='#3a3d44';g.lineWidth=.8;g.beginPath();g.rect(x-16,top,32,hh,3);g.stroke();
-     for(let k=1;k<8;k++){const y=top+3+k*(hh-6)/8;ln(x+19,y,x+21,y,'#2a2d34',.6)}if(DLANG){selB(x-13,top+3,26,h,TC[i],2);ln(x-13,top+3+h,x+13,top+3+h,TC[i],1.9)}else{g.fillStyle=TC[i];g.beginPath();g.rect(x-13,top+3,26,h,2);g.fill();g.fillStyle='#08090b';g.beginPath();g.rect(x-8,top+h-4.5,16,2.6,1.3);g.fill()}});
+     for(let k=1;k<8;k++){const y=top+3+k*(hh-6)/8;ln(x+19,y,x+21,y,'#2a2d34',.6)}g.fillStyle=TC[i];g.beginPath();g.rect(x-13,top+3,26,h,2);g.fill();g.fillStyle='#08090b';g.beginPath();g.rect(x-8,top+h-4.5,16,2.6,1.3);g.fill()});
    scope(16,W-16,CY,12+l*14,'rgba(255,255,255,.25)')},
  (t,p,l)=>{const G=(.1+p[0]*.75)*4.5*Math.PI*(.7+l*.3);ln(14,CY-4,W-14,CY-4,'#1a1c20',.6);plot(u=>CY-4-Math.sin(G*Math.sin(u*6.283*2+t*2)+p[1]*1.2)*32,14,W-14,COL.b,1.6,300);
    plot(u=>CY-4-Math.sin(u*6.283*2+t*2)*32,14,W-14,'rgba(255,255,255,.18)');meter(14,CX-8,95,p[2],COL.y,'OCTAVE');meter(CX+8,W-14,95,p[3],COL.o,'TONE')},
@@ -4033,7 +4024,7 @@ const ENGDRAW=[
    g.strokeStyle=COL.dim;g.lineWidth=1;g.strokeRect(cx-R-8.5,CY-R-8.5,2*R+17,2*R+17);[[cx-R-4,CY-R-4],[cx+R+4,CY-R-4],[cx-R-4,CY+R+4],[cx+R+4,CY+R+4]].forEach(([x,y])=>circ(x,y,1.2,COL.dim,true));
    for(let k=0;k<Math.round(p[1]*4);k++){g.globalAlpha=.5-k*.1;circ(cx,CY,R+2+k*2.2+push*.4,COL.o)}g.globalAlpha=1;
    circ(cx,CY,R,COL.w);circ(cx,CY,R*.78+push*.6,'#8a8e96');circ(cx,CY,R*.52+push*.9,'#5d6169');circ(cx,CY,8+push*1.4,COL.o,true);
-   const gx0=CX-20,gx1=W-18,gy0=24,gy1=CY+30,T=.5,dr=p[0]*2.4,tt=.015+p[0]*.07;ln(gx0,gy1+.5,gx1,gy1+.5,COL.dim,.5);lab('PITCH',gx0,24,COL.dim);if(!DLANG)lab('GLIDE '+Math.round(p[2]*p[2]*600)+' MS',gx1,24,COL.g,'right');
+   const gx0=CX-20,gx1=W-18,gy0=24,gy1=CY+30,T=.5,dr=p[0]*2.4,tt=.015+p[0]*.07;ln(gx0,gy1+.5,gx1,gy1+.5,COL.dim,.5);lab('PITCH',gx0,24,COL.dim);lab('GLIDE '+Math.round(p[2]*p[2]*600)+' MS',gx1,24,COL.g,'right');
    plot(u=>{const tm=u*T,dv=dr*Math.exp(-tm/(tt/3));return gy1-12-dv/2.4*(gy1-gy0-20)},gx0,gx1,COL.b,1.6);
    const u=Math.min(1,s/T),dv=dr*Math.exp(-u*T/(tt/3));circ(gx0+(gx1-gx0)*u,gy1-12-dv/2.4*(gy1-gy0-20),2.6+l*2,COL.o,true);
    meter(gx0,gx1,95,p[3],COL.o,'TONE')},
@@ -4151,10 +4142,10 @@ const ENGDRAW=[
  (t,p,l)=>{const fi=idx(p[0],8),F=BYTEF[fi],nb=8-idx(p[1],8),k=idx(p[2],8),spb=[1,2,4,8][idx(p[3],4)],now=AC.currentTime;let v0=null;
    voices.forEach(v=>{if(v.t0>now+.02)return;const rel=v.off?now-(v.offAt??now):0;if(v.off&&rel>.15)return;if(!v0||v.t0>v0.t0)v0=v});
    const el=v0?now-v0.t0:0,sf=el*S.bpm/60*spb,s=Math.floor(sf),r=Math.floor((sf-s)*256),x0=96,cw=4,nc=Math.floor((W-14-x0)/cw),y0=21,rh=9,sc=Math.floor(el*700);
-   if(!DLANG){txt(BYTEN[fi],14,44,COL.b,14);lab('SHIFT '+k,14,58,COL.w);lab(nb+' BIT',54,58,COL.g);lab('STEP '+['1/4','1/8','1/16','1/32'][idx(p[3],4)],14,70,COL.o)}
+   txt(BYTEN[fi],14,44,COL.b,14);lab('SHIFT '+k,14,58,COL.w);lab(nb+' BIT',54,58,COL.g);lab('STEP '+['1/4','1/8','1/16','1/32'][idx(p[3],4)],14,70,COL.o);
    for(let i=0;i<16;i++){const x=14+i*4.6,cur=v0&&(s&15)===i;g.fillStyle=cur?COL.o:'#1f2227';g.fillRect(x,80,3.4,5)}
    g.globalAlpha=v0?1:.45;for(let c=0;c<nc;c++){const v=F(sc+c*9,s,k,r)&255;for(let b=0;b<8;b++){const on=(v>>(7-b))&1,x=x0+c*cw,y=y0+b*rh;
-     if(DLANG){if(on){g.strokeStyle=b<nb?TC[b>>1]:'#3a3d44';g.lineWidth=PW.h;g.strokeRect(x+.4,y+.4,cw-1.8,rh-2.3)}}else{g.fillStyle=!on?'#15171b':b<nb?TC[b>>1]:'#3a3d44';g.fillRect(x,y,cw-1,rh-1.5)}}}g.globalAlpha=1},
+     g.fillStyle=!on?'#15171b':b<nb?TC[b>>1]:'#3a3d44';g.fillRect(x,y,cw-1,rh-1.5)}}g.globalAlpha=1},
  // SPIRAL: the eight layers as dots on a spiral, one turn per octave, the lowest in the middle. While a note plays they wind outwards
  // (or inwards) along it, the outermost fading as a new one appears in the middle, so the motion never ends. A dot's size is its
  // layer's level (WIDTH), TONE adds a ring; the direction and the time per octave are written on the left
@@ -4735,8 +4726,8 @@ function drawMacro(t,P){const M=P.mac||MACD,E=ENG[P.e],W4=MACW[P.e]||[0,0,0,0],d
   for(let k=0;k<=20;k++){const a=Math.PI*(.75+k*.075),r2=r+(k%5?5:8);ln(cx+Math.cos(a)*(r+3),cy+Math.sin(a)*(r+3),cx+Math.cos(a)*r2,cy+Math.sin(a)*r2,k/20<=M[0]+1e-6?COL.b:'#33363d',1)}
   circ(cx,cy,r,COL.w);const a=Math.PI*(.75+M[0]*1.5);ln(cx,cy,cx+Math.cos(a)*(r-4),cy+Math.sin(a)*(r-4),COL.o,2);txt('MACRO '+pct(M[0]),cx,cy+r+15,COL.b,6.5,'center');
   ln(96,18,96,96,'#26282e',.8);
-  for(let i=0;i<4;i++){const y=24+i*14,b=P.eng[i],v=clamp(b+dm*W4[i]),x0=150,ww=160;txt(E.pn[i],102,y+5,COL.w,DLANG?4.2:5.5);
-    if(DLANG){prr(x0,y,ww,5,'#3a3d44',PW.h);g.globalAlpha=.2;pf(x0+Math.min(b,v)*ww,y,Math.abs(v-b)*ww,5,TC[i]);g.globalAlpha=1}else{g.fillStyle='#16181c';g.fillRect(x0,y,ww,5);g.fillStyle=TC[i];g.globalAlpha=.85;g.fillRect(x0+Math.min(b,v)*ww,y,Math.abs(v-b)*ww,5);g.globalAlpha=1;}
+  for(let i=0;i<4;i++){const y=24+i*14,b=P.eng[i],v=clamp(b+dm*W4[i]),x0=150,ww=160;txt(E.pn[i],102,y+5,COL.w,5.5);
+    g.fillStyle='#16181c';g.fillRect(x0,y,ww,5);g.fillStyle=TC[i];g.globalAlpha=.85;g.fillRect(x0+Math.min(b,v)*ww,y,Math.abs(v-b)*ww,5);g.globalAlpha=1;
     ln(x0+b*ww,y-1.5,x0+b*ww,y+6.5,COL.dim,1);ln(x0+v*ww,y-2,x0+v*ww,y+7,COL.w,1.4)}
   txt('TONE '+bipF(M[2])+' · FX '+bipF(M[3])+' · ENGINE '+bipF(M[1]),102,88,COL.dim,5.5);txt('KNOB MOVES APPLY TO NEW NOTES',102,95,'#4a4d54',4.8)}
 function drawDrum(){const now=performance.now(),sel=S.pad|0,km=drumP[S.kit].km;{const ps=padSmp[S.kit][sel];if(ps)lab('SAMPLE',W-8-(g.font=`5.2px ${FONT}`,g.letterSpacing='.55px',g.measureText(KMODEL[idx(km[0],KMN)]+(km[1]>.5?' · CHOKE':'')).width)-8,24,COL.o,'right');g.letterSpacing='0px';lab(KMODEL[idx(km[0],KMN)]+(km[1]>.5?' · CHOKE':''),W-8,24,COL.dim,'right')}
@@ -4954,7 +4945,7 @@ function liveKey(i,on){if(!N.live)return;motLive(i,on);const H=LV.held,j=H.index
   const top=[...H].reverse().find(k=>k<5||k===7);if(top===undefined){P.postMessage({off:1});return}
   if(top<4){const div=[1,.5,.25,.125][top],len=Math.round(div*bd*AC.sampleRate),b=beatNow().b/div;P.postMessage({rep:len,off:Math.round((b-Math.floor(b))*len)})}
   else if(top===4)P.postMessage({frz:1});else P.postMessage({stop:1,T:bd*1.5})}
-function drawLive(t){const H=LV.held,x0=84,w=26;for(let i=0;i<8;i++){const on=H.includes(i),x=x0+i*w;if(on)selB(x,89,w-2,9,COL.o);txt((i+1)+' '+LVS[i],x+(w-2)/2,95.6,on?selTx('#07080a'):'#4a4d54',4.6,'center')}
+function drawLive(t){const H=LV.held,x0=84,w=26;for(let i=0;i<8;i++){const on=H.includes(i),x=x0+i*w;if(on){g.fillStyle=COL.o;g.fillRect(x,89,w-2,9)}txt((i+1)+' '+LVS[i],x+(w-2)/2,95.6,on?'#07080a':'#4a4d54',4.6,'center')}
   if(H.length){const k=H[H.length-1],nm=H.filter(i=>i!==k).map(i=>LVS[i]);g.fillStyle='rgba(7,8,10,.86)';g.fillRect(CX-70,42,140,30);txt(LVN[k],CX,58,COL.o,11,'center');txt(nm.length?'+ '+nm.join(' + '):'LIVE FX',CX,67,COL.dim,5.5,'center')}}
 function drawRack(t){drawRack0(t);drawLive(t)}
 function drawRack0(t){const b0=S.rkB?4:0,sel=S.rkSel,on=rkO(),i0=b0+sel,p=rkArr(i0),c=TC[sel],vy=68,E=FXL[rkTy(i0)];
@@ -5523,9 +5514,9 @@ function draw(ts){requestAnimationFrame(draw);const t=ts/1000;PERF.n++;if(ts-PER
   else if(S.mode==='mixer'&&S.mxB){title='MIXER B · '+['SENDS','SIDECHAIN','BOUNCE','EXPORT'][S.page]+(S.page===0?(S.shift?' ▸ DELAY':'  ·  SHIFT ▸ DELAY'):'');drawMixerB(t)}
   else if(S.mode==='mixer'){title='MIXER · '+['LEVEL & PAN','MULTIBAND COMP','EQ','MASTER'][S.page]+(S.shift?' ▸ '+['PAN','X-OVER & SPEED','FREQUENCY','LIMITER & WIDTH'][S.page]:'  ·  SHIFT ▸ '+['PAN','X-OVER','FREQ','MORE'][S.page]);drawMixer()}
   else{const nm=S.inst==='synth'?`SYNTH ${slotNm(S.slot)} · ${engOf().name}`:`DRUM ${S.kit+1} · ${KITS[S.kit]}`+(kmOf(drumP[S.kit])?' · '+KMODEL[kmOf(drumP[S.kit])]:'');
-    if(S.page===0){title=nm;if(S.inst==='drum'){drawDrum();drawPadInfo()}else if(slotSmp[S.slot]&&engOf()===SMP){drawSmp(P.smp)}else if(S.shift){title=nm+' · MACRO';drawMacro(t,P)}else{const en=slE(S.slot);if(S.sys.sv)ENGPANEL[en](t,P.eng,S.lvl);else{ENGPIC=true;try{ENGDRAW[en](t,P.eng,S.lvl)}finally{ENGPIC=false}if(!NOSCOPE.has(en))scope(20,W-20,92,6,'rgba(255,255,255,.28)')}}}
+    if(S.page===0){title=nm;if(S.inst==='drum'){drawDrum();drawPadInfo()}else if(slotSmp[S.slot]&&engOf()===SMP){drawSmp(P.smp)}else if(S.shift){title=nm+' · MACRO';drawMacro(t,P)}else{const en=slE(S.slot);if(S.sys.sv)ENGPANEL[en](t,P.eng,S.lvl);else{ENGDRAW[en](t,P.eng,S.lvl);if(!NOSCOPE.has(en))scope(20,W-20,92,6,'rgba(255,255,255,.28)')}}}
     else if(S.page===1){title=nm+(S.inst==='drum'?' · MIX':' · ENVELOPE');if(S.inst==='drum'){P.env.forEach((v,i)=>{const x=W/8+i*W/4;g.strokeStyle='#3a3d44';g.lineWidth=.8;g.beginPath();g.rect(x-11,21,22,72,3);g.stroke();for(let k=1;k<8;k++){const y=21+k*9;ln(x+14,y,x+16,y,'#2a2d34',.6)}
-      if(DLANG){selB(x-8,90-v*66,16,v*66,TC[i],2);ln(x-8,90-v*66,x+8,90-v*66,TC[i],1.9)}else{g.fillStyle=TC[i];g.beginPath();g.rect(x-8,90-v*66,16,v*66,2);g.fill();g.fillStyle='#08090b';g.beginPath();g.rect(x-5,90-v*66+3,10,2.4,1.2);g.fill()}})}else{drawEnv(P.env);const pm=P.pm||[0,.25,0,.8];
+      g.fillStyle=TC[i];g.beginPath();g.rect(x-8,90-v*66,16,v*66,2);g.fill();g.fillStyle='#08090b';g.beginPath();g.rect(x-5,90-v*66+3,10,2.4,1.2);g.fill()})}else{drawEnv(P.env);const pm=P.pm||[0,.25,0,.8];
       }}
     else if(S.page===2){title='FX · '+FXN[P.fxType];drawFx(t,P)}
     else{title='LFO '+(S.shift?'2':'1')+' · '+(S.inst==='synth'?slotNm(S.slot):'DRUM '+(S.kit+1));drawLfo(t,P)}}
@@ -5718,7 +5709,7 @@ ENGDRAW[0]=(t,p,l)=>{const s=Math.min(1.6,ZH/86),cy=ZC,lx=88,w=PW.m;
 ENGDRAW[22]=(t,p,l)=>{const w=idx(p[0],5),s=Math.min(1.6,ZH/86),px=s>1.1?5:4,cols=Math.floor(160/px),cyc=cols/4,x0=12,cy=Math.round(ZC-px/2),
     A=[null,[0,12],[0,4,7,12],[0,3,7,12]][idx(p[1],4)],st=1/(8+p[2]*52),s2=since(),held=voices.filter(v=>!v.off).map(v=>v.note).sort((a,b)=>a-b);
   for(let i=0;i<cols;i++){const u=(i/cyc+t*2)%1;let v;if(w<3)v=u<[.125,.25,.5][w]?1:-1;else if(w===3)v=Math.round((1-4*Math.abs(u-.5))*3)/3;else v=hash(Math.floor(i+t*30))*2-1;
-    const y=cy-Math.round(v*5)*px;if(!DLANG){g.globalAlpha=.35;pf(x0+i*px,Math.min(cy,y),px-1,Math.abs(y-cy)+px-1,COL.g);g.globalAlpha=1}pf(x0+i*px,y,px-1,px-1,i%Math.round(cyc)===0?COL.w:COL.g)}
+    const y=cy-Math.round(v*5)*px;g.globalAlpha=.35;pf(x0+i*px,Math.min(cy,y),px-1,Math.abs(y-cy)+px-1,COL.g);g.globalAlpha=1;pf(x0+i*px,y,px-1,px-1,i%Math.round(cyc)===0?COL.w:COL.g)}
   pL(['PULSE 12.5%','PULSE 25%','PULSE 50%','TRIANGLE','NOISE'][w],x0,ZT+12,COL.b,'left',4.4);pL(A?['','OCTAVE','MAJOR','MINOR'][idx(p[1],4)]+' ARP':'NO ARP',x0,ZB-6,COL.g,'left',4.4);
   const rows=13,px2=Math.max(6,Math.min(7,Math.floor((ZH-12)/rows))),gc=Math.floor(140/px2),gx=W-12-gc*px2,gy=Math.round(ZC-rows*px2/2),pt=performance.now(),dur=(A?st:.15)*1000;
   if(!CHIPR.at||pt-CHIPR.at>=dur){const steps=Math.min(gc,CHIPR.at?Math.floor((pt-CHIPR.at)/dur):1);
@@ -5748,7 +5739,7 @@ drawRack0=function(t){const b0=S.rkB?4:0,sel=S.rkSel,on=rkO(),i0=b0+sel,p=rkArr(
   g.save();g.beginPath();g.rect(0,top,W,bot-top);g.clip();g.globalAlpha=on[sel]?1:.18;E.dr(t,p,c,vy,N.rack&&N.rack.u[i0]);g.restore();g.globalAlpha=1;RKS=1;
   pT(on[sel]?'ON':'OFF',W-10,ZB-6,5,on[sel]?c:LC.lb,'right',{ls:.6});
   if(!S.shift)pT('T'+(sel+1)+' AGAIN = ON/OFF',10,ZB-6,4.2,LC.lb,'left',{ls:.6})};
-drawLive=function(t){const H2=LV.held,x0=84,w=26,y=ZB-15;for(let i=0;i<8;i++){const on=H2.includes(i),x=x0+i*w;if(on)selB(x,y,w-2,11,COL.o);pT((i+1)+' '+LVS[i],x+(w-2)/2,y+7.8,4,on?selTx():LC.lb,'center',{ls:.3})}
+drawLive=function(t){const H2=LV.held,x0=84,w=26,y=ZB-15;for(let i=0;i<8;i++){const on=H2.includes(i),x=x0+i*w;if(on)pf(x,y,w-2,11,COL.o);pT((i+1)+' '+LVS[i],x+(w-2)/2,y+7.8,4,on?LC.bg:LC.lb,'center',{ls:.3})}
   if(H2.length){const k=H2[H2.length-1],nm=H2.filter(i=>i!==k).map(i=>LVS[i]);g.globalAlpha=.9;pf(CX-76,ZC-18,152,34,LC.bg);g.globalAlpha=1;pT(LVN[k],CX,ZC+2,8,COL.o,'center');pT(nm.length?'+ '+nm.join(' + '):'LIVE FX',CX,ZC+11,4,LC.lb,'center',{ls:.6})}};
 {const E=FXL.find(e=>e.n==='DRIVE');E.dr=function(t,p,c,vy){const ty=idx(p[1],3),k=rkPre(p),A=RKS;
   pp(u=>vy-Math.sin(u*6.283*2+t*2)*18*A,24,W-24,'rgba(242,242,236,.22)',PW.s);pp(u=>vy-satF(ty,Math.sin(u*6.283*2+t*2)*.3*k)*Math.min(1,.6+.4/Math.sqrt(k))*20*A,24,W-24,c,PW.m,300)}}
@@ -5849,7 +5840,7 @@ drawTapeTracks=function(){const I=tapeInfo(),pos=I.pos,TW=tapeCol(),sel=S.track,
   const top=ZT+8,rh=Math.min(17,(ZH-24)/6),fs=Math.min(6.2,rh*.42);
   pp(u=>top+9-Math.sin(u*6.283*2+t*2)*4.5*(.4+S.lvl),16,64,COL.b,PW.m);pT(slotNm(sl),40,ZC+14,28,COL.w,'center');
   const list=(x0,w,items,sel,c)=>{const n=items.length,st=clamp(sel-2,0,Math.max(0,n-6));for(let r=0;r<6&&st+r<n;r++){const i=st+r,y=top+r*rh,by=y+rh/2-1+fs/2;
-      if(i===sel){selB(x0,y,w,rh-2,c);pT(items[i],x0+5,by,fs,selTx(),'left',{ls:.4})}else pT(items[i],x0+5,by,fs,c,'left',{ls:.4})}
+      if(i===sel){pf(x0,y,w,rh-2,c);pT(items[i],x0+5,by,fs,LC.bg,'left',{ls:.4})}else pT(items[i],x0+5,by,fs,c,'left',{ls:.4})}
     if(n>6){const H6=rh*6-2,hh=H6*6/n;pl(x0+w+5,top,x0+w+5,top+H6,LC.dv2,PW.s);pl(x0+w+5,top+H6*st/n,x0+w+5,top+H6*st/n+hh,c,PW.s)}};
   const yl=top+rh*6+7;
   if(performance.now()-MENU.et<2500){list(76,112,ENG.map((E,i)=>String(i+1).padStart(2,'0')+'  '+E.name),slE(sl),COL.w);pL('ENGINE LIBRARY',80,yl,LC.lb,'left',3.6)}
@@ -5864,7 +5855,7 @@ drawHelp=function(){const K=keyMap().slice(0,9),Sh=shiftMap().slice(0,9),y0=32,d
 // before an action runs, a box asks to confirm and fills as you turn (messages come as cards)
 drawProj=function(t){const M=pjm(),L=M.list,sel=clamp(PJ.sel,0,L.length-1),p=L[sel],top=ZT+4,rh=(ZH-7)/6,fs=9;
   const list=(x0,w,rows,s3,c)=>{const n=rows.length,st=clamp(s3-2,0,Math.max(0,n-6));for(let r=0;r<6&&st+r<n;r++){const i=st+r,y=top+r*rh,s=rows[i],tw=pTW(s,fs,.4),h=tw>w-12?fs*(w-12)/tw:fs,by=y+rh/2-1+h/2;
-      if(i===s3){selB(x0,y,w,rh-2,c,1.5);pT(s,x0+6,by,h,selTx(),'left',{ls:.4})}else pT(s,x0+6,by,h,c,'left',{ls:.4})}
+      if(i===s3){pf(x0,y,w,rh-2,c,1.5);pT(s,x0+6,by,h,LC.bg,'left',{ls:.4})}else pT(s,x0+6,by,h,c,'left',{ls:.4})}
     if(n>6){const H6=rh*6-2,hh=H6*6/n;pl(x0+w+5,top,x0+w+5,top+H6,LC.dv2,PW.s);pl(x0+w+5,top+H6*st/n,x0+w+5,top+H6*st/n+hh,c,PW.s)}};
   list(8,182,L.map(q=>(q.id===M.cur?'▸ ':'')+q.name),sel,COL.b);list(206,W-220,PJA,PJ.act,COL.g);
   if(PJ.arm>.02&&p){const what=PJA[PJ.act]+(['OPEN','DUPLICATE','RENAME','DELETE','SAVE FILE'].includes(PJA[PJ.act])?' "'+p.name+'"':'')+'?',y=ZB-42;
@@ -5884,8 +5875,8 @@ drawMacro=function(t,P){const M=P.mac||MACD,E=ENG[P.e],W4=MACW[P.e]||[0,0,0,0],d
   for(let k=0;k<=20;k++){const a=Math.PI*(.75+k*.075),r2=r+(k%5?7:11);pl(cx+Math.cos(a)*(r+4),cy+Math.sin(a)*(r+4),cx+Math.cos(a)*r2,cy+Math.sin(a)*r2,k/20<=M[0]+1e-6?COL.b:LC.dv3,PW.s)}
   pc(cx,cy,r,COL.w,PW.m);const a=Math.PI*(.75+M[0]*1.5);pl(cx,cy,cx+Math.cos(a)*(r-6),cy+Math.sin(a)*(r-6),COL.o,2.4);pT('MACRO',cx,cy+r+24,9,COL.b,'center',{ls:.8});
   pl(112,ZT+10,112,ZB-10,LC.dv2,PW.h);const rh=(ZH-30)/3,x0=178,ww=W-12-x0,bh=10;
-  for(let i=0;i<4;i++){const y=ZT+15+i*rh,b=P.eng[i],v=clamp(b+dm*W4[i]);pT(E.pn[i],122,y+(DLANG?2:3.5),DLANG?4.2:7,DLANG?LC.lb:COL.w,'left',{ls:DLANG?1:.5});
-    if(DLANG)prr(x0+.4,y-bh/2+.4,ww-.8,bh-.8,LC.dv2,PW.h,2);else pf(x0,y-bh/2,ww,bh,'#16181c',2);g.globalAlpha=DLANG?.2:.85;pf(x0+Math.min(b,v)*ww,y-bh/2,Math.max(.01,Math.abs(v-b)*ww),bh,TC[i]);g.globalAlpha=1;
+  for(let i=0;i<4;i++){const y=ZT+15+i*rh,b=P.eng[i],v=clamp(b+dm*W4[i]);pT(E.pn[i],122,y+3.5,7,COL.w,'left',{ls:.5});
+    pf(x0,y-bh/2,ww,bh,'#16181c',2);g.globalAlpha=.85;pf(x0+Math.min(b,v)*ww,y-bh/2,Math.max(.01,Math.abs(v-b)*ww),bh,TC[i]);g.globalAlpha=1;
     pl(x0+b*ww,y-bh/2-2,x0+b*ww,y+bh/2+2,LC.lb,PW.t);pl(x0+v*ww,y-bh/2-3,x0+v*ww,y+bh/2+3,COL.w,PW.m)}};
 // ENVELOPE: the release ends on the ground line's right end like the attack starts on its left end;
 // blue moves the first dot, green the second, yellow the sustain line, red the third dot. Each segment's area is lightly filled in its colour
@@ -5934,7 +5925,7 @@ drawErase=function(t){const now=performance.now(),run=ER.t0&&!ER.done,fin=ER.don
 drawChain=function(){const L=seq.ch.length,pl=seq.playing&&seq.cur>=0&&L,n=pl?seq.cur%L+1:L,s=''+n,h=80;   // stopped: how many steps; playing: the step that sounds, counting up, in red
   pT(s,CX,ZC+h/2,h,pl?COL.red:COL.w,'center',{ls:1})};
 // LIVE FX: the strip of the eight keys along the bottom; the one held shows in the card
-drawLive=function(t){const H2=LV.held,x0=84,w=26,y=ZB-15;for(let i=0;i<8;i++){const on=H2.includes(i),x=x0+i*w;if(on)selB(x,y,w-2,11,COL.o);pT((i+1)+' '+LVS[i],x+(w-2)/2,y+7.8,4,on?selTx():LC.lb,'center',{ls:.3})}};
+drawLive=function(t){const H2=LV.held,x0=84,w=26,y=ZB-15;for(let i=0;i<8;i++){const on=H2.includes(i),x=x0+i*w;if(on)pf(x,y,w-2,11,COL.o);pT((i+1)+' '+LVS[i],x+(w-2)/2,y+7.8,4,on?LC.bg:LC.lb,'center',{ls:.3})}};
 
 requestAnimationFrame(draw);
 {const b=()=>{requestAnimationFrame(b);blit()};requestAnimationFrame(b)}
