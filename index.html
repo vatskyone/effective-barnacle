@@ -3511,13 +3511,18 @@ setInterval(()=>{if(!AC)return;const now=AC.currentTime,beat=60/S.bpm;let bn=bea
 },20);
 
 /* ───────────── screen ───────────── */
-const cv=$('#scr'),vg=cv.getContext('2d'),oc=document.createElement('canvas'),g=oc.getContext('2d'),W=334,H=130,CX=W/2,CY=57;oc.width=W*3;oc.height=H*3;g.scale(3,3);cv.width=W*3;cv.height=H*3;
+/* on the KS-1 panel (?hw, from hardware/pi/hw.html) the screen is drawn once at the panel window's own pixels (?px=636x334),
+   so nothing is scaled after drawing; everywhere else it is drawn at 3x for the browser to show at any size */
+const PIX=/[?&]hw\b/.test(location.search),PXM=/[?&]px=(\d+)x(\d+)/.exec(location.search),PXW=PIX?(PXM?+PXM[1]:636):0,PXH=PIX?(PXM?+PXM[2]:334):0;
+const cv=$('#scr'),vg=cv.getContext('2d'),oc=document.createElement('canvas'),g=oc.getContext('2d'),W=334,H=130,CX=W/2,CY=57,SK=PIX?PXW/W:3;   // SK: device pixels per screen unit
+oc.width=cv.width=PIX?PXW:W*3;oc.height=cv.height=PIX?PXH:H*3;g.scale(SK,SK);vg.imageSmoothingEnabled=false;
 /* the screen tile can be taller than 334:130. Everything is drawn at 334x130 off-screen, then copied so the header stays at the top,
    the footer sits on the bottom edge and the middle is centred: the screen fills its tile without stretching */
-let VH=H;function scrSize(){const t=cv.parentNode,w=t.offsetWidth,h=t.offsetHeight;if(!w)return;const v=Math.max(H,Math.round(W*h/w));if(v!==VH){VH=v;cv.height=VH*3;oc.height=VH*3}}
+let VH=PIX?Math.max(H,Math.floor(PXH/SK)):H;function scrSize(){if(PIX)return;const t=cv.parentNode,w=t.offsetWidth,h=t.offsetHeight;if(!w)return;const v=Math.max(H,Math.round(W*h/w));if(v!==VH){VH=v;cv.height=VH*3;oc.height=VH*3}}
 let FULL=false;
-function blit(){const e=(VH-H)*3,X=oc.width;if(!e||LOOK.full){vg.drawImage(oc,0,0);return}vg.fillStyle='#07080a';vg.fillRect(0,0,X,cv.height);
-  if(FULL){vg.drawImage(oc,0,Math.round(e/2));return}vg.drawImage(oc,0,0,X,42,0,0,X,42);vg.drawImage(oc,0,42,X,258,0,42+Math.round(e/2),X,258);vg.drawImage(oc,0,300,X,90,0,300+e,X,90)}
+function blit(){const e=Math.round((VH-H)*SK),X=oc.width;if(!e||LOOK.full){vg.drawImage(oc,0,0);return}vg.fillStyle='#07080a';vg.fillRect(0,0,X,cv.height);
+  if(FULL){vg.drawImage(oc,0,Math.round(e/2));return}const r1=Math.round(14*SK),r2=Math.round(100*SK),r3=Math.round(H*SK);   // header, middle and footer rows (42, 300 and 390 at 3x)
+  vg.drawImage(oc,0,0,X,r1,0,0,X,r1);vg.drawImage(oc,0,r1,X,r2-r1,0,r1+Math.round(e/2),X,r2-r1);vg.drawImage(oc,0,r2,X,r3-r2,0,r2+e,X,r3-r2)}
 addEventListener('resize',scrSize);scrSize();
 const FONT='"Helvetica Neue",Helvetica,Arial,sans-serif';
 /* ── KS-1 line look: every screen text drawn with a monoline pen type, lines with a heavier pen, grey helper lines in dim violet,
@@ -3650,8 +3655,68 @@ let _X=0,_Y=0,_K=1;
 const MR=(x,y)=>{const R=MAP.rg;if(R)for(let i=0;i<R.length;i++){const r=R[i];if(x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])return r}return null};
 function MP(x,y){const r=MAP.rg?MR(x,y):null;if(r){_X=r[4]+(x-r[6])*r[8];_Y=r[5]+(y-r[7])*r[8];_K=r[8]}else{_X=MAP.ax*x+MAP.bx;_Y=MAP.ay*y+MAP.by;_K=MAP.rs}}
 function tsOf(){const f=fontInfo(g.font);return f.size>=9?MAP.big:MAP.ts}
+/* ── pixel-exact pen on the KS-1 panel (PIX): pens are whole pixels wide (1, 2 or 3 px), and lines that run straight across
+   or straight up and down, boxes and filled blocks land on the pixel grid, so they are one crisp pixel column, not a smear.
+   Curves and slants keep their smoothing. Points are snapped in device pixels after every transform, so the fit and the
+   squeeze still work. A moveTo waits for the next step, so a straight line can move both of its ends; boxes wait for the
+   stroke or fill, because a stroked box sits on pixel centres and a filled one on pixel edges. ── */
+// pen widths on the panel, in device pixels: helper lines and small text 1 px, main lines and values 2 px, one accent 3 px;
+// a pen drawn deliberately thick keeps its width (?pen=near keeps every pen at its nearest whole pixel instead, to compare)
+const PXPEN=/[?&]pen=near\b/.test(location.search)?null:[[2,1],[4.5,2],[6.5,3]];
+const pxPen=d=>{if(!(d>0))return d;if(PXPEN)for(const[lim,w]of PXPEN)if(d<lim)return w;return Math.max(1,Math.round(d))};
+let PXON=false;   // set for each frame: on for the screens, off for the start-up tube look, which keeps its own soft drawing
+function pxSnap(P0){
+  let a=1,b=0,c=0,d=1,e=0,f=0,ok=false;                 // the current transform, read again after each change
+  const rd=()=>{const m=PR.getTransform.call(g);a=m.a;b=m.b;c=m.c;d=m.d;e=m.e;f=m.f;ok=true},T=()=>{if(!ok)rd()};
+  const dev=(x,y)=>[a*x+c*y+e,b*x+d*y+f],det=()=>a*d-b*c;
+  const usr=(X,Y)=>{const k=det(),x=X-e,y=Y-f;return Math.abs(k)<1e-9?null:[(d*x-c*y)/k,(a*y-b*x)/k]};
+  const sc=()=>Math.sqrt(Math.abs(det()));
+  const pen=()=>{T();return Math.max(1,Math.round(D_LW.get.call(g)*sc()))};   // the pen as set (already whole pixels)
+  const on=(v,w)=>w&1?Math.floor(v)+.5:Math.round(v);  // odd pens on pixel centres, even pens on pixel edges
+  const N={moveTo:PR.moveTo,lineTo:PR.lineTo,closePath:PR.closePath,beginPath:PR.beginPath};
+  const mv=(X,Y,ux,uy)=>{const u=usr(X,Y)||[ux,uy];N.moveTo.call(g,u[0],u[1])},lt=(X,Y,ux,uy)=>{const u=usr(X,Y)||[ux,uy];N.lineTo.call(g,u[0],u[1])};
+  let pend=null,has=false,lx=0,ly=0,rx=0,ry=0,lsn=false,sx=0,sy=0,srx=0,sry=0,ssn=false,box=[];   // last point drawn (and where it was asked for), the subpath's start
+  const flush=()=>{if(!pend)return;const[X,Y,ux,uy]=pend;pend=null;mv(X,Y,ux,uy);lx=sx=rx=srx=X;ly=sy=ry=sry=Y;lsn=ssn=false;has=true};
+  const boxes=fill=>{if(!box.length)return;const w=fill?0:pen();T();
+    for(const[x0,y0,x1,y1]of box){const s=v=>fill?Math.round(v):on(v,w),X0=s(x0),Y0=s(y0);let X1=s(x1),Y1=s(y1);
+      if(fill){if(X1<=X0)X1=X0+1;if(Y1<=Y0)Y1=Y0+1}
+      mv(X0,Y0,0,0);lt(X1,Y0,0,0);lt(X1,Y1,0,0);lt(X0,Y1,0,0);N.closePath.call(g)}
+    box=[];has=false};
+  const pre=()=>{flush();has=false};                    // a curve or other step: the point after it is not known here
+  // the path's own steps
+  const O={};['moveTo','lineTo','quadraticCurveTo','bezierCurveTo','arc','arcTo','ellipse','roundRect','rect','fillRect','clearRect','strokeRect','translate','rotate','scale','transform'].forEach(n=>O[n]=P0[n]);
+  ['beginPath','closePath','stroke','isPointInStroke','fill','clip','isPointInPath','setTransform','resetTransform','restore'].forEach(n=>O[n]=PR[n]);
+  const wrap=(n,fn)=>function(...v){return PXON?fn.apply(this,v):O[n].apply(this,v)};
+  P0.moveTo=wrap('moveTo',function(x,y){T();flush();const[X,Y]=dev(x,y);pend=[X,Y,x,y]});
+  P0.lineTo=wrap('lineTo',function(x,y){T();const[X,Y]=dev(x,y);
+    let px,py,qx,qy,ref=false;if(pend){px=qx=pend[0];py=qy=pend[1];ref=true}else if(has){px=lx;py=ly;qx=rx;qy=ry;ref=lsn}   // direction from where the points were asked for
+    const ax=px!=null&&Math.abs(Y-qy)<.05&&Math.abs(X-qx)>=.05,ay=px!=null&&Math.abs(X-qx)<.05&&Math.abs(Y-qy)>=.05;
+    if(ref&&(ax||ay)){const w=pen();let X0=px,Y0=py;
+      if(pend){X0=on(px,w);Y0=on(py,w);mv(X0,Y0,pend[2],pend[3]);sx=X0;sy=Y0;srx=px;sry=py;ssn=true;pend=null}
+      const X1=ax?on(X,w):X0,Y1=ay?on(Y,w):Y0;lt(X1,Y1,x,y);lx=X1;ly=Y1;rx=X;ry=Y;lsn=has=true;return}
+    flush();N.lineTo.call(g,x,y);lx=rx=X;ly=ry=Y;lsn=false;has=true});
+  ['quadraticCurveTo','bezierCurveTo','arc','arcTo','ellipse','roundRect'].forEach(n=>{const o=O[n];P0[n]=wrap(n,function(...v){pre();return o.apply(this,v)})});
+  P0.rect=wrap('rect',function(x,y,w,h){T();if(Math.abs(b)>1e-6||Math.abs(c)>1e-6){pre();return PR.rect.call(this,x,y,w,h)}
+    flush();const[X0,Y0]=dev(x,y),[X1,Y1]=dev(x+w,y+h);box.push([Math.min(X0,X1),Math.min(Y0,Y1),Math.max(X0,X1),Math.max(Y0,Y1)]);has=false});
+  g.beginPath=function(){pend=null;box=[];has=false;return N.beginPath.call(this)};   // always: nothing waits from one path to the next
+  g.closePath=wrap('closePath',function(){flush();N.closePath.call(this);if(has){lx=sx;ly=sy;rx=srx;ry=sry;lsn=ssn}});
+  ['stroke','isPointInStroke'].forEach(n=>{const o=PR[n];g[n]=wrap(n,function(...v){flush();boxes(false);return o.apply(this,v)})});
+  ['fill','clip','isPointInPath'].forEach(n=>{const o=PR[n];g[n]=wrap(n,function(...v){flush();boxes(true);return o.apply(this,v)})});
+  // blocks drawn straight away
+  const blk=(o,fill)=>function(x,y,w,h){if(!PXON)return o.call(this,x,y,w,h);T();if(Math.abs(b)>1e-6||Math.abs(c)>1e-6)return o.call(this,x,y,w,h);
+    const[X0,Y0]=dev(x,y),[X1,Y1]=dev(x+w,y+h),pw=fill?0:pen(),s=v=>fill?Math.round(v):on(v,pw);
+    let L=s(Math.min(X0,X1)),R=s(Math.max(X0,X1)),U=s(Math.min(Y0,Y1)),D=s(Math.max(Y0,Y1));if(fill){if(R<=L)R=L+1;if(D<=U)D=U+1}
+    const p=usr(L,U),q=usr(R,D);if(!p||!q)return o.call(this,x,y,w,h);return o.call(this,p[0],p[1],q[0]-p[0],q[1]-p[1])};
+  P0.fillRect=blk(P0.fillRect,true);P0.clearRect=blk(P0.clearRect,true);P0.strokeRect=blk(P0.strokeRect,false);
+  // transforms: read again on the next point
+  ['translate','rotate','scale','transform'].forEach(n=>{const o=P0[n];P0[n]=function(...v){ok=false;return o.apply(this,v)}});   // always, so the cached transform is never stale
+  ['setTransform','resetTransform','restore'].forEach(n=>{const o=PR[n];g[n]=function(...v){ok=false;return o.apply(this,v)}});
+  // pens: whole device pixels, at least one
+  const lw=D_LW.set;D_LW.set=function(v){if(PXON&&this===g){T();const k=sc();if(k>0&&isFinite(v)&&v>0)v=pxPen(v*k)/k}return lw.call(this,v)};
+}
 {const P0={};['moveTo','lineTo','quadraticCurveTo','bezierCurveTo','arc','arcTo','ellipse','rect','roundRect','fillRect','strokeRect','clearRect','drawImage','createLinearGradient','createRadialGradient','translate','rotate','scale','transform']
   .forEach(n=>P0[n]=PR[n]);
+  if(PIX&&!/[?&]snap=0\b/.test(location.search))pxSnap(P0);   // on the panel; ?snap=0 turns it off to compare
   g.moveTo=function(x,y){if(!MAP.on)return P0.moveTo.call(this,x,y);MP(x,y);return P0.moveTo.call(this,_X,_Y)};
   g.lineTo=function(x,y){if(!MAP.on)return P0.lineTo.call(this,x,y);MP(x,y);return P0.lineTo.call(this,_X,_Y)};
   g.quadraticCurveTo=function(a,b,x,y){if(!MAP.on)return P0.quadraticCurveTo.call(this,a,b,x,y);MP(a,b);const A=_X,B=_Y;MP(x,y);return P0.quadraticCurveTo.call(this,A,B,_X,_Y)};
@@ -5317,7 +5382,7 @@ function drawTip(){const e=performance.now()-TIP.at;if(!TIP.txt||e>5500||!S.sys.
   txt('TIP',8,ty+7.5,COL.o,5.5);fitT(TIP.txt,24,ty+7.5,COL.w,5.5,W-32);g.globalAlpha=1}
 /* start screen: a cube of eight glass slices turns, stops side-on, then the slices spread out and land between the letters of the title.
    Drawn at 334x130 like every screen, then given an old tube look: RGB stripes, scan lines, glow, colour fringes */
-const BOOT=(()=>{const PAL=['#4DA6F2','#62D063','#FFCF45','#FF4F3E'],N=8,P=46,F=190,CY0=50,DZ=P/(N-1),TY=60,FS=29,SX=1.1,TR=8,WORD='KESSA-ONE',X3=W*3,Y3=H*3;
+const BOOT=(()=>{const PAL=['#4DA6F2','#62D063','#FFCF45','#FF4F3E'],N=8,P=46,F=190,CY0=50,DZ=P/(N-1),TY=60,FS=29,SX=1.1,TR=8,WORD='KESSA-ONE',X3=Math.round(W*SK),Y3=Math.round(H*SK);
   const cl=(x,p=0,q=1)=>Math.max(p,Math.min(q,x)),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},eo=x=>1-Math.pow(1-cl(x),3),li=(p,q,k)=>p+(q-p)*k;
   const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),rgba=(c,a)=>'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';
   const grad=u=>{u=cl(u)*3;const i=Math.min(2,Math.floor(u)),f=u-i,p=hex(PAL[i]),q=hex(PAL[i+1]);return p.map((v,j)=>Math.round(li(v,q[j],f)))};
@@ -5370,8 +5435,8 @@ const BOOT=(()=>{const PAL=['#4DA6F2','#62D063','#FFCF45','#FF4F3E'],N=8,P=46,F=
     g.globalCompositeOperation='source-over';g.drawImage(V,0,0);g.restore();const r=R.getContext('2d');r.globalCompositeOperation='copy';r.drawImage(oc,0,0)}})();
 function boot(t){BOOT(t)}
 function draw(ts){requestAnimationFrame(draw);const t=ts/1000;PERF.n++;if(ts-PERF.t0>1000){PERF.fps=PERF.n*1000/(ts-PERF.t0);PERF.n=0;PERF.t0=ts;perfTick()}
-  SH=VH;LOOK.full=true;if(HW.off){g.setTransform(3,0,0,3,0,0);g.fillStyle='#07080a';g.fillRect(0,0,W,SH);txt('SAVED',CX,SH/2-7,COL.g,16,'center');txt('KS-1 IS TURNING OFF',CX,SH/2+11,COL.w,7,'center');return}g.setTransform(3,0,0,3,0,0);g.fillStyle='#07080a';g.fillRect(0,0,W,SH);
-  if(!AC){LOOK.full=false;lookOff();try{boot(t)}finally{lookOn()}return}
+  PXON=PIX;SH=VH;LOOK.full=true;if(HW.off){g.setTransform(SK,0,0,SK,0,0);g.fillStyle='#07080a';g.fillRect(0,0,W,PIX?PXH/SK:SH);txt('SAVED',CX,SH/2-7,COL.g,16,'center');txt('KS-1 IS TURNING OFF',CX,SH/2+11,COL.w,7,'center');return}g.setTransform(SK,0,0,SK,0,0);g.fillStyle='#07080a';g.fillRect(0,0,W,PIX?PXH/SK:SH);
+  if(!AC){LOOK.full=false;lookOff();PXON=false;try{boot(t)}finally{lookOn()}return}
   if(S.sys.sleep&&performance.now()-lastIn>S.sys.sleep*60000){g.fillStyle='#000';g.fillRect(0,0,W,SH);return}
   readScope();g.lineCap='round';g.lineJoin='round';const P=cur();let title;
   FULL=S.mode==='tape'&&!S.overlay&&!HW.off;const ROW=!FULL&&!fScreen();ZT=0;ZB=ROW?SH-RH:SH;ZC=(ZT+ZB)/2;ZH=ZB-ZT;const NL=newLayout();  // the tape screen has no knob bar: its pictures use the whole height

@@ -26,7 +26,8 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
   const done=[];
   const shot=async(p,id,kind,cap)=>{if(only&&!only.test(id))return;await p.waitForTimeout(kind==='dev'?500:350);
     await p.evaluate(()=>{if(typeof CARD!=='undefined')CARD.on=0});await p.waitForTimeout(60);   // the name card that shows on each change would cover the picture
-    await (await p.$('#scr')).screenshot({path:path.join(OUT,id+'.png')});
+    // the screen's own pixels: with ?hw KS-1 draws at the panel window's size (636x334), so the picture is exactly what the device shows
+    const png=await p.evaluate(()=>document.getElementById('scr').toDataURL('image/png'));fs.writeFileSync(path.join(OUT,id+'.png'),Buffer.from(png.split(',')[1],'base64'));
     done.push(id);process.stdout.write(id+' ')};
   const k=async(p,combo,hold)=>{for(const c of combo.split(' ')){if(!c)continue;await p.keyboard.press(c.replace(/^Shift\+(.)$/,(m,x)=>'Shift+'+x));await p.waitForTimeout(hold||220)}};
   const ev=(p,f,a)=>p.evaluate(f,a);
