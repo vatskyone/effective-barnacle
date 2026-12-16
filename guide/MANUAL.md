@@ -154,7 +154,7 @@ Press **SYNTH**. The T keys choose the page:
 |---|---|
 | **T1 ENGINE** | The engine's own four parameters (listed below). Hold Shift for the **MACRO** (see below). Press T1 again for the **SAMPLER** (section 5) |
 | **T2 ENVELOPE** | ATTACK · DECAY · SUSTAIN · RELEASE. Hold Shift for PLAY · GLIDE · DRIFT · VELOCITY (see below) |
-| **T3 FX** | The sound's own effect. Press T3 again to turn it off or on; Shift + T3 opens the SYNTH FX MENU to pick one of the eight effects (see below). |
+| **T3 FX** | The sound's own effect. Press T3 again to turn it off or on; Shift + T3 opens the SYNTH FX MENU to pick one of the nine effects (see below). |
 | **T4 LFO** | **LFO 1**: RATE · AMOUNT · DEST · SHAPE. Hold Shift for **LFO 2** (see below) |
 
 Each slot remembers its own engine settings, envelope, effect, LFOs and macro.
@@ -187,7 +187,7 @@ The screen shows the macro dial, named MACRO, and, for each engine knob, a wide 
 
 ### Effects
 
-Every synth slot and drum kit has one effect, on the T3 page. There are 8 effects:
+Every synth slot and drum kit has one effect, on the T3 page. There are 9 effects:
 
 | Effect | Sound | Knobs |
 |---|---|---|
@@ -199,13 +199,14 @@ Every synth slot and drum kit has one effect, on the T3 page. There are 8 effect
 | **COIL** | Spring reverb | TONE · TENSION · DAMP · MIX |
 | **CUBE** | Box-shaped room reverb; SHAPE goes from natural to metallic | SIZE · SHAPE · FEEDBK · MIX |
 | **RADIO** | Old radio or phone: narrow band, lower sample rate, crackle and dropouts | BAND · CRUSH · STATIC · MIX |
+| **FILTER** | A filter you sweep. TYPE picks **LOW 12** or **LOW 24** (low-pass, 12 or 24 dB: the second is steeper), **HIGH 12** or **HIGH 24** (high-pass), **BAND** (only a band around the cutoff), **NOTCH** (all but a band), **PEAK** (a boost at the cutoff) or **COMB** (the sound with a short copy of itself, metallic). RESO makes the cutoff ring; MIX blends in the dry sound | TYPE · CUTOFF · RESO · MIX |
 
 On a synth or a drum kit:
 
 - **T3** opens the effect page. It changes nothing: the sound keeps its effect, on or off.
 - **T3 again** turns the effect off, and once more back on. While it is off, a card says **FX OFF** over the effect page (with the effect's name above it); turn it back on and a card says **FX ON**, then fades. Presets, kits, and sounds saved before, have their effect on.
-- **Shift + T3** opens the **SYNTH FX MENU**, or on a drum kit the **DRUM FX MENU** (the T3 light turns red): the eight effects in two columns, the one in use boxed in blue, with a green dot while it is on. Turn the blue knob to pick one; it loads as you turn and the keys still play, so you can listen. The green knob (or T3) turns it off or on. Shift + T3 again, or any other T key, closes the menu.
-- Every effect screen shows a picture of the effect and its four values, in the colours of their knobs.
+- **Shift + T3** opens the **SYNTH FX MENU**, or on a drum kit the **DRUM FX MENU** (the T3 light turns red): the nine effects in three columns, the one in use boxed in blue, with a green dot while it is on. Turn the blue knob to pick one; it loads as you turn and the keys still play, so you can listen. The green knob (or T3) turns it off or on. Shift + T3 again, or any other T key, closes the menu.
+- Every effect screen shows a picture of the effect and its four values, in the colours of their knobs. FILTER looks like the drum machine's FILTER page: a dial with the eight types on the left (the one in use boxed in red) and the filter's response on the right, with the cutoff marked by a dot and written in the top right corner.
 
 **Vintage character.** Each effect is modelled on old gear of its kind. Some changes are clear and some are subtle; the knobs stay the same.
 
@@ -219,6 +220,8 @@ On a synth or a drum kit:
 | **COIL** | Spring tank | The tank's driver clips softly on loud hits |
 | **CUBE** | Rack reverb | Slowly moving delay lines (no metallic ring) and a band-limited top |
 | **RADIO** | Valve radio | The signal fades slowly in and out a little |
+
+FILTER sounds the same with VINTAGE and CLEAN.
 
 SYSTEM → SOUND → **FX CHARACTER** switches every effect, here and in the FX rack, between **VINTAGE** (the default) and **CLEAN**, the plain effects as they were before.
 
@@ -513,7 +516,7 @@ Every musical key plays a different drum sound, and the screen flashes the pad y
 |---|---|
 | **T1** | TUNE · DECAY · TONE · DRIVE. Hold Shift for **MODEL** and **CHOKE** (see below). Press T1 again for the **SAMPLER** of the selected pad |
 | **T2 MIX** | KICK · SNARE · HATS · PERC levels |
-| **T3 FX** | The kit's effect. Press T3 again to turn it off or on; Shift + T3 opens the DRUM FX MENU to pick one of the eight effects (see [Effects](#effects)). |
+| **T3 FX** | The kit's effect. Press T3 again to turn it off or on; Shift + T3 opens the DRUM FX MENU to pick one of the nine effects (see [Effects](#effects)). |
 | **T4 LFO** | Same as for synths: LFO 1, and LFO 2 with Shift |
 
 ### Kit models and choke

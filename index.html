@@ -364,7 +364,7 @@ try{const u=JSON.parse(localStorage.getItem('web1.ui')||'{}');document.documentE
 <tr><td>Pad samples</td><td>In drum mode, hit a pad, then “load sample” / “record sample” (or drop a file) to put a sound on that pad only, for the current kit. The kit’s TUNE and TONE still shape it; Shift + 4 trims it and sets how it plays. “clear sample” brings the built-in sound back.</td></tr>
 <tr><td>Shift + 4</td><td>In drum mode: the SAMPLER for the selected pad (red light on 4; T1 again does the same). T1 EDIT: START · END · TUNE (±12) · REVERSE; hold SHIFT for PLAY (ONE SHOT, GATE, LOOP) · FADE IN · FADE OUT · LEVEL. T2 SLICE: cut the sample across the pads, EVEN or AT HITS. T3 RECORD: resample what you hear (MASTER) or the INPUT, 1 beat to 4 bars, now or from the next bar. T4 FROM TAPE: the lifted piece, the loop or a bar, one track or all. Hit pads to switch pad; Shift + 4 again closes it.</td></tr>
 <tr><td>Shift + 1 – 8</td><td>In synth mode: synth bank B (red light): NEON supersaw · LADDER three-oscillator mono bass/lead with glide · ORBIT sci-fi brass that swells open · VELVET warm analog poly pad · BRASS big classic poly · AURORA drifting space pad · ACID squelch bass (overlap notes to slide) · HOOVER rave lead.</td></tr>
-<tr><td>Shift + M</td><td>Shift + T3. The SYNTH FX MENU on a synth, the DRUM FX MENU on a drum kit (red light on T3): the eight effects ECHO · ROOM · CRUSH · SWIRL · BOUNCE ping-pong tape delay · COIL spring reverb · CUBE feedback-box reverb · RADIO lo-fi radio; the blue knob picks one (it loads as you turn), the green knob or T3 turns it on or off, Shift + T3 closes.</td></tr>
+<tr><td>Shift + M</td><td>Shift + T3. The SYNTH FX MENU on a synth, the DRUM FX MENU on a drum kit (red light on T3): the nine effects ECHO · ROOM · CRUSH · SWIRL · BOUNCE ping-pong tape delay · COIL spring reverb · CUBE feedback-box reverb · RADIO lo-fi radio · FILTER (TYPE: low 12 or 24 dB, high 12 or 24 dB, band, notch, peak or comb · CUTOFF · RESO · MIX); the blue knob picks one (it loads as you turn), the green knob or T3 turns it on or off, Shift + T3 closes.</td></tr>
 <tr><td>A…' row</td><td>Musical keys (W E T Y U O P are the black keys). Shift+← / → changes octave.</td></tr>
 <tr><td>R · Space · Enter</td><td>REC · PLAY · STOP. REC starts the tape and overdubs what you play onto the selected track. STOP twice rewinds. Shift+PLAY plays in reverse.</td></tr>
 <tr><td>← →</td><td>In synth mode: hold for pitch bend down / up. In the other modes: hold to wind the tape.</td></tr>
@@ -500,7 +500,7 @@ function dmDiceInfo(){const H=DM.hist,n=H.pe===DM.pe&&H.list?H.i:0,pips=[[4],[0,
 function dmUp(k){const h=DM.hold;if(h&&h.st===k%16){DM.hold=null;if(h.was&&!h.turned)DM.pats[DM.pe].s[DM.pad][h.st]=0}}
 
 const fxDef=(t,m)=>[[.35,.4,.6,t===0?m:.3],[.5,.4,.1,t===1?m:.3],[.5,.3,.7,t===2?m:.5],[.3,.6,.4,t===3?m:.5],
-  [.35,.3,.45,t===4?m:.3],[.55,.45,.4,t===5?m:.35],[.45,.5,.6,t===6?m:.3],[.45,.4,.35,t===7?m:.7]];
+  [.35,.3,.45,t===4?m:.3],[.55,.45,.4,t===5?m:.35],[.45,.5,.6,t===6?m:.3],[.45,.4,.35,t===7?m:.7],[.15,.55,.3,t===8?m:1]];
 const LF2D=[.45,0,0,0],MACD=[0,.8,.5,.65];  // LFO 2: RATE AMOUNT DEST SHAPE · macro: MACRO, ENGINE depth, TONE depth, FX depth (.5 = 0)
 const mkP=(eng,env,ft,fm)=>({eng,env,fxType:ft,fx:fxDef(ft,fm),lfo:[.5,0,0,0],lfo2:[...LF2D],mac:[...MACD],smp:[0,1,.5,.5,.5,0,0,.1],pm:[0,.25,0,.8]});  // pm = PLAY MODE, GLIDE, DRIFT, VELOCITY
 const synthP=[
@@ -1260,7 +1260,7 @@ async function initAudio(){
   n.toneF=flt('lowpass',20000,.7);n.trem=gn(1);n.pan=AC.createStereoPanner();
   n.fxIn=gn(1);n.fxOut=gn(1);n.dry=gn(1);
   n.macF=flt('lowpass',20000,.5);n.synthIn.connect(n.toneF);n.toneF.connect(n.macF);n.macF.connect(n.trem);n.trem.connect(n.pan);n.pan.connect(n.fxIn);n.fxIn.connect(n.dry);n.dry.connect(n.fxOut);
-  n.wet=[0,1,2,3,4,5,6,7].map(()=>{const w=gn(0);w.connect(n.fxOut);return w});
+  n.wet=[0,1,2,3,4,5,6,7,8].map(()=>{const w=gn(0);w.connect(n.fxOut);return w});
   // echo
   n.dl=AC.createDelay(1.2);n.dlFb=gn(.4);n.dlLp=flt('lowpass',4000,.5);
   // vintage (SYSTEM › SOUND › FX CHARACTER): a tape echo, a high-pass and a soft saturation in the loop, wow and flutter on the head
@@ -1299,6 +1299,10 @@ async function initAudio(){
   n.rdHp=flt('highpass',400,.9);n.rdLp=flt('lowpass',3000,.9);n.rdSh=AC.createWaveShaper();n.rdSh.curve=satCurve(3);
   n.rdFade=gn(1);n.rdFl=osc('sine',.11,0);n.rdFg=gn(0);n.rdFl.connect(n.rdFg);n.rdFg.connect(n.rdFade.gain);  // vintage: the signal fades a little, slowly
   n.fxIn.connect(n.rdHp);n.rdHp.connect(n.rdLp);n.rdLp.connect(n.rdSh);n.rdSh.connect(n.rdFade);n.rdFade.connect(n.wet[7]);
+  // filter: one or two filter stages (12 or 24 dB), or a comb (the sound plus a short copy of itself)
+  n.flA=flt('lowpass',2000,0);n.flB=flt('lowpass',2000,-3);n.fl12=gn(1);n.fl24=gn(0);n.flCx=gn(0);n.flD=AC.createDelay(.05);n.flDg=gn(0);n.flOut=gn(1);
+  n.fxIn.connect(n.flA);n.flA.connect(n.fl12);n.flA.connect(n.flB);n.flB.connect(n.fl24);n.fxIn.connect(n.flCx);n.fxIn.connect(n.flD);n.flD.connect(n.flDg);
+  [n.fl12,n.fl24,n.flCx,n.flDg].forEach(x=>x.connect(n.flOut));n.flOut.connect(n.wet[8]);
   // two LFOs: an oscillator for the smooth shapes, plus two looping 32-step buffers for RANDOM (steps) and DRIFT (smooth random)
   n.pitchMod=gn(1);n.bend=AC.createConstantSource();n.bend.offset.value=0;n.bend.start();n.bend.connect(n.pitchMod);
   n.lfx=[0,1].map(k=>{const R=LFOS[k].v,sps=256,b1=AC.createBuffer(1,32*sps,sr),b2=AC.createBuffer(1,32*sps,sr),d1=b1.getChannelData(0),d2=b2.getChannelData(0);
@@ -2011,9 +2015,10 @@ function fxChar(){const n=N,V=!S.sys.fxc;if(fxcK===+V)return;fxcK=+V;FXT=FXT||{a
   n.dlSat.curve=V?FXT.a:null;n.dlHp.frequency.value=V?110:20;n.dlWg.gain.value=V?.0011:0;n.dlFg.gain.value=V?.00006:0;
   n.phSat.curve=V?FXT.b:null;n.bnHp.frequency.value=V?90:10;n.bnFg.gain.value=V?.00005:0;n.coDr.curve=V?FXT.c:null;
   n.cbMg.forEach((m,i)=>m.gain.value=V?(i%2?-1:1)*(.0003+.00011*(i%4)):0);n.cbOut.frequency.value=V?8500:20000;n.rdFg.gain.value=V?.12:0;irKey='';coKey=''}
-function applyFx(){if(!AC)return;fxChar();const P=cur(),ty=P.fxType,p=P.fx[ty],n=N,V=!S.sys.fxc,now=AC.currentTime,mx=P.fxOn===false?0:clamp(p[3]+(S.inst==='synth'&&P.mac?P.mac[0]*(2*P.mac[3]-1):0));   // a synth's or a kit's effect can be off (T3 again on its FX page)
+function applyFx(){{const P=cur();if(!P.fx[P.fxType])P.fx[P.fxType]=fxDef(-1)[P.fxType]}if(!AC)return;   // a preset or a project saved before an effect existed has no values for it yet
+  fxChar();const P=cur(),ty=P.fxType,p=P.fx[ty],n=N,V=!S.sys.fxc,now=AC.currentTime,mx=P.fxOn===false?0:clamp(p[3]+(S.inst==='synth'&&P.mac?P.mac[0]*(2*P.mac[3]-1):0));   // a synth's or a kit's effect can be off (T3 again on its FX page)
   n.wet.forEach((w,i)=>w.gain.setTargetAtTime(i===ty?mx*WETK[ty]:0,now,.02));
-  n.dry.gain.setTargetAtTime(ty===2||ty===7?1-mx:ty===3?1-mx*.5:1,now,.02);lfoFx(ty);
+  n.dry.gain.setTargetAtTime(ty===2||ty===7||ty===8?1-mx:ty===3?1-mx*.5:1,now,.02);lfoFx(ty);
   if(ty===0){n.dl.delayTime.setTargetAtTime(.03+p[0]*.97,now,.08);n.dlFb.gain.value=p[1]*.93;n.dlLp.frequency.value=500*2**(p[2]*5)}
   else n.dlFb.gain.value=Math.min(n.dlFb.gain.value,.5);
   if(ty===1){const k=Math.round(p[0]*20)+'_'+Math.round(p[1]*10)+'_'+V;if(k!==irKey||!n.cv.buffer){irKey=k;clearTimeout(irTimer);irTimer=setTimeout(()=>n.cv.buffer=(V?mkIRv:mkIR)(p[0],p[1]),n.cv.buffer?120:0)}n.pre.delayTime.value=p[2]*.15}
@@ -2023,12 +2028,19 @@ function applyFx(){if(!AC)return;fxChar();const P=cur(),ty=P.fxType,p=P.fx[ty],n
   if(ty===5){const k=Math.round(p[1]*12)+'_'+Math.round(p[2]*10);if(k!==coKey||!n.coil.buffer){coKey=k;clearTimeout(coTimer);coTimer=setTimeout(()=>n.coil.buffer=mkSpring(p[1],p[2]),n.coil.buffer?120:0)}n.coLp.frequency.value=900*2**(p[0]*4);n.coHp.frequency.value=90+(1-p[0])*250}
   if(ty===6){const b=.012+p[0]*.06,r=[1,1.19+p[1]*.31,1.37+p[1]*.83,1.61+p[1]*1.47],rt=.4+p[2]*p[2]*6;
     n.cbD.forEach((d,i)=>{const dt=b*r[i%4]*(i<4?1:1.071);d.delayTime.setTargetAtTime(dt,now,.1);n.cbLp[i].frequency.value=9000-p[2]*4500;n.cbFb[i].gain.setTargetAtTime(Math.pow(.001,dt/rt),now,.05)})}
-  if(ty===7){const fc=350*2**(p[0]*3.6);n.rdHp.frequency.value=fc/2;n.rdLp.frequency.value=fc*2;if(n.rdLofi){const q=n.rdLofi.parameters;q.get('hold').value=1+Math.round(p[1]*p[1]*24);q.get('bits').value=16-p[1]*12;q.get('noise').value=p[2]}}}
-const WETK=[1,1.6,1,1,1,1,.5,1];
+  if(ty===7){const fc=350*2**(p[0]*3.6);n.rdHp.frequency.value=fc/2;n.rdLp.frequency.value=fc*2;if(n.rdLofi){const q=n.rdLofi.parameters;q.get('hold').value=1+Math.round(p[1]*p[1]*24);q.get('bits').value=16-p[1]*12;q.get('noise').value=p[2]}}
+  if(ty===8){const m=fltTy(p[0]),fc=fltHz(p[1]),r=p[2],cb=m===7,two=m===1||m===3,T=['lowpass','lowpass','highpass','highpass','bandpass','notch','peaking','lowpass'][m],G=(x,v)=>x.gain.setTargetAtTime(v,now,.02);
+    [n.flA,n.flB].forEach(f=>{if(f.type!==T)f.type=T;f.frequency.setTargetAtTime(Math.min(fc,AC.sampleRate*.45),now,.03)});
+    n.flA.Q.value=m<4?r*24:m===4?.5+r*r*14:m===5?.5+r*8:.7+r*5;n.flA.gain.value=m===6?4+r*14:0;n.flB.Q.value=-3;
+    const cg=.3+r*.65;G(n.fl12,cb||two?0:m===6?.7:m===4?1+r*1.5:1);G(n.fl24,two?1:0);G(n.flCx,cb?1/(1+cg):0);G(n.flDg,cb?cg/(1+cg):0);n.flD.delayTime.setTargetAtTime(1/clamp(fc,50,5000),now,.03)}}
+const WETK=[1,1.6,1,1,1,1,.5,1,1];
+// the FILTER effect's types (the TYPE knob) and its cutoff (30 Hz to 20 kHz)
+const FLTN=['LOW 12','LOW 24','HIGH 12','HIGH 24','BAND','NOTCH','PEAK','COMB'],FLTS=['LP12','LP24','HP12','HP24','BP','NT','PK','CMB'],fltTy=v=>idx(v,8),fltHz=v=>30*2**(v*9.4),
+  fltFmt=v=>{const f=fltHz(v);return f<1000?Math.round(f)+'':(f/1000).toFixed(1)+'k'};
 // a synth's effect on or off (T3 again on its FX page, or green in the SYNTH FX MENU): off holds an FX OFF card over the FX page, on shows FX ON for a moment
 function fxToggle(){const P=cur();P.fxOn=P.fxOn===false;applyFx();if(P.fxOn)cardShow(FXN[P.fxType],'FX ON','fx',0);else CARD.on=0;leds()}
 // what each effect is modelled on (or CLEAN, see SYSTEM › SOUND)
-const FXV=['TAPE ECHO','EARLY DIGITAL','SAMPLER','ANALOG','TAPE','SPRING TANK','RACK REVERB','VALVE RADIO'];
+const FXV=['TAPE ECHO','EARLY DIGITAL','SAMPLER','ANALOG','TAPE','SPRING TANK','RACK REVERB','VALVE RADIO','ANALOG FILTER'];
 // LFO 1 (T4) and LFO 2 (Shift + knobs on T4): PITCH AMP PAN TONE FX MIX run all the time; KNOB 1–4 move the engine's knobs as each note starts
 function applyLfo(){if(!AC||!N.lfx)return;const P=cur(),now=AC.currentTime;let amp=0,tone=0;
   [P.lfo,P.lfo2||LF2D].forEach((L,k)=>{const X=N.lfx[k],T=LFOS[k],f=.05*2**(L[0]*8.6),d=lfoDi(L),sh=idx(L[3],6),a=L[1];
@@ -2809,8 +2821,8 @@ function drawErase(t){const now=performance.now(),run=ER.t0&&!ER.done,fin=ER.don
 
 /* ───────────── params on encoders ───────────── */
 const mk=(arr,i,n,fmt,cb)=>({n,val:()=>(fmt||pct)(arr[i]),fm:fmt||pct,turn(d){arr[i]=clamp(arr[i]+d);cb&&cb()},arr,i});
-const FXN=['ECHO','ROOM','CRUSH','SWIRL','BOUNCE','COIL','CUBE','RADIO'],FXP=[['TIME','REPEAT','TONE','MIX'],['SIZE','DAMP','PRE','MIX'],['CRUSH','DRIVE','TONE','MIX'],['RATE','DEPTH','FEEDBK','MIX'],
-  ['TIME','WOBBLE','FEEDBK','MIX'],['TONE','TENSION','DAMP','MIX'],['SIZE','SHAPE','FEEDBK','MIX'],['BAND','CRUSH','STATIC','MIX']];
+const FXN=['ECHO','ROOM','CRUSH','SWIRL','BOUNCE','COIL','CUBE','RADIO','FILTER'],FXP=[['TIME','REPEAT','TONE','MIX'],['SIZE','DAMP','PRE','MIX'],['CRUSH','DRIVE','TONE','MIX'],['RATE','DEPTH','FEEDBK','MIX'],
+  ['TIME','WOBBLE','FEEDBK','MIX'],['TONE','TENSION','DAMP','MIX'],['SIZE','SHAPE','FEEDBK','MIX'],['BAND','CRUSH','STATIC','MIX'],['TYPE','CUTOFF','RESO','MIX']];
 const LFD=['PITCH','AMP','PAN','TONE','FX MIX','KNOB 1','KNOB 2','KNOB 3','KNOB 4'],LFS=['SINE','TRI','SQR','SAW','RANDOM','DRIFT'],RATES=['1/4','1/8','1/16','1/32'],DIRS=['FWD','REV','PING','RND'];
 const ARPM=['UP','DOWN','UPDN','RND'],SEQT=['CHAIN','PATTERN','ARP','ENDLESS'];const patStep=()=>idx(S.sqp[1][0],16),patLen=()=>1+idx(S.sqp[1][2],16);
 const fmtT=s=>{const m=Math.floor(s/60),x=s-m*60;return m+':'+(x<10?'0':'')+x.toFixed(1)};
@@ -2901,7 +2913,7 @@ function params(){
   if(S.page===0){if(S.inst==='drum')return S.shift?[mk(P.km,0,'MODEL',x=>KMODEL[idx(x,KMN)]),mk(P.km,1,'CHOKE',x=>x>.5?'ON':'OFF'),null,null]:['TUNE','DECAY','TONE','DRIVE'].map((n,i)=>mk(P.eng,i,n,pct,applyDrum));const E=engOf();if(E===SMP)return smpKnobs(P);if(S.shift&&S.inst==='synth')return macParams(P);return E.pn.map((n,i)=>mk(E===SMP?P.smp:P.eng,i,n,E.fmt&&E.fmt[i]))}
   if(S.page===1&&S.inst==='synth'&&S.shift)return[mk(P.pm,0,'PLAY',v=>PMN[idx(v,4)]),mk(P.pm,1,'GLIDE',v=>{const g2=v*v*.8;return g2<.003?'OFF':Math.round(g2*1000)+'ms'}),mk(P.pm,2,'DRIFT',pct),mk(P.pm,3,'VELOCITY',pct)];
   if(S.page===1)return(S.inst==='drum'?['KICK','SNARE','HATS','PERC']:['ATTACK','DECAY','SUSTAIN','RELEASE']).map((n,i)=>mk(P.env,i,n));
-  if(S.page===2)return FXP[P.fxType].map((n,i)=>mk(P.fx[P.fxType],i,n,pct,applyFx));
+  if(S.page===2)return FXP[P.fxType].map((n,i)=>mk(P.fx[P.fxType],i,n,P.fxType===8&&i<2?[v=>FLTN[fltTy(v)],fltFmt][i]:pct,applyFx));
   const L=S.shift?(P.lfo2||(P.lfo2=[...LF2D])):P.lfo;return[mk(L,0,'RATE',v=>(.05*2**(v*8.6)).toFixed(v<.5?2:1)+'Hz',applyLfo),mk(L,1,'AMOUNT',pct,applyLfo),mk(L,2,'DEST',v=>lfoDN(idx(v,9)),applyLfo),mk(L,3,'SHAPE',v=>LFS[idx(v,6)],applyLfo)]}
 
 /* ───────────── device UI ───────────── */
@@ -5020,11 +5032,11 @@ function drawMel(t){const r=kRoot(),P=KC.prog&&KC.prog.length&&KC.ch===seq.ch?KC
 // the SYNTH FX MENU (Shift + T3 on a synth): the blue knob picks the synth's effect (it loads as you turn), the green knob turns it on or off
 const SFXM={};
 function sfxParams(){const st=(k,d,f)=>{SFXM[k]=(SFXM[k]||0)+d*15;while(Math.abs(SFXM[k])>=1){const s2=Math.sign(SFXM[k]);SFXM[k]-=s2;f(s2)}};return[
-  {n:'EFFECT',val:()=>FXN[cur().fxType],turn(d){st('e',d,k=>{const P=cur();P.fxType=(P.fxType+k+8)%8;applyFx()})}},
+  {n:'EFFECT',val:()=>FXN[cur().fxType],turn(d){st('e',d,k=>{const P=cur();P.fxType=(P.fxType+k+FXN.length)%FXN.length;applyFx()})}},
   {n:'ON',val:()=>cur().fxOn===false?'OFF':'ON',turn(d){st('o',d,k=>{if((cur().fxOn!==false)!==(k>0))fxToggle()})},push(){fxToggle()}},null,null]}
-// its screen: the eight effects in two columns, the one the synth uses boxed in blue, with a green dot while it is on
-function drawSfxm(){const P=cur(),ty=P.fxType,on=P.fxOn!==false,cw=(W-24)/2,rh=(ZH-12)/4;
-  for(let k=0;k<8;k++){const x=12+(k>>2)*cw,y=ZT+6+(k&3)*rh,sel=k===ty,cy=y+rh/2;if(sel)prr(x+.5,y+2.5,cw-8,rh-5,TC[0],PW.m,3);
+// its screen: the nine effects in three columns, the one the synth uses boxed in blue, with a green dot while it is on
+function drawSfxm(){const P=cur(),ty=P.fxType,on=P.fxOn!==false,cw=(W-24)/3,rh=(ZH-12)/3;
+  for(let k=0;k<FXN.length;k++){const x=12+Math.floor(k/3)*cw,y=ZT+6+(k%3)*rh,sel=k===ty,cy=y+rh/2;if(sel)prr(x+.5,y+2.5,cw-8,rh-5,TC[0],PW.m,3);
     pT(FXN[k],x+12,cy+5,10,sel?COL.w:LC.lb,'left',{ls:.6});if(sel){if(on)pd(x+cw-21,cy,3.4,COL.g);else pc(x+cw-21,cy,3.4,LC.lb,PW.s)}}}
 function drawFxm(t){const i=FXM.sl,E=FXL[rkTy(i)],c=TC[i%4];
   for(let k=0;k<8;k++){const y=21+k*9.4+(k>=4?3:0),on=rkIsOn(k),sel=k===i;if(sel){g.fillStyle='#1d2025';g.fillRect(8,y,104,8.4);g.strokeStyle=c;g.lineWidth=.8;g.strokeRect(8.5,y+.5,103,7.4)}
@@ -5437,7 +5449,7 @@ function scrId(){const o=S.overlay;if(o)return 'ov:'+o+(o==='menu'?':'+MENU.pg:o
   if(S.mode==='tape')return 'tape:'+(S.sys.tv?1:0);if(S.mode==='mixer')return (S.mxB?'mixb:':'mix:')+S.page;
   if(S.page===0){if(S.inst==='drum')return 'drum:0';if(slotSmp[S.slot]&&engOf()===SMP)return 'smp';if(S.shift)return 'macro';return (S.sys.sv?'panel:':'eng:')+slE(S.slot)}
   if(S.page===1)return S.inst==='drum'?'drum:1':'env';if(S.page===2)return S.inst==='drum'?'dfx:'+cur().fxType:'fx:'+cur().fxType;return 'lfo'}
-const NEWL=new Set(['ov:sfx','macro','ov:tempo:0','ov:proj','eng:2','eng:0','eng:22','fx:1','dfx:1','ov:fx','drum:0','tape:0','tape:1','mix:0','ov:menu:0','env','ov:erase','mixb:0','mixb:2','ov:seq:3']);
+const NEWL=new Set(['ov:sfx','macro','ov:tempo:0','ov:proj','eng:2','eng:0','eng:22','fx:1','dfx:1','fx:8','dfx:8','ov:fx','drum:0','tape:0','tape:1','mix:0','ov:menu:0','env','ov:erase','mixb:0','mixb:2','ov:seq:3']);
 const newLayout=()=>{const id=scrId();return NEWL.has(id)||id.startsWith('ov:sys')};
 // screens that show the four values in the picture's corners instead of the knob row
 const FSCR=new Set(['fx:1','dfx:1','ov:erase']);const fScreen=()=>FSCR.has(scrId());
@@ -5591,6 +5603,20 @@ ENGDRAW[22]=(t,p,l)=>{const w=idx(p[0],5),s=Math.min(1.6,ZH/86),px=s>1.1?5:4,col
     if(nw&&Math.floor(pt/90)%2)[[-3,2],[px2+1,2],[2,-3],[2,px2+1]].forEach(([dx,dy])=>pf(x+dx,y+dy,2,2,COL.w))});
   if(!held.length&&!CHIPR.c.some(Boolean))for(let k=0;k<6;k++){if(Math.sin(t*3+k*2.1)>.6)pf(gx+Math.floor(hash(k)*gc)*px2+1,gy+Math.floor(hash(k+9)*rows)*px2+1,px2-2,px2-2,TC[k%4])}};
 // ROOM: the room seen from above with its reflections; the four values sit in the corners
+// FILTER: like the drum machine's FILTER page, a dial with the eight types on the left and the filter's response on the right (the mix with the dry sound in it)
+FXDRAW[4]=(t,p)=>{const m=fltTy(p[0]),fc=fltHz(p[1]),r=p[2],mx=p[3],R=Math.min(30,ZH*.27),cx=Math.round(W*.26),cy=ZC+3;
+  for(let k=0;k<8;k++){const a=Math.PI*(.75+k*1.5/7),on=k===m,c=Math.cos(a),sn=Math.sin(a);pl(cx+c*(R+4),cy+sn*(R+4),cx+c*(R+9),cy+sn*(R+9),on?COL.o:LC.dv3,on?PW.m:PW.s);
+    const tx=cx+c*(R+21),ty=cy+sn*(R+21)+2.4;if(on){const bw=FLTS[k].length*4.2+8;prr(tx-bw/2,ty-7.8,bw,10.8,COL.o,PW.s,1.5)}pT(FLTS[k],tx,ty,6.2,on?COL.o:LC.lb,'center',{ls:.4})}
+  pc(cx,cy,R,COL.w,PW.m);pc(cx,cy,R*.45,LC.dv3,PW.s);const a=Math.PI*(.75+m*1.5/7);pl(cx,cy,cx+Math.cos(a)*(R-4),cy+Math.sin(a)*(R-4),COL.o,PW.m);
+  const x0=Math.round(W*.52),x1=W-12,yb=ZB-14,hh=Math.min(54,ZH*.62),q=10**(r*24/20),qb=.5+r*r*14,qn=.5+r*8,pg=10**((4+r*14)/20),pq=.7+r*5,cg=.3+r*.65,L=S.lvl||0,
+    G=f=>{const rr=f/fc,x=v=>v*(rr-1/rr);switch(m){case 0:return lpResp(f,fc,q);case 1:return lpResp(f,fc,q)*lpResp(f,fc,.707);case 2:return lpResp(fc*fc/f,fc,q);case 3:return lpResp(fc*fc/f,fc,q)*lpResp(fc*fc/f,fc,.707);
+      case 4:return 1/Math.sqrt(1+x(qb)**2)*(1+r*1.5);case 5:return Math.abs(x(qn))/Math.sqrt(1+x(qn)**2);case 6:return (1+(pg-1)/Math.sqrt(1+x(pq)**2))*.7;
+      default:{const fz=clamp(fc,50,5000),w=2*Math.PI*f/fz;return Math.sqrt(1+cg*cg+2*cg*Math.cos(w))/(1+cg)}}},
+    Y=v=>yb-clamp(v,0,2.2)*hh/2.2*1.0,fx=u=>20*1000**u;
+  pl(x0,yb+.5,x1,yb+.5,LC.dv2,PW.h);g.setLineDash([2,3]);pl(x0,Y(1),x1,Y(1),LC.dv2,PW.h);g.setLineDash([]);
+  D_SS.set.call(g,COL.g);D_LW.set.call(g,PW.m);g.lineCap='round';g.lineJoin='round';g.beginPath();for(let i=0;i<=260;i++){const u=i/260,v=(1-mx)+mx*G(fx(u)),y=Y(v);i?g.lineTo(x0+u*(x1-x0),y):g.moveTo(x0,y)}g.stroke();
+  const uc=clamp(Math.log(fc/20)/Math.log(1000)),xc=x0+uc*(x1-x0);if(m!==7){pd(xc,Y((1-mx)+mx*G(fc)),2.2+L*2,COL.w)}
+  pT((fc<1000?Math.round(fc)+' HZ':(fc/1000).toFixed(1)+' KHZ'),x1,ZT+12,6.2,COL.w,'right',{ls:.6});pT(FLTN[m],x0,ZT+12,6.2,LC.lb,'left',{ls:.6})};
 FXDRAW_A[1]=(t,p)=>{const L=S.lvl,s=Math.min(1.7,ZH/86),w=Math.min(206,(70+p[0]*136)*1.1),h=Math.min(ZH-34,(40+p[0]*30)*s),rx=CX-w/2,ry=ZC-h/2+4,sx=rx+14*s+p[2]*30*s,sy=ry+h/2;
   prr(rx,ry,w,h,COL.w,PW.m,2.5);pL('ROOM',rx,ry-6,LC.lb);
   g.save();g.beginPath();g.rect(rx+1,ry+1,w-2,h-2);g.clip();
