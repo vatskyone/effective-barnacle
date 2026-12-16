@@ -3582,7 +3582,25 @@ document.querySelectorAll('.k .el[data-t]').forEach(e=>e.innerHTML=sfSvg(e.datas
 ['t0','t1','t2','t3'].forEach((a,i)=>{const e=actEl[a]&&actEl[a].querySelector('.ring');if(e)e.innerHTML=`<span class="tn" aria-label="T${i+1}">${sfSvg('T'+(i+1),.18)}</span>`});
 const sfNorm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
 const sfLs=s=>/^[\d.,:%×+−\-–/ ]+$/.test(s)?.16:.2;
-function sfWidth(s,h,lsPx){let w=0;const ls=sfLs(s)*h+(lsPx||0);for(const ch of s){const gl=SF[ch];w+=(gl?gl.w*h:.55*h)+ls}return Math.max(0,w-ls)}
+/* the type ramp: five sizes by cap height in panel pixels (on the panel 636 px wide), each with its own pen and letter spacing.
+   XS 8, S 12, M 18, L 32, XL 80 or more. Any size asked for goes to the nearest step; ?ramp=0 turns it off to compare */
+const RAMP=!/[?&]ramp=0\b/.test(location.search),RPX=[8,12,18,32],RLS=[2,2,3,5],RPEN=[1,1,2,2];
+const rNorm=()=>(PIX?1:(636/334)/SK)*Math.sqrt(Math.abs((m=>m.a*m.d-m.b*m.c)(PR.getTransform.call(g))));   // panel pixels per unit here
+const rOn=()=>RAMP&&LOOK.full;
+const rStep=d=>d<10?0:d<15?1:d<25?2:d<56?3:4;   // which size a cap height in panel pixels is nearest
+function rSize(h,k){if(!(k>0))return{h,i:-1};const d=h*k,i=rStep(d),px=i<4?RPX[i]:Math.round(d);return{h:px/k,i,px}}
+const DIGW=.5;   // every digit takes the width of a 0, so numbers don't move sideways while they change
+const sfAdv=(ch,gl,h)=>RAMP&&ch>='0'&&ch<='9'?Math.max(DIGW,gl.w)*h:gl.w*h;
+const sfLsR=(s,h,lsPx,r)=>r&&r.i>=0?(r.i<4?RLS[r.i]:Math.round(r.px*.16))/(r.px/h):sfLs(s)*h+(lsPx||0);
+function sfWidth(s,h,lsPx){let r=null;if(rOn()){r=rSize(h,rNorm());h=r.h}let w=0;const ls=sfLsR(s,h,lsPx,r);for(const ch of s){const gl=SF[ch];w+=(gl?sfAdv(ch,gl,h):.55*h)+ls}return Math.max(0,w-ls)}
+// short forms used before a word is cut: long words that come up in knob rows and lists
+const SHORT={INSTRUMENT:'INSTR',BATTERY:'BATT',PROGRESSION:'PROG',SEQUENCER:'SEQ',RESONANCE:'RESO',FREQUENCY:'FREQ',FEEDBACK:'FDBK',PATTERN:'PATT',RELEASE:'REL',ATTACK:'ATK',SUSTAIN:'SUS',ENVELOPE:'ENV',CHORDS:'CHRD',MELODY:'MEL',SAMPLER:'SMPL',SAMPLES:'SMPLS',PROJECT:'PROJ',PROJECTS:'PROJS',VOLUME:'VOL',EMPTY:'EMPTY',RANDOM:'RND',DRUM:'DRUM',MACHINE:'MACH',CHARACTER:'CHAR',MIXER:'MIX',SECTION:'SECT',RECORD:'REC',TEMPO:'TEMPO',SHIFT:'SHFT',SCENE:'SCN',MOTION:'MOT'};
+const shortForm=s=>s.replace(/[A-Z]{5,}/g,w=>SHORT[w]||w);
+/* text that doesn't fit its width: one size smaller, then short forms, then cut. Never squeezed */
+function sfFit(s,h,mw,ls){s=sfNorm(s);if(!(mw>0)||sfWidth(s,h,ls)<=mw)return[s,h];const k=rNorm(),r=rSize(h,k);
+  let hh=r.i>0&&r.i<4?RPX[r.i-1]/k:r.i===4?RPX[3]/k:h;if(r.i>=0&&sfWidth(s,hh,ls)<=mw)return[s,hh];
+  if(r.i<0)hh=h;let t=shortForm(s);if(sfWidth(t,hh,ls)<=mw)return[t,hh];
+  while(t.length>1&&sfWidth(t,hh,ls)>mw)t=t.slice(0,-1).trimEnd();return[t,hh]}
 const sfPen=(h,wt)=>(h<6?Math.max(.62,.7+(h-4)*.095):Math.min(1.55,.62+h*.045))*(wt>=600?1.3:wt<=300?.92:1);
 // the screen's own canvas: text, line widths and colours go through the line look
 const PR=CanvasRenderingContext2D.prototype,D_LW=Object.getOwnPropertyDescriptor(PR,'lineWidth'),D_SS=Object.getOwnPropertyDescriptor(PR,'strokeStyle'),D_FS=Object.getOwnPropertyDescriptor(PR,'fillStyle');
@@ -3592,19 +3610,22 @@ const FI={};function fontInfo(f){let r=FI[f];if(r)return r;const m=/(\d*\.?\d+)p
 const lsOf=()=>{const v=g.letterSpacing;return v?parseFloat(v)||0:0};
 const SFMIN=3.9;   // the smallest cap height on the screen
 // draw s with the pen type at x, y in colour c; returns its width
-function sfText(s,x,y,c,h,al,o){o=o||{};s=sfNorm(s);const ls=o.ls==null?0:o.ls,w=sfWidth(s,h,ls),lw=o.lw||sfPen(h,o.wt||400);
-  let cx=x-(al==='center'||al==='c'?w/2:al==='right'||al==='end'||al==='r'?w:0);const top=y-h,adv=sfLs(s)*h+ls;
-  g.save();D_SS.set.call(g,c);D_LW.set.call(g,lw/(o.sc||1));g.lineCap='round';g.lineJoin='round';g.setLineDash([]);g.beginPath();const miss=[],dots=[];
-  for(const ch of s){const gl=SF[ch];if(!gl){miss.push([ch,cx]);cx+=.55*h+adv;continue}
-    for(const st of gl.s){if(st.length===1||st.length===2&&st[0][0]===st[1][0]&&st[0][1]===st[1][1]){dots.push([cx+st[0][0]*h,top+st[0][1]*h]);continue}g.moveTo(cx+st[0][0]*h,top+st[0][1]*h);
-      for(let i=1;i<st.length;i++)g.lineTo(cx+st[i][0]*h,top+st[i][1]*h)}
-    cx+=gl.w*h+adv}
+function sfText(s,x,y,c,h,al,o){o=o||{};s=sfNorm(s);const ls=o.ls==null?0:o.ls;if(o.mw!=null&&RAMP)[s,h]=sfFit(s,h,o.mw,ls);
+  let r=null;if(rOn()){const k=rNorm();r=rSize(h,k);h=r.h;r.k=k}
+  const w=sfWidth(s,h,ls),lw=o.lw||(r&&r.i>=0?(r.i<4?RPEN[r.i]+((o.wt||400)>=600&&r.i>=2?1:0):3)/r.k*(o.sc||1):sfPen(h,o.wt||400));
+  let cx=x-(al==='center'||al==='c'?w/2:al==='right'||al==='end'||al==='r'?w:0);if(r)y=Math.round(y*r.k)/r.k;const top=y-h,adv=sfLsR(s,h,ls,r);
+  g.save();D_SS.set.call(g,c);PXEX=!!r;D_LW.set.call(g,lw/(o.sc||1));PXEX=false;g.lineCap='round';g.lineJoin='round';g.setLineDash([]);g.beginPath();const miss=[],dots=[];
+  for(const ch of s){const gl=SF[ch];if(!gl){miss.push([ch,cx]);cx+=.55*h+adv;continue}const aw=sfAdv(ch,gl,h),gx=cx+(aw-gl.w*h)/2;   // a narrow digit sits in the middle of its place
+    for(const st of gl.s){if(st.length===1||st.length===2&&st[0][0]===st[1][0]&&st[0][1]===st[1][1]){dots.push([gx+st[0][0]*h,top+st[0][1]*h]);continue}g.moveTo(gx+st[0][0]*h,top+st[0][1]*h);
+      for(let i=1;i<st.length;i++)g.lineTo(gx+st[i][0]*h,top+st[i][1]*h)}
+    cx+=aw+adv}
   g.stroke();if(dots.length){D_FS.set.call(g,c);const r=Math.max(lw/(o.sc||1)/2,h*.062);g.beginPath();dots.forEach(([dx,dy])=>{g.moveTo(dx+r,dy-r*.35);g.arc(dx,dy-r*.35,r,0,6.2832)});g.fill()}
   if(miss.length){D_FS.set.call(g,c);g.font=(h*1.4)+'px "Helvetica Neue",Helvetica,Arial,sans-serif';g.textAlign='left';g.textBaseline='alphabetic';g.letterSpacing='0px';miss.forEach(([ch,mx])=>_fillText.call(g,ch,mx,y))}
   g.restore();return w}
 function sfCanvasText(s,x,y,c,maxW,k,cl){const f=fontInfo(g.font),h=Math.max(SFMIN,f.size*.714)*(k||1),ls=lsOf()*(k||1);let w=sfWidth(sfNorm(s),h,ls);const al=g.textAlign,bl=g.textBaseline;
   if(cl){const ww=maxW!=null&&w>maxW?maxW:w;if(al==='center')x=Math.max(cl[0]+ww/2,Math.min(cl[1]-ww/2,x));else if(al==='right'||al==='end')x=Math.max(cl[0]+ww,Math.min(cl[1],x));else x=Math.max(cl[0],Math.min(cl[1]-ww,x))}
   let yy=bl==='middle'?y+h/2:bl==='top'||bl==='hanging'?y+h:y;if(cl&&cl.length>2)yy=Math.max(cl[2]+h,Math.min(cl[3],yy));
+  if(maxW!=null&&w>maxW&&w>0&&RAMP){sfText(s,x,yy,c,h,al,{ls,wt:f.wt,sc:LOOK.s,mw:maxW});return}   // too wide: smaller, shorter or cut, never squeezed
   if(maxW!=null&&w>maxW&&w>0){g.save();const ox=al==='center'?x:al==='right'||al==='end'?x:x;g.translate(ox,0);g.scale(maxW/w,1);sfText(s,0,yy,c,h,al,{ls,wt:f.wt,sc:LOOK.s});g.restore();return}
   sfText(s,x,yy,c,h,al,{ls,wt:f.wt,sc:LOOK.s})}
 g.fillText=function(s,x,y,m){if(!LOOK.txt)return _fillText.call(g,s,x,y,...(m==null?[]:[m]));if(MAP.cut){s=MAP.cut(s);if(!s)return}const c=txtC(g.__fs,g.__fsm,D_FS.get.call(g));if(MAP.on){MP(x,y);const X=_X,Y=_Y;MAP.on=false;try{sfCanvasText(s,X,Y,c,m==null?m:m*MAP.ax,tsOf(),MAP.cl)}finally{MAP.on=true}}else sfCanvasText(s,x,y,c,m)};
@@ -3664,7 +3685,7 @@ function tsOf(){const f=fontInfo(g.font);return f.size>=9?MAP.big:MAP.ts}
 // a pen drawn deliberately thick keeps its width (?pen=near keeps every pen at its nearest whole pixel instead, to compare)
 const PXPEN=/[?&]pen=near\b/.test(location.search)?null:[[2,1],[4.5,2],[6.5,3]];
 const pxPen=d=>{if(!(d>0))return d;if(PXPEN)for(const[lim,w]of PXPEN)if(d<lim)return w;return Math.max(1,Math.round(d))};
-let PXON=false;   // set for each frame: on for the screens, off for the start-up tube look, which keeps its own soft drawing
+let PXON=false,PXEX=false;   // set for each frame: on for the screens, off for the start-up tube look, which keeps its own soft drawing
 function pxSnap(P0){
   let a=1,b=0,c=0,d=1,e=0,f=0,ok=false;                 // the current transform, read again after each change
   const rd=()=>{const m=PR.getTransform.call(g);a=m.a;b=m.b;c=m.c;d=m.d;e=m.e;f=m.f;ok=true},T=()=>{if(!ok)rd()};
@@ -3715,7 +3736,7 @@ function pxSnap(P0){
   ['translate','rotate','scale','transform'].forEach(n=>{const o=P0[n];P0[n]=function(...v){ok=false;return o.apply(this,v)}});   // always, so the cached transform is never stale
   ['setTransform','resetTransform','restore'].forEach(n=>{const o=PR[n];g[n]=function(...v){ok=false;return o.apply(this,v)}});
   // pens: whole device pixels, at least one
-  const lw=D_LW.set;D_LW.set=function(v){if(PXON&&this===g){T();const k=sc();if(k>0&&isFinite(v)&&v>0)v=pxPen(v*k)/k}return lw.call(this,v)};
+  const lw=D_LW.set;D_LW.set=function(v){if(PXON&&this===g){T();const k=sc();if(k>0&&isFinite(v)&&v>0)v=(PXEX?Math.max(1,Math.round(v*k)):pxPen(v*k))/k}return lw.call(this,v)};   // a pen from the type ramp is already whole pixels
 }
 {const P0={};['moveTo','lineTo','quadraticCurveTo','bezierCurveTo','arc','arcTo','ellipse','rect','roundRect','fillRect','strokeRect','clearRect','drawImage','createLinearGradient','createRadialGradient','translate','rotate','scale','transform']
   .forEach(n=>P0[n]=PR[n]);
@@ -5359,7 +5380,7 @@ function tourTick(){const st=TST[TOUR.i],now=performance.now();
   if(st.end){if(now-TOUR.at>15000)tourEnd();return}
   if(!TOUR.done&&st.ok())TOUR.done=now;
   if(TOUR.done&&now-TOUR.done>900){TOUR.i++;TOUR.done=0;TOUR.at=now;const n=TST[TOUR.i];if(n.in)n.in();leds()}}
-const fitT=(s,x,y,c,sz,mw,al)=>{g.font=`${sz}px ${FONT}`;const w=g.measureText(s).width;txt(s,x,y,c,w>mw?sz*mw/w:sz,al)};
+const fitT=(s,x,y,c,sz,mw,al)=>{g.font=`${sz}px ${FONT}`;if(RAMP){g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y,mw);return}const w=g.measureText(s).width;txt(s,x,y,c,w>mw?sz*mw/w:sz,al)};
 function drawTour(){if(!TOUR.on)return;const st=TST[TOUR.i],y=71,ok=!!TOUR.done,f=v=>typeof v==='function'?v():v;
   g.fillStyle='rgba(7,8,10,.95)';g.fillRect(0,y,W,29);ln(0,y+.5,W,y+.5,COL.o,1);
   fitT(f(st.t),8,y+9.5,COL.w,6.2,W-16);fitT(ok?'NICE!':f(st.a),8,y+19,ok?COL.g:COL.o,7,W-16);
@@ -5513,8 +5534,10 @@ const FSCR=new Set(['fx:1','dfx:1','ov:erase']);const fScreen=()=>FSCR.has(scrId
 const UNIT=/^([-+−]?(?:\d+(?:[.,]\d+)?|[.,]\d+))\s*(%|KHZ|HZ|MS|S|BARS?|BPM|ST|OCT|DB)$/;
 function unitSplit(n,v){v=String(v);const m=UNIT.exec(sfNorm(v).trim());return m?[n+' · '+m[2],m[1]]:[n,v]}
 // the knob row: a small name over a big number in the knob's colour
-function knobRow(){const y=SH-RH;pl(0,y,W,y,LC.dv2,.8);params().forEach((p,i)=>{if(!p)return;const x=i*W/4+W/8,[n,v]=unitSplit(p.n,p.val());pT(n,x,y+10.5,4.2,LC.lb,'center',{ls:1});
-  const h=17,mw=W/4-10,w=pTW(v,h);pT(v,x,SH-7,w>mw?h*mw/w:h,TC[i],'center')})}
+function knobRow(){const y=SH-RH;pl(0,y,W,y,LC.dv2,.8);const P=params(),V=P.map(p=>p&&unitSplit(p.n,p.val())),mw=W/4-10;
+  let rh=17;if(RAMP){const k=rNorm();for(const px of [32,18,12]){rh=px/k;if(V.every(v=>!v||pTW(v[1],rh)<=mw))break}}   // one value size for the whole row: the largest that fits every value
+  P.forEach((p,i)=>{if(!p)return;const x=i*W/4+W/8,[n,v]=V[i];pT(n,x,y+10.5,4.2,LC.lb,'center',{ls:1});
+  if(RAMP){pT(v,x,SH-7,rh,TC[i],'center',{mw});return}const h=17,w=pTW(v,h);pT(v,x,SH-7,w>mw?h*mw/w:h,TC[i],'center')})}
 // values in the corners: 1 top left, 2 bottom left, 3 top right, 4 bottom right
 function cornerVals(){const P=params(),pos=[[10,30,'left'],[10,SH-8,'left'],[W-10,30,'right'],[W-10,SH-8,'right']];
   P.forEach((p,i)=>{if(!p||i>3)return;const [x,y,al]=pos[i],[n,v]=unitSplit(p.n,p.val());pT(n,x,y-20,4.2,TC[i],al,{ls:1});pT(v,x,y,15,TC[i],al)})}
@@ -5669,7 +5692,7 @@ drawRack0=function(t){const b0=S.rkB?4:0,sel=S.rkSel,on=rkO(),i0=b0+sel,p=rkArr(
     if(i)pl(x-12,y+bh/2,x-1,y+bh/2,on[i-1]&&on[i]?COL.w:LC.dv3,PW.s);
     if(on[i]){g.globalAlpha=.16;pf(x,y,bw,bh,TC[i]);g.globalAlpha=1}
     prr(x,y,bw,bh,on[i]||i===sel?TC[i]:LC.dv3,i===sel?PW.m:PW.h);pd(x+9,y+bh/2,2.6,on[i]?TC[i]:LC.dv3);
-    const nm=FXL[rkTy(b0+i)].n,hh=5.4,mw=bw-24,tw=pTW(nm,hh,.6);pT(nm,x+bw/2+4,y+bh/2+hh/2,tw>mw?hh*mw/tw:hh,on[i]?TC[i]:i===sel?COL.w:LC.lb,'center',{ls:.6});
+    const nm=FXL[rkTy(b0+i)].n,hh=5.4,mw=bw-24,tw=pTW(nm,hh,.6);pT(nm,x+bw/2+4,y+bh/2+hh/2,RAMP?hh:tw>mw?hh*mw/tw:hh,on[i]?TC[i]:i===sel?COL.w:LC.lb,'center',{ls:.6,mw:RAMP?mw:null});
     if(i===sel){D_FS.set.call(g,TC[i]);g.beginPath();g.moveTo(x+bw/2-5,y+bh+4);g.lineTo(x+bw/2+5,y+bh+4);g.lineTo(x+bw/2,y+bh+9);g.fill()}}
   const top=y+bh+12,bot=ZB-20,vy=(top+bot)/2;RKS=Math.min(1.7,(bot-top)/52);
   g.save();g.beginPath();g.rect(0,top,W,bot-top);g.clip();g.globalAlpha=on[sel]?1:.18;E.dr(t,p,c,vy,N.rack&&N.rack.u[i0]);g.restore();g.globalAlpha=1;RKS=1;
@@ -5785,7 +5808,7 @@ drawTapeTracks=function(){const I=tapeInfo(),pos=I.pos,TW=tapeCol(),sel=S.track,
 // HELP: the whole screen, the knob row too: what the keys do here (left) and with Shift (right), up to nine of each, the names fitted to their column
 drawHelp=function(){const K=keyMap().slice(0,9),Sh=shiftMap().slice(0,9),y0=32,dy=(SH-y0-9)/8,h=6.4;D_FS.set.call(g,LC.bg);g.fillRect(0,0,W,SH);
   pl(CX,8,CX,SH-8,LC.dv2,PW.h);pL('KEYS',8,15,COL.w,'left',5);pL('SHIFT +',CX+8,15,COL.o,'left',5);pL('SHIFT + HELP: ALL THE CONTROLS',W-8,15,LC.lb,'right',3.8);
-  const fit=(s,x,y,c,mw)=>{const w=pTW(s,h,.2);pT(s,x,y,w>mw?h*mw/w:h,c,'left',{ls:.2})};
+  const fit=(s,x,y,c,mw)=>{if(RAMP)return pT(s,x,y,h,c,'left',{ls:.2,mw});const w=pTW(s,h,.2);pT(s,x,y,w>mw?h*mw/w:h,c,'left',{ls:.2})};
   const row=(L,x0,kc)=>L.forEach(([k,a],j)=>{const y=y0+j*dy;fit(k,x0,y,kc,48);fit(a,x0+54,y,j%2?'#C4C1D6':COL.w,(x0<CX?CX:W)-x0-60)});row(K,8,COL.b);row(Sh,CX+8,COL.o)};
 // PROJECTS: two lists over the whole picture, the projects (blue, ▸ marks the one open now) and what to do with the one you pick (green);
 // before an action runs, a box asks to confirm and fills as you turn (messages come as cards)
