@@ -3678,8 +3678,9 @@ function pxSnap(P0){
   let pend=null,has=false,lx=0,ly=0,rx=0,ry=0,lsn=false,sx=0,sy=0,srx=0,sry=0,ssn=false,box=[];   // last point drawn (and where it was asked for), the subpath's start
   const flush=()=>{if(!pend)return;const[X,Y,ux,uy]=pend;pend=null;mv(X,Y,ux,uy);lx=sx=rx=srx=X;ly=sy=ry=sry=Y;lsn=ssn=false;has=true};
   const boxes=fill=>{if(!box.length)return;const w=fill?0:pen();T();
-    for(const[x0,y0,x1,y1]of box){const s=v=>fill?Math.round(v):on(v,w),X0=s(x0),Y0=s(y0);let X1=s(x1),Y1=s(y1);
+    for(const[x0,y0,x1,y1,r]of box){const s=v=>fill?Math.round(v):on(v,w),X0=s(x0),Y0=s(y0);let X1=s(x1),Y1=s(y1);
       if(fill){if(X1<=X0)X1=X0+1;if(Y1<=Y0)Y1=Y0+1}
+      if(r!==undefined){const p=usr(X0,Y0),q=usr(X1,Y1);if(p&&q){PR.roundRect.call(g,p[0],p[1],q[0]-p[0],q[1]-p[1],r);continue}}   // a rounded box: its straight sides on the pixel grid
       mv(X0,Y0,0,0);lt(X1,Y0,0,0);lt(X1,Y1,0,0);lt(X0,Y1,0,0);N.closePath.call(g)}
     box=[];has=false};
   const pre=()=>{flush();has=false};                    // a curve or other step: the point after it is not known here
@@ -3695,9 +3696,11 @@ function pxSnap(P0){
       if(pend){X0=on(px,w);Y0=on(py,w);mv(X0,Y0,pend[2],pend[3]);sx=X0;sy=Y0;srx=px;sry=py;ssn=true;pend=null}
       const X1=ax?on(X,w):X0,Y1=ay?on(Y,w):Y0;lt(X1,Y1,x,y);lx=X1;ly=Y1;rx=X;ry=Y;lsn=has=true;return}
     flush();N.lineTo.call(g,x,y);lx=rx=X;ly=ry=Y;lsn=false;has=true});
-  ['quadraticCurveTo','bezierCurveTo','arc','arcTo','ellipse','roundRect'].forEach(n=>{const o=O[n];P0[n]=wrap(n,function(...v){pre();return o.apply(this,v)})});
+  ['quadraticCurveTo','bezierCurveTo','arc','arcTo','ellipse'].forEach(n=>{const o=O[n];P0[n]=wrap(n,function(...v){pre();return o.apply(this,v)})});
   P0.rect=wrap('rect',function(x,y,w,h){T();if(Math.abs(b)>1e-6||Math.abs(c)>1e-6){pre();return PR.rect.call(this,x,y,w,h)}
     flush();const[X0,Y0]=dev(x,y),[X1,Y1]=dev(x+w,y+h);box.push([Math.min(X0,X1),Math.min(Y0,Y1),Math.max(X0,X1),Math.max(Y0,Y1)]);has=false});
+  P0.roundRect=wrap('roundRect',function(x,y,w,h,r){T();if(Math.abs(b)>1e-6||Math.abs(c)>1e-6||Math.abs(a)!==Math.abs(d)){pre();return O.roundRect.call(this,x,y,w,h,r)}   // rounded corners stay round, so only an even scale
+    flush();const[X0,Y0]=dev(x,y),[X1,Y1]=dev(x+w,y+h);box.push([Math.min(X0,X1),Math.min(Y0,Y1),Math.max(X0,X1),Math.max(Y0,Y1),r===undefined?0:r]);has=false});
   g.beginPath=function(){pend=null;box=[];has=false;return N.beginPath.call(this)};   // always: nothing waits from one path to the next
   g.closePath=wrap('closePath',function(){flush();N.closePath.call(this);if(has){lx=sx;ly=sy;rx=srx;ry=sry;lsn=ssn}});
   ['stroke','isPointInStroke'].forEach(n=>{const o=PR[n];g[n]=wrap(n,function(...v){flush();boxes(false);return o.apply(this,v)})});
