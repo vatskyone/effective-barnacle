@@ -5451,10 +5451,10 @@ function knobRow(){const y=SH-RH;pl(0,y,W,y,LC.dv2,.8);params().forEach((p,i)=>{
 function cornerVals(){const P=params(),pos=[[10,30,'left'],[10,SH-8,'left'],[W-10,30,'right'],[W-10,SH-8,'right']];
   P.forEach((p,i)=>{if(!p||i>3)return;const [x,y,al]=pos[i],[n,v]=unitSplit(p.n,p.val());pT(n,x,y-20,4.2,TC[i],al,{ls:1});pT(v,x,y,15,TC[i],al)})}
 /* the card: a light-grey box in the middle over a dimmed picture, the key's icon on the left, a small line over the big name.
-   It shows when the engine, slot, page, mode, preset or overlay changes; alerts (MOTION, low battery) get a red edge; messages use it too */
+   It shows when the engine, slot, page, mode, preset or overlay changes; alerts (low battery) get a yellow name, recording a red icon square; messages use it too */
 const CARD={on:0,t0:0,top:'',name:'',ic:'',al:0,hold:0,key:undefined,base:undefined,pk:undefined,mot:undefined,toast:0,bat:undefined,scn:0};
 function cardShow(top,name,ic,al,hold){CARD.on=1;CARD.t0=performance.now();CARD.top=top;CARD.name=name;CARD.ic=ic;CARD.al=al?1:0;CARD.hold=hold?CARD.t0+8000:0;CARD.msg=0}
-// a message from the MENU, PROJECTS or SAVE as a card: a red edge when something went wrong or needs you; one still working (…) stays up till the next one, at most 8 s
+// a message from the MENU, PROJECTS or SAVE as a card: a yellow name when something went wrong or needs you; one still working (…) stays up till the next one, at most 8 s
 function msgCard(top,m,ic){cardShow(top,m,ic,/FAILED|NO CONNECTION|NO USB|COULD NOT|NOT A |FULL|WILL BE CUT|FIRST/.test(m),/…$/.test(m));CARD.msg=1}
 const cardParts=title=>String(title||'').split(' · ').map(s=>s.trim()).filter(Boolean).filter(s=>!/^(SHIFT|FX|T\d|T1–T4)\s*▸/.test(s)).map(s=>s.replace(/\s*▸.*$/,'').trim()).filter(Boolean);
 function cardIcon(){if(S.help)return 'help';const o=S.overlay;
@@ -5477,11 +5477,11 @@ function cardTick(title){const now=performance.now(),quiet=S.count||DEMO.busy||(
   const pk=S.inst==='synth'?S.slot+'|'+slE(S.slot)+'|'+S.pre[S.slot]+'|'+(synthP[S.slot].rnd||0):null;
   if(pk!==CARD.pk){const was=CARD.pk;CARD.pk=pk;if(was&&pk&&was.split('|').slice(0,2).join()===pk.split('|').slice(0,2).join()&&!quiet&&!['menu','ue','save'].includes(S.overlay)){
     const P=synthP[S.slot],nm=P.rnd?'RANDOM #'+P.rnd:(presetsSl(S.slot)[S.pre[S.slot]]||['PRESET'])[0];cardShow('SYNTH '+slotNm(S.slot)+' · '+engOf().name,nm,'synth',0)}}
-  const ma=!!MOT.arm;if(CARD.mot!==undefined&&ma!==CARD.mot)cardShow('MOTION',ma?'RECORDING':(S.mot.lanes.length?'SAVED':'OFF'),'rec',1);CARD.mot=ma;
+  const ma=!!MOT.arm;if(CARD.mot!==undefined&&ma!==CARD.mot)cardShow('MOTION',ma?'RECORDING':(S.mot.lanes.length?'SAVED':'OFF'),ma?'rec':'motion',0);CARD.mot=ma;
   const hp=HW.power&&HW.power.ok?HW.power:null,lo=!!(hp&&hp.soc<15&&!hp.charging);if(CARD.bat!==undefined&&lo&&!CARD.bat)cardShow('BATTERY',Math.round(hp.soc)+'%','bat',1);CARD.bat=lo;
   if(SCENE.at&&SCENE.at!==CARD.scn){CARD.scn=SCENE.at;if(now-SCENE.at<400&&SCENE.msg)cardShow('MIXER',SCENE.msg,'mixer',0)}   // a scene stored or recalled
   if(TOAST.s&&TOAST.at!==CARD.toast){CARD.toast=TOAST.at;if(now-TOAST.at<400){const tp=String(TOAST.s).split(' · ');cardShow(tp.length>1?tp[0]:(parts[0]||''),tp.length>1?tp.slice(1).join(' · '):TOAST.s,cardIcon(),0)}}
-  if(S.count){const left=Math.max(1,Math.ceil(S.count.b0-beatNow().b-1e-6));cardBox('COUNT-IN · TRACK '+(S.track+1),''+left,'rec',1,1,20);return}   // the count-in: the beats left, held till the take starts
+  if(S.count){const left=Math.max(1,Math.ceil(S.count.b0-beatNow().b-1e-6));cardBox('',''+left,'rec',0,1,20);return}   // the count-in: the beats left, held till the take starts
   if(PJ.busy&&PJ.msg){cardBox('PROJECTS',PJ.msg,'folder',0,1);return}   // a project being opened, copied or saved: the card stays till it is done
   if(S.overlay==='fx'&&LV.held.length){const H2=LV.held,k=H2[H2.length-1],o=H2.filter(i=>i!==k).map(i=>LVS[i]);cardBox(o.length?'LIVE FX · + '+o.join(' + '):'LIVE FX',LVN[k],'fx',0,1);return}   // a live FX: held as long as its key
   if(!S.overlay&&!S.help&&S.mode==='mixer'&&!S.mxB&&S.page===1&&!S.mb.slice(0,3).some(v=>v>.01)){cardBox('MULTIBAND COMP','OFF','mixer',0,1);return}   // the compressor is off (LOW, MID and HIGH at 0): the card stays on its page
@@ -5498,19 +5498,22 @@ const CIC={cut:'M20.6 7a2.6 2.6 0 1 1-5.2 0a2.6 2.6 0 1 1 5.2 0M20.6 17a2.6 2.6 
  repeat:'M4 11a7 7 0 0 1 12-4.5l2 2M18 3v5.5h-5.5M20 13a7 7 0 0 1-12 4.5l-2-2M6 21v-5.5h5.5',erase:'M6 6l12 12M18 6L6 18',flag:'M6 21V3.5M6 4h11l-3 4 3 4H6',
  rec:'M12 5.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13',bat:'M3 8h15v8H3zM18 10.5h2.5v3H18',alb:'M4 4h16v16H4zM16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0'};
 const CIP={};
-function cardIco(k,cx,cy,s){if(k==='fx'){sfText('FX',cx,cy+s*.3,LC.ink,s*.6,'center',{lw:1.6});return}const p=CIP[k]||(CIP[k]=new Path2D(CIC[k]||CIC.list));
-  g.save();g.translate(cx-s/2,cy-s/2);g.scale(s/24,s/24);D_SS.set.call(g,LC.ink);D_LW.set.call(g,1.6*24/s);g.lineCap='round';g.lineJoin='round';g.stroke(p);if(k==='rec'){D_FS.set.call(g,LC.ink);g.fill(p)}g.restore()}
+function cardIco(k,cx,cy,s,c){c=c||LC.ink;if(k==='fx'){sfText('FX',cx,cy+s*.3,c,s*.6,'center',{lw:1.6});return}const p=CIP[k]||(CIP[k]=new Path2D(CIC[k]||CIC.list));
+  g.save();g.translate(cx-s/2,cy-s/2);g.scale(s/24,s/24);D_SS.set.call(g,c);D_LW.set.call(g,1.6*24/s);g.lineCap='round';g.lineJoin='round';g.stroke(p);if(k==='rec'){D_FS.set.call(g,c);g.fill(p)}g.restore()}
 function drawCard(now){if(!CARD.on)return;const FI=120,HO=1000,FO=300;if(CARD.hold&&now<CARD.hold&&now-CARD.t0>FI)CARD.t0=now-FI;const e=now-CARD.t0;if(e>FI+HO+FO){CARD.on=0;return}const a=e<FI?e/FI:e<FI+HO?1:1-(e-FI-HO)/FO;
   cardBox(CARD.top,CARD.name,CARD.ic,CARD.al,a)}
-// the card itself, in the middle of the whole screen (its physical top and bottom edges), over the dimmed picture; big: a bigger name (the count-in's number)
+// the card itself, in the middle of the whole screen (its physical top and bottom edges), over the dimmed picture; big: a bigger name (the count-in's number).
+// A cream frame holding two cells: the icon in a square on the left (red with a cream disc only for a record card), the words in a black cell on the right;
+// rounded corners. al (something went wrong or needs you): the name in yellow
 function cardBox(top0,name0,ic,al,a,big){g.save();const lk=[LOOK.col,LOOK.pen,LOOK.txt];lookOff();g.setLineDash([]);g.globalAlpha=a*.8;D_FS.set.call(g,LC.bg);g.fillRect(0,0,W,SH);g.globalAlpha=a;
-  const hT=4.6,hN=big||13,top=sfNorm(top0),nm=sfNorm(name0),maxT=W-70;let nh=hN,wN=sfWidth(nm,nh,0);if(wN>maxT){nh=hN*maxT/wN;wN=maxT}
+  const hT=4.6,hN=big||13,top=sfNorm(top0),nm=sfNorm(name0),maxT=W-96;let nh=hN,wN=sfWidth(nm,nh,0);if(wN>maxT){nh=hN*maxT/wN;wN=maxT}
   let th=hT,wT=sfWidth(top,th,.9);if(wT>maxT){th=hT*maxT/wT;wT=maxT}
-  const tw=Math.max(wN,wT),bw=Math.round(tw+52),bh=top?28+hN:31,bx=Math.round(CX-bw/2),by=Math.round(SH/2-bh/2);
-  D_FS.set.call(g,LC.card);g.beginPath();g.roundRect(bx,by,bw,bh,2.5);g.fill();
-  if(al){D_SS.set.call(g,'#FF4F3E');D_LW.set.call(g,1.6);g.beginPath();g.roundRect(bx-1.4,by-1.4,bw+2.8,bh+2.8,3.4);g.stroke()}
-  cardIco(ic,bx+19,by+bh/2,17);const tx=bx+38;
-  if(top){sfText(top,tx,by+14.5,LC.ink2,th,'left',{ls:.9,lw:1.05});sfText(nm,tx,by+bh-8.5,LC.ink,nh,'left',{lw:nh>15?1.8:1.5})}else sfText(nm,tx,by+bh/2+nh/2,LC.ink,nh,'left',{lw:1.5});
+  const P=3,G=3,ch=Math.max(top?40:34,Math.round(nh+(top?27:21))),rw=Math.max(Math.round(Math.max(wN,wT)+28),top?0:Math.max(34,Math.round(nh+21))),bw=P+ch+G+rw+P,bh=ch+2*P,bx=Math.round(CX-bw/2),by=Math.round(SH/2-bh/2),rec=ic==='rec';
+  D_FS.set.call(g,LC.card);g.beginPath();g.roundRect(bx,by,bw,bh,8);g.fill();
+  const lx=bx+P,cy=by+P,rx=lx+ch+G;D_FS.set.call(g,rec?'#FF4F3E':LC.bg);g.beginPath();g.roundRect(lx,cy,ch,ch,5.5);g.fill();D_FS.set.call(g,LC.bg);g.beginPath();g.roundRect(rx,cy,rw,ch,5.5);g.fill();
+  if(rec){D_FS.set.call(g,LC.card);g.beginPath();g.arc(lx+ch/2,cy+ch/2,ch*.2,0,6.2832);g.fill()}else cardIco(ic,lx+ch/2,cy+ch/2,Math.min(19,ch*.5),LC.card);
+  const tx=rx+14,nc=al?'#FFCF45':COL.w;
+  if(top){sfText(top,tx,cy+12.5,LC.lb,th,'left',{ls:.9,lw:1.05});sfText(nm,tx,cy+ch-8.5,nc,nh,'left',{lw:nh>15?1.8:1.5})}else sfText(nm,rx+rw/2,cy+ch/2+nh/2,nc,nh,'center',{lw:nh>15?1.8:1.5});   // one line: centred in its cell (the count-in: the beats left, alone)
   LOOK.col=lk[0];LOOK.pen=lk[1];LOOK.txt=lk[2];g.restore()}
 /* the fit: most drawings are made for a 334 x 86 picture (y 14 to 100; the tape screens 334 x 130).
    Each point, box, circle and label moves into the picture zone and the lines keep the new pen weights.
@@ -5620,8 +5623,8 @@ drawDrum=function(){const now=performance.now(),sel=S.pad|0,km=drumP[S.kit].km;
     if(f<=0){if(ps)pf(x-3.2,y-3.2,6.4,6.4,col,1.2);else pd(x,y,2.3,col)}if(on)pc(x,y,r0+3.6,COL.w,PW.s);if(r)pL(DN[c],x,yB+r0+12,c===sel%12?COL.w:LC.lb,'center',4)}};
 drawPadInfo=function(){const k=S.pad|0,ps=padSmp[S.kit][k];pL(padNm(k)+(ps?' · '+ps.name.slice(0,22):' · BUILT-IN'),8,ZT+12,ps?COL.w:LC.lb)};
 // TAPE: the same picture on the screen's whole height, bigger reels
-tapeReel=function(x,y,R,f,rot){const TW=tapeCol(),rc=TW!==COL.w,r0=R*.3,pk=r0+f*R*.6;pd(x,y,R,'#0D0C13');pd(x,y,pk,rc?'#1E1012':'#17141F');
-  g.globalAlpha=.7;for(let r=r0+2.5;r<pk-1;r+=3)pc(x,y,r,rc?'#3A1A1A':'#25203A',.6);g.globalAlpha=1;pc(x,y,pk,rc?'#5a2622':LC.dv3,PW.h);
+tapeReel=function(x,y,R,f,rot,ly){const TW=tapeCol(),rc=TW!==COL.w,r0=R*.3,pk=r0+f*R*.6;if(ly!==2){pd(x,y,R,'#0D0C13');pd(x,y,pk,rc?'#1E1012':'#17141F');
+  g.globalAlpha=.7;for(let r=r0+2.5;r<pk-1;r+=3)pc(x,y,r,rc?'#3A1A1A':'#25203A',.6);g.globalAlpha=1;pc(x,y,pk,rc?'#5a2622':LC.dv3,PW.h)}if(ly===1)return;   // layer 1: the dark disc and the tape pack; layer 2: the white rim, spokes and hub
   const k0=r0+3.2,k1=R-8;for(let k=0;k<3;k++){const a=rot+k*2.094,c=Math.cos(a),s=Math.sin(a);pl(x+c*k0,y+s*k0,x+c*k1,y+s*k1,TW,PW.s)}
   pc(x,y,R,TW,PW.m);pc(x,y,R-3.2,LC.dv2,PW.h);pd(x,y,r0,LC.bg);pc(x,y,r0,TW,PW.s);pd(x,y,r0*.35,TW);
   for(let k=0;k<3;k++){const a=rot+k*2.094+1.047;pd(x+Math.cos(a)*r0*.68,y+Math.sin(a)*r0*.68,1.1,TW)}};
@@ -5634,12 +5637,18 @@ drawTapeReels=function(){const I=tapeInfo(),pos=I.pos,u=pos/TAPE_SECS,sv=SH/130,
   {const c=TC[S.track];prr(6.5,6.5,24,24,c,PW.m,3);pT(''+(S.track+1),18.5,25.5,14,c,'center')}fxBox(6,37,24,12,8);
   const SEL=S.shift&&S.mode==='tape'&&!S.overlay?tapeSelT():[];
   if(SEL.length)SEL.forEach((t,j)=>{const x=6+j*11,y=Y(78);pf(x,y,9,9,TC[t],1.5);pT(''+(t+1),x+4.5,y+7,5.6,LC.bg,'center')});else tapeTags().filter(s=>s!=='REVERSE').slice(0,3).forEach((s,i)=>pT(s,4,Y(80)+i*7,3.2,tagCol(s),'left',{ls:.4}));
-  tapeReel(CX-dx,ry,R,1-u,S.reel);tapeReel(CX+dx,ry,R,u,S.reel);
-  const P=[[CX-dx,ry+R],[CX-50,Y(104)],[CX-9,Y(102)],[CX+9,Y(102)],[CX+50,Y(104)],[CX+dx,ry+R]],TW=tapeCol(),rc=TW!==COL.w;
-  D_SS.set.call(g,rc?'#6b2a25':LC.dv3);D_LW.set.call(g,PW.s);g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
-  D_SS.set.call(g,TW);D_LW.set.call(g,PW.s);g.setLineDash([1.4,5]);g.lineDashOffset=-pos*28;g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();g.setLineDash([]);
-  [P[1],P[4]].forEach(([x,y])=>{pd(x,y,3.8,LC.bg);pc(x,y,3.8,TW,PW.s);pd(x,y,1.1,TW)});
-  pf(CX-6.5,Y(98),13,Y(104)-Y(98)+1,LC.bg);prr(CX-5.5,Y(98)+.5,11,Y(104)-Y(98)-1,S.rec&&S.playing?COL.red:COL.w,PW.s);
+  // the tape path: from each reel's tape pack down to a small guide, a roller (a dot on the left, a slash on the right) and over the top of the head, an open square; the tape a solid grey line
+  const TW=tapeCol(),rc=TW!==COL.w,hy=Y(97),hh=11,
+    GL=[CX-76,Y(99)],RL=[CX-50,Y(101.5)],RR=[CX+50,Y(101.5)],GR=[CX+76,Y(97.5)],
+    tan=(cx,r,[qx,qy],out)=>{const dx2=qx-cx,dy2=qy-ry,d=Math.hypot(dx2,dy2),t=Math.atan2(dy2,dx2),al=Math.acos(Math.min(1,r/d)),A=[t+al,t-al].map(k=>[cx+Math.cos(k)*r,ry+Math.sin(k)*r]);return A.sort((p,q)=>(p[0]-q[0])*out)[0]},   // where the tape leaves a reel's pack, on its outer side
+    pkL=R*.3+(1-u)*R*.6,pkR=R*.3+u*R*.6,
+    P=[tan(CX-dx,pkL,GL,1),GL,RL,[CX,hy],RR,GR,tan(CX+dx,pkR,GR,-1)];   // over the top of the head, in its middle
+  tapeReel(CX-dx,ry,R,1-u,S.reel,1);tapeReel(CX+dx,ry,R,u,S.reel,1);
+  D_SS.set.call(g,rc?'#5a2622':LC.dv3);D_LW.set.call(g,PW.h);g.beginPath();P.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();   // as thin as the rings in the reels and the colour of the tape pack's ring: over the dark disc up to the tape pack, under the white rim and spokes
+  tapeReel(CX-dx,ry,R,1-u,S.reel,2);tapeReel(CX+dx,ry,R,u,S.reel,2);
+  [GL,GR].forEach(([x,y])=>{pd(x,y,3.2,LC.bg);pc(x,y,3.2,TW,PW.s)});
+  [RL,RR].forEach(([x,y],k)=>{pd(x,y,5.6,LC.bg);pc(x,y,5.6,TW,PW.s);if(k)pl(x-3,y+3,x+3,y-3,TW,PW.s);else pd(x,y,1.4,TW)});
+  pf(CX-7,hy,14,hh,LC.bg);prr(CX-7,hy,14,hh,S.rec&&S.playing?COL.red:TW,PW.s,1.2);
   pT(I.time,CX,Y(26),16,TW,'center');pT(I.bar+' · '+I.beat,CX,Y(39),8.5,LC.lb,'center',{ls:.6});
   if(TK.wind)tapeIco(TK.wind<0?'rew':'ff',CX,Y(51),15,TW);else if(S.rec&&S.playing)pd(CX,Y(51),6,COL.red);else if(RM.wait)pc(CX,Y(51),5.5,Math.sin(performance.now()/90)>0?COL.red:'#5a2622',PW.m);   // recording: a red disc where the play icon is (a red ring blinks while it waits)
   else tapeIco(!S.playing?'pause':S.rev||S.trick===2?'rev':'play',CX,Y(51),15,TW);if(S.loop)tapeIco('loop',CX,Y(64),15,COL.g);tapeHint(CX,Y(74));
@@ -5655,9 +5664,9 @@ drawTapeReels=function(){const I=tapeInfo(),pos=I.pos,u=pos/TAPE_SECS,sv=SH/130,
     for(let b=b0;b<=b1;b++){const v=ov[i][b];if(!(v>0))continue;const hl=SEL.length?lit&&b>=L0&&b<L1:sel;g.globalAlpha=(SEL.length&&!hl?.3:1)*oa;D_FS.set.call(g,hl?TC[i]:COL.dim);g.fillRect(CX+(b/10-pos)*pps,y-(hl?1.6:1.1),pps/10+.2,hl?3.2:2.2)}g.globalAlpha=1;
     S.cuts[i].forEach(c=>{const x=CX+(c-pos)*pps;if(x>-2&&x<W+2){pf(x-1.4,y-gp/2+.3,2.8,gp-.6,LC.bg);pf(x-.45,y-gp/2+.3,.9,gp-.6,COL.w)}})}   // the cuts: a white mark in a small gap
   const xe0=CX-pos*pps,xe1=CX+(TAPE_SECS-pos)*pps,yb=ty+4*gp;g.globalAlpha=.7;if(xe0>0)pf(0,ty-2,xe0,yb-ty+2,LC.bg);if(xe1<W)pf(xe1,ty-2,W-xe1,yb-ty+2,LC.bg);g.globalAlpha=1;
-  if(S.lo>S.li){const a=CX+(S.li/I.sr-pos)*pps,b=CX+(S.lo/I.sr-pos)*pps;g.globalAlpha=S.loop?1:.4;pf(a,ty-4,b-a,1.2,COL.g);pf(a,ty-4,1.2,3.4,COL.g);pf(b-1.2,ty-4,1.2,3.4,COL.g);g.globalAlpha=1}   // the loop; with the loop off, its IN and OUT stay, dim
+  if(S.lo>S.li){const a=CX+(S.li/I.sr-pos)*pps,b=CX+(S.lo/I.sr-pos)*pps;g.globalAlpha=S.loop?1:.4;pf(a,ty-4,b-a,1.2,COL.g);pd(a,ty-3.4,1.9,COL.g);pd(b,ty-3.4,1.9,COL.g);g.globalAlpha=1}   // the loop: a line with a dot at its IN and OUT; with the loop off they stay, dim
   S.mk.forEach((m,i)=>{if(m==null)return;const x=CX+(m-pos)*pps;if(x<-2||x>W+2)return;D_FS.set.call(g,TC[i%4]);g.beginPath();g.moveTo(x,ty-2);g.lineTo(x+3.4,ty-5);g.lineTo(x,ty-8);g.fill()});
-  pf(CX-.6,Y(104),1.2,SH-Y(104),COL.red)};
+  pf(CX-.6,Y(97)+11,1.2,SH-Y(97)-11,S.rec&&S.playing?COL.red:COL.w)};   // the head line: white, red only while recording
 // TRACK FOCUS (the other tape view): the same icons as the reels view and few words; the track you record on in its colour, the others grey
 drawTapeTracks=function(){const I=tapeInfo(),pos=I.pos,TW=tapeCol(),sel=S.track,SEL=S.shift&&S.mode==='tape'&&!S.overlay?tapeSelT():[];
   // top: the track you record on in its square, beside it the tape's state and the loop as icons; in the middle the time and bar; on the right the record level, the speed and FX
