@@ -2914,7 +2914,7 @@ const kkey=p=>p.n+S.mode+S.slot+(S.overlay||'')+S.rkSel+(S.shift?'^':'')+(S.over
 const ENC=[0,1,2,3].map(()=>({t:0,n:0})),PUSH2={k:'',at:0};
 const armed=k=>PUSH2.k===k&&performance.now()-PUSH2.at<3000;
 function twoStep(k,fn){if(armed(k)){PUSH2.k='';fn()}else{PUSH2.k=k;PUSH2.at=performance.now();status('push again to confirm')}}  // erasing needs two pushes
-function encStep(i,k){initAudio();wake();knobTouch(i);if(S.shift)S.shiftUsed=true;const p=params()[i];k=Math.round(k);if(!p||!k)return;uLab(p.n);setTimeout(()=>midiKnob(i,p),0);
+function encStep(i,k){initAudio();wake();if(S.shift)S.shiftUsed=true;const p=params()[i];k=Math.round(k);if(!p||!k)return;uLab(p.n);setTimeout(()=>midiKnob(i,p),0);
   if(p.step)p.step(k);
   else if(p.arr){const a=p.arr,ix=p.i,fm=p.fm,D=new Set(),E=ENC[i],kd=KDEF[i];for(let q=0;q<=200;q++)D.add(fm(q/200));if(kd&&!kd.has(kkey(p)))kd.set(kkey(p),a[ix]);
     const now=performance.now(),fast=D.size>24&&now-E.t<70?Math.min(6,E.n+1):1;E.t=now;E.n=fast;
@@ -2953,8 +2953,8 @@ function bindTurn(el,turn,reset){let y=null,tap=0,mv=0;el.addEventListener('poin
   const sc=document.createElement('div');sc.className='scr';sc.innerHTML='<canvas id="scr"></canvas><canvas class="glow" id="glow"></canvas>';dev.appendChild(sc);
   ['b','g','w','o'].forEach((c,i)=>{const e=document.createElement('div');e.className='enc';e.style.gridColumn=OS1?(15+i*5)+'/span 5':(9+i*2)+'/'+(11+i*2);e.style.setProperty('--c',`var(--${c})`);
     e.innerHTML='<div class="base"><div class="cap"></div></div>';dev.appendChild(e);encEl.push(e);let ang=0;const defs=KDEF[i]=new Map();
-    KR[i]=()=>{const p=params()[i];if(p&&p.push){p.push();return}knobTouch(i);if(p&&p.arr){let v=kdefault(p);const k=kkey(p);if(typeof v!=='number'&&defs.has(k))v=defs.get(k);if(typeof v==='number'){uLab(p.n);p.turn(v-p.arr[p.i]);toast(p.n+' RESET')}}};
-    bindTurn(e,d=>{wake();knobTouch(i);if(S.shift)S.shiftUsed=true;const p=params()[i];if(p)uLab(p.n);setTimeout(()=>midiKnob(i,p),0);ang+=d*320;e.style.setProperty('--a',ang+'deg');if(!p)return;if(p.arr){const k=kkey(p);if(!defs.has(k))defs.set(k,p.arr[p.i])}p.turn(d);motRec(p)},
+    KR[i]=()=>{const p=params()[i];if(p&&p.push){p.push();return}if(p&&p.arr){let v=kdefault(p);const k=kkey(p);if(typeof v!=='number'&&defs.has(k))v=defs.get(k);if(typeof v==='number'){uLab(p.n);p.turn(v-p.arr[p.i]);toast(p.n+' RESET')}}};
+    bindTurn(e,d=>{wake();if(S.shift)S.shiftUsed=true;const p=params()[i];if(p)uLab(p.n);setTimeout(()=>midiKnob(i,p),0);ang+=d*320;e.style.setProperty('--a',ang+'deg');if(!p)return;if(p.arr){const k=kkey(p);if(!defs.has(k))defs.set(k,p.arr[p.i])}p.turn(d);motRec(p)},
       ()=>KR[i]())});
   addKey(OS1?0:4,1,'fx','FX<span class="dots">'+TC.map(c=>`<i style="--c:${c}"></i>`).join('')+'</span>',COL.o);if(!OS1)addKey(4,2,'tempo');addKey(17,1,'inp');addKey(17,2,'alb');addKey(17,3,'seq',null,COL.g).style.color='#62D063';
   ['synth','drum','tape','mixer'].forEach((m,i)=>addKey(i+1,3,m,null,TC[i]).style.color=['#4DA6F2','#62D063','#FF4F3E',''][i]);
@@ -3528,11 +3528,10 @@ const FONT='"Helvetica Neue",Helvetica,Arial,sans-serif';
 /* ── KS-1 line look: every screen text drawn with a monoline pen type, lines with a heavier pen, grey helper lines in dim violet,
    no header bar, pictures on the screen's whole height, and one two-line card for names, alerts and messages ── */
 const LOOK={col:true,pen:true,txt:true,full:false,s:1};
-/* the knob readout, three ways to compare: ?knobs=row the old 39-unit row, ?knobs=slim (the default) a 29-unit row with one value size,
-   ?knobs=pop a small four-colour key at the bottom and the turned knob's name and value shown large over the picture for 800 ms, then a 200 ms fade */
-const KMODE=(/[?&]knobs=(row|slim|pop)\b/.exec(location.search)||[])[1]||'slim';
-let SH=H,ZT=0,ZB=H,ZC=H/2,ZH=H;const RH=KMODE==='row'?39:KMODE==='slim'?29:12;   // screen height; the picture zone (top, bottom, centre, height); the knob row's height
-const KT=[0,0,0,0];let KLAST=-1;const knobTouch=i=>{KT[i]=performance.now();KLAST=i};   // when each knob last turned
+/* the knob readout: a 29-unit row with one value size; ?knobs=row shows the old 39-unit row to compare */
+const KMODE=/[?&]knobs=row\b/.test(location.search)?'row':'slim';
+let SH=H,ZT=0,ZB=H,ZC=H/2,ZH=H;const RH=KMODE==='row'?39:29;   // screen height; the picture zone (top, bottom, centre, height); the knob row's height
+
 const PW={m:1.9,s:1.5,h:.85,t:1.15};            // the pen: main lines, second lines, helper lines, thin details
 const LC={dv:'#3B3452',dv2:'#2C2640',dv3:'#4A4166',lb:'#8E8AA6',bg:'#07080A',card:'#D6D6D2',ink:'#07080A',ink2:'#5B5A63'};
 // the pen type: cap height 1, y down. M/L points, A cx cy rx ry a0 a1 (degrees, 0 = right, 90 = down), O whole ellipse, Z closes, | new stroke
@@ -5571,7 +5570,7 @@ function numFmt(v,u){if(!NFMT)return v;let s=String(v);
 function unitSplit(n,v){v=String(v);const m=UNIT.exec(sfNorm(v).trim());if(!m)return[n,numFmt(v,'')];let u=m[2],x=m[1];
   if(NFMT&&u==='KHZ'){u='HZ';x=String(parseFloat(x.replace(',','.'))*1000)}return[n+' · '+u,numFmt(x,u)]}
 // the knob row: a small name over a big number in the knob's colour
-function knobRow(){if(KMODE==='slim')return knobSlim();if(KMODE==='pop')return knobPop();
+function knobRow(){if(KMODE==='slim')return knobSlim();
   const y=SH-RH;pl(0,y,W,y,LC.dv2,.8);const P=params(),V=P.map(p=>p&&unitSplit(p.n,p.val())),mw=W/4-10;
   let rh=17;if(RAMP){const k=rNorm();for(const px of [32,18,12]){rh=px/k;if(V.every(v=>!v||pTW(v[1],rh)<=mw))break}}   // one value size for the whole row: the largest that fits every value
   P.forEach((p,i)=>{if(!p)return;const x=i*W/4+W/8,[n,v]=V[i];pT(n,x,y+10.5,4.2,LC.lb,'center',{ls:1});
@@ -5580,15 +5579,6 @@ function knobRow(){if(KMODE==='slim')return knobSlim();if(KMODE==='pop')return k
 function knobSlim(){const y=SH-RH,k=RAMP?rNorm():SK,P=params(),V=P.map(p=>p&&unitSplit(p.n,p.val())),mw=W/4-8/k;pl(0,y,W,y,LC.dv2,.8);
   let rh=18/k;if(V.some(v=>v&&pTW(v[1],rh)>mw))rh=12/k;
   P.forEach((p,i)=>{if(!p)return;const x=i*W/4+W/8,[n,v]=V[i];pT(n,x,y+9,8/k,LC.lb,'center',{ls:1,mw});pT(v,x,SH-5,rh,TC[i],'center',{mw})})}
-// the pop readout: a key of the four names in their colours at the bottom; the knob being turned shows its name and value at L over the picture
-function knobPop(){const y=SH-RH,k=RAMP?rNorm():SK,P=params(),now=performance.now();pl(0,y,W,y,LC.dv2,.8);
-  P.forEach((p,i)=>{if(!p)return;const x=i*W/4+W/8,[n]=unitSplit(p.n,p.val()),on=now-KT[i]<1000;g.save();if(!on)g.globalAlpha=.55;   // the names in their knob colours, full while turning
-    pT(n,x,SH-4,8/k,TC[i],'center',{ls:1,mw:W/4-8/k});g.restore()});
-  const i=KLAST,p=i>=0&&P[i],dt=now-KT[i>=0?i:0];if(!p||dt>1000)return;const a=dt<800?1:1-(dt-800)/200,[n,v]=unitSplit(p.n,p.val()),
-    hL=32/k,hN=8/k,mw=W/2-16/k,w=Math.max(pTW(n,hN),Math.min(mw,pTW(v,hL)))+20/k,bh=hN+hL+14/k,x=Math.max(w/2+3,Math.min(W-w/2-3,i*W/4+W/8)),b=y-3;
-  g.save();g.globalAlpha=a;D_FS.set.call(g,PALQ?PAL.bg:'#07080A');g.fillRect(x-w/2,b-bh,w,bh);
-  g.strokeStyle=TC[i];g.lineWidth=1/k;g.strokeRect(x-w/2,b-bh,w,bh);
-  pT(n,x,b-bh+5/k+hN,hN,LC.lb,'center',{ls:1});pT(v,x,b-5/k,hL,TC[i],'center',{mw});g.restore()}
 // values in the corners: 1 top left, 2 bottom left, 3 top right, 4 bottom right
 function cornerVals(){const P=params(),pos=[[10,30,'left'],[10,SH-8,'left'],[W-10,30,'right'],[W-10,SH-8,'right']];
   P.forEach((p,i)=>{if(!p||i>3)return;const [x,y,al]=pos[i],[n,v]=unitSplit(p.n,p.val());pT(n,x,y-20,4.2,TC[i],al,{ls:1});pT(v,x,y,15,TC[i],al)})}
