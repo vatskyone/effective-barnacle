@@ -4714,9 +4714,9 @@ const tapeCol=()=>S.rec&&S.playing&&!S.count?COL.red:COL.w;  // while recording,
 function tapeReel(x,y,R,f,rot){const TW=tapeCol();g.fillStyle='#121418';g.beginPath();g.arc(x,y,R,0,6.2832);g.fill();
   const r0=R*.3,pk=r0+f*R*.6;g.fillStyle='#24272c';g.beginPath();g.arc(x,y,pk,0,6.2832);g.fill();
   g.globalAlpha=.55;for(let r=r0+2;r<pk-.5;r+=2.4)circ(x,y,r,'#33363d');g.globalAlpha=1;circ(x,y,pk,TW===COL.w?'#4a4d54':'#5a2622');
-  for(let k=0;k<3;k++){const a=rot+k*2.094,c=Math.cos(a),s=Math.sin(a);ln(x+c*r0,y+s*r0,x+c*(R-3),y+s*(R-3),TW,1.4)}
+  for(let k=0;k<3;k++){const a=-rot+k*2.094,c=Math.cos(a),s=Math.sin(a);ln(x+c*r0,y+s*r0,x+c*(R-3),y+s*(R-3),TW,1.4)}
   circ(x,y,R,TW);circ(x,y,R-2.5,'#2a2d34');g.fillStyle='#07080a';g.beginPath();g.arc(x,y,r0,0,6.2832);g.fill();circ(x,y,r0,TW);circ(x,y,r0*.35,TW,true);
-  for(let k=0;k<3;k++){const a=rot+k*2.094+1.047;circ(x+Math.cos(a)*r0*.68,y+Math.sin(a)*r0*.68,.9,TW,true)}}
+  for(let k=0;k<3;k++){const a=-rot+k*2.094+1.047;circ(x+Math.cos(a)*r0*.68,y+Math.sin(a)*r0*.68,.9,TW,true)}}
 // the reels turn with the tape: REEL.t is where they should be (the tape's own motion plus every turn of the JOG knob) and the drawn reels catch up with it smoothly;
 // 7.8 turns of a radian for each second of tape, the same as playing (.13 a frame); a long jog is cut to two turns' worth, by whole spoke steps so the reels never jump
 const REEL={t:0};
@@ -5625,9 +5625,9 @@ drawPadInfo=function(){const k=S.pad|0,ps=padSmp[S.kit][k];pL(padNm(k)+(ps?' · 
 // TAPE: the same picture on the screen's whole height, bigger reels
 tapeReel=function(x,y,R,f,rot,ly){const TW=tapeCol(),rc=TW!==COL.w,r0=R*.3,pk=r0+f*R*.6;if(ly!==2){pd(x,y,R,'#0D0C13');pd(x,y,pk,rc?'#1E1012':'#17141F');
   g.globalAlpha=.7;for(let r=r0+2.5;r<pk-1;r+=3)pc(x,y,r,rc?'#3A1A1A':'#25203A',.6);g.globalAlpha=1;pc(x,y,pk,rc?'#5a2622':LC.dv3,PW.h)}if(ly===1)return;   // layer 1: the dark disc and the tape pack; layer 2: the white rim, spokes and hub
-  const k0=r0+3.2,k1=R-8;for(let k=0;k<3;k++){const a=rot+k*2.094,c=Math.cos(a),s=Math.sin(a);pl(x+c*k0,y+s*k0,x+c*k1,y+s*k1,TW,PW.s)}
+  const k0=r0+3.2,k1=R-8;for(let k=0;k<3;k++){const a=-rot+k*2.094,c=Math.cos(a),s=Math.sin(a);pl(x+c*k0,y+s*k0,x+c*k1,y+s*k1,TW,PW.s)}
   pc(x,y,R,TW,PW.m);pc(x,y,R-3.2,LC.dv2,PW.h);pd(x,y,r0,LC.bg);pc(x,y,r0,TW,PW.s);pd(x,y,r0*.35,TW);
-  for(let k=0;k<3;k++){const a=rot+k*2.094+1.047;pd(x+Math.cos(a)*r0*.68,y+Math.sin(a)*r0*.68,1.1,TW)}};
+  for(let k=0;k<3;k++){const a=-rot+k*2.094+1.047;pd(x+Math.cos(a)*r0*.68,y+Math.sin(a)*r0*.68,1.1,TW)}};
 // the tape's state as an icon (play, reverse, pause) and, under it, the loop
 const TIC={ff:'M3.5 6.5v11l8.5-5.5zM12.5 6.5v11l8.5-5.5z',rew:'M20.5 6.5v11l-8.5-5.5zM11.5 6.5v11l-8.5-5.5z',play:'M8 5.5v13l10.5-6.5z',rev:'M16 5.5v13L5.5 12z',pause:'M8.5 6v12M15.5 6v12',loop:'M17 3l3 3-3 3M4 11V9.5A3.5 3.5 0 0 1 7.5 6H20M7 21l-3-3 3-3M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H4'};
 function tapeIco(k,cx,cy,s,c){const p=CIP['t'+k]||(CIP['t'+k]=new Path2D(TIC[k]));g.save();g.translate(cx-s/2,cy-s/2);g.scale(s/24,s/24);D_SS.set.call(g,c);
