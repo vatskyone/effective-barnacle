@@ -1,0 +1,40 @@
+/* ───────────── Shift map: lists what each key does with Shift. Not shown for now (holding Shift kept bringing it up); it will come back on a key of its own ───────────── */
+function shiftMap(){const m=S.mode,o=S.overlay,A=[];
+  if(o==='dm')A.push(['DRUM','CLOSE THE DRUM MACHINE'],['KNOBS ON T4','PATTERN · CHAIN · HITS · ROTATE'],['A KEY','PICK A PAD (ON STEPS)'],['1–8','COPY THIS PATTERN TO 1–8'],['KNOBS (STEP HELD)','CONDITION (1 OF 2, FILL…)']);
+  else if(o==='seq')A.push(...[[['KEYS','ADD A NOTE TO THE CHAIN'],['SEQ','CLEAR IT']],[['KNOBS','VEL · CHANCE · ROLL · COND'],['SEQ','CLEAR IT']],[],[['KEYS','ADD STEPS'],['→ / ←','ADD A REST · REMOVE A STEP'],['SEQ','CLEAR IT']],[['KNOBS','GATE · TURN · OCTAVE · HOLD'],['SEQ','EVERYBODY OFF']],[['KNOBS','GATE · RANGE · SPLASH · HOLD'],['SEQ','EMPTY THE POND']]][seq.type]);
+  else if(!o&&m==='synth')A.push(['T4','SCALE LOCK · CHORDS · FREE'],['1–8','SYNTH BANK B'],['T1','SAVE PRESET'],['T3','SYNTH FX MENU: PICK THE EFFECT'],['KNOBS ON T1','MACRO'],['KNOBS ON T2','PLAY MODE · GLIDE · DRIFT · VEL'],['KNOBS ON T4','LFO 2']);
+  else if(!o&&m==='drum')A.push(['KEYS','NOTE REPEAT (HOLD PADS)'],['T4','NOTE REPEAT: RATE, SWING…'],['4','SAMPLER (THIS PAD)'],['5','RESAMPLE WHAT YOU HEAR → PAD'],['KNOBS ON T1','KIT MODEL · CHOKE'],['T3','DRUM FX MENU: PICK THE EFFECT'],['KNOBS ON T4','LFO 2']);
+  else if(!o&&m==='tape')A.push(['T1–T4','COPY · CROP · DOUBLE · ERASE'],['← →','ONE BAR BACK · FORWARD'],['4','LIFTED PIECE → SAMPLER'],['5','MOTION: RECORD KNOB MOVES'],['6','ENGINE CREATOR'],['3','SECTIONS (SONG MARKERS)'],['7','PROJECTS'],['8','SYSTEM MENU'],['KNOBS','TAPE CHARACTER · WEAR · WOBBLE · HISS']);
+  else if(!o&&m==='mixer')A.push(['1–4','RECALL SCENE 1–4'],['5–8','STORE SCENE 1–4'],['T4','SCENE MORPH'],['KNOBS','PAN · X-OVER · FREQ · LIMITER']);
+  A.push(['SYNTH','SYNTHS & PRESETS'],['DRUM','DRUM MACHINE'],['TAPE','ERASE TAPE'],['MIXER','MIXER BANK B'],['FX','FX MENU (PICK THE EFFECTS)'],['TEMPO','KEY & CHORDS'],['ALBUM','USB STICK'],
+    ['REC','ADVANCED REC'],['PLAY','PLAY BACKWARDS'],['LIFT','LIFT TRACKS 1–4'],['DROP','DROP RIGHT AT THE HEAD'],['CUT','JOIN (TAKE AWAY A CUT)'],['STOP','UNDO (ANYTHING)'],['← →','OCTAVE DOWN / UP']);
+  return A.slice(0,18)}
+// HELP: what the keys do on this screen, and with Shift. Tap HELP to keep it up, hold it to peek; any key closes it
+function keyMap(){const m=S.mode,o=S.overlay;
+  if(o==='tempo')return HZ.pg?[['KNOBS','TIMING · VELOCITY · LAID BACK · DYNAMICS'],['SHIFT + KNOBS','APPLY TO · STEADY KICK'],['T1','TEMPO'],['TEMPO','CLOSE']]:[['KNOBS','BPM · COUNT-IN · QUANTIZE · CLICK'],['SHIFT + KNOBS','SWING · BEATS · SNAP · METRONOME'],['T2','FEEL: HUMANIZE THE DRUMS AND SEQUENCERS'],['TEMPO','CLOSE'],['SHIFT + TEMPO','KEY & CHORDS']];
+  if(o==='ue')return!ueHere()?[['ANY KNOB (PUSH)','BUILD YOUR ENGINE ON THIS SLOT'],['SHIFT + 6','CLOSE']]:UE.pg<3?[['T1–T3','SOURCE · SHAPE · FILTER'],['T4','THE SLOT\'S FOUR KNOBS'],['SHIFT','FOUR MORE SETTINGS'],['● ON A NAME','IT IS ON A FRONT KNOB'],['KEYS','PLAY IT'],['SHIFT + 6','CLOSE']]:[['KNOBS','WHICH SETTING EACH FRONT KNOB TURNS'],['SHIFT','START FROM · RANDOM · SAVE'],['T1–T3','SOURCE · SHAPE · FILTER'],['SHIFT + 6','CLOSE']];
+  if(o==='mot')return MOT.pg?[['T1','LANES'],['KNOBS','LENGTH · STYLE · WHERE · WRITE'],['RED (PUSH ×2)','WRITE THE BUILD'],['SHIFT + 5','CLOSE']]:[['T2','BUILD A RISE OR A DROP'],['KNOBS','ARM · LANE · PLAY · CLEAR'],['PLAY / REC','ROLL THE TAPE'],['ANY KNOB','RECORDED WHILE ARMED'],['SHIFT + 5','CLOSE']];
+  if(o==='morph')return[['KNOBS','FROM · TO · MORPH · GLIDE'],['RED (PUSH)','GLIDE TO THE OTHER SCENE'],['1–4 · 5–8','MUTE · SOLO'],['SHIFT + 1–4','RECALL SCENE'],['SHIFT + 5–8','STORE SCENE'],['SHIFT + T4','CLOSE']];
+  if(o==='rpt')return[['KEYS','PLAY THE PADS'],['SHIFT + KEYS','REPEAT THEM ON THE BEAT'],['KNOBS','RATE · SWING · RAMP · MODE'],['SHIFT + T4','CLOSE']];
+  if(o==='key')return KC.pg===3?[['KNOBS','STYLE · LENGTH · MAKE · DENSITY'],['SHIFT + KNOBS','RANGE · OCTAVE · ACCENT·SLIDE · RUN'],['YELLOW (PUSH)','WRITE A NEW MELODY'],['T1–T3','KEY · PROGRESSION · FOLLOW BASS'],['SHIFT + TEMPO','CLOSE']]:[['T1–T4','KEY · PROGRESSION · FOLLOW BASS · MELODY'],['KNOBS','THE FOUR COLOURED VALUES'],['SHIFT + TEMPO','CLOSE']];
+  if(o==='fx')return[['T1–T4','PICK A SLOT · AGAIN = ON/OFF'],['KNOBS','THE EFFECT'],['SHIFT + KNOBS','4 MORE OF IT'],['HOLD 1–8','LIVE FX WHILE YOU PLAY'],['FX','BANK B, THEN CLOSE'],['SHIFT + FX','FX MENU: PICK THE EFFECTS']];
+  if(o==='sfx')return[['BLUE KNOB','PICK THE EFFECT (IT LOADS AS YOU TURN)'],['GREEN · T3','EFFECT ON / OFF'],['KEYS','PLAY AND LISTEN'],['SHIFT + T3','CLOSE']];
+  if(o==='fxm')return[['KNOBS','SLOT · EFFECT · PRESET · ON'],['1–8','PICK SLOT A1–B4'],['KEYS','PLAY AND LISTEN'],['FX','THIS SLOT ON THE FX SCREEN'],['SHIFT + FX','CLOSE']];
+  if(o==='seq'){const K=['KNOBS','THE FOUR COLOURED VALUES'],Z=[['SEQ','CLOSE']];
+    return[[['KEYS','PLAY THE CHAIN FROM THAT NOTE'],K,['T1 AGAIN','BUS'],['T2–T4','PATTERN · ARP · ENDLESS'],...Z],
+      [['KEYS','PUT NOTES ON THE STEP'],K,['T2 AGAIN','LOCKS: THE STEP\'S OWN KNOBS'],...Z],
+      [['KEYS','HOLD A CHORD'],K,['T3 AGAIN','FROGS'],['T1 · T2 · T4','CHAIN · PATTERN · ENDLESS'],...Z],
+      [['KEYS','PLAY THE PHRASE FROM THAT NOTE'],K,...Z],
+      [['KEYS','HOLD NOTES: THE PASSENGERS'],['KNOBS','RATE · BUMPS · ROAD · WHO SINGS'],['T1 AGAIN','CHAIN'],...Z],
+      [['KEYS','HOLD NOTES: THE LILY PADS'],['KNOBS','RATE · FROGS · JUMP · NAP'],['T3 AGAIN','ARP'],...Z]][seq.type]}
+  if(o==='dm')return[['T1–T4','VOICE 1 · VOICE 2 · FILTER · STEPS'],['KEYS','PLAY · PICK A PAD · STEPS ON T4'],['1–8','PICK A PATTERN'],['DRUM','CLOSE']];
+  if(o==='mk')return MK.pg===1?[['T1','MARKERS'],['T2','SONG: THE PARTS'],['T3','SONG ON / OFF'],['KNOBS','PART · BARS · DRUMS · SCENE'],['SHIFT + KNOBS','NAME · CHORDS · MOVE · DELETE'],['PLAY / REC','RUN / RECORD THE SONG'],['SHIFT + 3','CLOSE']]:[['1–6','SET A MARKER, OR JUMP TO IT'],['T2','SONG (THE ARRANGER)'],['KNOBS','MARKER · NAME · MOVE · CLEAR'],['SHIFT + 3','CLOSE']];
+  if(o==='menu')return[['T1','BY SLOT: SYNTH · PRESET · ENGINE · RANDOM'],['T2','BY TYPE: TYPE · SOUND · FAVOURITE · SLOT'],['KEYS','PLAY THE SOUND YOU PICKED'],['T4','ENGINE CREATOR: BUILD YOUR OWN'],['SHIFT + T1','SAVE PRESET'],['SHIFT + SYNTH','CLOSE']];
+  if(o)return[['KNOBS','THE FOUR COLOURED VALUES'],['T1–T4','PAGES OF THIS SCREEN'],['ANY MODE KEY','CLOSE']];
+  const tr=[['REC ▶ ■','RECORD · PLAY · STOP'],['TEMPO','TEMPO, COUNT-IN, METRONOME']];
+  if((m==='synth'||m==='drum')&&S.page===3)return[['KNOBS','RATE · AMOUNT · DEST · SHAPE'],['T4 AGAIN','IN TIME WITH THE TEMPO, OR IN HZ'],['BLUE (PUSH)','THE SAME, FOR THIS LFO ONLY'],['DEST','FX…: THE EFFECT\'S KNOBS'],['T1–T3','SOUND · ENVELOPE · FX']];
+  if(m==='synth')return[['KEYS','PLAY THE SYNTH'],['1–8','PICK A SYNTH (A1–A8)'],['T1–T4','SOUND · ENVELOPE · FX · LFO'],['T1 · T3 AGAIN','SAMPLER · EFFECT ON / OFF'],['← →','BEND THE PITCH'],['SEQ','SEQUENCERS'],...tr,['KNOBS','THE FOUR COLOURED VALUES']];
+  if(m==='drum')return[['KEYS','PLAY THE PADS'],['1–8','PICK A KIT'],['T1–T4','KIT · MIX · FX · LFO'],['T1 · T3 AGAIN','SAMPLER · EFFECT ON / OFF'],['← →','WIND THE TAPE'],['SEQ','SEQUENCERS'],...tr,['KNOBS','THE FOUR COLOURED VALUES']];
+  if(m==='tape')return[['T1–T4','PICK TRACK 1–4'],['REC','RECORD ONTO THE TRACK'],['▶ ■','PLAY · STOP (TWICE: REWIND)'],['CUT','CUT THE TRACK INTO TAKES'],['LIFT · DROP','LIFT THE TAKE · DROP IT AT THE HEAD'],['1 · 2 · 3','LOOP IN · LOOP OUT · LOOP ON'],['← →','WIND · WITH STOP: START / END'],['INPUT · ALBUM','SAMPLER · PROJECTS'],['KNOBS','JOG · LOOP · REC LVL · SPEED']];
+  return[['T1–T4','LEVEL · COMP · EQ · MASTER'],['1–4','MUTE TRACK 1–4'],['5–8','SOLO TRACK 1–4'],['KNOBS','THE FOUR COLOURED VALUES'],...tr]}
+

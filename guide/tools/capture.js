@@ -56,7 +56,7 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
 
   // synth mode
   await k(p,'z 1');await t1(p);await shot(p,'synth-t1');await shiftShot(p,'synth-t1-macro');
-  await k(p,'n');await shot(p,'synth-t2');await k(p,'m');await shot(p,'synth-t3');await k(p,',');await shot(p,'synth-t4');
+  await k(p,'n');await shot(p,'synth-t2');await k(p,'m');await shot(p,'synth-t3');await k(p,',');await shot(p,'synth-t4');await ev(p,()=>{const P=cur();window.__r=[P.fxType,P.lfo.slice(),(P.lfo2||[]).slice()];P.fxType=8;P.lfo=[6.5/12,.7,10.5/12,0];P.lfo2=[2.5/12,.4,3.5/12,1.5/6]});await k(p,',');await shot(p,'synth-t4-beat');await ev(p,()=>{const P=cur();P.fxType=__r[0];P.lfo=__r[1];P.lfo2=__r[2];applyPatch()});
   await k(p,'b');await k(p,'Shift+M');await shot(p,'synth-fxb');await calm(p);
   await k(p,'z');await t1(p);await k(p,'n');await shiftShot(p,'synth-play');await calm(p);
   await k(p,'z');await k(p,'Shift+Z');await shot(p,'menu-t1');await k(p,'n');await shot(p,'menu-t2');await calm(p);
@@ -89,6 +89,7 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
 
   // tape mode and its menus
   await k(p,'c b');await ev(p,()=>{if(typeof tape!=='undefined'&&tape)tape.port.postMessage({t:'set',v:{pos:AC.sampleRate*20}})});await p.waitForTimeout(500);await shot(p,'tape');
+  for(const[i,n]of[[1,'cassette'],[2,'reel'],[3,'wire']]){await ev(p,i=>{S.tc[0]=(i+.5)/4},i);await shot(p,'tape-'+n)}await ev(p,()=>{S.shift=true;TCU.on=true;S.tc[0]=.375});await p.waitForTimeout(200);await shot(p,'tape-character');await ev(p,()=>{S.shift=false;S.tc[0]=0});
   await k(p,'Shift+R');await shot(p,'tape-advrec');await calm(p);
   await k(p,'c');await k(p,'Shift+C');await shot(p,'tape-erase');await calm(p);
   await k(p,'c');await k(p,'Shift+Digit3');await shot(p,'tape-sections');await k(p,'n');await shot(p,'tape-song');await calm(p);
@@ -102,7 +103,10 @@ const only=process.argv[2]?new RegExp(process.argv[2]):null;  // node capture.js
   await k(p,'v');await k(p,'Shift+Comma');await shot(p,'mixer-morph');await calm(p);
 
   // sequencers
-  await k(p,'z Equal b');await shot(p,'seq-t1');await k(p,'n');await shot(p,'seq-t2');await k(p,'m');await shot(p,'seq-t3');await k(p,',');await shot(p,'seq-t4');await calm(p);
+  await k(p,'z Equal b');await shot(p,'seq-t1');await k(p,'n');await shot(p,'seq-t2');await k(p,'m');await shot(p,'seq-t3');await k(p,',');await shot(p,'seq-t4');
+  const hold=ns=>ev(p,ns=>ns.forEach(n=>noteOn(n)),ns),let0=ns=>ev(p,ns=>ns.forEach(n=>noteOff(n)),ns),ch=[60,64,67,72];   // the two that play the notes you hold
+  await k(p,'b b');await ev(p,()=>{window.__r=S.sqp[4][0];S.sqp[4][0]=.3});await hold(ch);await p.waitForTimeout(900);await shot(p,'seq-bus');await let0(ch);await ev(p,()=>{S.sqp[4][0]=__r});
+  await k(p,'m m');await ev(p,()=>{window.__r=S.sqp[5].slice();S.sqp[5][0]=.3;S.sqp[5][5]=.5});await hold(ch);await p.waitForTimeout(900);await shot(p,'seq-frogs');await let0(ch);await ev(p,()=>{S.sqp[5].splice(0,8,...__r)});await calm(p);
 
   // FX
   await k(p,'z i');await shot(p,'fx-a');await k(p,'i');await shot(p,'fx-b');await calm(p);

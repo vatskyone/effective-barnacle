@@ -165,12 +165,16 @@ Each sound has two LFOs. The T4 knobs set **LFO 1**; hold **Shift** for **LFO 2*
 
 | Knob | Job |
 |---|---|
-| **Blue: RATE** | 0.05 to 19 Hz |
+| **Blue: RATE** | 0.05 to 19 Hz, or a length in time with the tempo: 4 bars to 1/16, with dotted and triplet lengths (see below) |
 | **Green: AMOUNT** | How much it moves its target. At 0 the LFO is off |
-| **Yellow: DEST** | **PITCH** (vibrato) · **AMP** (tremolo) · **PAN** · **TONE** (a filter sweep) · **FX MIX** (the sound's effect breathes in and out) · or any of the **engine's four knobs**, shown by name (CUTOFF, DETUNE, VOWEL…) |
+| **Yellow: DEST** | **PITCH** (vibrato) · **AMP** (tremolo) · **PAN** · **TONE** (a filter sweep) · **FX MIX** (the sound's effect breathes in and out) · any of the **engine's four knobs**, shown by name (CUTOFF, DETUNE, VOWEL…) · or the **effect's own knobs**, with FX in front (FX TIME, FX CUTOFF…) |
 | **Red: SHAPE** | SINE · TRI · SQR · SAW · **RANDOM** (a new random level on each step, like sample and hold) · **DRIFT** (a smooth random wander) |
 
 PITCH, AMP, PAN, TONE and FX MIX move all the time. An engine knob is read as each note starts, so the LFO changes the notes one by one. That is great on sequences and arpeggios, where every note comes out a little different. Both LFOs can run at once, for example a slow DRIFT on TONE and a fast SINE on PITCH.
+
+**In time with the tempo:** press **T4** again on this page and both LFOs count in beats instead of Hz; press it once more to go back. To change only one of them, push its RATE knob (with Shift for LFO 2). In time, the waves start on the bars of the beat clock, so they stay with the tape, the drum machine and the sequencers when you play, stop, loop or change the tempo. The bars and beats run past behind the wave on the screen.
+
+**On the effect's knobs:** the last places of DEST move the knobs of the effect on T3 while it sounds: sweep the FILTER with FX CUTOFF, or bend an ECHO with FX TIME. The knob itself stays where you left it, and the LFO moves around it. The names follow the effect you pick. ROOM's SIZE and DAMP, COIL's TENSION and DAMP and FILTER's TYPE can't move this way, so they are not in the list.
 
 ### The macro: Shift + knobs on T1
 
@@ -674,7 +678,7 @@ Press **TAPE**. The tape has **4 tracks**, **1 minute** long in a new project. E
 - **Shift + ← / →:** one bar back or forward.
 - **STOP + ← / →:** hold STOP and press ← to go to the start of what is recorded, → to go to its end.
 
-**Knobs:** JOG (move the tape head) · LOOP (loop length in bars) · REC LVL · SPEED.
+**Knobs:** JOG (move the tape head) · LOOP (loop length in bars) · REC LVL · SPEED. With **Shift**: TAPE · WEAR · WOBBLE · HISS (see [Tape characters](#tape-characters-shift--knobs)).
 
 **REC LVL** sets how loud what you play goes onto the tape, and also how loud you hear it while you play, so you hear what is recorded. It is the one level for what you play in synth and drum mode: turned down, the synth or drums get quieter. The mixer's MASTER page (T4) has the same REC LVL knob, so you can set it from there too. A track at its usual level plays back exactly as loud as you heard it while recording.
 
@@ -687,7 +691,20 @@ SPEED works like real tape: record at one speed and play back at another, and th
 
 With the loop on, holding Shift lights the tracks that have a recording inside the loop: their numbers show in coloured squares on the left, and their lines are coloured only inside the loop, the part the edits work on, while everything outside it turns grey (in TRACK FOCUS, each lit lane also gets a frame in its colour around the loop). Shift + T1–T4 then work on all of them. The name of a tape edit flashes when you use one. While you record, the tape turns red in both views: the time, the reels, the tape with its guides, rollers, the head and its line; it turns back to white when you stop.
 
-The tape screen has no row of knob values along the bottom, so both views use the whole screen. The four knobs still work as usual (JOG, LOOP, REC LVL, SPEED); the time, the reels and the two gauges show where they are, and the loop shows on the tape as a green bracket.
+The tape screen has no row of knob values along the bottom (only while you turn a knob with Shift held), so both views use the whole screen. The four knobs still work as usual (JOG, LOOP, REC LVL, SPEED); the time, the reels and the two gauges show where they are, and the loop shows on the tape as a green bracket.
+
+### Tape characters: Shift + knobs
+
+The tape can be more than one kind of tape. Hold **Shift** and turn the knobs; their names and values show along the bottom until you let go of Shift.
+
+| Shift + knob | Job |
+|---|---|
+| **Blue: TAPE** | **CLEAN** (the tape as you recorded it) · **CASSETTE** (a worn cassette: a soft top, a push in the low end, hiss) · **REEL** (an old open reel: warm and thick, with a slow sway) · **WIRE** (a wire recorder: thin and nasal, with a fast flutter and crackles) |
+| **Green: WEAR** | How dull and driven it sounds |
+| **Yellow: WOBBLE** | How much the pitch sways |
+| **Red: HISS** | How loud its noise is. You hear it only while the tape rolls |
+
+Each kind has its own reels on the tape screen. The character colours the four tracks as they play back, never the notes you play live, and it doesn't change the recording: turn the blue knob back to CLEAN and the tape is as it was. The TAPE MIX export goes through it; the stems and BOUNCE stay clean. It is saved with the project.
 
 ### Advanced REC: Shift + REC
 
@@ -838,10 +855,10 @@ Press **MIXER**. Each T page gives the four knobs a different job, and holding *
 | **T4 MASTER** | OUT · COMP · REC LVL (the level of what you play: the same as the tape's REC LVL knob) · LIMIT | CEILING · LIM REL (limiter release) · COMP SPD · WIDTH (0–200%) |
 
 - **T1** shows four channel strips: a fader in a slot with a scale, a level meter for each track, and its pan underneath between L and R.
-- **T2** splits the sound into three bands. The screen shows each band's level, its threshold line and how much it is being turned down (in red), with no words: the bands are in the colours of their knobs. With LOW, MID and HIGH at 0 the compressor is off and the sound passes untouched; a card says **MULTIBAND COMP · OFF** while you are on the page.
-- **T3** draws the real EQ curve over a ±12 dB scale; each coloured dot is a band, and holding Shift shows rings around the dots while you slide them.
+- **T2** splits the sound into three bands, drawn as three cushions in the colours of their knobs, each with a weight on a string. The sound fills the cushions; the more a band is compressed, the deeper its weight sinks in. MAKEUP lifts the whole floor. With Shift, two posts between the cushions mark the crossovers. With LOW, MID and HIGH at 0 the compressor is off and the sound passes untouched; a card says **MULTIBAND COMP · OFF** while you are on the page.
+- **T3** draws the real EQ curve as a rope: a boosted band hangs from a balloon that lifts it, a cut one has a weight that pulls it down, both bigger the more you turn. Holding Shift shows arrows on the bands and the frequencies while you slide them.
 - **Mute and solo:** in mixer mode, keys **1–4 mute** tracks 1–4 (their lights turn red) and keys **5–8 solo** them (their lights come on). A muted track, or one left out of a solo, is dimmed on the mixer and on the tape screen, and the mixer marks it **M** or **S**. Mute and solo also apply when you export the tape.
-- **T4**: LIMIT pushes the mix into a limiter that never goes above the CEILING, so the mix gets louder without clipping. At 0 it is off. WIDTH narrows the stereo image (0% is mono) or widens it (up to 200%). The screen shows the output meter with the ceiling, and how much the compressor and limiter are turning the sound down.
+- **T4**: LIMIT pushes the mix into a limiter that never goes above the CEILING, so the mix gets louder without clipping. At 0 it is off. WIDTH narrows the stereo image (0% is mono) or widens it (up to 200%). The screen is a small boat at sea. OUT is how high the water stands and its waves are the sound you hear; COMP lowers the green anchor, REC LVL raises the yellow sail, LIMIT brings a red rock roof down to the CEILING, and WIDTH moves the two buoys apart.
 
 ### Scenes: Shift + 1–8 in mixer mode
 
@@ -882,12 +899,13 @@ Hold **Shift** and press **MIXER** for a second set of pages. The MIXER key ligh
 
 ## 8. Sequencers
 
-Press **=** to open the sequencer screen, then choose a type with T1, T2, T3 or T4. **Shift + =** clears the sequence.
+Press **=** to open the sequencer screen, then choose a type with T1, T2, T3 or T4. T1 and T3 have a second one each: press **T1** again for **BUS** and **T3** again for **FROGS** (the key then lights red). **Shift + =** clears the sequence.
 
 - **CHAIN (T1):**
   - Hold Shift and tap notes to add steps.
   - Then hold any key to play the steps, transposed to that key.
   - Knobs: RATE · GATE · DIR (FWD, REV, PING, RND) · LATCH.
+  - Each note is a bead on a string, higher for higher notes; the one that sounds is big and red.
 - **PATTERN (T2):**
   - A step grid. The blue knob picks a step; tap keys to switch notes on or off on that step.
   - The red knob, **RUN**, starts and stops the pattern: **OFF**, **TAPE** (it plays only while the tape rolls forwards, so PLAY or REC start it and STOP stops it; after a count-in its first step lands exactly on the first beat of the take) or **ON** (it plays all the time).
@@ -900,6 +918,7 @@ Press **=** to open the sequencer screen, then choose a type with T1, T2, T3 or 
 - **ARP (T3):**
   - Hold a chord and it is played as an arpeggio.
   - Knobs: RATE · GATE · MODE (UP, DOWN, UPDN, RND) · RANGE (1–3 octaves).
+  - The notes are a staircase, and a ball hops on the one that sounds. With no chord held, a grey staircase shows what MODE and RANGE will do.
 - **ENDLESS (T4):** an endless step sequencer you write note by note, with chords, long notes and rests.
   - **Add notes:** hold **Shift** and press keys. Keys pressed together become one chord step. Keep Shift held until you have added all the notes you want.
   - **Long notes:** add a note with Shift, keep the key held and press **→**; each press makes that step one step longer.
@@ -909,9 +928,16 @@ Press **=** to open the sequencer screen, then choose a type with T1, T2, T3 or 
   - The screen shows the number of steps, very large in the middle. While it plays, the number counts the steps as they sound (1, 2, 3…), in red. The knob row shows the rate, gate, octave and hold.
   - Knobs: RATE · GATE · OCTAVE (±2) · HOLD.
 
-Sequencers follow the tempo, and they record onto the tape like anything else you play.
+- **BUS (T1 again):** the notes you hold are the passengers of a bus, and every bump in the road makes them jump and sing.
+  - Knobs: RATE · **BUMPS** (how many) · **ROAD** (how long the road is, 2–16 steps, before it starts again at the flag) · **WHO** (ALL together, IN TURN, or one at RANDOM). The bumps spread over the road as evenly as they can, so 3 bumps on 8 steps, or 5 on 16, make a rolling rhythm by themselves.
+  - With **Shift**: GATE · **TURN** (moves the bumps along the road) · OCTAVE · **HOLD** (the bus drives on after you let go, until you play new notes or press STOP).
+- **FROGS (T3 again):** the notes you hold are lily pads on a pond, low ones near and high ones far away, and frogs hop from pad to pad, playing the pad they land on.
+  - Knobs: RATE · **FROGS** (1–3: the first hops on every step, the second on every third, the third on every fifth) · **JUMP** (how many pads away they can jump) · **NAP** (how often a frog stays asleep).
+  - With **Shift**: GATE · **RANGE** (1–3 octaves of pads) · **SPLASH** (how often a frog misses its pad: that note sounds softly, an octave lower) · **HOLD**.
 
-**Everything plays on one beat.** The drum machine, all four sequencers, the metronome and MIDI clock out share one beat clock. While the tape rolls forwards, that clock is the tape's own bars, including when it speeds up after PLAY, loops or changes speed; when the tape is stopped, the clock carries on by itself at the tempo. So a pattern started at any moment comes in on the beat with the drums, and what you record lines up with the bars on the tape. CHAIN, ARP and ENDLESS start on the next step of that clock when you press a key. If the computer stalls for a moment, a step that would come late is skipped rather than shifting everything after it.
+Both hold up to six notes. Sequencers follow the tempo, and they record onto the tape like anything else you play.
+
+**Everything plays on one beat.** The drum machine, all the sequencers, the metronome and MIDI clock out share one beat clock. While the tape rolls forwards, that clock is the tape's own bars, including when it speeds up after PLAY, loops or changes speed; when the tape is stopped, the clock carries on by itself at the tempo. So a pattern started at any moment comes in on the beat with the drums, and what you record lines up with the bars on the tape. CHAIN, ARP, ENDLESS, BUS and FROGS start on the next step of that clock when you press a key. If the computer stalls for a moment, a step that would come late is skipped rather than shifting everything after it.
 
 ## 9. FX rack
 
@@ -1085,9 +1111,9 @@ Every picture is drawn to fill the screen, from the top edge down to the four va
 - **Effects (T3):** each effect draws its picture across the whole screen, with its values in the knob row (ROOM puts its four in the corners). CUBE is always a cube: SIZE makes it bigger or smaller, and SHAPE changes the path the reflection traces inside it.
 - **Envelope (T2):** the four stages in their colours: the blue attack rises from the left end of the ground line, the green decay falls to the yellow sustain line, and the red release comes down to the ground line's right end. Each stage is lightly filled in its colour, and dots mark the corners the knobs move.
 - **Tape:** two views, picked in SYSTEM → DISPLAY → TAPE VIEW, both using the whole screen with no knob values. **TAPE FOCUS** has two big reels that turn with the tape (and with the JOG knob), the tape running from the reels over guides, rollers and the top of the head (an open square with a white head line, red only while recording), the loop with a dot at each end, the time, bar and beat between them over a play, reverse, pause, rewind or fast-forward icon (a red disc while it records) (with a green loop icon under it while the tape loops), the track number in a square in the top left corner with a hollow FX box under it that turns red while effects are on, the record level (yellow, with a live meter) and speed (red) gauges on the right edge, as tall as the reels, and one thin line per track along the bottom (the selected track in its colour, the others grey). **TRACK FOCUS** has the track square, the play state and loop icons on the left, the time and bar in the middle and small record level and speed faders on the right, a strip of the whole tape with its sections, and four tall lanes with each track's audio and level (only the selected track in colour, the others grey). With the loop on, holding Shift lights the looped part of the tracks that have a recording inside it; the name of the edit you just used flashes on screen.
-- **Mixer:** channel strips with faders on a scale, meters and L–R pans (T1), three compressor bands (T2), the real EQ curve with dB labels and four dots (T3), and output and gain-reduction meters with a scale (T4). Bank B shows the send bars, the filled sidechain dip, the bounce and the export choice.
+- **Mixer:** channel strips with faders on a scale, meters and L–R pans (T1), three cushions with weights for the compressor (T2), a rope with balloons and weights for the EQ (T3), and a boat at sea for the master (T4). Bank B shows the send bars, the filled sidechain dip, the bounce and the export choice.
 - **Key & chords:** the key large in blue, the last chord in red, a keyboard showing the notes that sound, and the chord on each step of the scale.
-- **Menus:** the synths & presets menu shows the slot number large on the left with two scrolling lists (the slot list swaps to the numbered list of all 39 engines while you turn the yellow knob); the ENDLESS sequencer shows its step count very large in the middle, and counts the steps while it plays.
+- **Menus:** the synths & presets menu shows the slot number large on the left with two scrolling lists (the slot list swaps to the numbered list of all 39 engines while you turn the yellow knob); the ENDLESS sequencer shows its step count very large in the middle, and counts the steps while it plays, and the other sequencers each have a picture of their own (beads, a grid, a staircase, a bus, a frog pond).
 - The NEON, AURORA, VELVET and BRASS screens use only the four knob colours, as flat lines and fills.
 
 ## 13. Saving and exporting
