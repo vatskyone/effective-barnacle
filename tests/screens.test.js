@@ -17,7 +17,7 @@ for(const o of ['sfx','erase','proj','save','morph','rpt','recm','fxm','usb'])ad
 for(const m of ['synth','drum','tape','mixer'])add('help '+m,`S.mode='${m}';S.inst='${m==='drum'?'drum':'synth'}';S.page=0;S.help=true`);
 await E(()=>{window.__e=[];window.addEventListener('error',e=>__e.push(e.message));window.syn=p=>{S.mode='synth';S.inst='synth';S.slot=7;S.page=p};window.drm=p=>{S.mode='drum';S.inst='drum';S.page=p}});
 const bad=[];for(const [n,js] of list){
-  const r=await E(async js=>{__e.length=0;S.help=false;S.shift=false;S.overlay=null;S.playing=false;S.rev=false;S.rec=false;S.loop=false;S.sys.sv=0;seq.on=false;(0,eval)(js);MAP.warn=0;await new Promise(r=>setTimeout(r,90));CARD.on=0;await new Promise(r=>setTimeout(r,60));
+  const r=await E(async js=>{__e.length=0;S.help=false;S.shift=false;S.overlay=null;S.playing=false;S.rev=false;S.rec=false;S.loop=false;S.sys.sv=0;seq.on=false;(0,eval)(js);MAP.warn=0;await tWait(90);CARD.on=0;await tWait(60);
     const c=document.querySelector('#scr'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let lit=0;for(let i=0;i<d.length;i+=4*7)if(Math.max(d[i],d[i+1],d[i+2])>90)lit++;return{e:__e.slice(),lit,w:MAP.warn}},js);
   if(r.e.length||r.lit<40||r.w)bad.push(n+' ('+(r.e[0]||(r.w?'drawn outside the fit':'empty'))+')')}
 await E(()=>{seq.on=false;S.overlay=null});
