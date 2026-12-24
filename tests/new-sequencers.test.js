@@ -14,7 +14,7 @@ const play=async(setup,ms=2200)=>{await E(setup);await E(()=>{HIT.length=0;seq.p
 let r=await play(()=>{seq.type=4;S.sqp[4]=[.6,.2,.4,0,.35,0,.5,0]});   // 1/16, 4 bumps, 8 steps, ALL: on every other 16th
 const steps=[...new Set(r.h.map(h=>Math.round(h.b*4)))];ok(r.h.length>=9&&r.h.length%3===0&&steps.every(k=>k%2===0),'BUS, ALL: the three passengers sing together on each bump ('+r.h.length+' notes, '+steps.length+' bumps)');
 ok(!r.after.pl&&r.after.pads===0,'BUS stops when the keys are let go');
-r=await play(()=>{S.sqp[4][3]=.5});ok(r.h.slice(0,6).map(h=>h.n).join()==='60,64,67,60,64,67','BUS, IN TURN: one after the other');
+r=await play(()=>{S.sqp[4][3]=.5});ok(r.h.slice(0,6).map(h=>h.n).join()==='60,64,67,60,64,67','BUS, IN TURN: one after the other ('+r.h.map(h=>h.n).join(' ')+')');
 r=await play(()=>{S.sqp[4][3]=.9;S.sqp[4][6]=.7;S.sqp[4][7]=1});ok(r.h.every(h=>[72,76,79].includes(h.n)),'BUS, RANDOM an octave up: only the notes held');ok(r.after.pl&&r.after.pads===3,'HOLD keeps the bus going');
 await E(()=>noteOn(72));await W(150);s=await st();ok(s.pads.join()==='72','with HOLD, a new note takes the place of the old ones');await E(()=>noteOff(72));
 await E(()=>{const k=params;S.shift=true;const h=params()[3];S.sqp[4][7]=0;h.turn(-.01);S.shift=false});await W(100);s=await st();ok(!s.pl&&!s.pads.length,'HOLD off: the notes go');

@@ -11,11 +11,15 @@ async function openApp({url='index.html?web1&hw',demo=true,storage={},viewport={
     const f=path.join(ROOT,decodeURIComponent(q));if(!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory())return r.fulfill({status:404,body:''});
     r.fulfill({status:200,contentType:MIME[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)})});
   await p.addInitScript(s=>{try{if(sessionStorage.getItem('t'))return;sessionStorage.setItem('t','1');localStorage.setItem('web1.intro','1');for(const k in s)localStorage.setItem(k,s[k])}catch(_){}},storage);
+  // waits by the wall clock and by the sound clock: on a busy machine the sound can fall behind, and a test must not measure too early
+  await p.addInitScript(()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms)),on=()=>typeof AC!=='undefined'&&AC&&AC.state==='running';
+    window.tWait=async ms=>{const a=on()?AC.currentTime:null,w=performance.now();await sl(ms);while(a!==null&&on()&&AC.currentTime-a<ms/1000-.03&&performance.now()-w<ms+8000)await sl(15)}});
   const T={p,b,fails:0,errs:0};const seen={};p.on('pageerror',e=>{T.errs++;if(!seen[e.message]){seen[e.message]=1;console.log('FAIL page error: '+e.message)}});   // each error once
   await p.goto('http://localhost:8779/'+url);await p.waitForTimeout(1200);
   await p.evaluate(async()=>{await initAudio();S.sys.tips=0});await p.waitForFunction(()=>typeof WK!=='undefined'&&WK===true,null,{timeout:30000});
   if(demo){await p.evaluate(()=>demoMake(false));await p.waitForFunction(()=>!DEMO.busy,null,{timeout:90000});await p.waitForTimeout(800)}
-  T.W=ms=>p.waitForTimeout(ms);T.E=(f,a)=>p.evaluate(f,a);
+  T.W=ms=>p.evaluate(ms=>tWait(ms),ms).catch(()=>p.waitForTimeout(ms));   // (a page that reloads meanwhile: just wait)
+  T.E=(f,a)=>p.evaluate(f,a);
   T.ok=(c,m)=>{console.log((c?'ok   ':'FAIL ')+m);if(!c)T.fails++};
   T.keys=async c=>{for(const x of c.split(' ')){if(!x)continue;await p.keyboard.press(x);await T.W(200)}};   // computer keys, one after the other
   T.quiet=()=>T.W(1700);                                                                                       // let any card fade
