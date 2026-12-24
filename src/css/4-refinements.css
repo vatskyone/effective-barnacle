@@ -1,0 +1,28 @@
+/* ── refinements: bolder key rings and icons, ringed knobs, taller top row ── */
+html:not(.os1) .k .ring{width:48px;height:48px;border-width:1.5px}
+html:not(.os1) .k svg{width:22px;height:22px;stroke-width:1.8}
+html:not(.os1) .k .num{font-size:19px}
+html:not(.os1) .k{font-size:10px}
+html:not(.os1) .k .sub{font-size:6px}
+/* keys 1–8: a smaller number, so the label under it has room; the tape's loop keys 1–3 in green */
+.k.sl .ring{gap:3px}.k.sl .num{font-size:12px;line-height:0}html:not(.os1) .k.sl .num{font-size:14px}
+.k .el{display:flex;align-items:center;justify-content:center;height:8px;line-height:0}.k .el svg{height:7px;width:auto;overflow:visible;stroke:#5b6068;stroke-width:1px}.k .el .dot{width:3.4px;height:3.4px;border-radius:50%;background:#5b6068}
+html:not(.os1) .k .el{height:10px}html:not(.os1) .k .el svg{height:8.5px;stroke-width:1.15px}html:not(.os1) .k .el .dot{width:4px;height:4px}
+.k[data-a=lift] .ring>svg,.k[data-a=drop] .ring>svg,.k[data-a=loop] .ring>svg{width:17px;height:17px}html:not(.os1) .k[data-a=lift] .ring>svg,html:not(.os1) .k[data-a=drop] .ring>svg,html:not(.os1) .k[data-a=loop] .ring>svg{width:20px;height:20px}
+.k .tn{display:flex;align-items:center;justify-content:center;line-height:0}.k .tn svg{height:12px;width:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}html:not(.os1) .k .tn svg{height:15px;stroke-width:1.8px}
+/* the numbers drawn in the screen's line font, a little bigger than before */
+.k.sl .num svg{height:10px;width:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}html:not(.os1) .k.sl .num svg{height:12px;stroke-width:1.7px}
+.k.sl .sub{font-size:6px;height:12px;display:flex;align-items:center}html:not(.os1) .k.sl .sub{font-size:6.5px;height:14px}
+html .k .sub.m{color:inherit;font-weight:700;font-size:7.5px;letter-spacing:.1em}html:not(.os1) .k .sub.m{font-size:8.5px}
+html .k .sub.g{color:var(--g);font-weight:700;font-size:7.5px;letter-spacing:.1em}html:not(.os1) .k .sub.g{font-size:8.5px}
+html .k .sub.ic{display:flex;line-height:0}html .k .sub.ic svg{width:12px;height:12px;stroke:var(--g);stroke-width:2.2}html:not(.os1) .k .sub.ic svg{width:14px;height:14px}
+html .k .sub.ic svg{fill:none;stroke-linecap:round;stroke-linejoin:round}html .k .sub.ic.r svg{stroke:var(--o)}html .k .sub.ic svg .f{fill:var(--o);stroke:none}html .k .sub.ic svg.w{width:18px}html:not(.os1) .k .sub.ic svg.w{width:21px}
+html:not(.os1) .pair .k .ring{width:24px;height:24px;border-width:1.2px}
+html:not(.os1) .pair .k svg{width:14px;height:14px}
+html:not(.os1) .enc .base{width:100px;height:100px}
+html:not(.os1) .enc .cap{width:62px;height:62px;box-shadow:0 4px 7px rgba(0,0,0,.3),inset 0 -2px 3px rgba(0,0,0,.15),0 0 0 5px rgba(255,255,255,.75),0 0 0 6.5px rgba(0,0,0,.28)}
+html:not(.os1) .enc .cap::after{width:8px;height:24px;margin:-28px 0 0 -4px;border-radius:4px}
+html:not(.os1).dark .enc .cap{box-shadow:0 4px 7px rgba(0,0,0,.4),inset 0 -2px 3px rgba(0,0,0,.15),0 0 0 5px rgba(0,0,0,.35),0 0 0 6.5px rgba(255,255,255,.18)}
+html:not(.os1) .dev{grid-template-rows:65px 65px}
+html:not(.os1) .scr canvas{object-fit:contain}
+
